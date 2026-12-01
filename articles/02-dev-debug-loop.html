@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>从编译通过到证明能跑：pstack 的单任务开发与排障流程 - pstack 深度系列</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --muted: #f1f5f9;
+      --text: #0f172a;
+      --sub: #475569;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --accent-ink: #0369a1;
+      --ok: #15803d;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+      --sidebar-w: 260px;
+      --radius: 8px;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --muted: #1e293b;
+      --text: #f1f5f9;
+      --sub: #94a3b8;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent-soft: #0c4a6e;
+      --accent-ink: #7dd3fc;
+      --ok: #4ade80;
+      --code-bg: #020617;
+      --code-ink: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15.5px;
+      overflow-x: hidden;
+    }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    code {
+      font-size: 0.88em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--muted);
+    }
+    pre code { padding: 0; background: transparent; font-size: 12.5px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: var(--sidebar-w);
+      flex: 0 0 var(--sidebar-w);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 60;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+    .toc { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+    .toc-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sub);
+      margin: 10px 8px 4px;
+      text-transform: uppercase;
+    }
+    .toc a {
+      display: block;
+      padding: 6px 8px;
+      border-radius: 6px;
+      color: var(--sub);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .toc a:hover { background: var(--muted); color: var(--text); text-decoration: none; }
+    .toc a.active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+    .toc a.sub-link { padding-left: 16px; font-size: 12.5px; font-weight: 400; }
+    .sidebar-foot {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--muted);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 55;
+    }
+    .main { flex: 1; min-width: 0; padding: 28px 28px 72px; }
+    .content { max-width: 760px; margin: 0 auto; }
+    .back-link { display: inline-block; font-size: 13px; color: var(--sub); margin-bottom: 14px; }
+    .cover-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+      display: block;
+    }
+    html[data-theme="dark"] .cover-img { filter: brightness(0.92); }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(24px, 3vw, 30px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 34px 0 12px;
+      font-size: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 24px;
+    }
+    h3 { margin: 22px 0 8px; font-size: 16px; }
+    p { margin: 0 0 14px; }
+    ul, ol { margin: 0 0 16px; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    li ul { margin-top: 6px; margin-bottom: 6px; }
+    .code-wrap { margin: 14px 0 16px; }
+    .code-box {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 6px;
+      padding: 12px 68px 12px 14px;
+      margin: 0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.55;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .copy-btn.copied { background: #15803d; border-color: #15803d; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin: 14px 0 18px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--muted); font-weight: 600; font-size: 13px; }
+    tr:last-child td { border-bottom: none; }
+    .article-nav {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .nav-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: block;
+    }
+    .nav-card:hover { border-color: var(--accent); text-decoration: none; }
+    .nav-dir { font-size: 12px; color: var(--sub); display: block; margin-bottom: 4px; }
+    .nav-title { font-size: 14px; font-weight: 600; color: var(--text); }
+    @media (max-width: 960px) {
+      .shell { display: block; }
+      .mobile-bar { display: flex; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .backdrop.open { display: block; }
+      .main { padding: 18px 16px 56px; }
+      h2 { scroll-margin-top: 64px; }
+    }
+    @media (max-width: 680px) {
+      .article-nav { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="mobile-bar">
+    <button class="btn-ghost" id="drawer-open" type="button">目录</button>
+    <strong>pstack 深度系列 · 第 2 篇</strong>
+    <button class="btn-ghost" id="theme-toggle-mobile" type="button">深浅色</button>
+  </header>
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="文章导航">
+      <div class="brand">
+        <a href="/" style="color:var(--text);">pstack 手册</a>
+        <span class="badge">第 2 篇</span>
+      </div>
+      <nav class="toc" id="toc">
+        <a href="/">← 返回速查手册首页</a>
+        <div class="toc-label">深度系列 (5 篇)</div>
+        <a href="/articles/01-architecture" class="">第 1 篇：为什么多开 AI 往往只产出更多垃圾</a>
+        <a href="/articles/02-dev-debug-loop" class="active">第 2 篇：从编译通过到证明能跑</a>
+        <a href="/articles/03-multi-agent" class="">第 3 篇：什么时候该上多代理</a>
+        <a href="/articles/04-principles-correct" class="">第 4 篇：24 条原则与 /correct</a>
+        <a href="/articles/05-shipping-autonomous" class="">第 5 篇：无人值守、安全合入与跨平台适配</a>
+        <div class="toc-label">本篇小节</div>
+        <a href="#h2-1" class="sub-link">Feature 流程：先定边界再写码，强制写审分离</a>
+        <a href="#h2-2" class="sub-link">Bug fix 流程：科学排障，拒绝盲猜</a>
+        <a href="#h2-3" class="sub-link">Prove It Works 原则：为什么 Mock 绿灯不算交付</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span style="font-size:12px; color:var(--sub);">pstack 工程化系列</span>
+        <button class="btn-ghost" id="theme-toggle-desktop" type="button">深浅色</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <article class="content">
+        <a class="back-link" href="/#sec-articles">← 返回 pstack 原理与实践手册</a>
+        <img class="cover-img" src="/covers/02-cover.jpg" alt="从编译通过到证明能跑：pstack 的单任务开发与排障流程" />
+        <h1>从编译通过到证明能跑：pstack 的单任务开发与排障流程</h1>
+        <p>在 AI 辅助编程里，最常见的假完成是代理告诉你“代码已修改，编译通过，单测全绿”。但你切过去运行真实功能，问题依然存在。</p>
+<p><code>pstack</code> 解决这个问题的核心思路是：把“写代码”和“验收代码”拆开，并用运行时证据替代猜测。无论是开发新功能还是修 Bug，Playbook 都强制主代理只做设计、调度与验收，把编码交给子代理，并在最后用真实产物证明结果。</p>
+<h2 id="h2-1">Feature 流程：先定边界再写码，强制写审分离</h2>
+<p>在 <code>Feature</code> Playbook 中，代理拿到需求后不能直接动手改代码，必须按顺序跨过四道关：</p>
+<ol><li><strong>追踪与 <code>/architect</code> 定边界</strong>：先理清受影响的子系统，再运行 <code>/architect</code> 画出两种不同的数据结构、函数签名与模块边界方案。选中状态归属唯一、调用方负担最小的那个，避免写到一半才发现接口别扭。对于能用代码验证的分歧，优先用 <code>Prototype</code> 跑出实证对比，不要停留在冗长的抽象 Plan 文档里空谈或做对抗审查，因为抽象计划很容易制造进展幻觉。</li><li><strong>4 项吞吐检查点</strong>：动工前必须在待办清单里列出 4 个维度的评估：<br/>哪怕是只改一个文件的简单需求，这 4 项也不能删掉，必须保留并标注 <code>n/a: &lt;原因&gt;</code>。<ul><li><strong>Blocking first steps</strong>：哪些前置门禁或基础改动必须先跑通，才能并发。</li><li><strong>Independent workstreams</strong>：哪些文件或模块互相独立，可以拆开并行。</li><li><strong>Shared mutable state</strong>：是否存在共享可变状态，默认先拆分目标，确有不变量再串行。</li><li><strong>Smallest safe decomposition</strong>：最小安全拆解粒度是什么，如果单人单线程最合适，必须写明原因。</li></ul></li><li><strong>强制写审分离</strong>：编码必须委派给 <code>poteto-agent</code> 子代理执行。主代理负责给出文件路径、核心数据形状（如用状态机替代散落布尔值，用表驱动替代长分支）和验收标准，自己不直接写业务代码，以保持评审视角的独立性。哪怕是强调精简的 <code>Laziness Protocol</code> 原则，也不能用来跳过这条写审分离规则。</li><li><strong>有序提交与对抗审查</strong>：开发完成后，按 <code>sequence-verifiable-units</code> 原则拆成小步、每步都可独立验证的提交序列。如果设计方案存在争议，提交前先走 <code>/interrogate</code> 让其他模型挑刺。</li></ol>
+<h2 id="h2-2">Bug fix 流程：科学排障，拒绝盲猜</h2>
+<p>修 Bug 时，代理最容易犯的错是看到报错就凭直觉加一个 <code>if</code> 防御判断，或者顺手加一段“也许有用”的兜底逻辑。</p>
+<p><code>Bug fix</code> Playbook 把排障过程变成标准的科学实验：</p>
+<ol><li><strong>在真实表面亲自复现</strong>：代理必须先通过 <code>control-ui</code> 或 <code>control-cli</code> 等真实交互表面复现问题。除非目标环境确实无法触达且能给出具体原因，否则不允许让用户代劳复现。</li><li><strong>二分定位根因</strong>：结合 <code>/why</code> 查阅引入该代码的提交与 PR 讨论历史，列出候选假设。每次选取能切掉最多剩余搜索空间的验证点，通过加插桩或日志读取真实运行时状态来排除错误假设。如果证据推翻了某个假设，必须立刻回滚由该假设引出的所有临时改动，不留“以防万一”的冗余代码。</li><li><strong>最小修复与同表面复验</strong>：跨函数边界的修改先过 <code>/architect</code>，再委派子代理做最小修复。修完后必须在<strong>最初复现的同一表面</strong>重新跑一遍原复现步骤，并在回复中粘贴修复前后的真实终端输出。</li><li><strong>失败复现在先的提交顺序（<code>/tdd</code>）</strong>：在 git 历史中，失败测试或失败复现脚本的提交要排在修复提交之前，以此证明测试真的能抓到这个 Bug。</li></ol>
+<p>值得一提的是，<code>pstack</code> 对 <code>/tdd</code> 非常克制。它明确规定：只有当 Bug 存在低成本的本地测试路径时，才先写失败测试；如果需要搭复杂的 Mock、重型集成环境，或者测试写完只测了 Mock 本身，就果断跳过单元测试，改用定向复现脚本或自动化控制检查。宁可不写新测试，也不写靠脆弱 Mock 凑数的坏测试。</p>
+<h2 id="h2-3">Prove It Works 原则：为什么 Mock 绿灯不算交付</h2>
+<p><code>pstack</code> 把 <code>Prove It Works</code> 作为所有验证动作的底线原则。</p>
+<p>这条原则明确指出：编译通过、文件修改时间更新、代理自我汇报“已修复”，以及脱离真实运行环境的 Mock 单测绿灯，全都是代理指标（proxy），不能算作交付。</p>
+<p>真正的验收必须直接面对真实产物：</p>
+<ul><li>修改了前端交互，就用浏览器控制工具真实点击一遍并检查界面与网络请求。</li><li>修改了数据导出或迁移逻辑，就跑真实数据并核对写入数据库的实际记录数。</li><li>涉及性能提升，必须结合 <code>/benchmark-checklist</code> 排查瓶颈与误差，拿出跑在真实代码上的前后对比数据。</li></ul>
+<p>为了让代理稳定拿到这些真实证据，<code>pstack</code> 用 <code>/create-verification-skill</code> 和 <code>/maintain-verification-skill</code> 建设项目级的验证基础设施。核心做法有两点：一是把应用交互封装成专用 CLI（对应 <code>Build the Lever</code> 原则），让代理直接调用确定性命令而不是现场写一次性脚本，既省 token 又可复现；二是配套一份 Feature Map，用精简的 Markdown 记录各功能入口、操作方式与已知坑点，充当团队与代理的共享记忆。</p>
+<p>能写成确定性脚本反复运行的检查，就不靠人工肉眼看一次。只有当验收证据来自真实运行的系统时，单任务才算真正交付。</p>
+<p>下一篇，我们看当单代理深度足够后，如何用 <code>/arena</code>、<code>/swarm</code> 和 <code>/interrogate</code> 准确地使用多代理。</p>
+
+        <nav class="article-nav" aria-label="上下篇导航">
+          <a class="nav-card" href="/articles/01-architecture"><span class="nav-dir">← 上一篇</span><span class="nav-title">为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a>
+          <a class="nav-card" href="/articles/03-multi-agent"><span class="nav-dir">下一篇 →</span><span class="nav-title">什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem("pstack_guide_theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        root.setAttribute("data-theme", "dark");
+      }
+      function toggleTheme() {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("pstack_guide_theme", next);
+      }
+      document.getElementById("theme-toggle-desktop").addEventListener("click", toggleTheme);
+      document.getElementById("theme-toggle-mobile").addEventListener("click", toggleTheme);
+
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("backdrop");
+      function closeDrawer() {
+        sidebar.classList.remove("open");
+        backdrop.classList.remove("open");
+      }
+      document.getElementById("drawer-open").addEventListener("click", () => {
+        sidebar.classList.add("open");
+        backdrop.classList.add("open");
+      });
+      backdrop.addEventListener("click", closeDrawer);
+      document.querySelectorAll("#toc a").forEach((a) => a.addEventListener("click", closeDrawer));
+
+      document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(document.getElementById(btn.dataset.copy).textContent);
+            const prev = btn.textContent;
+            btn.textContent = "已复制";
+            btn.classList.add("copied");
+            setTimeout(() => { btn.textContent = prev; btn.classList.remove("copied"); }, 1400);
+          } catch {
+            btn.textContent = "请手动复制";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

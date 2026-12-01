@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构 - pstack 深度系列</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --muted: #f1f5f9;
+      --text: #0f172a;
+      --sub: #475569;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --accent-ink: #0369a1;
+      --ok: #15803d;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+      --sidebar-w: 260px;
+      --radius: 8px;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --muted: #1e293b;
+      --text: #f1f5f9;
+      --sub: #94a3b8;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent-soft: #0c4a6e;
+      --accent-ink: #7dd3fc;
+      --ok: #4ade80;
+      --code-bg: #020617;
+      --code-ink: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15.5px;
+      overflow-x: hidden;
+    }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    code {
+      font-size: 0.88em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--muted);
+    }
+    pre code { padding: 0; background: transparent; font-size: 12.5px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: var(--sidebar-w);
+      flex: 0 0 var(--sidebar-w);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 60;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+    .toc { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+    .toc-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sub);
+      margin: 10px 8px 4px;
+      text-transform: uppercase;
+    }
+    .toc a {
+      display: block;
+      padding: 6px 8px;
+      border-radius: 6px;
+      color: var(--sub);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .toc a:hover { background: var(--muted); color: var(--text); text-decoration: none; }
+    .toc a.active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+    .toc a.sub-link { padding-left: 16px; font-size: 12.5px; font-weight: 400; }
+    .sidebar-foot {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--muted);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 55;
+    }
+    .main { flex: 1; min-width: 0; padding: 28px 28px 72px; }
+    .content { max-width: 760px; margin: 0 auto; }
+    .back-link { display: inline-block; font-size: 13px; color: var(--sub); margin-bottom: 14px; }
+    .cover-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+      display: block;
+    }
+    html[data-theme="dark"] .cover-img { filter: brightness(0.92); }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(24px, 3vw, 30px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 34px 0 12px;
+      font-size: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 24px;
+    }
+    h3 { margin: 22px 0 8px; font-size: 16px; }
+    p { margin: 0 0 14px; }
+    ul, ol { margin: 0 0 16px; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    li ul { margin-top: 6px; margin-bottom: 6px; }
+    .code-wrap { margin: 14px 0 16px; }
+    .code-box {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 6px;
+      padding: 12px 68px 12px 14px;
+      margin: 0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.55;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .copy-btn.copied { background: #15803d; border-color: #15803d; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin: 14px 0 18px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--muted); font-weight: 600; font-size: 13px; }
+    tr:last-child td { border-bottom: none; }
+    .article-nav {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .nav-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: block;
+    }
+    .nav-card:hover { border-color: var(--accent); text-decoration: none; }
+    .nav-dir { font-size: 12px; color: var(--sub); display: block; margin-bottom: 4px; }
+    .nav-title { font-size: 14px; font-weight: 600; color: var(--text); }
+    @media (max-width: 960px) {
+      .shell { display: block; }
+      .mobile-bar { display: flex; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .backdrop.open { display: block; }
+      .main { padding: 18px 16px 56px; }
+      h2 { scroll-margin-top: 64px; }
+    }
+    @media (max-width: 680px) {
+      .article-nav { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="mobile-bar">
+    <button class="btn-ghost" id="drawer-open" type="button">目录</button>
+    <strong>pstack 深度系列 · 第 1 篇</strong>
+    <button class="btn-ghost" id="theme-toggle-mobile" type="button">深浅色</button>
+  </header>
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="文章导航">
+      <div class="brand">
+        <a href="/" style="color:var(--text);">pstack 手册</a>
+        <span class="badge">第 1 篇</span>
+      </div>
+      <nav class="toc" id="toc">
+        <a href="/">← 返回速查手册首页</a>
+        <div class="toc-label">深度系列 (5 篇)</div>
+        <a href="/articles/01-architecture" class="active">第 1 篇：为什么多开 AI 往往只产出更多垃圾</a>
+        <a href="/articles/02-dev-debug-loop" class="">第 2 篇：从编译通过到证明能跑</a>
+        <a href="/articles/03-multi-agent" class="">第 3 篇：什么时候该上多代理</a>
+        <a href="/articles/04-principles-correct" class="">第 4 篇：24 条原则与 /correct</a>
+        <a href="/articles/05-shipping-autonomous" class="">第 5 篇：无人值守、安全合入与跨平台适配</a>
+        <div class="toc-label">本篇小节</div>
+        <a href="#h2-1" class="sub-link">单一入口 `/poteto-mode` 与 22 个 Playbook 路由</a>
+        <a href="#h2-2" class="sub-link">主对话与 `poteto-agent` 的上下文隔离</a>
+        <a href="#h2-3" class="sub-link">`/setup-pstack` 分角色模型预算</a>
+        <a href="#h2-4" class="sub-link">反差对比：手写步骤 vs 目标加可判定验收标准</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span style="font-size:12px; color:var(--sub);">pstack 工程化系列</span>
+        <button class="btn-ghost" id="theme-toggle-desktop" type="button">深浅色</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <article class="content">
+        <a class="back-link" href="/#sec-articles">← 返回 pstack 原理与实践手册</a>
+        <img class="cover-img" src="/covers/01-cover.jpg" alt="为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构" />
+        <h1>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</h1>
+        <p>把 20 个没校准的 AI 代理同时放进代码库，你得到的不是 20 倍效率，而是 20 倍未验证的垃圾代码。</p>
+<p>这是 Grok @Bot 架构维护者、React 核心团队成员、曾在 Meta、Netflix 和 Cursor 任职的 poteto 开源 <code>pstack</code> 时最核心的判断。在团队日均合入上百个 PR、她个人月均交付 2,000 个 PR 的节奏下，她靠这套工程纪律守住了代码质量。在她看来，吞吐量本身不是目标，先用工程纪律把单个代理做深（go deep first），并行才有意义。</p>
+<p>这篇文章拆解 <code>pstack</code> 的底层架构，看它如何通过单一入口、上下文隔离和分角色模型预算，把多模型代理变成可控的工程系统。</p>
+<h2 id="h2-1">单一入口 <code>/poteto-mode</code> 与 22 个 Playbook 路由</h2>
+<p>多数人用 AI 写代码时，习惯自己充当调度器，在提示词里手工指定“先看架构，再写代码，最后写测试”。人肉编排很累，还极易漏掉关键校验步骤。</p>
+<p><code>pstack</code> 把调度权收拢到一个入口：<code>/poteto-mode</code>。</p>
+<p>你只需要在对话开头输入 <code>/poteto-mode</code> 和你的目标，它会先读取内联原则索引，再把任务匹配到内置的 22 个 Playbook 之一，并将该 Playbook 的步骤原样抄进待办清单，按顺序执行。</p>
+<p>这 22 个 Playbook 覆盖了日常工程的绝大多数场景：</p>
+<ul><li><strong>定位与调研</strong>：<code>Investigation</code>（只读问答）、<code>Runtime forensics</code>（运行时症状取证）、<code>Trace forensics</code>（性能火焰图与堆快照分析）。</li><li><strong>开发与修复</strong>：<code>Feature</code>（新特性）、<code>Bug fix</code>（缺陷修复）、<code>Refactoring</code>（结构重构）、<code>Perf issue</code>（性能瓶颈）、<code>Hillclimb</code>（指标持续爬坡）。</li><li><strong>设计选型</strong>：<code>Prototype</code>（低成本原型验证）、<code>Visual parity</code>（像素级 UI 对齐）。</li><li><strong>交付与无人值守</strong>：<code>Opening a PR</code>、<code>Babysit</code>（盯 PR 直到可合并）、<code>Shipping</code>（独立验收与合入）、<code>Autonomous run</code>、<code>Autopilot-full</code>、<code>Autopilot-stack</code>。</li></ul>
+<p>如果遇到跨模块重构或 22 个 Playbook 都装不下的大任务，<code>/poteto-mode</code> 会自动路由给 <code>/figure-it-out</code>，由它现场设计一份可审计的执行阶段和决策日志。</p>
+<h2 id="h2-2">主对话与 <code>poteto-agent</code> 的上下文隔离</h2>
+<p>单个代理容易越写越乱，常见原因是上下文被大量无关文件内容和失败尝试填满。</p>
+<p><code>pstack</code> 严格执行 <code>Guard the Context Window</code> 原则，把主对话和执行子代理拆开：</p>
+<ul><li><strong>主对话</strong>：收到 <code>/poteto-mode</code> 的对话窗口是唯一的总控台，负责维护 Playbook 进度、待办清单和所有子代理的派发与验收，主线程里只保留结论，不堆原始大文件内容或冗长日志。</li><li><strong>执行子代理（<code>poteto-agent</code>）</strong>：在 Playbook 步骤中派发编码或调研任务时，<code>pstack</code> 禁止使用通用的 <code>generalPurpose</code> 子代理，必须使用专门封装的 <code>poteto-agent</code>。</li></ul>
+<p><code>poteto-agent</code> 在启动时有两条硬约束：</p>
+<ol><li>派发提示词的第一行必须写明 <code>Read &lt;path&gt;/worker.md before anything else.</code>，确保它接管操作者的工作契约。</li><li>动手前必须完整读取 <code>skills/poteto-mode/SKILL.md</code> 及其内联原则索引，遇到具体原则再按需打开对应的叶节点文件。</li></ol>
+<p>此外，<code>pstack</code> 默认采用“每次任务或重试都启新子代理（fresh subagent）”的策略。只有当工作依赖昂贵的本地状态（如未提交修改或正在运行的进程）时才复用旧代理，避免前一次失败的思路污染下一次排查。</p>
+<h2 id="h2-3"><code>/setup-pstack</code> 分角色模型预算</h2>
+<p>不同工程步骤对推理深度的需求完全不同，全部烧最贵的高阶推理模型既慢又贵。</p>
+<p>运行 <code>/setup-pstack</code> 后，它会检测当前环境可用的模型，并生成一份全局常驻规则文件（Cursor 中为 <code>~/.cursor/rules/pstack-models.mdc</code>）。你可以在其中选择三档推理预算：<code>large (xhigh)</code>、<code>medium (high)</code> 或 <code>small (medium)</code>，且所有角色都不会超过 <code>xhigh</code>。</p>
+<p><code>pstack</code> 将模型按角色拆分配置：</p>
+<ul><li><strong>编码、排障与架构判断</strong>：<code>feature, refactoring</code>、<code>bug-fix</code>、<code>perf-issue</code>、<code>hillclimb</code> 和 <code>judgment and prose</code> 默认走高阶推理模型，保证设计与边界判断的准确性。</li><li><strong>机械批量任务与验证</strong>：<code>swarm workers</code> 默认使用高性价比的快速档位，适合多切片扫描或按固定脚本执行验收。</li><li><strong>多模型评审席位</strong>：<code>arena runners</code> 和 <code>interrogate reviewers</code> 默认配置跨厂商组合（如 <code>claude-fable-5-2-high</code>、<code>claude-opus-5-5-high-fast</code>、<code>gemini-4-neon-xhigh</code>），用模型多样性减少单一模型的盲区。</li></ul>
+<h2 id="h2-4">反差对比：手写步骤 vs 目标加可判定验收标准</h2>
+<p>理解了路由和隔离，日常给 AI 写提示词的方式会彻底改变。下面是一组真实场景的对比。</p>
+<p><strong>反面做法：在提示词里手写步骤并预设原因</strong></p>
+<div class="code-wrap"><pre class="code-box"><code id="code-1">请先用 /architect 设计一下 CSV 导出模块，我觉得可能是内存溢出或者分页游标没重置。
+然后你去改代码，改完用 /interrogate 审查一下，再写几个单元测试跑通告诉我结果。</code><button class="copy-btn" data-copy="code-1" type="button">复制</button></pre></div>
+<p>这种写法有三个问题：手写技能顺序容易打乱 Playbook 原本的校验流程；提前给出“可能是内存溢出”的猜测，会把代理的排查范围锁死在错误方向上；“写几个单元测试跑通”无法证明导出功能真的修好了。</p>
+<p><strong>正面做法：只给目标、可判定对错的标准与证据要求</strong></p>
+<div class="code-wrap"><pre class="code-box"><code id="code-2">/poteto-mode 昨天的发布后，CSV 导出会丢掉最后一行。已知失败任务 id 是 4812。
+先复现，再修复。完成标准是 60k 行的测试夹具能导出全部行。
+把修复前后的导出行数打印给我看。</code><button class="copy-btn" data-copy="code-2" type="button">复制</button></pre></div>
+<p>这段提示词不到 70 字，却包含了 <code>pstack</code> 需要的全部信息：目标（修好丢行）、已知线索（job 4812）、真实约束（先复现）、可判定的完成标准（60k 行全导出）以及要交付的运行时证据（前后行数对比）。</p>
+<p>遇到需求本身模糊或上下文杂乱的情况，不要先塞入自己的根因猜测。先用 <code>/in-your-own-words</code> 让代理把问题复述一遍，确认它没有抓错重点再动手；如果是跨会话的连续任务，先用 <code>/recall</code> 拉回历史上下文，避免每次重头解释。</p>
+<p>把“怎么做”交给 Playbook，把“做成什么样才算完”留在自己手里，这是单代理稳定输出的前提。</p>
+<p>下一篇，我们看 <code>pstack</code> 如何在 Feature 开发和 Bug fix 排障中，把“写代码”和“证明能跑”彻底拆开。</p>
+
+        <nav class="article-nav" aria-label="上下篇导航">
+          <a class="nav-card" href="/"><span class="nav-dir">← 回到首页</span><span class="nav-title">pstack 原理与实践手册</span></a>
+          <a class="nav-card" href="/articles/02-dev-debug-loop"><span class="nav-dir">下一篇 →</span><span class="nav-title">从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem("pstack_guide_theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        root.setAttribute("data-theme", "dark");
+      }
+      function toggleTheme() {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("pstack_guide_theme", next);
+      }
+      document.getElementById("theme-toggle-desktop").addEventListener("click", toggleTheme);
+      document.getElementById("theme-toggle-mobile").addEventListener("click", toggleTheme);
+
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("backdrop");
+      function closeDrawer() {
+        sidebar.classList.remove("open");
+        backdrop.classList.remove("open");
+      }
+      document.getElementById("drawer-open").addEventListener("click", () => {
+        sidebar.classList.add("open");
+        backdrop.classList.add("open");
+      });
+      backdrop.addEventListener("click", closeDrawer);
+      document.querySelectorAll("#toc a").forEach((a) => a.addEventListener("click", closeDrawer));
+
+      document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(document.getElementById(btn.dataset.copy).textContent);
+            const prev = btn.textContent;
+            btn.textContent = "已复制";
+            btn.classList.add("copied");
+            setTimeout(() => { btn.textContent = prev; btn.classList.remove("copied"); }, 1400);
+          } catch {
+            btn.textContent = "请手动复制";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
