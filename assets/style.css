@@ -188,6 +188,27 @@ a:hover { text-decoration: underline; }
   text-align: center;
   line-height: 1.5;
 }
+.illus-card {
+  margin: 18px 0 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+.illus-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+.illus-card figcaption {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  border-top: 1px solid var(--border);
+  line-height: 1.5;
+}
 .part-card h3, .nav-group-title {
   display: flex;
   align-items: center;
