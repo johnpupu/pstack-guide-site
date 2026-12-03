@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>并行开发与多视角代码审查 | pstack 工程实践指南</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="打开目录">目录</button>
+      <a class="brand" href="../index.html">pstack 工程实践指南 <span class="badge">v0.15.48</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="搜索文档、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深浅色">主题</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../index.html">首页概览</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">上手教程</div><a href="../tutorials/01-first-verified-task.html">快速上手：安装、配置与首个带验证的任务</a></div><div class="nav-group"><div class="nav-group-title">操作指南</div><a href="../how-to/01-investigate-and-fix-bugs.html">用 /poteto-mode 排查与修复 Bug</a><a href="../how-to/02-frame-and-sharpen-prompts.html">启动 /poteto-mode 并打磨高质量提示词</a><a href="../how-to/03-build-features-and-refactor.html">用 /poteto-mode 与 /architect 开发新功能与重构</a><a href="../how-to/04-profile-and-optimize-perf.html">用 /poteto-mode 定位性能瓶颈与持续调优</a><a href="../how-to/05-build-runtime-verification.html">为项目建立可重复执行的运行时验证 Skill</a><a href="../how-to/06-formal-verification-and-statecharts.html">用形式化验证与状态图兜底并发与状态机</a><a class="active" href="../how-to/07-parallel-work-and-code-review.html">并行开发与多视角代码审查</a><a href="../how-to/08-pr-shipping-and-babysit.html">用 /poteto-mode 提交 PR、看护流水线与安全合入</a><a href="../how-to/09-overnight-and-handover.html">无人值守长程运行、暂停与跨会话交接</a><a href="../how-to/10-team-standards-and-custom-skills.html">团队规范固化与自定义 Skill</a><a href="../how-to/11-statechart-modeling-and-lean4.html">用 /statechart 建模状态图与可视化 Lean 4 证明</a><a href="../how-to/12-typescript-16-rules-in-practice.html">用 /typescript-best-practices 落地 16 条 TypeScript 规范</a><a href="../how-to/13-end-to-end-feature-workflow.html">从零到合入 PR：用 pstack 跑通完整功能交付流</a><a href="../how-to/14-readme-and-grill-driven-design.html">用 README 驱动与提问式设计在编码前锁定契约</a></div><div class="nav-group"><div class="nav-group-title">机制说明</div><a href="../explanation/01-why-verification-precedes-scale.html">为什么先建立验证闭环，再放大并行规模</a><a href="../explanation/02-router-and-lazy-loading.html">/poteto-mode 如何作为轻量路由器按需加载规则</a><a href="../explanation/03-model-routing-and-harness.html">角色化模型路由与多宿主平台适配</a><a href="../explanation/04-codebase-as-memory-and-safe-automation.html">为什么把记忆放进代码库，以及安全自动化的四个阶段</a></div><div class="nav-group"><div class="nav-group-title">速查参考</div><a href="../reference/01-playbooks-reference.html">Playbooks 全量速查（22 个工作清单）</a><a href="../reference/02-skills-reference.html">35 个 Skill 与 2 个内置 Agent 全量速查表</a><a href="../reference/03-principles-reference.html">24 条工程原则速查表</a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html">为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</a><a href="../articles/02-dev-debug-loop.html">从编译通过到证明能跑：pstack 的单任务开发与排障流程</a><a href="../articles/03-multi-agent.html">什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</a><a href="../articles/04-principles-correct.html">24 条原则与 /correct：把一次纠偏变成永久防线</a><a href="../articles/05-shipping-autonomous.html">无人值守、安全合入与跨平台适配：pstack 的工程化收官</a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><h1>并行开发与多视角代码审查</h1><p>只让一个 AI 顺着单条思路写代码，很容易在第一步选错结构，或修完眼前报错却漏掉下游副作用。把任务拆给多个独立代理并行执行，能更早暴露设计盲区。</p>
+<p>本文介绍 <code>pstack</code> 中负责并行协作与上线前审查的六个工具：用 <code>/arena</code> 让多个方案竞争并择优融合，用 <code>/swarm</code> 并行跑批检查，用 <code>/interrogate</code> 做只认实证的对抗审查，用 <code>/blast-radius</code> 核实改动波及的边界，用 <code>/no-comments</code> 与 <code>comment-sicko</code> 清理遮掩坏代码的注释，以及用 <code>/typescript-best-practices</code> 收紧类型约束。</p>
+<h2 id="场景一多方案竞争与择优融合arena"><a class="anchor" href="#场景一多方案竞争与择优融合arena">#</a>场景一：多方案竞争与择优融合（<code>/arena</code>）</h2>
+<p>当一个模块没有唯一标准答案（例如重构鉴权中间件或设计任务重试队列）时，使用 <code>/arena</code> 会比单次生成更稳妥。它会先定好评分标准（Rubric，即几条可客观打分的验收指标），让多个模型各自在隔离工作区独立实现，再由跨模型裁判逐条打分，最后选出结构最清晰的底稿并手工嫁接其他方案的亮点。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/arena 为订单退款流程设计幂等校验层，要求支持并发去重和支付回调乱序到达，并附带可独立运行的单测。各方案先说明设计取舍，再按可扩展性和边界清晰度评分合并。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>定标与隔离</strong>：Agent 列出 3 到 6 条可打分的标准，并为每个候选方案分配独立的 Git worktree 或临时输出目录，避免相互覆盖。</li><li><strong>并行出稿与交叉评分</strong>：多个候选代理同时开工并写明淘汰过的备选思路；完成后，只读裁判代理按评分表逐项打分并推荐底稿。</li><li><strong>择优嫁接与验证</strong>：主代理通读全部分支，选出最易维护的底稿并手工融入其他方案的一两处长处（若高度一致则直接采用共识，分歧过大则收紧需求重跑），最后运行测试验证成品。</li></ol>
+<h2 id="场景二分片覆盖与并行跑批swarm"><a class="anchor" href="#场景二分片覆盖与并行跑批swarm">#</a>场景二：分片覆盖与并行跑批（<code>/swarm</code>）</h2>
+<p><code>/arena</code> 解决“同一件事谁写得更好”，<code>/swarm</code> 则解决“同类检查或独立子任务太多，单线程太慢”。你可以把任务切成互不重叠的切片（如按目录或接口分组），或让多个代理赛跑，并提前约定选优规则（如最先通过 <code>first pass</code>、全部排名 <code>rank all</code> 或择优 <code>best-of</code>）。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/swarm 检查 src/api/ 下全部 12 个后台管理接口在当前提交 8f3a21c 上是否都校验了管理员角色与分页上限。按模块分成 4 个切片并行核查，发现缺陷请附复现命令与响应。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>明确口径与版本锚点</strong>：Agent 约定完成条件与分组规则；涉及校验或性能测量时，任务书会写明具体的 Git 提交哈希（SHA）与采样口径。</li><li><strong>独立汇报</strong>：每个子代理只返回 <code>PASS</code>、<code>ISSUES</code> 或 <code>BLOCKED</code> 状态与运行证据，发现问题会列出全部可证明的缺陷。</li><li><strong>汇总总表</strong>：漏写 SHA 或测量口径的结果会被打回重跑一次，再漏则记为检查缺口（Gap，不计入通过），最终输出一张结果表和单行问题清单。</li></ol>
+<h2 id="场景三对抗式找茬与影响面核查interrogate-与-blast-radius"><a class="anchor" href="#场景三对抗式找茬与影响面核查interrogate-与-blast-radius">#</a>场景三：对抗式找茬与影响面核查（<code>/interrogate</code> 与 <code>/blast-radius</code>）</h2>
+<p>合入 PR 前，“看起来没问题”常会放过隐蔽缺陷。<code>pstack</code> 把上线前的深度审查拆成两步：</p>
+<ul><li><code>/interrogate</code>（对抗式审查）：先用 <code>/in-your-own-words</code> 复述改动意图，再把分支差异和未提交改动复制进多个独立 worktree。评审代理必须运行真实测试或复现脚本，证明缺陷确实破坏了预期意图；风格挑剔和未运行的猜测会被剔除。</li><li><code>/blast-radius</code>（影响面排查）：专门找 <code>grep</code> 搜不到的潜在破坏点，如依赖库在锁版本下的内部行为、异步微任务与组件卸载时序、数据库字段、JSON 线缆格式或跨语言读写。它会找出“改动之所以安全的唯一关键事实”，并写脚本调用真实代码验证。</li></ul>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/interrogate 审查当前分支相对 main 的支付回调改动，只保留能用真实命令复现的缺陷。之后运行 /blast-radius 核查序列化格式与异步重试是否影响下游对账任务。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>只留跑出来的实证</strong>：<code>/interrogate</code> 会重跑每条复现命令，只保留能稳定复现且违背意图的发现、合并同源问题，并汇报剔除的猜测数量；若无问题会如实报告“无已验证发现”，不擅自改代码。</li><li><strong>用实测代替口头保证</strong>：<code>/blast-radius</code> 会标明安全关键事实的验证深度（从口头推断、指出行号，到脚本实测或运行应用复现），分开列出已确认风险与已排查项，并附上合并前成本最低的防回归脚本；改动面较大时会自动套用 <code>/arena</code> 多模型排查。</li></ol>
+<h2 id="场景四清理噪声注释与收紧-typescript-类型"><a class="anchor" href="#场景四清理噪声注释与收紧-typescript-类型">#</a>场景四：清理噪声注释与收紧 TypeScript 类型</h2>
+<p>AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕过报错的 <code>eslint-disable</code> 与 <code>@ts-ignore</code>。运行 <code>/no-comments</code> 时，子代理 <code>comment-sicko</code> 会扫描改动或相对 <code>main</code> 的差异，只放行五类注释：版权头、经 <code>/why</code> 或上下文查实的外部依赖坑、<code>// prettier-ignore</code> 或纯格式规则屏蔽、公开 API 文档注释，以及指向 Issue/RFC 的约束链接；其余一律删除，并将坏代码标为 <code>MUST KILL</code>。</p>
+<p>主代理复核报告并拦截越界修改；需要重构结构时先调用 <code>/architect</code> 规划再从根因修复；遇到“不要删除”类约束注释，会先提议用类型、单测或 CI 规则固化，经你确认落码后再删除注释。</p>
+<p>针对 <code>.ts</code> 与 <code>.tsx</code> 文件，配合 <code>/typescript-best-practices</code> 可把隐患提前拦截在编译期：</p>
+<ul><li><strong>可辨识联合类型</strong>：用 <code>kind</code> 标签区分状态，并在 <code>switch</code> 默认分支加 <code>const _exhaustive: never = x;</code>，防止漏掉分支。</li><li><strong>边界校验不漏进内部</strong>：外部输入先视为 <code>unknown</code>，在入口用 Schema 库（如 <code>z.infer</code>）解析为领域类型或验证后的品牌类型（Branded type），不让 <code>any</code>、<code>Record&lt;string, unknown&gt;</code> 和 <code>as</code> 强转渗入内层。</li><li><strong>构造合法形状与真实测试</strong>：用 <code>[T, ...T[]]</code> 表达非空集合，优先用对象传参（热路径除外），用真实测试与结构化日志代替过度 mock 与 <code>console.log</code>。</li></ul>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/no-comments 检查当前分支新增的注释和 lint 屏蔽标记。清理后按 /typescript-best-practices 审查 src/billing/ 的类型定义，消除 any 与多余的 as 强转。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>先清障再修根因</strong>：<code>comment-sicko</code> 只删噪声注释并标出 <code>MUST KILL</code>，不直接改业务代码；主代理复核后再做最小根因修复，并汇总删改行数、恢复项与待固化约束。</li><li><strong>收紧类型且行为不变</strong>：入口完成边界解析，移除谎报安全的类型守卫，并用真实测试验证行为一致。</li></ol>
+<h2 id="使用时的常见误区与纠正话术"><a class="anchor" href="#使用时的常见误区与纠正话术">#</a>使用时的常见误区与纠正话术</h2>
+<div class="table-wrap"><table><thead><tr><th>你看到的现象</th><th>实际意味着什么</th><th>直接回复这句话</th></tr></thead><tbody><tr><td><code>/interrogate</code> 报了一堆命名建议和假设风险</td><td>审查流于主观挑刺，未用运行命令筛选</td><td><code>按 interrogate 规则，删掉所有未附带真实运行命令和失败输出的条目。</code></td></tr><tr><td><code>/blast-radius</code> 只列调用方名单和口头保证</td><td>只做了 grep 搜索，没验证隐藏的边界事实</td><td><code>找出这处改动依赖的核心安全事实，写出调用真实代码的脚本跑出结果。</code></td></tr><tr><td><code>/no-comments</code> 删完注释又补了一层 <code>if</code> 判空</td><td>用局部补丁掩盖了 <code>MUST KILL</code> 指向的根因</td><td><code>不要补判空或绕过报错，按 comment-sicko 的标记直接修复或重构根因。</code></td></tr></tbody></table></div><nav class="pager"><a class="pager-card" href="../how-to/06-formal-verification-and-statecharts.html"><div class="pager-label">上一篇</div><div class="pager-title">用形式化验证与状态图兜底并发与状态机</div></a><a class="pager-card" href="../how-to/08-pr-shipping-and-babysit.html"><div class="pager-label">下一篇</div><div class="pager-title">用 /poteto-mode 提交 PR、看护流水线与安全合入</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本页目录</div><a class="lvl-2" href="#场景一多方案竞争与择优融合arena">场景一：多方案竞争与择优融合（/arena）</a><a class="lvl-2" href="#场景二分片覆盖与并行跑批swarm">场景二：分片覆盖与并行跑批（/swarm）</a><a class="lvl-2" href="#场景三对抗式找茬与影响面核查interrogate-与-blast-radius">场景三：对抗式找茬与影响面核查（/interrogate 与 /blast-radius）</a><a class="lvl-2" href="#场景四清理噪声注释与收紧-typescript-类型">场景四：清理噪声注释与收紧 TypeScript 类型</a><a class="lvl-2" href="#使用时的常见误区与纠正话术">使用时的常见误区与纠正话术</a></aside>
+  </div>
+  <script>window.__SEARCH_INDEX_URL__ = "../search-index.json";</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

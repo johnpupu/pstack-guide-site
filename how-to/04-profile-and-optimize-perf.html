@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>用 /poteto-mode 定位性能瓶颈与持续调优 | pstack 工程实践指南</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="打开目录">目录</button>
+      <a class="brand" href="../index.html">pstack 工程实践指南 <span class="badge">v0.15.48</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="搜索文档、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深浅色">主题</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../index.html">首页概览</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">上手教程</div><a href="../tutorials/01-first-verified-task.html">快速上手：安装、配置与首个带验证的任务</a></div><div class="nav-group"><div class="nav-group-title">操作指南</div><a href="../how-to/01-investigate-and-fix-bugs.html">用 /poteto-mode 排查与修复 Bug</a><a href="../how-to/02-frame-and-sharpen-prompts.html">启动 /poteto-mode 并打磨高质量提示词</a><a href="../how-to/03-build-features-and-refactor.html">用 /poteto-mode 与 /architect 开发新功能与重构</a><a class="active" href="../how-to/04-profile-and-optimize-perf.html">用 /poteto-mode 定位性能瓶颈与持续调优</a><a href="../how-to/05-build-runtime-verification.html">为项目建立可重复执行的运行时验证 Skill</a><a href="../how-to/06-formal-verification-and-statecharts.html">用形式化验证与状态图兜底并发与状态机</a><a href="../how-to/07-parallel-work-and-code-review.html">并行开发与多视角代码审查</a><a href="../how-to/08-pr-shipping-and-babysit.html">用 /poteto-mode 提交 PR、看护流水线与安全合入</a><a href="../how-to/09-overnight-and-handover.html">无人值守长程运行、暂停与跨会话交接</a><a href="../how-to/10-team-standards-and-custom-skills.html">团队规范固化与自定义 Skill</a><a href="../how-to/11-statechart-modeling-and-lean4.html">用 /statechart 建模状态图与可视化 Lean 4 证明</a><a href="../how-to/12-typescript-16-rules-in-practice.html">用 /typescript-best-practices 落地 16 条 TypeScript 规范</a><a href="../how-to/13-end-to-end-feature-workflow.html">从零到合入 PR：用 pstack 跑通完整功能交付流</a><a href="../how-to/14-readme-and-grill-driven-design.html">用 README 驱动与提问式设计在编码前锁定契约</a></div><div class="nav-group"><div class="nav-group-title">机制说明</div><a href="../explanation/01-why-verification-precedes-scale.html">为什么先建立验证闭环，再放大并行规模</a><a href="../explanation/02-router-and-lazy-loading.html">/poteto-mode 如何作为轻量路由器按需加载规则</a><a href="../explanation/03-model-routing-and-harness.html">角色化模型路由与多宿主平台适配</a><a href="../explanation/04-codebase-as-memory-and-safe-automation.html">为什么把记忆放进代码库，以及安全自动化的四个阶段</a></div><div class="nav-group"><div class="nav-group-title">速查参考</div><a href="../reference/01-playbooks-reference.html">Playbooks 全量速查（22 个工作清单）</a><a href="../reference/02-skills-reference.html">35 个 Skill 与 2 个内置 Agent 全量速查表</a><a href="../reference/03-principles-reference.html">24 条工程原则速查表</a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html">为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</a><a href="../articles/02-dev-debug-loop.html">从编译通过到证明能跑：pstack 的单任务开发与排障流程</a><a href="../articles/03-multi-agent.html">什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</a><a href="../articles/04-principles-correct.html">24 条原则与 /correct：把一次纠偏变成永久防线</a><a href="../articles/05-shipping-autonomous.html">无人值守、安全合入与跨平台适配：pstack 的工程化收官</a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><h1>用 /poteto-mode 定位性能瓶颈与持续调优</h1><p>让 AI 直接优化慢代码时，它常顺手加层缓存或改循环交差，甚至没实测就宣称“提速明显”。脱离测量的优化不仅可能无效，还会引入隐蔽缺陷。</p>
+<p>在 <code>pstack</code> 中，性能优化要求用真实运行数据说话：用 <code>perf-issue</code> 修单次慢接口或慢作业，用 <code>trace-forensics</code> 查已保存的采样文件，用 <code>hillclimb</code> 推进多轮调优，并用 <code>/benchmark-checklist</code> 核查每组数据。</p>
+<h2 id="场景一修复慢接口或慢作业perf-issue"><a class="anchor" href="#场景一修复慢接口或慢作业perf-issue">#</a>场景一：修复慢接口或慢作业（<code>perf-issue</code>）</h2>
+<p>面对明确变慢的接口或作业时，直接给出现象与目标。Agent 会先采集基线采样（baseline trace，即优化前在真实负载下记录的耗时与调用分布，用来作为改动前后的对比标尺），再定位修改。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 订单汇总接口 GET /api/orders/summary 的 P95 耗时达到 900 ms，目标是降到 250 ms 以内。先采集基线采样并用 benchmark-checklist 核查，再按性能优化流程定位并修复，最后对比前后采样产物。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>先采基线再核查</strong>：Agent 调用对应控制技能抓取基线采样，并用 <code>/benchmark-checklist</code> 确认采样可信后，再结合采样定位瓶颈。</li><li><strong>按 7 条性能优化口诀逐级尝试</strong>：严格按改动成本从低到高排查，只要前面更轻量的做法已达标就立刻停止，不盲目大改算法：<ul><li><strong>不做</strong>：删掉结果无人使用的计算，而不是把它变快。</li><li><strong>做一次但不重复做</strong>：复用或缓存已经算出的结果。</li><li><strong>少做一点</strong>：缩减处理范围、字段或批量大小。</li><li><strong>晚点再做</strong>：延迟加载，等真正需要时再执行。</li><li><strong>趁人不注意时做</strong>：移到后台异步或提前预计算。</li><li><strong>并发做</strong>：将互不依赖的耗时步骤并行执行。</li><li><strong>更便宜地做</strong>：前六条试完仍未达标，再换算法或数据结构。</li></ul></li><li><strong>验证单元与对比产物</strong>：跨函数边界的改动会先用 <code>/architect</code> 定结构，再交给子代理实现并逐个单元验证，最后采一份修复后采样，把前后文件导入 SQLite 对比。结论模糊（Inconclusive）或测错路径均不算通过；最终汇报基线值、修复后数值、变化幅度与采样路径。</li></ol>
+<h2 id="场景二分析已采集的采样文件trace-forensics"><a class="anchor" href="#场景二分析已采集的采样文件trace-forensics">#</a>场景二：分析已采集的采样文件（<code>trace-forensics</code>）</h2>
+<p>不同于连接活体进程的 <code>runtime-forensics</code>，<code>trace-forensics</code> 处理<strong>已保存到本地的采样产物</strong>（如 <code>.cpuprofile</code>、<code>.json.gz</code>、<code>.heapsnapshot</code> 或卡顿转储文件）。它只读现有数据，不重跑程序。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 请按 trace-forensics 流程分析 artifacts/worker.cpuprofile，找出耗时最长的调用路径和对应的源码文件与行号，只给诊断结论，不要修改代码。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>子代理隔离解析</strong>：面对大体积采样文件，Agent 派子代理先把样本、栈帧或节点导入 SQLite 查询，只把精简结论带回主对话，避免撑爆上下文。</li><li><strong>定位热点与引用链</strong>：针对耗时梳理热点调用树（call tree）；针对内存泄漏顺着 GC 根引用链（retainer chain，即阻止垃圾回收的引用路径）找源头；针对卡顿转储定位阻塞线程与等待原因。</li><li><strong>映射源码与确定度</strong>：热点栈帧会对照符号信息映射到文件与行号（缺符号会如实说明）。有前后成对文件则对比确认，只有单份时标明为“当前采样支持的最强假设”，只交回只读诊断，不改代码。</li></ol>
+<h2 id="场景三多轮持续优化指标hillclimb"><a class="anchor" href="#场景三多轮持续优化指标hillclimb">#</a>场景三：多轮持续优化指标（<code>hillclimb</code>）</h2>
+<p>当目标不是修一处就收工，而是把核心指标持续压到目标线时，用 <code>hillclimb</code> 循环。它坚持严格单步实验纪律：<strong>每轮只改一个假设、测一次，指标越过噪声且回归全绿才保留并单提交，否则完整回退</strong>，绝不堆叠未验证的改动。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 夜间账单结算作业目前中位耗时 48 秒，目标是连续调优到降低 50% 以上，且至少迭代 10 轮。请按 hillclimb 流程先建立并冻结测量脚本，用 decision.tsv 记录每轮尝试。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>校准并冻结测量脚本</strong>：先选定能复现慢现象的真实负载，定死唯一指标、方向和“达标幅度配最少轮次”的停止条件（防早期波动误停）。测量脚本（harness）须通过高低档位灵敏度验证和 <code>/benchmark-checklist</code> 核查，确保打印错误数与实际工作量后正式冻结，后续取多轮中位数并配全绿回归门禁。</li><li><strong>维护决策台账</strong>：通过 <code>/show-me-your-work</code> 维护不入库的 <code>decision.tsv</code>，逐轮记录假设、改动、前后指标、回归结果与保留或回退结论。</li><li><strong>迭代与突破平台期</strong>：每轮从架构原理提具体假设（参考 7 条口诀的顺序，但不早停，直到满足停止条件）；互不冲突的假设派给各自 worktree 的子代理并行试探。遇到平台期时切换类别、合并接近门槛的改动或精简代码，始终保证正确性与简洁性优先于数字。</li></ol>
+<h2 id="用-benchmark-checklist-核查每一组性能数字"><a class="anchor" href="#用-benchmark-checklist-核查每一组性能数字">#</a>用 <code>/benchmark-checklist</code> 核查每一组性能数字</h2>
+<p>无论是采信 <code>perf-issue</code> 对比、冻结 <code>hillclimb</code> 脚本，还是技术选型，都要先过一遍 <code>/benchmark-checklist</code>。临时摸底只跑一次时，也必须核对第 4、7 项并注明仅跑一轮。</p>
+<p>开测前先写明预期结论、读懂脚本计时口径，并用 <code>uptime</code> 和 <code>nproc</code> 看清机器负载与核数，再凭实跑证据回答 7 个问题：</p>
+<ol><li><strong>为什么没快一倍</strong>：找出卡住上限的瓶颈限制器（单核 CPU、I/O、系统调用或压测端先打满）；开剖析器的跑分不计入正式成绩。</li><li><strong>两边都按生产配置运行了吗</strong>：发布构建、批量事务、连接池和缓存冷热状态须一致，不能拿默认配置充代码差距。</li><li><strong>有没有突破物理极限</strong>：核对带宽、算力及局部占比上限（删掉占 10% 的步骤最多整体快约 11%），超限说明测漏了真实工作。</li><li><strong>有没有静默报错</strong>：统计失败率并校验输出正确性；报错拦截往往极快，极易制造假提速。</li><li><strong>能否稳定复现</strong>：至少交替跑 5 轮 A/B，看中位数与波动区间；差异小于波动即无可测差异。</li><li><strong>对端到端路径重要吗</strong>：微基准旁附上真实数据量与并发下的端到端耗时，确认局部收益能传导给终端等待时间。</li><li><strong>工作真在计时区间跑了吗</strong>：确认请求到服务端、数据读写完成且结果被消费，排除未遍历生成器、未 <code>await</code> 异步或被优化掉的空跑。</li></ol>
+<p>最终汇报须把判定放最前（更快、更慢、无可测差异或结论待定），附带单位的数字、轮次、波动区间及限制器。</p><nav class="pager"><a class="pager-card" href="../how-to/03-build-features-and-refactor.html"><div class="pager-label">上一篇</div><div class="pager-title">用 /poteto-mode 与 /architect 开发新功能与重构</div></a><a class="pager-card" href="../how-to/05-build-runtime-verification.html"><div class="pager-label">下一篇</div><div class="pager-title">为项目建立可重复执行的运行时验证 Skill</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本页目录</div><a class="lvl-2" href="#场景一修复慢接口或慢作业perf-issue">场景一：修复慢接口或慢作业（perf-issue）</a><a class="lvl-2" href="#场景二分析已采集的采样文件trace-forensics">场景二：分析已采集的采样文件（trace-forensics）</a><a class="lvl-2" href="#场景三多轮持续优化指标hillclimb">场景三：多轮持续优化指标（hillclimb）</a><a class="lvl-2" href="#用-benchmark-checklist-核查每一组性能数字">用 /benchmark-checklist 核查每一组性能数字</a></aside>
+  </div>
+  <script>window.__SEARCH_INDEX_URL__ = "../search-index.json";</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

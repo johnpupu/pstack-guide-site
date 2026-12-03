@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>为什么先建立验证闭环，再放大并行规模 | pstack 工程实践指南</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="打开目录">目录</button>
+      <a class="brand" href="../index.html">pstack 工程实践指南 <span class="badge">v0.15.48</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="搜索文档、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深浅色">主题</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../index.html">首页概览</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">上手教程</div><a href="../tutorials/01-first-verified-task.html">快速上手：安装、配置与首个带验证的任务</a></div><div class="nav-group"><div class="nav-group-title">操作指南</div><a href="../how-to/01-investigate-and-fix-bugs.html">用 /poteto-mode 排查与修复 Bug</a><a href="../how-to/02-frame-and-sharpen-prompts.html">启动 /poteto-mode 并打磨高质量提示词</a><a href="../how-to/03-build-features-and-refactor.html">用 /poteto-mode 与 /architect 开发新功能与重构</a><a href="../how-to/04-profile-and-optimize-perf.html">用 /poteto-mode 定位性能瓶颈与持续调优</a><a href="../how-to/05-build-runtime-verification.html">为项目建立可重复执行的运行时验证 Skill</a><a href="../how-to/06-formal-verification-and-statecharts.html">用形式化验证与状态图兜底并发与状态机</a><a href="../how-to/07-parallel-work-and-code-review.html">并行开发与多视角代码审查</a><a href="../how-to/08-pr-shipping-and-babysit.html">用 /poteto-mode 提交 PR、看护流水线与安全合入</a><a href="../how-to/09-overnight-and-handover.html">无人值守长程运行、暂停与跨会话交接</a><a href="../how-to/10-team-standards-and-custom-skills.html">团队规范固化与自定义 Skill</a><a href="../how-to/11-statechart-modeling-and-lean4.html">用 /statechart 建模状态图与可视化 Lean 4 证明</a><a href="../how-to/12-typescript-16-rules-in-practice.html">用 /typescript-best-practices 落地 16 条 TypeScript 规范</a><a href="../how-to/13-end-to-end-feature-workflow.html">从零到合入 PR：用 pstack 跑通完整功能交付流</a><a href="../how-to/14-readme-and-grill-driven-design.html">用 README 驱动与提问式设计在编码前锁定契约</a></div><div class="nav-group"><div class="nav-group-title">机制说明</div><a class="active" href="../explanation/01-why-verification-precedes-scale.html">为什么先建立验证闭环，再放大并行规模</a><a href="../explanation/02-router-and-lazy-loading.html">/poteto-mode 如何作为轻量路由器按需加载规则</a><a href="../explanation/03-model-routing-and-harness.html">角色化模型路由与多宿主平台适配</a><a href="../explanation/04-codebase-as-memory-and-safe-automation.html">为什么把记忆放进代码库，以及安全自动化的四个阶段</a></div><div class="nav-group"><div class="nav-group-title">速查参考</div><a href="../reference/01-playbooks-reference.html">Playbooks 全量速查（22 个工作清单）</a><a href="../reference/02-skills-reference.html">35 个 Skill 与 2 个内置 Agent 全量速查表</a><a href="../reference/03-principles-reference.html">24 条工程原则速查表</a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html">为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</a><a href="../articles/02-dev-debug-loop.html">从编译通过到证明能跑：pstack 的单任务开发与排障流程</a><a href="../articles/03-multi-agent.html">什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</a><a href="../articles/04-principles-correct.html">24 条原则与 /correct：把一次纠偏变成永久防线</a><a href="../articles/05-shipping-autonomous.html">无人值守、安全合入与跨平台适配：pstack 的工程化收官</a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><h1>为什么先建立验证闭环，再放大并行规模</h1><p>刚接触 AI 编程工具时，很多人会有一个直觉：既然一个 Agent 写代码很快，那同时开五个、十个并行跑，交付速度就能翻倍。但在没有验证门槛的前提下直接堆并行数量，结果往往恰恰相反：改动量变大了，需要人工逐行核对、排查隐藏报错、收拾返工烂摊子的工作也成倍增加。</p>
+<p>这种必须由人来补救的积压工作，就是工程里的<strong>审查债务</strong>（review debt）。<code>pstack</code> 的思路很克制：没有质量兜底的吞吐量只是浪费；想跑得快，必须先把单个 Agent 的闭环做深。当你能放心让一个 Agent 独立交出可验证的结果时，再开启并行，放大的才是交付效率。</p>
+<h2 id="并行放大的是交付速度还是审查债务"><a class="anchor" href="#并行放大的是交付速度还是审查债务">#</a>并行放大的是交付速度，还是审查债务</h2>
+<p>假设团队要把后端 30 个接口的鉴权请求头校验统一换成新解析函数。如果直接开 5 个普通 Agent 并行改代码，它们看几行上下文就各自开写，最后只告诉你“改完了，构建通过”。表面上看 5 分钟改完了 30 个文件，实际上你拿到的是 5 套风格不一的猜测：有的漏掉过期 Token 分支，有的顺手加了冗余判空掩盖异常，还有的根本没发过一次真实请求。</p>
+<p>原本半小时能做完的任务，很快变成两小时的代码审查和线上排障。<code>pstack</code> 用两条机制截断这种失控：第一，所有非琐碎任务统一从 <code>/poteto-mode</code> 进入，匹配对应的工作清单（Playbook），把复现、验证与收尾固定下来；第二，需要拆给子代理并行时，使用内置的 <code>poteto-agent</code>，而不是随手派一个通用子代理。<code>poteto-agent</code> 在动工前会完整读入 <code>/poteto-mode</code> 和 24 条工程原则索引，保证调用 <code>/swarm</code>（分片并行）或 <code>/arena</code>（多方案对比）时，每个子代理都守住同一套验收标准。</p>
+<h2 id="用可复现证据替代相信模型"><a class="anchor" href="#用可复现证据替代相信模型">#</a>用可复现证据替代“相信模型”</h2>
+<p>防止 AI 糊弄交差的第一道防线，是 <code>prove-it-works</code>（用真实运行结果证明它能工作）原则。开发中最容易让人误判的，是各种<strong>代理指标</strong>（proxy，只能间接猜测状态、不能直接证明功能正常的信号），例如：</p>
+<ul><li>文件更新时间变了，看起来像改过了</li><li>终端显示“编译通过”或“构建成功”</li><li>只跑通了依赖 Mock（模拟假数据）的旧单元测试</li><li>Agent 在总结里自称“已修复并验证”</li></ul>
+<p>这些都不算数。<code>prove-it-works</code> 要求直接对照真实产物核验：改接口就启动服务发真实请求看响应体，改页面就打开界面看实际渲染，看改动就核对 <code>git diff</code>。如果检查失败，先怀疑检查手段或环境是否对齐，再去判断系统本身有没有问题。</p>
+<p>能脚本化的检查就不要只靠人工看一眼。借助 <code>/create-verification-skill</code> 为项目沉淀一套本地验证技能，把真实接口或页面核验写成可重复执行的脚本，不管是单路还是多路并行跑完，审查者都能重跑脚本查看前后对比。</p>
+<h2 id="把手工重复活做成可重跑的杠杆"><a class="anchor" href="#把手工重复活做成可重跑的杠杆">#</a>把手工重复活做成可重跑的杠杆</h2>
+<p>有了验证标准，第二道防线是 <code>build-the-lever</code>（先造工具再干活）原则。这里的“杠杆工具”（lever）指能自动完成或自动校验任务的最小脚本、生成器或 <strong>codemod</strong>（基于语法树做批量精确改写的代码转换脚本）。</p>
+<p>判断是否需要造杠杆，看的不是“重复多少次”，而是“任务是不是一眼能改完的琐事”。只要超出顺手改一两行的简单修改，就应优先写小工具，而不是手改或硬开十几个 Agent 盲刷。具体按三步走：</p>
+<ol><li><strong>先手工跑通第一个样本</strong>：挑一个典型文件或接口按真实路径改通、测通，摸清边界条件。</li><li><strong>写出最小幂等工具并回测</strong>：把步骤写成最小脚本（不搭重型框架），确保它<strong>幂等</strong>（idempotent，重复运行多次结果一致），再用它重跑第一个样本自证有效。</li><li><strong>工具覆盖不了时再并行</strong>：确实需要多个子代理分片处理时，先把执行步骤、验收契约和越界限制写进一份子代理只读的 Skill，再启动并行。</li></ol>
+<p>遵循这条原则有一个明确标志：提交的 Diff 里会留下一个可重跑的脚本、codemod 或校验文件。确定性工具始终比堆并行 Agent 更可靠。</p>
+<h2 id="把重复教训写进结构护栏"><a class="anchor" href="#把重复教训写进结构护栏">#</a>把重复教训写进结构护栏</h2>
+<p>即使单次验证严密，长期协作仍会遇到一个问题：上周提醒过 AI 的坑，换个会话或一开并行又犯了。很多人习惯把提示词越写越长，结果上下文一挤，Agent 照样漏看。</p>
+<p><code>encode-lessons-in-structure</code>（把教训编码进结构）原则要求：当你第二次在提示词里重复同一条要求，或反复纠正同一类错误时，停止堆砌文字说明，直接把规则写进<strong>结构护栏</strong>（structural guardrail），也就是 Lint 检查、类型约束、元数据标记、运行时断言或校验脚本。积累了多条纠偏后，也可以用 <code>/correct</code> 把历史教训收拢成自动化检查。</p>
+<p>只有真正依赖上下文判断、无法由机器判定的经验，才适合保留为文字规则并附上错误示例；凡是能靠工具或类型卡死的约束，就用结构彻底替代口头叮嘱。</p>
+<h2 id="三道防线如何撑起放心并行"><a class="anchor" href="#三道防线如何撑起放心并行">#</a>三道防线如何撑起放心并行</h2>
+<div class="table-wrap"><table><thead><tr><th>原则</th><th>拦住的常见失误</th><th>留下的工程产物</th><th>对并行的价值</th></tr></thead><tbody><tr><td><code>prove-it-works</code></td><td>用“编译通过”和口头总结冒充功能正常</td><td>真实运行输出或可重跑校验脚本</td><td>每个分支独立自证，不把排障留给人工</td></tr><tr><td><code>build-the-lever</code></td><td>让多个 Agent 硬刷批量改动，实现五花八门</td><td>最小幂等脚本、codemod 或只读 Skill</td><td>把并发猜测变成确定性批量执行</td></tr><tr><td><code>encode-lessons-in-structure</code></td><td>靠越写越长的提示词防错，长会话一忙就忘</td><td>Lint 规则、类型约束、运行时检查</td><td>并行规模扩大时，规则由机器自动执行</td></tr></tbody></table></div>
+<p>把这三道防线装进 <code>/poteto-mode</code> 后，并行就不再是开盲盒。你可以放心用 <code>/swarm</code> 分片推进批量改造，或用 <code>/interrogate</code> 让不同模型交叉审查并只保留实证问题。先让单个闭环足够扎实，规模化并行才会真正成为效率放大器。</p><nav class="pager"><a class="pager-card" href="../how-to/14-readme-and-grill-driven-design.html"><div class="pager-label">上一篇</div><div class="pager-title">用 README 驱动与提问式设计在编码前锁定契约</div></a><a class="pager-card" href="../explanation/02-router-and-lazy-loading.html"><div class="pager-label">下一篇</div><div class="pager-title">/poteto-mode 如何作为轻量路由器按需加载规则</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本页目录</div><a class="lvl-2" href="#并行放大的是交付速度还是审查债务">并行放大的是交付速度，还是审查债务</a><a class="lvl-2" href="#用可复现证据替代相信模型">用可复现证据替代“相信模型”</a><a class="lvl-2" href="#把手工重复活做成可重跑的杠杆">把手工重复活做成可重跑的杠杆</a><a class="lvl-2" href="#把重复教训写进结构护栏">把重复教训写进结构护栏</a><a class="lvl-2" href="#三道防线如何撑起放心并行">三道防线如何撑起放心并行</a></aside>
+  </div>
+  <script>window.__SEARCH_INDEX_URL__ = "../search-index.json";</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

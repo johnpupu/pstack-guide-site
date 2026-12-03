@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>为什么把记忆放进代码库，以及安全自动化的四个阶段 | pstack 工程实践指南</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="打开目录">目录</button>
+      <a class="brand" href="../index.html">pstack 工程实践指南 <span class="badge">v0.15.48</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="搜索文档、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深浅色">主题</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../index.html">首页概览</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">上手教程</div><a href="../tutorials/01-first-verified-task.html">快速上手：安装、配置与首个带验证的任务</a></div><div class="nav-group"><div class="nav-group-title">操作指南</div><a href="../how-to/01-investigate-and-fix-bugs.html">用 /poteto-mode 排查与修复 Bug</a><a href="../how-to/02-frame-and-sharpen-prompts.html">启动 /poteto-mode 并打磨高质量提示词</a><a href="../how-to/03-build-features-and-refactor.html">用 /poteto-mode 与 /architect 开发新功能与重构</a><a href="../how-to/04-profile-and-optimize-perf.html">用 /poteto-mode 定位性能瓶颈与持续调优</a><a href="../how-to/05-build-runtime-verification.html">为项目建立可重复执行的运行时验证 Skill</a><a href="../how-to/06-formal-verification-and-statecharts.html">用形式化验证与状态图兜底并发与状态机</a><a href="../how-to/07-parallel-work-and-code-review.html">并行开发与多视角代码审查</a><a href="../how-to/08-pr-shipping-and-babysit.html">用 /poteto-mode 提交 PR、看护流水线与安全合入</a><a href="../how-to/09-overnight-and-handover.html">无人值守长程运行、暂停与跨会话交接</a><a href="../how-to/10-team-standards-and-custom-skills.html">团队规范固化与自定义 Skill</a><a href="../how-to/11-statechart-modeling-and-lean4.html">用 /statechart 建模状态图与可视化 Lean 4 证明</a><a href="../how-to/12-typescript-16-rules-in-practice.html">用 /typescript-best-practices 落地 16 条 TypeScript 规范</a><a href="../how-to/13-end-to-end-feature-workflow.html">从零到合入 PR：用 pstack 跑通完整功能交付流</a><a href="../how-to/14-readme-and-grill-driven-design.html">用 README 驱动与提问式设计在编码前锁定契约</a></div><div class="nav-group"><div class="nav-group-title">机制说明</div><a href="../explanation/01-why-verification-precedes-scale.html">为什么先建立验证闭环，再放大并行规模</a><a href="../explanation/02-router-and-lazy-loading.html">/poteto-mode 如何作为轻量路由器按需加载规则</a><a href="../explanation/03-model-routing-and-harness.html">角色化模型路由与多宿主平台适配</a><a class="active" href="../explanation/04-codebase-as-memory-and-safe-automation.html">为什么把记忆放进代码库，以及安全自动化的四个阶段</a></div><div class="nav-group"><div class="nav-group-title">速查参考</div><a href="../reference/01-playbooks-reference.html">Playbooks 全量速查（22 个工作清单）</a><a href="../reference/02-skills-reference.html">35 个 Skill 与 2 个内置 Agent 全量速查表</a><a href="../reference/03-principles-reference.html">24 条工程原则速查表</a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html">为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</a><a href="../articles/02-dev-debug-loop.html">从编译通过到证明能跑：pstack 的单任务开发与排障流程</a><a href="../articles/03-multi-agent.html">什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</a><a href="../articles/04-principles-correct.html">24 条原则与 /correct：把一次纠偏变成永久防线</a><a href="../articles/05-shipping-autonomous.html">无人值守、安全合入与跨平台适配：pstack 的工程化收官</a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><h1>为什么把记忆放进代码库，以及安全自动化的四个阶段</h1><p>很多工程师刚开始用 AI 写代码时，会把聊天窗口当成搭档的脑子：今天在对话里叮嘱过“接口报错要统一走错误码封装”，就以为下周它还记得。但在真实协作里，聊天记录是<strong>易失的</strong>（ephemeral，关闭或重开即失效）。一旦新建会话、上下文被压缩，或启动并行子代理，口头约定就会消失。</p>
+<p><code>pstack</code> 的做法是把记忆放进代码库本身。所有需要长期复用的经验，都要沉淀为仓库里的结构检查、验证脚本、本地 Skill、规则表和决策日志。先把代码库改造成可靠的工作台，后续开启 <code>/loop</code> 做无人值守自动化才不会变成批量制造返工。</p>
+<h2 id="聊天记录为什么留不住工程经验"><a class="anchor" href="#聊天记录为什么留不住工程经验">#</a>聊天记录为什么留不住工程经验</h2>
+<p>假设你在某个会话里纠正过 Agent：“订单金额必须用整数分计算，不能用浮点数相减。”当时它改好了，但几天后同事新开会话改退款接口，或用 <code>poteto-agent</code> 并行改多个服务时，新 Agent 看不到旧对话。它只会打开手头几个文件，照着最近的旧写法直接复制，结果又把浮点数减法写进了新代码。</p>
+<p>即便在同一个长对话里，单纯往提示词里追加文字叮嘱也很快会失效。上下文一挤，Agent 就会跳过提醒；而且纯文字规则在违反时没有任何工具报错。</p>
+<p>针对反复踩坑的问题，<code>pstack</code> 通过 <code>encode-lessons-in-structure</code> 原则和 <code>/correct</code> 技能确立了一套优先级：同一类错误出现两次，就按防错力度从高到低固化进代码库：</p>
+<ol><li><strong>用架构消除分歧</strong>：状态只留一个归口，任务只留一条正路，删掉旧写法和死代码，让 Agent 无处抄错。</li><li><strong>用类型、Lint 或 CI 卡死</strong>：让错误写法编译不过，或在报错里直接指出该改用的文件、类型或函数。</li><li><strong>用行为测试守住结果</strong>：断言外部可观察行为，确保功能一坏测试必挂，不绑死内部实现。</li><li><strong>最后才写文字规则</strong>：只有机器判不了的取舍才写进仓库规则，附上反例与“规则和强制检查”对照表；一旦规则已被结构卡死，就删掉对应文字。</li></ol>
+<p>发现自己在重复纠正同一类错误时，可以直接让 <code>/correct</code> 动手清理：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/correct 近期 Agent 经常在接口层裸写 SQL 拼接，请翻看提交和评审意见，把这类问题在类型或 Lint 层拦住，并更新规则对照表。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li>Agent 读取近期提交、回退记录、评审意见和说明文件，把出现两次以上的问题归类。</li><li>它优先尝试架构收敛与静态检查，并用一条真实历史错题证明新规则能拦住它，再独立提交。</li><li>最后它更新规则对照表，说明每类问题落在哪一层防护，以及为何没选更高层级。</li></ol>
+<h2 id="代码库里的五类-agent-记忆载体"><a class="anchor" href="#代码库里的五类-agent-记忆载体">#</a>代码库里的五类 Agent 记忆载体</h2>
+<p>把经验写进仓库后，新会话打开代码就能对齐标准：</p>
+<div class="table-wrap"><table><thead><tr><th>记忆载体</th><th>解决什么问题</th><th><code>pstack</code> 中的典型产出</th></tr></thead><tbody><tr><td>结构检查</td><td>让违规改动编译失败或 CI 报错</td><td><code>/correct</code> 落地的架构约束、类型与 Lint</td></tr><tr><td>本地验证 Skill</td><td>统一“怎样算跑通”，避免各说各话</td><td><code>/create-verification-skill</code> 生成的 <code>/verify-app</code></td></tr><tr><td>规则与工作流</td><td>留住跑通的套路与判断边界</td><td><code>/reflect</code> 修订的 Skill、仓库规则对照表</td></tr><tr><td>杠杆工具脚本</td><td>用可重跑命令替代手工批量修改</td><td><code>build-the-lever</code> 留下的迁移或校验脚本</td></tr><tr><td>决策日志</td><td>让无人值守的每次取舍都可核查</td><td><code>/show-me-your-work</code> 写入的 <code>decisions.tsv</code></td></tr></tbody></table></div>
+<p>当业务迭代导致本地验证标准漂移时，可用 <code>/maintain-verification-skill</code> 按当前源码同步修正。</p>
+<h2 id="开启无人值守自动化前的四个阶段"><a class="anchor" href="#开启无人值守自动化前的四个阶段">#</a>开启无人值守自动化前的四个阶段</h2>
+<p>在没有兜底时直接挂 <code>/loop</code> 跑通宵，只会按迭代次数放大错误。启用无人值守自动化前，必须依次跨过四个阶段。</p>
+<h3 id="阶段一直接验证先亲眼跑通一次"><a class="anchor" href="#阶段一直接验证先亲眼跑通一次">#</a>阶段一：直接验证（先亲眼跑通一次）</h3>
+<p>在交给自动化前，你至少要按真实路径跑通一次，或盯着 Agent 按 <code>prove-it-works</code> 跑完一次，弄清真实接口返回什么、日志不该出现什么报错。用编译通过、纯 Mock 测试或口头总结代替真实运行，是自动化翻车的第一源头。</p>
+<h3 id="阶段二可复现的工作流把判断信号交给-agent"><a class="anchor" href="#阶段二可复现的工作流把判断信号交给-agent">#</a>阶段二：可复现的工作流（把判断信号交给 Agent）</h3>
+<p>你靠什么信号确认功能正常，Agent 就必须拥有同样的工具，例如本地验证 Skill、采样脚本或日志命令。你要把前几次会话里 Agent 反复卡住的地方做成小脚本或 Skill，让流水线每一步都能自证做对，不达标就停线。</p>
+<h3 id="阶段三代码库成为共享记忆交接不依赖窗口"><a class="anchor" href="#阶段三代码库成为共享记忆交接不依赖窗口">#</a>阶段三：代码库成为共享记忆（交接不依赖窗口）</h3>
+<p>把前两阶段摸清的禁忌和标准编码进结构，清理误导子代理的旧代码样本，并约定 <code>decisions.tsv</code> 决策轨迹格式。走到这一步，哪怕中途触发 <code>pause-safely</code> 暂停，新会话也能通过 <code>session-pickup</code> 顺利接手，不靠翻旧聊天记录碰运气。</p>
+<h3 id="阶段四安全的无人值守自动化幂等与-loop"><a class="anchor" href="#阶段四安全的无人值守自动化幂等与-loop">#</a>阶段四：安全的无人值守自动化（幂等与 <code>/loop</code>）</h3>
+<p>前三阶段站稳后，才适合用 <code>/poteto-mode</code> 配合 <code>/loop</code>（宿主自带的唤醒机制，底层由 <code>autonomous-run</code> 调度；多 PR 队列则对应 <code>autopilot-stack</code> 或 <code>autopilot-full</code>）。这里有两个硬条件：</p>
+<p>第一是<strong>可判定的完成条件</strong>。不要写“连续跑 4 小时”，必须写成“旧调用方清零、校验全绿、旧接口已删”这类能判定通过或失败的条件。</p>
+<p>第二是<strong>幂等</strong>（<code>make-operations-idempotent</code>，指操作无论重复跑多少次、或在任何一步崩溃后重启，都能收敛到同一正确状态）。脚本必须先读当前真实状态再补差值，写入关键文件时先写临时路径再重命名替换，并能识别清理陈旧锁或半截产物。</p>
+<p>下面是一份夜间任务指令示例：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 我准备下线了。请在基于 main 的新 worktree 里把旧配置读取迁移到新 loader。
+完成条件：不再有旧 loader 调用，校验脚本全部通过，旧实现文件已删除。
+全程用 decisions.tsv 记录决策，提交前不要向我确认。
+/loop 直到满足完成条件。如果连续几小时卡在真实死胡同，就停下来写清原因。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><code>/poteto-mode</code> 通过 <code>/figure-it-out</code> 先拆阶段并接上决策日志，再在独立 worktree 中推进。</li><li>每次循环做三件事：检查完成条件、做最小改动并对照真实产物验证（通过提交，无效丢弃）、在 <code>decisions.tsv</code> 记一行含时间与证据路径的记录。</li><li>第二天用 <code>/show-me-your-work</code> 让另一组模型先审一遍轨迹并标出重点行，或在原会话用 <code>/ketchup</code> 快速看摘要与待拍板项。</li></ol>
+<h2 id="准备启用自动循环前的自检清单"><a class="anchor" href="#准备启用自动循环前的自检清单">#</a>准备启用自动循环前的自检清单</h2>
+<div class="table-wrap"><table><thead><tr><th>检查项</th><th>过关标准</th><th>没过关先用什么补</th></tr></thead><tbody><tr><td>真实完成标准</td><td>有明确脚本或命令判定成功与失败</td><td><code>/create-verification-skill</code></td></tr><tr><td>重复踩坑拦截</td><td>同类错误已有类型、Lint 或测试拦住</td><td><code>/correct</code></td></tr><tr><td>崩溃重跑安全</td><td>脚本或迁移步骤可多次重跑且结果一致</td><td>按 <code>make-operations-idempotent</code> 改造</td></tr><tr><td>事后可审计</td><td>每次取舍有记录，能快速定位异常轮次</td><td><code>/show-me-your-work</code></td></tr></tbody></table></div>
+<p>把工程记忆留在代码库，把验证和幂等做成前置门禁，<code>/loop</code> 才能真正替你省时间。</p><nav class="pager"><a class="pager-card" href="../explanation/03-model-routing-and-harness.html"><div class="pager-label">上一篇</div><div class="pager-title">角色化模型路由与多宿主平台适配</div></a><a class="pager-card" href="../reference/01-playbooks-reference.html"><div class="pager-label">下一篇</div><div class="pager-title">Playbooks 全量速查（22 个工作清单）</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本页目录</div><a class="lvl-2" href="#聊天记录为什么留不住工程经验">聊天记录为什么留不住工程经验</a><a class="lvl-2" href="#代码库里的五类-agent-记忆载体">代码库里的五类 Agent 记忆载体</a><a class="lvl-2" href="#开启无人值守自动化前的四个阶段">开启无人值守自动化前的四个阶段</a><a class="lvl-3" href="#阶段一直接验证先亲眼跑通一次">阶段一：直接验证（先亲眼跑通一次）</a><a class="lvl-3" href="#阶段二可复现的工作流把判断信号交给-agent">阶段二：可复现的工作流（把判断信号交给 Agent）</a><a class="lvl-3" href="#阶段三代码库成为共享记忆交接不依赖窗口">阶段三：代码库成为共享记忆（交接不依赖窗口）</a><a class="lvl-3" href="#阶段四安全的无人值守自动化幂等与-loop">阶段四：安全的无人值守自动化（幂等与 /loop）</a><a class="lvl-2" href="#准备启用自动循环前的自检清单">准备启用自动循环前的自检清单</a></aside>
+  </div>
+  <script>window.__SEARCH_INDEX_URL__ = "../search-index.json";</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

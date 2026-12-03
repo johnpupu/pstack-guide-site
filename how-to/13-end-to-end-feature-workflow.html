@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>从零到合入 PR：用 pstack 跑通完整功能交付流 | pstack 工程实践指南</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="打开目录">目录</button>
+      <a class="brand" href="../index.html">pstack 工程实践指南 <span class="badge">v0.15.48</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="搜索文档、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深浅色">主题</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../index.html">首页概览</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">上手教程</div><a href="../tutorials/01-first-verified-task.html">快速上手：安装、配置与首个带验证的任务</a></div><div class="nav-group"><div class="nav-group-title">操作指南</div><a href="../how-to/01-investigate-and-fix-bugs.html">用 /poteto-mode 排查与修复 Bug</a><a href="../how-to/02-frame-and-sharpen-prompts.html">启动 /poteto-mode 并打磨高质量提示词</a><a href="../how-to/03-build-features-and-refactor.html">用 /poteto-mode 与 /architect 开发新功能与重构</a><a href="../how-to/04-profile-and-optimize-perf.html">用 /poteto-mode 定位性能瓶颈与持续调优</a><a href="../how-to/05-build-runtime-verification.html">为项目建立可重复执行的运行时验证 Skill</a><a href="../how-to/06-formal-verification-and-statecharts.html">用形式化验证与状态图兜底并发与状态机</a><a href="../how-to/07-parallel-work-and-code-review.html">并行开发与多视角代码审查</a><a href="../how-to/08-pr-shipping-and-babysit.html">用 /poteto-mode 提交 PR、看护流水线与安全合入</a><a href="../how-to/09-overnight-and-handover.html">无人值守长程运行、暂停与跨会话交接</a><a href="../how-to/10-team-standards-and-custom-skills.html">团队规范固化与自定义 Skill</a><a href="../how-to/11-statechart-modeling-and-lean4.html">用 /statechart 建模状态图与可视化 Lean 4 证明</a><a href="../how-to/12-typescript-16-rules-in-practice.html">用 /typescript-best-practices 落地 16 条 TypeScript 规范</a><a class="active" href="../how-to/13-end-to-end-feature-workflow.html">从零到合入 PR：用 pstack 跑通完整功能交付流</a><a href="../how-to/14-readme-and-grill-driven-design.html">用 README 驱动与提问式设计在编码前锁定契约</a></div><div class="nav-group"><div class="nav-group-title">机制说明</div><a href="../explanation/01-why-verification-precedes-scale.html">为什么先建立验证闭环，再放大并行规模</a><a href="../explanation/02-router-and-lazy-loading.html">/poteto-mode 如何作为轻量路由器按需加载规则</a><a href="../explanation/03-model-routing-and-harness.html">角色化模型路由与多宿主平台适配</a><a href="../explanation/04-codebase-as-memory-and-safe-automation.html">为什么把记忆放进代码库，以及安全自动化的四个阶段</a></div><div class="nav-group"><div class="nav-group-title">速查参考</div><a href="../reference/01-playbooks-reference.html">Playbooks 全量速查（22 个工作清单）</a><a href="../reference/02-skills-reference.html">35 个 Skill 与 2 个内置 Agent 全量速查表</a><a href="../reference/03-principles-reference.html">24 条工程原则速查表</a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html">为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</a><a href="../articles/02-dev-debug-loop.html">从编译通过到证明能跑：pstack 的单任务开发与排障流程</a><a href="../articles/03-multi-agent.html">什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</a><a href="../articles/04-principles-correct.html">24 条原则与 /correct：把一次纠偏变成永久防线</a><a href="../articles/05-shipping-autonomous.html">无人值守、安全合入与跨平台适配：pstack 的工程化收官</a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><h1>从零到合入 PR：用 pstack 跑通完整功能交付流</h1><p>开发跨模块功能时，最容易踩的坑是一上来就让 AI 写代码。背景没对齐、交互没试过、大改动全塞进一个大 PR 里，审阅看不动，修补也容易带出回归。</p>
+<p>用 <code>pstack</code> 交付复杂功能，把链路拆成五个阶段会稳得多：先对齐上下文与历史，再从用户视角做一次性原型定设计，接着拆成可独立验证的多阶段计划，最后分步实现、清理审查并验真合入。下面以“为工单系统新增超时未响应自动升级转派规则”为例走一遍完整流程。</p>
+<h2 id="阶段一对齐上下文源码与历史决策"><a class="anchor" href="#阶段一对齐上下文源码与历史决策">#</a>阶段一：对齐上下文、源码与历史决策</h2>
+<p>接手一个功能前，先让 Agent 把“过去聊过什么、代码现在怎么跑、当初为什么这样写、以及它到底听懂了没有”四件事对齐，再谈方案。</p>
+<p>这一步四个命令各自只管一件事：<code>/recall</code> 检索近期对话与共享记录（Issue、遗留报错）；<code>/how</code> 派出只读子代理讲清现有流程与核心类型；<code>/why</code> 翻查提交历史与 PR 讨论，区分事实与推断；<code>/in-your-own-words</code> 要求 Agent 用自己的话复述你的目标，确认理解一致。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/recall 我上周讨论过的工单流转重构，再结合当前需求：我们要新增“超时未响应自动升级转派”功能。先用 /how 讲清现有工单状态机和派单调度链路，用 /why 查清为什么现在只有人工转派、当初有没有故意限制自动触发，最后用 /in-your-own-words 复述你理解的改动目标，先不要写代码。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li>Agent 先汇总近期相关讨论与遗留问题，再顺着派单入口给出当前运行流、关键类型和耦合边界。</li><li>针对历史原因，它会引用真实提交或 PR 讨论；如果某个限制当年根本没人写原因，它会直接写明“记录未说明”，不会编造背景。</li><li>最后它会用几句话重述需求目标和边界；你确认它没理解偏，再进入设计阶段。</li></ol>
+<h2 id="阶段二从用户使用出发用一次性原型探路"><a class="anchor" href="#阶段二从用户使用出发用一次性原型探路">#</a>阶段二：从用户使用出发，用一次性原型探路</h2>
+<p>方案未定时不要往生产目录写正式代码。先从使用者视角出发（例如先写一段简短的使用示例，倒推调用方最顺手的交互），再走 <code>prototype</code> 清单做一次性原型。</p>
+<p>“一次性原型（throwaway prototype）”指专门放在临时目录里的粗糙代码：不接生产框架、不写抽象层或单元测试，只把备选方案放在同一个切换开关后对比，拿到截图或运行数据就扔掉。涉及跨模块接口与数据结构形状时，再让 <code>/architect</code> 介入比较边界方案（分歧大时它会调用 <code>/arena</code> 并行生成并交叉评审）。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 针对“超时升级规则配置”，我们还没定是用“固定阈值表”还是“多级阶梯策略”。请在临时目录做个可切换对比的一次性原型，模拟不同工单优先级的触发结果并截图给我对比，不要改项目源码。方向确定后，再用 /architect 给出正式的数据模型与调度接口设计。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li>Agent 在独立临时目录搭出两个可切换的变体，运行真实模拟数据并附上截图或触发时序日志，同时明确标出这是只用于拍板、不可直接合入的原型。</li><li>你选定方案后，<code>/architect</code> 会先追踪受影响的子系统，再给出“每份状态只有一个归属方、调用方知情最少”的接口形状和类型定义。</li></ol>
+<h2 id="阶段三用-multi-phase-plan-拆出可验证阶段"><a class="anchor" href="#阶段三用-multi-phase-plan-拆出可验证阶段">#</a>阶段三：用 <code>multi-phase-plan</code> 拆出可验证阶段</h2>
+<p>设计拍板后，若改动超出两三个文件，先按 <code>multi-phase-plan</code> 清单出计划再开工。<code>pstack</code> 要求先把未决技术疑问用原型验证掉再写计划，且计划本身就是本轮唯一交付物，写完即停。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 把刚才确认的“工单超时升级”设计拆成多阶段 PR 计划。要求拆成小而独立的可合入单元，写清依赖关系和每个 PR 的三层验证门槛，交付计划路径后先停下等我确认。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li>计划开头会给出整体改动说明、按合入顺序排列的 PR 编号，以及一张依赖图（明确哪些 PR 可以直接从主干并行拉出、哪些必须等前置 PR，以及每个 PR 允许触碰的文件范围）。</li><li>每个 PR 独立成节，包含依赖项、改动文件、单一目标、可见结果，以及必须全部勾选的三类验证：单元测试（unit）、在真实界面或命令行跑通具体场景的实时验证（live），以及带主干基线和失败阈值的性能验证（perf）。只要某个 PR 改变了用户交互，计划会标明合入前需要人工审阅。</li></ol>
+<h2 id="阶段四分阶段实现清理与对抗审查"><a class="anchor" href="#阶段四分阶段实现清理与对抗审查">#</a>阶段四：分阶段实现、清理与对抗审查</h2>
+<p>放行后按计划逐个 PR 走 <code>feature</code> 清单推进：主 Agent 把控接口与验收，编码交给子代理，在真实运行面验证后整理成小步提交。提交前先过两道关：</p>
+<ul><li><strong>代码与注释清理</strong>：用 <code>/deslop</code>（<code>cursor-team-kit</code> 插件；未安装时可直接要求删掉多余注释、无依据的防御判断和无关改动）去噪，用 <code>/unslop</code> 收紧文档与 PR 说明；再用 <code>/no-comments</code> 请独立只读审阅者 <code>comment-sicko</code> 清理冗余注释，把真正约束转为类型、测试或 lint。</li><li><strong>对抗性审查</strong>：用 <code>/interrogate</code> 让不同模型对着真实代码和意图跑命令找漏洞，只保留复现证实的真缺陷。</li></ul>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 按计划执行 PR-1（超时规则模型与调度核心）。完成后跑真实调度命令验证，接着执行 /no-comments 清理 diff，并用 /interrogate 重点核查重复触发与并发边界，最后输出改动与验证证据。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li>Agent 按计划中的文件范围和验证门槛逐项执行，先在真实运行环境拿出前后对比证据，再把改动整理成小粒度提交。</li><li><code>/no-comments</code> 会清掉“解释代码在做什么”的废话注释，若发现“此处禁止修改”之类的注释，会建议改为测试或类型拦截。</li><li><code>/interrogate</code> 会列出经实际运行复现证实的真实隐患（以及被判定未成立而丢弃的质疑清单），方便你按优先级逐条修补或复核。</li></ol>
+<h2 id="阶段五打开-pr看护流水线并验真合入"><a class="anchor" href="#阶段五打开-pr看护流水线并验真合入">#</a>阶段五：打开 PR、看护流水线并验真合入</h2>
+<p>本地全绿后进入交付：<code>opening-a-pr</code> 在隔离的 <code>worktree</code>（Git 独立工作目录）里整理小提交、清理 diff 并开出非草稿 PR；<code>babysit</code> 按“冲突、讨论串、CI”顺序看护至可合入状态（不擅自变基、强推或代点合入）；若拆成了“PR 栈”（后一个 PR 基于前一个 PR 分支），<code>shipping</code> 会派独立验证 Agent 逐个在真实环境验真，自底向上合入底部连续通过的那一段。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 按 opening-a-pr 在独立 worktree 为当前阶段开出正式 PR，再用 babysit 的 drive 模式把讨论串和 CI 处理到可合入状态。PR 栈全部就绪后，执行 shipping 独立验真并自底向上合入。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li>开出的 PR 为非草稿状态，正文限 40 行内，按需保留背景、改动、范围、取舍、影响面和验证证据。</li><li><code>babysit</code> 会过滤误报噪音、修复真实问题并回复提交哈希；遇冲突或基线过旧则停下报出需变基的分支。</li><li><code>shipping</code> 不会因 CI 全绿就直接合并，而是由独立 Agent 像真实用户一样跑通后再自底向上合入，遇首个未通过验真的 PR 即止。</li></ol>
+<h2 id="流程跑偏时怎么快速拉回正轨"><a class="anchor" href="#流程跑偏时怎么快速拉回正轨">#</a>流程跑偏时怎么快速拉回正轨</h2>
+<div class="table-wrap"><table><thead><tr><th>你看到的现象</th><th>说明跳过了哪道门禁</th><th>直接回复这句话</th></tr></thead><tbody><tr><td>还没理清现状和目标就开始提方案</td><td>跳过了上下文与目标对齐</td><td><code>先停下设计，按 /recall、/how、/why 核对现状，再用 /in-your-own-words 复述目标。</code></td></tr><tr><td>用正式目录和完整架构来试探想法</td><td>混淆了一次性原型与正式开发</td><td><code>这个方案还没定，改到临时目录按 prototype 做可切换对比，不要改生产代码。</code></td></tr><tr><td>计划刚写完就开始顺手改业务代码</td><td>越过了 <code>multi-phase-plan</code> 停顿门禁</td><td><code>multi-phase-plan 只交付计划文件，先回退代码修改，等我确认后再开工。</code></td></tr><tr><td>提交前没清废话注释，或直接合入 PR</td><td>跳过了清理或独立验真门禁</td><td><code>先对 diff 执行 /no-comments 和 /interrogate，合入前按 shipping 走独立验真。</code></td></tr></tbody></table></div><nav class="pager"><a class="pager-card" href="../how-to/12-typescript-16-rules-in-practice.html"><div class="pager-label">上一篇</div><div class="pager-title">用 /typescript-best-practices 落地 16 条 TypeScript 规范</div></a><a class="pager-card" href="../how-to/14-readme-and-grill-driven-design.html"><div class="pager-label">下一篇</div><div class="pager-title">用 README 驱动与提问式设计在编码前锁定契约</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本页目录</div><a class="lvl-2" href="#阶段一对齐上下文源码与历史决策">阶段一：对齐上下文、源码与历史决策</a><a class="lvl-2" href="#阶段二从用户使用出发用一次性原型探路">阶段二：从用户使用出发，用一次性原型探路</a><a class="lvl-2" href="#阶段三用-multi-phase-plan-拆出可验证阶段">阶段三：用 multi-phase-plan 拆出可验证阶段</a><a class="lvl-2" href="#阶段四分阶段实现清理与对抗审查">阶段四：分阶段实现、清理与对抗审查</a><a class="lvl-2" href="#阶段五打开-pr看护流水线并验真合入">阶段五：打开 PR、看护流水线并验真合入</a><a class="lvl-2" href="#流程跑偏时怎么快速拉回正轨">流程跑偏时怎么快速拉回正轨</a></aside>
+  </div>
+  <script>window.__SEARCH_INDEX_URL__ = "../search-index.json";</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>启动 /poteto-mode 并打磨高质量提示词 | pstack 工程实践指南</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="打开目录">目录</button>
+      <a class="brand" href="../index.html">pstack 工程实践指南 <span class="badge">v0.15.48</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="搜索文档、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深浅色">主题</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../index.html">首页概览</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">上手教程</div><a href="../tutorials/01-first-verified-task.html">快速上手：安装、配置与首个带验证的任务</a></div><div class="nav-group"><div class="nav-group-title">操作指南</div><a href="../how-to/01-investigate-and-fix-bugs.html">用 /poteto-mode 排查与修复 Bug</a><a class="active" href="../how-to/02-frame-and-sharpen-prompts.html">启动 /poteto-mode 并打磨高质量提示词</a><a href="../how-to/03-build-features-and-refactor.html">用 /poteto-mode 与 /architect 开发新功能与重构</a><a href="../how-to/04-profile-and-optimize-perf.html">用 /poteto-mode 定位性能瓶颈与持续调优</a><a href="../how-to/05-build-runtime-verification.html">为项目建立可重复执行的运行时验证 Skill</a><a href="../how-to/06-formal-verification-and-statecharts.html">用形式化验证与状态图兜底并发与状态机</a><a href="../how-to/07-parallel-work-and-code-review.html">并行开发与多视角代码审查</a><a href="../how-to/08-pr-shipping-and-babysit.html">用 /poteto-mode 提交 PR、看护流水线与安全合入</a><a href="../how-to/09-overnight-and-handover.html">无人值守长程运行、暂停与跨会话交接</a><a href="../how-to/10-team-standards-and-custom-skills.html">团队规范固化与自定义 Skill</a><a href="../how-to/11-statechart-modeling-and-lean4.html">用 /statechart 建模状态图与可视化 Lean 4 证明</a><a href="../how-to/12-typescript-16-rules-in-practice.html">用 /typescript-best-practices 落地 16 条 TypeScript 规范</a><a href="../how-to/13-end-to-end-feature-workflow.html">从零到合入 PR：用 pstack 跑通完整功能交付流</a><a href="../how-to/14-readme-and-grill-driven-design.html">用 README 驱动与提问式设计在编码前锁定契约</a></div><div class="nav-group"><div class="nav-group-title">机制说明</div><a href="../explanation/01-why-verification-precedes-scale.html">为什么先建立验证闭环，再放大并行规模</a><a href="../explanation/02-router-and-lazy-loading.html">/poteto-mode 如何作为轻量路由器按需加载规则</a><a href="../explanation/03-model-routing-and-harness.html">角色化模型路由与多宿主平台适配</a><a href="../explanation/04-codebase-as-memory-and-safe-automation.html">为什么把记忆放进代码库，以及安全自动化的四个阶段</a></div><div class="nav-group"><div class="nav-group-title">速查参考</div><a href="../reference/01-playbooks-reference.html">Playbooks 全量速查（22 个工作清单）</a><a href="../reference/02-skills-reference.html">35 个 Skill 与 2 个内置 Agent 全量速查表</a><a href="../reference/03-principles-reference.html">24 条工程原则速查表</a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html">为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</a><a href="../articles/02-dev-debug-loop.html">从编译通过到证明能跑：pstack 的单任务开发与排障流程</a><a href="../articles/03-multi-agent.html">什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</a><a href="../articles/04-principles-correct.html">24 条原则与 /correct：把一次纠偏变成永久防线</a><a href="../articles/05-shipping-autonomous.html">无人值守、安全合入与跨平台适配：pstack 的工程化收官</a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><h1>启动 /poteto-mode 并打磨高质量提示词</h1><p>向 AI 提需求时，最常见的两个误区是写得太虚或管得太细。只说“帮我优化一下”会让 Agent 自己猜验收标准；反过来把操作步骤和 Skill 顺序全写死，又会打乱内置工作清单（Playbook）的门禁流程。</p>
+<p>本文介绍如何启动并持续保持 <code>/poteto-mode</code>，如何在长对话中用 <code>new task</code> 切换任务，如何写出自带验收标准的提示词，以及在动手改代码前如何用四个技巧打磨需求、并在跑偏时用一句话纠偏。</p>
+<h2 id="启动-poteto-mode-与切换任务"><a class="anchor" href="#启动-poteto-mode-与切换任务">#</a>启动 <code>/poteto-mode</code> 与切换任务</h2>
+<p>触发 <code>/poteto-mode</code> 有两种方式，决定它能管一轮还是管整场对话：</p>
+<ul><li><strong>单轮触发（按 <code>Enter</code>）</strong>：在输入框选择 <code>/poteto-mode</code> 后直接按 <code>Enter</code>，规则只附着在当前这一条消息上。随着对话变长，它会逐渐淡出上下文，适合临时处理一个独立小问题。</li><li><strong>自定义模式（Custom Mode，按 <code>Option+Enter</code> 或 <code>Alt+Enter</code>）</strong>：在技能菜单里选中 <code>/poteto-mode</code> 时，Mac 按 <code>Option+Enter</code>、Windows 按 <code>Alt+Enter</code>（或点击菜单里的“Use as Mode”）。开启后，它会在每一轮对话中持续生效，直到你手动退出。该模式适用于 Cursor 的 Agents 窗口与命令行；在 Antigravity 等暂不支持自定义模式的客户端中，每次开启新任务时重新带上 <code>/poteto-mode</code> 即可。</li></ul>
+<p>当一个对话里积累了不少上下文，而你准备换一个完全无关的话题时，必须在句首加上 <code>new task</code>：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode new task. 查一下为什么用户退出登录后，本地缓存里的偏好配置还在。只做只读调查，不要修改任何代码。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><code>new task</code> 会让 <code>/poteto-mode</code> 放弃延续上一轮的开发步骤，改为按新问题重新匹配只读排查清单，并列出对应的步骤。</li><li>只要当前话题没变，后续追问可以非常简短，直接回复 <code>继续</code>、<code>按这个做</code> 或 <code>一直做到完成</code>，Agent 会顺着已经展开的清单往下推进。</li></ol>
+<h2 id="写清意图与验收标准不要手写技能列表"><a class="anchor" href="#写清意图与验收标准不要手写技能列表">#</a>写清意图与验收标准，不要手写技能列表</h2>
+<p>提示词不需要写成详细设计文档，用几句平实的中文说清“要解决什么”和“怎样才算过关”就够了。一条可直接执行的提示词最多包含五个要素：</p>
+<ol><li><strong>目标</strong>：当前出了什么错，或者你想新增什么功能。</li><li><strong>完成标准</strong>：必须是可以判定通过或失败的条件。“改得更好”或“跑两小时”都不算标准。</li><li><strong>验证证据</strong>：明确要看真实命令输出、页面操作录屏、数据库落库结果，或改动前后的对比数值。</li><li><strong>已知线索</strong>：附上现象描述、复现步骤、日志片段或任务编号，替 Agent 省掉盲搜时间。</li><li><strong>真实约束</strong>：如“先复现再修”“不要改代码”“对外行为保持零变化”“改动前先让我确认”。</li></ol>
+<p>下面这条提示词把五个要素都交代清楚了：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 订单超时关单任务在并发触发时会重复发送通知，测试环境任务 3042 复现过该问题。先本地复现再定位根因并修复，不要直接猜原因加锁。完成标准是并发跑 20 次只发出一条通知，贴出修复前后的压测脚本输出。</code></pre></div>
+<p>写提示词时，下面两类信息建议刻意留白：</p>
+<ul><li><strong>不要写“怎么做”和 Skill 调用顺序</strong>：不要指定“先调 <code>/architect</code> 再调 <code>/interrogate</code>”。工作清单已经按阶段排好了触发顺序，自己硬编排反而容易漏掉门禁步骤。只有在你想覆盖某个默认环节时，才单独点名 Skill。</li><li><strong>先隐藏你的病因猜测</strong>：在 Agent 复述完问题之前，不要把个人猜测写进提示词里，以免它顺着你的假设缩小排查面。</li></ul>
+<h2 id="动手改代码前的四个打磨技巧"><a class="anchor" href="#动手改代码前的四个打磨技巧">#</a>动手改代码前的四个打磨技巧</h2>
+<p>需求还很粗糙或背景不够清晰时，先用下面四个 Skill 把问题框准，再让 Agent 写代码。</p>
+<h3 id="1-用-in-your-own-words-核对理解"><a class="anchor" href="#1-用-in-your-own-words-核对理解">#</a>1. 用 <code>/in-your-own-words</code> 核对理解</h3>
+<p>收到一段冗长混乱的报错反馈或群聊记录时，直接开工很容易做偏。先让 <code>/in-your-own-words</code> 用自己的话复述一遍。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/in-your-own-words 读完上面这段工单记录，用大白话复述你理解的真实目标和要解决的问题，先不要改代码。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：Agent 不会新建文件或改代码，只回复一段对目标与问题边界的复述。如果它理解错了，花一句话纠正就行，成本远低于写完错代码再推翻。</p>
+<h3 id="2-用-sharpen-把提示词改深"><a class="anchor" href="#2-用-sharpen-把提示词改深">#</a>2. 用 <code>/sharpen</code> 把提示词改深</h3>
+<p>当你不确定自己提的要求是不是太浅时，用 <code>/sharpen</code> 帮你把提示词改得更专业、更有深度，但不会放大需求范围。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/sharpen 给我们的配置读取模块加一套本地缓存兜底机制。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：Agent 先不会动手实现任务，而是依次给出四项判断：顶尖工程师会额外关注哪一点、应该从哪份最原始的材料而不是二手总结入手、会使用什么具体方法和工具、以及靠什么外部证据（而不是靠你或它自己）确认结果正确。接着它会输出一版重写后的提示词，要求能通过实验验证的选择先做原型对比，把产品偏好留给你定夺。你核对无误后，再把重写版贴给 <code>/poteto-mode</code> 执行。</p>
+<h3 id="3-用-reframe-补齐专业术语"><a class="anchor" href="#3-用-reframe-补齐专业术语">#</a>3. 用 <code>/reframe</code> 补齐专业术语</h3>
+<p>当你能描述现象，却不知道业界对这类问题怎么命名时，把你的描述连同相关文件交给 <code>/reframe</code>。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/reframe 我们的数据同步页面在弱网下，本地未保存的表单输入和服务端推送会互相覆盖。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：如果描述有歧义，Agent 会先列出几种可能的问题归类及区分信号，再从你的代码和描述出发给出 8 到 12 个按重要程度排序的专业术语（附一句话释义、可验证链接的开源项目或论文，以及用该术语能向 AI 提什么要求），随后从 2 到 3 个相近领域借用同类解法并说明类比失效的边界，最后用新术语重写你的需求描述。</p>
+<h3 id="4-用-teach-在改动前看懂代码与取舍"><a class="anchor" href="#4-用-teach-在改动前看懂代码与取舍">#</a>4. 用 <code>/teach</code> 在改动前看懂代码与取舍</h3>
+<p>准备修改陌生模块，或者想让 Agent 论证一个修复方案确实治本时，使用 <code>/teach</code>。它会自动并行调用 <code>/how</code>（查清当前代码如何运行）和 <code>/why</code>（追溯提交记录与设计原因），把结果揉成一段易懂的讲解。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/teach 讲清楚登录鉴权中间件现在怎么校验会话，以及为什么当初没有把权限列表直接放进 Token。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：Agent 保持只读，不修改代码，用平实的语言配合逐步叠加的示意图讲清运行机制与历史取舍，帮你判断新逻辑该落在哪一层。</p>
+<h2 id="执行跑偏时用一句话中途纠偏"><a class="anchor" href="#执行跑偏时用一句话中途纠偏">#</a>执行跑偏时，用一句话中途纠偏</h2>
+<p><code>/poteto-mode</code> 在对话一开始就加载了约束原则（Principles）索引。运行中途发现 Agent 偷懒或越界时，不用重写大段提示词，直接发一句短指令重申目标或点名原则，它会在回复里说明哪项决策因该原则发生了改变：</p>
+<div class="table-wrap"><table><thead><tr><th>你看到的跑偏现象</th><th>直接回复这句话</th></tr></thead><tbody><tr><td>还没让改代码，Agent 已经开始编辑文件</td><td><code>我的目标只是先复现问题，还没让你改代码。请撤回修改，回到复现步骤。</code></td></tr><tr><td>只汇报构建通过，没有贴真实运行结果</td><td><code>应用 prove-it-works 原则，贴出真实命令或接口的运行输出，不要只贴构建日志。</code></td></tr><tr><td>没查根因就在调用处加了一堆判空保护</td><td><code>应用 fix-root-causes 原则，先用运行证据定位第一次出错的位置，再从源头修。</code></td></tr><tr><td>遇到可逆的小修改却停下来反复向你确认</td><td><code>应用 never-block-on-the-human 原则，对可逆操作先按合理方案推进并汇报结果。</code></td></tr></tbody></table></div><nav class="pager"><a class="pager-card" href="../how-to/01-investigate-and-fix-bugs.html"><div class="pager-label">上一篇</div><div class="pager-title">用 /poteto-mode 排查与修复 Bug</div></a><a class="pager-card" href="../how-to/03-build-features-and-refactor.html"><div class="pager-label">下一篇</div><div class="pager-title">用 /poteto-mode 与 /architect 开发新功能与重构</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本页目录</div><a class="lvl-2" href="#启动-poteto-mode-与切换任务">启动 /poteto-mode 与切换任务</a><a class="lvl-2" href="#写清意图与验收标准不要手写技能列表">写清意图与验收标准，不要手写技能列表</a><a class="lvl-2" href="#动手改代码前的四个打磨技巧">动手改代码前的四个打磨技巧</a><a class="lvl-3" href="#1-用-in-your-own-words-核对理解">1. 用 /in-your-own-words 核对理解</a><a class="lvl-3" href="#2-用-sharpen-把提示词改深">2. 用 /sharpen 把提示词改深</a><a class="lvl-3" href="#3-用-reframe-补齐专业术语">3. 用 /reframe 补齐专业术语</a><a class="lvl-3" href="#4-用-teach-在改动前看懂代码与取舍">4. 用 /teach 在改动前看懂代码与取舍</a><a class="lvl-2" href="#执行跑偏时用一句话中途纠偏">执行跑偏时，用一句话中途纠偏</a></aside>
+  </div>
+  <script>window.__SEARCH_INDEX_URL__ = "../search-index.json";</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

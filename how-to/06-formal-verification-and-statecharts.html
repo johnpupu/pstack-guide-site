@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>用形式化验证与状态图兜底并发与状态机 | pstack 工程实践指南</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="打开目录">目录</button>
+      <a class="brand" href="../index.html">pstack 工程实践指南 <span class="badge">v0.15.48</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="搜索文档、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深浅色">主题</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../index.html">首页概览</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">上手教程</div><a href="../tutorials/01-first-verified-task.html">快速上手：安装、配置与首个带验证的任务</a></div><div class="nav-group"><div class="nav-group-title">操作指南</div><a href="../how-to/01-investigate-and-fix-bugs.html">用 /poteto-mode 排查与修复 Bug</a><a href="../how-to/02-frame-and-sharpen-prompts.html">启动 /poteto-mode 并打磨高质量提示词</a><a href="../how-to/03-build-features-and-refactor.html">用 /poteto-mode 与 /architect 开发新功能与重构</a><a href="../how-to/04-profile-and-optimize-perf.html">用 /poteto-mode 定位性能瓶颈与持续调优</a><a href="../how-to/05-build-runtime-verification.html">为项目建立可重复执行的运行时验证 Skill</a><a class="active" href="../how-to/06-formal-verification-and-statecharts.html">用形式化验证与状态图兜底并发与状态机</a><a href="../how-to/07-parallel-work-and-code-review.html">并行开发与多视角代码审查</a><a href="../how-to/08-pr-shipping-and-babysit.html">用 /poteto-mode 提交 PR、看护流水线与安全合入</a><a href="../how-to/09-overnight-and-handover.html">无人值守长程运行、暂停与跨会话交接</a><a href="../how-to/10-team-standards-and-custom-skills.html">团队规范固化与自定义 Skill</a><a href="../how-to/11-statechart-modeling-and-lean4.html">用 /statechart 建模状态图与可视化 Lean 4 证明</a><a href="../how-to/12-typescript-16-rules-in-practice.html">用 /typescript-best-practices 落地 16 条 TypeScript 规范</a><a href="../how-to/13-end-to-end-feature-workflow.html">从零到合入 PR：用 pstack 跑通完整功能交付流</a><a href="../how-to/14-readme-and-grill-driven-design.html">用 README 驱动与提问式设计在编码前锁定契约</a></div><div class="nav-group"><div class="nav-group-title">机制说明</div><a href="../explanation/01-why-verification-precedes-scale.html">为什么先建立验证闭环，再放大并行规模</a><a href="../explanation/02-router-and-lazy-loading.html">/poteto-mode 如何作为轻量路由器按需加载规则</a><a href="../explanation/03-model-routing-and-harness.html">角色化模型路由与多宿主平台适配</a><a href="../explanation/04-codebase-as-memory-and-safe-automation.html">为什么把记忆放进代码库，以及安全自动化的四个阶段</a></div><div class="nav-group"><div class="nav-group-title">速查参考</div><a href="../reference/01-playbooks-reference.html">Playbooks 全量速查（22 个工作清单）</a><a href="../reference/02-skills-reference.html">35 个 Skill 与 2 个内置 Agent 全量速查表</a><a href="../reference/03-principles-reference.html">24 条工程原则速查表</a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html">为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</a><a href="../articles/02-dev-debug-loop.html">从编译通过到证明能跑：pstack 的单任务开发与排障流程</a><a href="../articles/03-multi-agent.html">什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</a><a href="../articles/04-principles-correct.html">24 条原则与 /correct：把一次纠偏变成永久防线</a><a href="../articles/05-shipping-autonomous.html">无人值守、安全合入与跨平台适配：pstack 的工程化收官</a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><h1>用形式化验证与状态图兜底并发与状态机</h1><p>单元测试只检查写用例的人想到的场景。但像「两个请求同时扣减同一件商品库存导致超卖」这类并发问题，靠常规单测很难稳定复现。</p>
+<p>这里涉及两个概念：<strong>竞态条件</strong>（多操作交叉执行时偶尔踩出的异常）和<strong>不变量</strong>（不管流程怎么走都必须成立的底线，如「可用库存不能为负」「同一笔订单不能同时处于已退款和已完成」）。<strong>形式化验证</strong>会在给定边界内穷举所有步骤顺序或输入组合，提前找出单测漏掉的漏洞。</p>
+<p>在 <code>pstack</code> 中，你可以用三个命令形成闭环：用 <code>/create-formal-verification-skill</code> 建立验证，用 <code>/maintain-formal-verification-skill</code> 在代码改动后同步模型，用 <code>/statechart</code> 把抽象模型画成可读状态图。</p>
+<h2 id="场景一为关键逻辑创建形式化验证create-formal-verification-skill"><a class="anchor" href="#场景一为关键逻辑创建形式化验证create-formal-verification-skill">#</a>场景一：为关键逻辑创建形式化验证（<code>/create-formal-verification-skill</code>）</h2>
+<p>遇到并发锁、超时重试幂等、状态机或解析器这类出错代价高、单测够不到的模块，可以直接把区域交给 <code>/create-formal-verification-skill</code>，生成一套可重复运行的项目级验证 Skill。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/create-formal-verification-skill 仓库里的库存预占和超时释放逻辑，在高并发下单和取消同时触发时可能出现超卖。请为这部分代码建立形式化验证，确认「已预占与剩余库存之和始终等于总库存」这一不变量是否成立。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>按问题选最省成本的工具</strong>：Agent 会从代码里挑出最关键的业务承诺（而不是最容易测的边缘逻辑）。如果要查多个事件交叉执行的顺序（比如并发抢锁或重试），它默认用 <strong>TLA+</strong>（一种专门描述并发步骤的轻量建模语言）做<strong>模型检测</strong>；如果要查代码本身的数据结构或内存安全，它会优先选用语言配套的代码级验证器；若当前语言没有现成验证器，则会对真实代码做生成式输入测试，并向你说明选型理由。</li><li><strong>产出贴合源码的项目级 Skill</strong>：Agent 会在仓库内生成一个带前端元数据（frontmatter）的验证 Skill（例如 <code>/verify-stock</code>）。模型里的每一步原子操作都对应源码中的真实函数与文件路径，同时写明验证边界（例如最多模拟 2 个并发订单）、前置假设，以及最后一次确认与源码一致的 <code>sync commit</code>。</li><li><strong>先故意弄坏代码验证检查有效</strong>：在交付前，Agent 必须按新生成的 Skill 跑一遍流程，并在本地临时改坏一行源码（比如拿掉锁或调换扣减顺序），确认验证能抓到失败后再还原临时改动。如果当前源码本身就已经违背不变量，它会直接用代码术语按步骤输出反例，不会为了凑通过而改松规则或擅自修改业务代码。</li></ol>
+<h2 id="场景二代码改动后同步维护验证资产maintain-formal-verification-skill"><a class="anchor" href="#场景二代码改动后同步维护验证资产maintain-formal-verification-skill">#</a>场景二：代码改动后同步维护验证资产（<code>/maintain-formal-verification-skill</code>）</h2>
+<p>形式化验证最大的隐患不是跑不过，而是「代码早就改了，模型还停在老版本却继续显示通过」。只要有人在合并分支或重构时跳过了验证 Skill，旧检查就会给你一种虚假的安全感。每次大改或合入核心状态逻辑后，运行 <code>/maintain-formal-verification-skill</code> 就能把验证重新对齐最新源码。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/maintain-formal-verification-skill 刚刚合并了订单超时关闭的重构 PR，请核对库存与订单相关的形式化验证是否还和当前代码一致，区分是验证模型过期还是出现了新 Bug。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>严守边界，先跑再查差异</strong>：Agent 只会修改模型、验证辅助脚本和项目级验证 Skill 本身，不会改动你的业务代码。它会先按原样运行一次现有检查，再从 <code>sync commit</code> 逐条比对到当前提交的所有源码改动，包括被重命名、拆分的函数，以及新接入同一批状态字段的写入入口。</li><li><strong>先对照代码更新模型，再做反证</strong>：Agent 会逐条判断每处改动属于「无影响」「代码结构变了需要同步模型」「需求承诺有意调整（须有文档、测试或提交说明作证）」还是「疑似破坏了原有承诺」。更新模型后重跑若通过，它还会再临时注入一次破坏，证明更新后的检查没有失去抓 Bug 的能力。</li><li><strong>给出明确结论并独立提交</strong>：每项检查都会收到一个清晰状态：<code>in sync</code>（依然同步）、<code>updated</code>（已按新代码更新并通过）、<code>bug</code>（模型已对齐最新代码，但代码确实违背不变量，附带反例步骤与引入提交）或 <code>blocked</code>（受阻原因）。所有验证资产的修改会放在单独变更里，不和业务修复混在一起。</li></ol>
+<h2 id="场景三把-tla-模型变成可读状态图statechart"><a class="anchor" href="#场景三把-tla-模型变成可读状态图statechart">#</a>场景三：把 TLA+ 模型变成可读状态图（<code>/statechart</code>）</h2>
+<p>TLA+ 的文本反例对刚入门的同学或产品评审不够直观。只要你手头有 TLA+ 模型，或者在 <code>/create-formal-verification-skill</code> 选用 TLA+ 之后，都可以用 <code>/statechart</code> 调用底层模型检查器 TLC，把所有可达状态画成一份带颜色标注的 Mermaid <strong>状态图</strong>。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/statechart 为刚才建立的库存预占 TLA+ 模型生成状态图，用业务人员能看懂的中文标出状态和动作，并标出违背不变量的最短触发路径。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>全自动翻译成业务语言</strong>：Agent 会在仓库外的临时目录执行脚本运行 TLC（首次运行会通过 <code>mise</code> 自动安装 TLC 与 Java），并编写视图文件，把枯燥的变量名和动作名翻译成类似「已预占」「超时释放」的业务用语，同时把箭头尽量精简到 20 条以内方便阅读。</li><li><strong>用颜色和标签标出踩坑路径</strong>：图中所有底层状态都违规的节点会标为 <code>breaks</code>，部分组合违规的节点会标为 <code>mayBreak</code>，图例里会列出对应违背的规则。当模型状态数不超过 500 个时，你会拿到完整的 Mermaid 状态图；超过 500 个时，如果发现违规，图表只绘制通往违规状态的最短路径（若全部通过则不生成整图，但仍输出规则检查结果与状态总数）。</li><li><strong>对照真实代码复核反例</strong>：如果图里标出了违规路径，Agent 会逐条对照真实源码写出复现步骤或测试来确认。如果真实代码里根本走不通这条路径，它会优先判断是模型写错了，而不是直接报成线上缺陷，并在交付时说明模型省略了哪些外部细节。</li></ol>
+<h2 id="使用时的常见误区与纠正话术"><a class="anchor" href="#使用时的常见误区与纠正话术">#</a>使用时的常见误区与纠正话术</h2>
+<p>遇到下面三种情况时，直接把右边的话发给 Agent，可以快速把验证拉回正轨：</p>
+<div class="table-wrap"><table><thead><tr><th>你看到的现象</th><th>实际意味着什么</th><th>直接回复这句话</th></tr></thead><tbody><tr><td>模型跑通后 Agent 宣布代码绝对没问题</td><td>形式化验证只在设定的边界和假设内有效，不等于覆盖全系统</td><td><code>请说明这次验证的边界、前置假设以及未覆盖的代码路径。</code></td></tr><tr><td>发现反例后 Agent 提议放宽规则或加个过滤条件</td><td>在削弱不变量掩盖问题，而不是暴露或修复真实缺陷</td><td><code>不要放宽不变量或修改业务代码，请按代码术语列出触发反例的完整步骤。</code></td></tr><tr><td>业务函数拆分或重构后，旧验证依然秒过</td><td>检查可能还在描述旧代码，已与当前仓库脱节</td><td><code>运行 /maintain-formal-verification-skill，从上次 sync commit 起核对所有改动。</code></td></tr></tbody></table></div><nav class="pager"><a class="pager-card" href="../how-to/05-build-runtime-verification.html"><div class="pager-label">上一篇</div><div class="pager-title">为项目建立可重复执行的运行时验证 Skill</div></a><a class="pager-card" href="../how-to/07-parallel-work-and-code-review.html"><div class="pager-label">下一篇</div><div class="pager-title">并行开发与多视角代码审查</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本页目录</div><a class="lvl-2" href="#场景一为关键逻辑创建形式化验证create-formal-verification-skill">场景一：为关键逻辑创建形式化验证（/create-formal-verification-skill）</a><a class="lvl-2" href="#场景二代码改动后同步维护验证资产maintain-formal-verification-skill">场景二：代码改动后同步维护验证资产（/maintain-formal-verification-skill）</a><a class="lvl-2" href="#场景三把-tla-模型变成可读状态图statechart">场景三：把 TLA+ 模型变成可读状态图（/statechart）</a><a class="lvl-2" href="#使用时的常见误区与纠正话术">使用时的常见误区与纠正话术</a></aside>
+  </div>
+  <script>window.__SEARCH_INDEX_URL__ = "../search-index.json";</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

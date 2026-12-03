@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>无人值守长程运行、暂停与跨会话交接 | pstack 工程实践指南</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="打开目录">目录</button>
+      <a class="brand" href="../index.html">pstack 工程实践指南 <span class="badge">v0.15.48</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="搜索文档、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深浅色">主题</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../index.html">首页概览</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">上手教程</div><a href="../tutorials/01-first-verified-task.html">快速上手：安装、配置与首个带验证的任务</a></div><div class="nav-group"><div class="nav-group-title">操作指南</div><a href="../how-to/01-investigate-and-fix-bugs.html">用 /poteto-mode 排查与修复 Bug</a><a href="../how-to/02-frame-and-sharpen-prompts.html">启动 /poteto-mode 并打磨高质量提示词</a><a href="../how-to/03-build-features-and-refactor.html">用 /poteto-mode 与 /architect 开发新功能与重构</a><a href="../how-to/04-profile-and-optimize-perf.html">用 /poteto-mode 定位性能瓶颈与持续调优</a><a href="../how-to/05-build-runtime-verification.html">为项目建立可重复执行的运行时验证 Skill</a><a href="../how-to/06-formal-verification-and-statecharts.html">用形式化验证与状态图兜底并发与状态机</a><a href="../how-to/07-parallel-work-and-code-review.html">并行开发与多视角代码审查</a><a href="../how-to/08-pr-shipping-and-babysit.html">用 /poteto-mode 提交 PR、看护流水线与安全合入</a><a class="active" href="../how-to/09-overnight-and-handover.html">无人值守长程运行、暂停与跨会话交接</a><a href="../how-to/10-team-standards-and-custom-skills.html">团队规范固化与自定义 Skill</a><a href="../how-to/11-statechart-modeling-and-lean4.html">用 /statechart 建模状态图与可视化 Lean 4 证明</a><a href="../how-to/12-typescript-16-rules-in-practice.html">用 /typescript-best-practices 落地 16 条 TypeScript 规范</a><a href="../how-to/13-end-to-end-feature-workflow.html">从零到合入 PR：用 pstack 跑通完整功能交付流</a><a href="../how-to/14-readme-and-grill-driven-design.html">用 README 驱动与提问式设计在编码前锁定契约</a></div><div class="nav-group"><div class="nav-group-title">机制说明</div><a href="../explanation/01-why-verification-precedes-scale.html">为什么先建立验证闭环，再放大并行规模</a><a href="../explanation/02-router-and-lazy-loading.html">/poteto-mode 如何作为轻量路由器按需加载规则</a><a href="../explanation/03-model-routing-and-harness.html">角色化模型路由与多宿主平台适配</a><a href="../explanation/04-codebase-as-memory-and-safe-automation.html">为什么把记忆放进代码库，以及安全自动化的四个阶段</a></div><div class="nav-group"><div class="nav-group-title">速查参考</div><a href="../reference/01-playbooks-reference.html">Playbooks 全量速查（22 个工作清单）</a><a href="../reference/02-skills-reference.html">35 个 Skill 与 2 个内置 Agent 全量速查表</a><a href="../reference/03-principles-reference.html">24 条工程原则速查表</a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html">为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</a><a href="../articles/02-dev-debug-loop.html">从编译通过到证明能跑：pstack 的单任务开发与排障流程</a><a href="../articles/03-multi-agent.html">什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</a><a href="../articles/04-principles-correct.html">24 条原则与 /correct：把一次纠偏变成永久防线</a><a href="../articles/05-shipping-autonomous.html">无人值守、安全合入与跨平台适配：pstack 的工程化收官</a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><h1>无人值守长程运行、暂停与跨会话交接</h1><p>让 AI 独自运行几小时时，最容易出现两种问题：没有客观完成条件导致半路草率交差，或留下一堆未提交半成品导致新会话只能重做。</p>
+<p><code>pstack</code> 把长程任务拆成可核对、可中断、可接管的闭环。本文说明如何安全跑通单任务与批量 PR 无人值守流程、如何为复杂任务自定工作流、如何在中途干净暂停或跨会话接管分支，以及回来后怎样在几分钟内对齐进度。</p>
+<h2 id="单任务安全过夜autonomous-run-与-loop"><a class="anchor" href="#单任务安全过夜autonomous-run-与-loop">#</a>单任务安全过夜：<code>autonomous-run</code> 与 <code>/loop</code></h2>
+<p>当你希望 Agent 围绕单一目标连续迭代直到彻底达标时，在 <code>/poteto-mode</code> 下写清可检查的完成断言（也就是能用测试或脚本自动判出真假的客观条件），并说明“不要停”即可触发 <code>autonomous-run</code> 清单。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 修复订单导入接口在大文件下的内存溢出问题，一直跑到完成不要停。完成标准是 5 万行 CSV 压测脚本连续跑 3 次均通过且峰值内存低于 256MB。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>先立断言再开工</strong>：Agent 会先把完成标准写成可验证条件，并固定下来，遇到瓶颈时只会换解法，绝不会为了交差而放宽标准。</li><li><strong>用 <code>/loop</code> 定期唤醒</strong>：它调用宿主内置的 <code>/loop</code> 命令（并非 <code>pstack</code> 自带 Skill）充当定时闹钟。若在等 CI 或合并等事件，会派监听子代理配长间隔兜底心跳；否则按重测周期设固定心跳。</li><li><strong>小步提交与顺手清障</strong>：每轮只做证据支持的最小改动，按 <code>sequence-verifiable-units</code> 原则逐单元验证，推进了就提交，无用补丁立刻回滚。途中撞见坏掉的 Skill 或相关小 Bug 会顺手单开 PR 修掉，并用 <code>/show-me-your-work</code> 按轮次记一行日志；仅遇到不可逆操作、产品偏好抉择或真正死胡同时才会停下找你。</li></ol>
+<h2 id="批量并行交付autopilot-full-与-autopilot-stack"><a class="anchor" href="#批量并行交付autopilot-full-与-autopilot-stack">#</a>批量并行交付：<code>autopilot-full</code> 与 <code>autopilot-stack</code></h2>
+<p>当你手里有一批待开发的 PR 队列，想让多个 Agent 分头并行推进时，可以按是否允许自动合入与堆叠分支二选一：</p>
+<ul><li><strong><code>autopilot-full</code>（并行交付并自动合入授权队列）</strong>：协调者为每个 PR 分配一名负责人，全部直接从主干拉分支并行开发（不堆叠）。负责人跑完 <code>/deslop</code>（清理冗余 AI 痕迹）和 <code>/no-comments</code>（清理废话注释）并变基到最新主干后，协调者会派出一支没写过该代码的独立 <code>/swarm</code> 验证团队做实机核验与代码审计。协调者通过 <code>/loop 1h</code> 每小时巡检一次，按真实推送或日志副作用识别并替换静默卡死的子代理，有变化时用 <code>/ketchup</code> 汇报，无变化则保持静默；一旦你喊停，全员立刻进入只读冻结。确认主干最新提交不影响当前补丁后，仅对明确授权的队列 PR 自动合入。</li><li><strong><code>autopilot-stack</code>（允许堆叠 PR，全部停在待你合入）</strong>：检查、验证与 <code>/loop</code> 巡检规则与 <code>autopilot-full</code> 一致，但有两处不同。第一，绝不自动合入，每个 PR 验证通过且 CI 绿灯后停在当前提交交给你裁决；第二，当后一个 PR 必须依赖前一个 PR 的分支时允许堆叠，下层更新后上层自动重新变基，若 <code>git patch-id</code>（代码实际改动的指纹哈希）未变，则直接沿用已有验证结论。</li></ul>
+<h2 id="没有现成清单时用-figure-it-out-自定闭环"><a class="anchor" href="#没有现成清单时用-figure-it-out-自定闭环">#</a>没有现成清单时：用 <code>/figure-it-out</code> 自定闭环</h2>
+<p>遇到跨多模块迁移或你离开后需要回来逐项审计、但现有清单都不完全贴合的任务，直接调用 <code>/figure-it-out</code> 让 Agent 先设计工作流再写代码。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/figure-it-out 将鉴权中间件从旧版 Session 迁移到无状态 Token，要求不影响现有桌面端与移动端登录，完成后给出可审计的决策轨迹。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>定框架与排风险（Phase A 与 B）</strong>：Agent 先量化工作量并写清可证伪的完成断言，按风险高低设定严格度；随后按“最未知的风险优先”拆分独立单元，先搭建验证脚手架与改前基线，仅在不可逆架构分叉处跑 <code>/architect</code> 选型。多小时任务在启动前会给你看一次阶段清单。</li><li><strong>实验闭环与留痕终验（Phase C 到 E）</strong>：每个单元都以真实产物对比基线，得出 <code>VERIFIED</code>、<code>NOT VERIFIED</code> 或 <code>INCONCLUSIVE</code>（证据不足不算通过）三种结论，每步落盘同步写入 <code>/show-me-your-work</code> 轨迹并在 PR 中提交，最后把反复出现的教训固化成脚本或门禁检查。</li></ol>
+<h2 id="中途叫停与跨会话接管pause-safely-与-session-pickup"><a class="anchor" href="#中途叫停与跨会话接管pause-safely-与-session-pickup">#</a>中途叫停与跨会话接管：<code>pause-safely</code> 与 <code>session-pickup</code></h2>
+<h3 id="用-pause-safely-安全暂停"><a class="anchor" href="#用-pause-safely-安全暂停">#</a>用 <code>pause-safely</code> 安全暂停</h3>
+<p>只有你明确发出暂停指令时才会触发（如果你说过“继续跑，不要停”，Agent 不会主动暂停）。</p>
+<p>Agent 会在当前原子步骤的安全边界收手或撤回半截改动，取消嵌套子代理，绝不新开 PR 或擅自推送；随后将工作区改动保存为一条清晰的 <code>wip:</code> 提交（如果此时树处于损坏状态，会在提交说明里用一行注明），并把当前意图、已验证进度、下一步动作与关键文件写入对话之外的恢复笔记（如 <code>/tmp/auth-migration-resume.md</code>），已有 <code>/show-me-your-work</code> 日志时直接引用路径而不重复抄写。</p>
+<h3 id="用-session-pickup-接管前任分支"><a class="anchor" href="#用-session-pickup-接管前任分支">#</a>用 <code>session-pickup</code> 接管前任分支</h3>
+<p>需要另开会话或换人接手未完成分支时，用 <code>session-pickup</code> 直接续跑：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 按 session-pickup 接管分支 feat/token-migration 和恢复笔记 /tmp/auth-migration-resume.md，继续完成剩余迁移。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>只读前任轨迹，不跨项目乱翻</strong>：Agent 只会在当前工作区的 <code>agent-transcripts/</code>、云端会话链接或已推送分支里定位前任记录，并派子代理压缩长日志，避免撑爆主对话窗口。</li><li><strong>定出续接点，不重复劳动</strong>：它会对照 <code>git log</code> 与 <code>git diff</code> 拆出已完成与待办项，把前任决策轨迹当作权威输入，直接从断点往下接手并转交对应清单，不会从头重新复现已修好的步骤；不过交差前仍会在真实产物上核验继承来的结论是否真正达标。</li></ol>
+<h2 id="回来后快速对齐进度与留痕"><a class="anchor" href="#回来后快速对齐进度与留痕">#</a>回来后快速对齐进度与留痕</h2>
+<p>长时间运行或多人交接后，用下面四个 Skill 快速把现场拼完整：</p>
+<div class="table-wrap"><table><thead><tr><th>工具</th><th>适用时机</th><th>核心产出与行为要点</th></tr></thead><tbody><tr><td><code>/show-me-your-work</code></td><td>长程运行中持续留痕</td><td>维护只追加的 TSV（制表符分隔文本）决策表（默认本地 <code>decisions.tsv</code> 或 <code>.audit/&lt;slug&gt;.tsv</code>），记录时间、阶段、决策、原因、证据指针与结果；错行用新行覆盖而不删历史，结束前对照日志自审并由另一模型子代理输出 <code>Attention</code> 风险提醒。</td></tr><tr><td><code>/ketchup</code></td><td>刚离开回来要快速拍板</td><td>只读盘点你上一条消息之后的变化，先放截图或流程图，再用百字内（不含图片）大白话概括结果，并列出待你审批或抉择的事项（含依据、风险与推荐选项）。</td></tr><tr><td><code>/ketchup-video</code></td><td>变更较多需要直观演示</td><td>与 <code>/ketchup</code> 统计窗口相同，但把变化渲染为带字幕的静音横向幻灯片视频（如 <code>.mp4</code>），下方附带文字版待办抉择清单。</td></tr><tr><td><code>/recall</code></td><td>开工前找回散落上下文</td><td>并行检索当前工作区近 7 天聊天记录，并同步清点 Git、Issue、文档与报错追踪中的历史（查清哪些修补被回滚过），校验实时 <code>git</code>/<code>gh</code> 状态后输出现状摘要、带状态标签的线索、高频问题与唯一推荐的下一步。</td></tr></tbody></table></div><nav class="pager"><a class="pager-card" href="../how-to/08-pr-shipping-and-babysit.html"><div class="pager-label">上一篇</div><div class="pager-title">用 /poteto-mode 提交 PR、看护流水线与安全合入</div></a><a class="pager-card" href="../how-to/10-team-standards-and-custom-skills.html"><div class="pager-label">下一篇</div><div class="pager-title">团队规范固化与自定义 Skill</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本页目录</div><a class="lvl-2" href="#单任务安全过夜autonomous-run-与-loop">单任务安全过夜：autonomous-run 与 /loop</a><a class="lvl-2" href="#批量并行交付autopilot-full-与-autopilot-stack">批量并行交付：autopilot-full 与 autopilot-stack</a><a class="lvl-2" href="#没有现成清单时用-figure-it-out-自定闭环">没有现成清单时：用 /figure-it-out 自定闭环</a><a class="lvl-2" href="#中途叫停与跨会话接管pause-safely-与-session-pickup">中途叫停与跨会话接管：pause-safely 与 session-pickup</a><a class="lvl-3" href="#用-pause-safely-安全暂停">用 pause-safely 安全暂停</a><a class="lvl-3" href="#用-session-pickup-接管前任分支">用 session-pickup 接管前任分支</a><a class="lvl-2" href="#回来后快速对齐进度与留痕">回来后快速对齐进度与留痕</a></aside>
+  </div>
+  <script>window.__SEARCH_INDEX_URL__ = "../search-index.json";</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
