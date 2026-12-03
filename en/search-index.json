@@ -92,7 +92,7 @@
     "section": "Part II · Daily Engineering & Verification Workflows",
     "url": "how-to/11-statechart-modeling-and-lean4.html",
     "isArticle": false,
-    "headings": "Scenario 1: Pick the right chart type and translate variables into business terms Scenario 2: Read breaks, mayBreak, and violation path reports Scenario 3: Trim charts over 20 arrows or 500 states and render with Pele Scenario 4: Turn Lean 4 proofs into readable statecharts Troubleshooting",
+    "headings": "Scenario 1: Pick the right chart type and translate variables into business terms Scenario 2: Read breaks, mayBreak, and violation path reports Scenario 3: Trim charts over 20 arrows or 500 states and render with Pele Scenario 4: Compile Lean 4 proofs into dependency graphs and proof trees Troubleshooting",
     "excerpt": "Model statecharts and visualize Lean 4 proofs with /statechart When formal verification finds a counterexample, a long list of variable snapshots is hard to share with product managers or designers. /statechart runs the "
   },
   {
@@ -165,7 +165,7 @@
     "url": "reference/02-skills-reference.html",
     "isArticle": false,
     "headings": "Invocation modes and common boundaries Quick reference for the 35 functional skills Entry, setup, and help (3 skills) Requirement shaping and communication (6 skills) Code understanding and context retrieval (4 skills) Architecture, coding, and code review (7 skills) Parallel collaboration, long-running jobs, and tool setup (5 skills) Session progress sync (2 skills) Runtime and formal verification (5 skills) Learning capture and team standards (3 skills) Quick reference for the 2 built-in agents Confusable capabilities and host command boundaries How to choose between similar skills Common slash commands not built into pstack",
-    "excerpt": "Complete reference for 35 skills and 2 built-in agents This reference is based on the local pstack plugin source code (v0.15.48). It covers all 35 functional Skills (on-demand task instruction packages) and 2 built-in Ag"
+    "excerpt": "Complete reference for 35 skills and 2 built-in agents This reference is based on the local pstack plugin source code (v0.15.50). It covers all 35 functional Skills (on-demand task instruction packages) and 2 built-in Ag"
   },
   {
     "title": "22. 24 engineering principles reference",
@@ -173,7 +173,7 @@
     "url": "reference/03-principles-reference.html",
     "isArticle": false,
     "headings": "How to use this reference Core design principles (10) Architecture and data boundary principles (6) Verification and debugging principles (5) Delegation and collaboration principles (2) Meta principle (1) Common correction prompts in chat",
-    "excerpt": "24 engineering principles reference In pstack (v0.15.48), an engineering principle is a decision rule, not a step-by-step Playbook checklist and not a standalone Skill tool. /poteto-mode loads each principle on demand wh"
+    "excerpt": "24 engineering principles reference In pstack (v0.15.50), an engineering principle is a decision rule, not a step-by-step Playbook checklist and not a standalone Skill tool. /poteto-mode loads each principle on demand wh"
   },
   {
     "title": "为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构",

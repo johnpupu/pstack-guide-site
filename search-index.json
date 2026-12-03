@@ -92,7 +92,7 @@
     "section": "第二部分 · 日常开发与验证闭环",
     "url": "how-to/11-statechart-modeling-and-lean4.html",
     "isArticle": false,
-    "headings": "场景一：选对图型并把变量名翻译成业务语言 场景二：读懂 breaks、mayBreak 与违例路径报告 场景三：超过 20 条箭头与 500 个状态时的裁剪和 Pele 渲染 场景四：把 Lean 4 证明转成可读状态图 常见问题与排查表",
+    "headings": "场景一：选对图型并把变量名翻译成业务语言 场景二：读懂 breaks、mayBreak 与违例路径报告 场景三：超过 20 条箭头与 500 个状态时的裁剪和 Pele 渲染 场景四：直接把 Lean 4 证明编译成可读依赖图与证明树 常见问题与排查表",
     "excerpt": "用 /statechart 建模状态图与可视化 Lean 4 证明 形式化验证跑出反例时，一长串变量快照很难直接拿去和产品经理或设计师对齐。/statechart 会在仓库外临时目录里用模型检查器 TLC 遍历 TLA+ 规格（SPEC.tla），再通过视图文件（--view）把状态和跳转翻译成业务用语的 Mermaid 状态图，并标出违背规则的最短路径。 如果你刚入门形式化验证，可先用 /create-formal-verificat"
   },
   {
@@ -165,7 +165,7 @@
     "url": "reference/02-skills-reference.html",
     "isArticle": false,
     "headings": "调用模式与通用边界 35 个非原则类 Skill 速查表 入口、配置与帮助（3 个） 需求打磨与沟通表达（6 个） 代码理解与上下文检索（4 个） 架构设计、编码与代码审查（7 个） 并行协作、长程托管与工具搭建（5 个） 会话进度同步（2 个） 运行时验证与形式化验证（5 个） 经验沉淀与团队规范固化（3 个） 2 个内置 Agent 速查表 易混能力对照与宿主命令边界 功能相近的 Skill 怎么选 常见但并非 pstack 自带的斜杠命令",
-    "excerpt": "35 个 Skill 与 2 个内置 Agent 全量速查表 本速查表基于本地 pstack 插件源码（v0.15.48）整理，涵盖全部 35 个非原则类 Skill（可按需调用的任务指令包）与 2 个内置 Agent（由主会话派发执行的子代理）。文中 24 条 principle-* 编码原则属于单条约束规则，由 /poteto-mode 在执行中按需引用，不计入这 35 个工具型 Skill。 调用模式与通用边界 在使用下表前，先区"
+    "excerpt": "35 个 Skill 与 2 个内置 Agent 全量速查表 本速查表基于本地 pstack 插件源码（v0.15.50）整理，涵盖全部 35 个非原则类 Skill（可按需调用的任务指令包）与 2 个内置 Agent（由主会话派发执行的子代理）。文中 24 条 principle-* 编码原则属于单条约束规则，由 /poteto-mode 在执行中按需引用，不计入这 35 个工具型 Skill。 调用模式与通用边界 在使用下表前，先区"
   },
   {
     "title": "22. 24 条工程原则速查表",
@@ -173,7 +173,7 @@
     "url": "reference/03-principles-reference.html",
     "isArticle": false,
     "headings": "如何使用本速查表 核心设计原则（Core，10 条） 架构与数据边界原则（Architecture，6 条） 验证与调试原则（Verification，5 条） 委派与协作原则（Delegation，2 条） 元原则（Meta，1 条） 对话中常见纠偏句式",
-    "excerpt": "24 条工程原则速查表 在 pstack（v0.15.48）中，工程原则（Principle）不是从头走到尾的操作清单（那是 Playbook），也不是具体工具或脚本（那是 Skill），而是 /poteto-mode 在任务推进到特定拐点时按需加载（lazy loading）的决策准绳。触发对应条件时，Agent 必须先完整读取该原则的 SKILL.md 文件，再按约束做出工程取舍，并在回复中点名哪条原则改变了哪项具体决策。 全部 2"
+    "excerpt": "24 条工程原则速查表 在 pstack（v0.15.50）中，工程原则（Principle）不是从头走到尾的操作清单（那是 Playbook），也不是具体工具或脚本（那是 Skill），而是 /poteto-mode 在任务推进到特定拐点时按需加载（lazy loading）的决策准绳。触发对应条件时，Agent 必须先完整读取该原则的 SKILL.md 文件，再按约束做出工程取舍，并在回复中点名哪条原则改变了哪项具体决策。 全部 2"
   },
   {
     "title": "为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构",
