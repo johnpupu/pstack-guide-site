@@ -4,176 +4,176 @@
     "section": "Part I · Getting Started & Core Mental Model",
     "url": "tutorials/01-first-verified-task.html",
     "isArticle": false,
-    "headings": "Step 1: install the pstack plugin Step 2: run /setup-pstack to configure models and reasoning budgets Step 3: run your first verified task with /poteto-mode Step 4: verify the output and next steps",
+    "headings": "Step 1: install the pstack plugin Step 2: run /setup-pstack to configure models and reasoning budgets Step 3: run your first verified task with /poteto-mode Step 4: verify the output and usage boundaries Where to go next",
     "excerpt": "Quickstart: install, configure, and run your first verified task When you first use AI to write code, it often edits a file and declares the job done. Sometimes it only checks that the code compiles, and the endpoint sti"
   },
   {
-    "title": "02. Why Verification Precedes Scale",
+    "title": "02. Walk through an end-to-end feature from context to merged PR",
+    "section": "Part I · Getting Started & Core Mental Model",
+    "url": "tutorials/02-end-to-end-feature-walkthrough.html",
+    "isArticle": false,
+    "headings": "Step 1: Align context, source code, and past decisions Step 2: Explore with a throwaway prototype and settle interfaces Step 3: Split into verifiable PR stages with multi-phase-plan Step 4: Implement in phases, clean up, and run adversarial review Step 5: Open the PR, babysit CI, and verify before merging How to recover when the workflow drifts Where to go next",
+    "excerpt": "Walk through an end-to-end feature from context to merged PR After completing your first single-endpoint task, the next step is applying pstack to a real cross-module feature. The most common mistake on larger work is as"
+  },
+  {
+    "title": "03. Start /poteto-mode, sharpen prompts, and steer mid-run",
+    "section": "Part I · Getting Started & Core Mental Model",
+    "url": "how-to/01-frame-prompts-and-steer.html",
+    "isArticle": false,
+    "headings": "Start /poteto-mode, switch tasks, and skip trivial edits Ask /poteto-help first without spending execution tokens State your goal and acceptance criteria instead of listing skills Four ways to sharpen your prompt before editing code 1. Check understanding with /in-your-own-words 2. Deepen your prompt with /sharpen 3. Add technical terms with /reframe 4. Learn the code and tradeoffs with /teach Course-correct in one sentence when execution drifts Where to go next",
+    "excerpt": "Start /poteto-mode, sharpen prompts, and steer mid-run Two common mistakes show up when people prompt an AI: being too vague or micromanaging every step. Saying only \"optimize this\" forces the agent to guess acceptance c"
+  },
+  {
+    "title": "04. Why Verification Precedes Scale",
     "section": "Part I · Getting Started & Core Mental Model",
     "url": "explanation/01-why-verification-precedes-scale.html",
     "isArticle": false,
-    "headings": "Does Parallelism Scale Delivery Speed or Review Debt? Replace Trusting the Model with Reproducible Evidence Turn Manual Repetition into a Rerunnable Lever Encode Repeated Lessons in Structural Guardrails How Three Defenses Support Confident Parallelism",
+    "headings": "Does Parallelism Scale Delivery Speed or Review Debt? Replace Trusting the Model with Reproducible Evidence Turn Manual Repetition into a Rerunnable Lever Encode Repeated Lessons in Structural Guardrails How Three Defenses Support Confident Parallelism Where to go next",
     "excerpt": "Why Verification Precedes Scale When people first try AI coding tools, many share a common intuition: if one agent writes code fast, running five or ten in parallel should multiply delivery speed. Without a verification "
   },
   {
-    "title": "03. How /poteto-mode Loads Rules on Demand as a Lightweight Router",
-    "section": "Part I · Getting Started & Core Mental Model",
-    "url": "explanation/02-router-and-lazy-loading.html",
-    "isArticle": false,
-    "headings": "How the Four Core Roles Divide the Work Why Lazy Loading Protects Reasoning Quality",
-    "excerpt": "How /poteto-mode Loads Rules on Demand as a Lightweight Router Engineers new to pstack often ask why the plugin does not load all of its dozens of rules and tools at the start of a chat. The answer is that the AI model h"
-  },
-  {
-    "title": "04. Role-based model routing and multi-host harness",
-    "section": "Part I · Getting Started & Core Mental Model",
-    "url": "explanation/03-model-routing-and-harness.html",
-    "isArticle": false,
-    "headings": "Why assign models and reasoning budgets by role How the three host platforms map names and handle exclusive features Namespacing and updates in Claude Code Tool translation, model enum tiers, and fallback rules in Antigravity",
-    "excerpt": "Role-based model routing and multi-host harness Routing every task to a single model at the highest reasoning tier makes batch checks and verification slow and expensive. Using only lightweight models causes mistakes in "
-  },
-  {
-    "title": "05. Why Put Memory in the Codebase, and the Four Stages of Safe Automation",
-    "section": "Part I · Getting Started & Core Mental Model",
-    "url": "explanation/04-codebase-as-memory-and-safe-automation.html",
-    "isArticle": false,
-    "headings": "Why Chat History Cannot Hold Engineering Lessons Five Carriers of Agent Memory in a Codebase Four Stages Before You Enable Unattended Automation Stage 1: Direct Verification (Run It Yourself First) Stage 2: Repeatable Workflows (Give the Agent Your Signals) Stage 3: The Codebase as Shared Memory (Hand Off Without Chat History) Stage 4: Safe Unattended Automation (Idempotency and /loop) Pre-Flight Checklist Before Enabling an Automated Loop",
-    "excerpt": "Why Put Memory in the Codebase, and the Four Stages of Safe Automation When engineers start writing code with AI, many treat the chat window like a teammate's brain. You tell the agent today to wrap all API errors in a s"
-  },
-  {
-    "title": "06. Investigate and fix bugs with /poteto-mode",
+    "title": "05. Understand an unfamiliar codebase, ownership, and design history",
     "section": "Part II · Daily Engineering & Verification Workflows",
-    "url": "how-to/01-investigate-and-fix-bugs.html",
+    "url": "how-to/02-understand-unfamiliar-code.html",
     "isArticle": false,
-    "headings": "Scenario 1: Read-only code investigation (investigation) Scenario 2: Live process diagnostics (runtime-forensics) Scenario 3: Reproduce and fix bugs (bug-fix) How to correct the AI when it skips steps",
+    "headings": "Pick the right skill for your question Trace runtime behavior and ownership (/how) Trace design rationale, postmortems, and legacy thresholds (/why) Build real understanding with plain walkthroughs (/teach) Rebuild prior context before editing (/recall) Name strange legacy patterns before changing them (/reframe) Where to go next",
+    "excerpt": "Understand an unfamiliar codebase, ownership, and design history Editing code you do not understand is the fastest way to ship subtle regressions, and that holds for both humans and agents. AI edits usually fail for one "
+  },
+  {
+    "title": "06. Lock down contracts, architecture, and prototypes before coding",
+    "section": "Part II · Daily Engineering & Verification Workflows",
+    "url": "how-to/03-design-contracts-and-prototypes.html",
+    "isArticle": false,
+    "headings": "Write the caller README first to lock the contract Set interface shapes and state ownership with /architect Explore options with throwaway prototypes (prototype) Stress-test with /interrogate and lock the plan Common drift and quick corrections Where to go next",
+    "excerpt": "Lock down contracts, architecture, and prototypes before coding When designing a new module or cross-boundary change, teams usually fall into one of two traps: accepting the first structure the agent invents, or polishin"
+  },
+  {
+    "title": "07. Investigate and fix bugs with /poteto-mode",
+    "section": "Part II · Daily Engineering & Verification Workflows",
+    "url": "how-to/04-investigate-and-fix-bugs.html",
+    "isArticle": false,
+    "headings": "Scenario 1: Read-only code investigation (investigation) Scenario 2: Live process diagnostics (runtime-forensics) Scenario 3: Reproduce and fix bugs (bug-fix) Scenario 4: Drive fixes with /tdd and handle flaky tests How to correct the AI when it skips steps Where to go next",
     "excerpt": "Investigate and fix bugs with /poteto-mode When you ask an AI to fix a bug directly, it often reads a few lines of code, guesses a cause, and adds null-check patches. Those patches stop the error on the surface, but they"
   },
   {
-    "title": "07. Start /poteto-mode and sharpen your prompts",
+    "title": "08. Build features and refactor safely with /poteto-mode",
     "section": "Part II · Daily Engineering & Verification Workflows",
-    "url": "how-to/02-frame-and-sharpen-prompts.html",
+    "url": "how-to/05-build-features-and-refactor.html",
     "isArticle": false,
-    "headings": "Start /poteto-mode and switch tasks State your goal and acceptance criteria instead of listing skills Four ways to sharpen your prompt before editing code 1. Check understanding with /in-your-own-words 2. Deepen your prompt with /sharpen 3. Add technical terms with /reframe 4. Learn the code and tradeoffs with /teach Course-correct in one sentence when execution drifts",
-    "excerpt": "Start /poteto-mode and sharpen your prompts Two common mistakes show up when people write prompts for an AI: being too vague or micromanaging every step. Saying only \"optimize this for me\" forces the agent to guess your "
-  },
-  {
-    "title": "08. Build features and refactor with /poteto-mode and /architect",
-    "section": "Part II · Daily Engineering & Verification Workflows",
-    "url": "how-to/03-build-features-and-refactor.html",
-    "isArticle": false,
-    "headings": "Define boundaries before writing code (/architect) Scenario 1: Build a new feature (feature) Scenario 2: Structural refactoring without changing behavior (refactoring) Scenario 3: Pick a direction with a throwaway prototype (prototype) Scenario 4: Pixel-accurate UI migration (visual-parity) Common mistakes and quick corrections",
-    "excerpt": "Build features and refactor with /poteto-mode and /architect When you ask an AI directly to add a feature or clean up old code, it often starts writing logic before sorting out data structures and module boundaries. New "
+    "headings": "Scenario 1: Build a new feature (feature) Scenario 2: Structural refactoring without changing behavior (refactoring) Scenario 3: Pixel-accurate UI migration (visual-parity) Common drift and quick corrections Where to go next",
+    "excerpt": "Build features and refactor safely with /poteto-mode When you ask an AI directly to add a feature or clean up old code, it often writes logic before settling data structures and module boundaries. New features end up hel"
   },
   {
     "title": "09. Profile bottlenecks and optimize performance with /poteto-mode",
     "section": "Part II · Daily Engineering & Verification Workflows",
-    "url": "how-to/04-profile-and-optimize-perf.html",
+    "url": "how-to/06-profile-and-optimize-perf.html",
     "isArticle": false,
-    "headings": "Scenario 1: Fix a slow endpoint or job (perf-issue) Scenario 2: Analyze saved trace files (trace-forensics) Scenario 3: Run multi-round metric optimization (hillclimb) Check every set of numbers with /benchmark-checklist",
+    "headings": "Scenario 1: Fix a slow endpoint or job (perf-issue) Scenario 2: Analyze saved trace files (trace-forensics) Scenario 3: Run multi-round metric optimization (hillclimb) Check every set of numbers with /benchmark-checklist Where to go next",
     "excerpt": "Profile bottlenecks and optimize performance with /poteto-mode When you ask an AI to optimize slow code directly, it often adds a quick cache layer or tweaks a loop, and it may even claim a big speedup without measuring."
   },
   {
     "title": "10. Build repeatable runtime verification skills for your project",
     "section": "Part II · Daily Engineering & Verification Workflows",
-    "url": "how-to/05-build-runtime-verification.html",
+    "url": "how-to/07-build-runtime-verification.html",
     "isArticle": false,
-    "headings": "Generate a project verification manual with /create-verification-skill Call /verify-* during daily development Keep your feature map in sync with /maintain-verification-skill Common mistakes and how to correct them",
+    "headings": "Generate a project verification manual with /create-verification-skill Call /verify-* during daily development Design internal CLIs and ops scripts for humans and agents (build-the-lever) Keep your feature map in sync with /maintain-verification-skill Common mistakes and how to correct them Where to go next",
     "excerpt": "Build repeatable runtime verification skills for your project Every time you start a new AI conversation, the agent acts like it is seeing your repository for the first time. It does not know how to start local services,"
   },
   {
     "title": "11. Catch concurrency and state machine bugs with formal verification and statecharts",
     "section": "Part II · Daily Engineering & Verification Workflows",
-    "url": "how-to/06-formal-verification-and-statecharts.html",
+    "url": "how-to/08-formal-verification-and-statecharts.html",
     "isArticle": false,
-    "headings": "Scenario 1: Create formal verification for critical logic (/create-formal-verification-skill) Scenario 2: Keep verification assets synced after code changes (/maintain-formal-verification-skill) Scenario 3: Turn a TLA+ model into a readable statechart (/statechart) Common mistakes and how to correct the agent",
-    "excerpt": "Catch concurrency and state machine bugs with formal verification and statecharts Unit tests only check the scenarios the test author thought of. Standard unit tests rarely reproduce concurrency bugs reliably, such as tw"
+    "headings": "Scenario 1: Create formal verification for critical invariants (/create-formal-verification-skill) Scenario 2: Keep models synced after refactors (/maintain-formal-verification-skill) Scenario 3: Turn TLA+ models into business-readable statecharts (/statechart) Scenario 4: Visualize Lean 4 proofs natively (v0.15.50) Common mistakes and quick corrections Where to go next",
+    "excerpt": "Catch concurrency and state machine bugs with formal verification and statecharts Unit tests and live verification cover the paths you actively drive. Concurrency bugs such as two requests deducting the same item's inven"
   },
   {
-    "title": "12. Model statecharts and visualize Lean 4 proofs with /statechart",
-    "section": "Part II · Daily Engineering & Verification Workflows",
-    "url": "how-to/11-statechart-modeling-and-lean4.html",
+    "title": "12. Parallel development and multi-angle code review",
+    "section": "Part III · Parallel Collaboration, Shipping & Team Rollout",
+    "url": "how-to/09-parallel-work-and-code-review.html",
     "isArticle": false,
-    "headings": "Scenario 1: Pick the right chart type and translate variables into business terms Scenario 2: Read breaks, mayBreak, and violation path reports Scenario 3: Trim charts over 20 arrows or 500 states and render with Pele Scenario 4: Compile Lean 4 proofs into dependency graphs and proof trees Troubleshooting",
-    "excerpt": "Model statecharts and visualize Lean 4 proofs with /statechart When formal verification finds a counterexample, a long list of variable snapshots is hard to share with product managers or designers. /statechart runs the "
-  },
-  {
-    "title": "13. Parallel development and multi-angle code review",
-    "section": "Part III · Parallel Agents, Shipping & Team Rollout",
-    "url": "how-to/07-parallel-work-and-code-review.html",
-    "isArticle": false,
-    "headings": "Scenario 1: Pit competing implementations and merge the best parts (/arena) Scenario 2: Shard coverage and run batch tasks in parallel (/swarm) Scenario 3: Adversarial bug hunting and impact analysis (/interrogate and /blast-radius) Scenario 4: Strip noisy comments and tighten TypeScript types Common mistakes and how to correct the agent",
+    "headings": "Scenario 1: Pit competing implementations and merge the best parts (/arena) Scenario 2: Shard coverage and run batch tasks in parallel (/swarm) Scenario 3: Adversarial bug hunting and impact analysis (/interrogate and /blast-radius) Scenario 4: Strip noise comments and tighten TypeScript types Common pitfalls and steering phrases Where to go next",
     "excerpt": "Parallel development and multi-angle code review When a single AI writes code along one line of thought, it often picks the wrong structure at the first step or fixes an immediate error while missing downstream side effe"
   },
   {
-    "title": "14. Enforce 16 TypeScript rules with /typescript-best-practices",
-    "section": "Part III · Parallel Agents, Shipping & Team Rollout",
-    "url": "how-to/12-typescript-16-rules-in-practice.html",
+    "title": "13. Review teammates' PRs and handle human review threads",
+    "section": "Part III · Parallel Collaboration, Shipping & Team Rollout",
+    "url": "how-to/10-review-others-prs-and-threads.html",
     "isArticle": false,
-    "headings": "Get states, types, and parameters right Discriminated unions and never exhaustiveness checks Branded types Constructive modeling and simplest total types Option object parameters Guard external data boundaries and avoid any and as Type external data as unknown and parse once at the boundary Narrowing hierarchy, honest type guards, and satisfies Finish with real tests and structured logging Run real tests instead of fragile mocks Replace console.log with structured logging Everyday prompts and correction replies",
-    "excerpt": "Enforce 16 TypeScript rules with /typescript-best-practices When you ask an AI to write or edit TypeScript directly, it often takes shortcuts. It types API responses as any, forces types with as, packs state objects with"
+    "headings": "Scenario 1: Understand a PR and test its root cause with /teach Scenario 2: Check a small diff you do not fully trust with /blast-radius Scenario 3: Vet a claimed speedup with /benchmark-checklist Scenario 4: Stress-test an incoming branch with /interrogate Scenario 5: Reply to human and bot threads or run one-shot checks with babysit Quick lookup for PR review and thread handling Where to go next",
+    "excerpt": "Review teammates' PRs and handle human review threads Reviewing someone else's PR usually fails in one of two ways. You skim the diff, approve it because it looks plausible, and let a subtle regression into trunk. Or you"
   },
   {
-    "title": "15. Ship PRs, babysit CI, and merge safely with /poteto-mode",
-    "section": "Part III · Parallel Agents, Shipping & Team Rollout",
-    "url": "how-to/08-pr-shipping-and-babysit.html",
+    "title": "14. Ship PRs, babysit CI, and merge safely",
+    "section": "Part III · Parallel Collaboration, Shipping & Team Rollout",
+    "url": "how-to/11-pr-shipping-and-babysit.html",
     "isArticle": false,
-    "headings": "Scenario 1: Open a review-ready PR (opening-a-pr) Scenario 2: Babysit PR checks and review threads (babysit) Scenario 3: Independent verification and stacked merging (shipping) Scenario 4: Split large changes into a multi-phase PR plan (multi-phase-plan) Scenario 5: Clean up stale worktrees and disk space (worktree-cleanup) How to correct the AI when it oversteps or skips steps",
-    "excerpt": "Ship PRs, babysit CI, and merge safely with /poteto-mode Passing tests locally is only half of shipping. When you let an AI open PRs, watch CI, and merge to trunk on its own, it often skips real verification or runs forc"
+    "headings": "Scenario 1: Open a review-ready PR (opening-a-pr) Scenario 2: Write commit messages, changelogs, and crisp PR bodies with /technical-writing and /unslop Scenario 3: Babysit PR checks (babysit in drive mode) Scenario 4: Independent verification and stacked merging (shipping) Scenario 5: Split large work into a multi-phase PR plan (multi-phase-plan) Scenario 6: Clean up stale worktrees and disk space (worktree-cleanup) Common overreach patterns and steering phrases Where to go next",
+    "excerpt": "Ship PRs, babysit CI, and merge safely Passing tests locally is only half of shipping. When you let an AI open PRs, watch CI, and merge to trunk on its own, it often skips real verification or runs force-push and overwri"
   },
   {
-    "title": "16. Overnight runs, pausing, and session handover",
-    "section": "Part III · Parallel Agents, Shipping & Team Rollout",
-    "url": "how-to/09-overnight-and-handover.html",
+    "title": "15. Overnight autonomous runs, pausing, and handover",
+    "section": "Part III · Parallel Collaboration, Shipping & Team Rollout",
+    "url": "how-to/12-overnight-and-handover.html",
     "isArticle": false,
-    "headings": "Safe single-task overnight runs: autonomous-run and /loop Batch parallel delivery: autopilot-full and autopilot-stack When no playbook fits: design a custom loop with /figure-it-out Mid-run pausing and session handover: pause-safely and session-pickup Pause safely with pause-safely Pick up a prior branch with session-pickup Catch up quickly and review trails when you return",
-    "excerpt": "Overnight runs, pausing, and session handover When you leave an AI running on its own for hours, two problems happen most often. Without objective completion criteria, it finishes too early with sloppy work. Or it leaves"
+    "headings": "Single-task overnight runs: autonomous-run and /loop Batch parallel shipping: autopilot-full and autopilot-stack Custom workflows when no playbook fits: /figure-it-out Pausing cleanly and taking over branches: pause-safely and session-pickup Pause safely with pause-safely Resume a prior branch with session-pickup Catch up fast and audit decisions when you return Where to go next",
+    "excerpt": "Overnight autonomous runs, pausing, and handover When you let an AI run on its own for hours, two failure modes show up fast. Without an objective finish condition, it stops early with a weak result. Or it leaves half-fi"
   },
   {
-    "title": "17. From zero to merged PR: Ship a complete feature with pstack",
-    "section": "Part III · Parallel Agents, Shipping & Team Rollout",
-    "url": "how-to/13-end-to-end-feature-workflow.html",
+    "title": "16. Team standards and custom skills",
+    "section": "Part III · Parallel Collaboration, Shipping & Team Rollout",
+    "url": "how-to/13-team-standards-and-custom-skills.html",
     "isArticle": false,
-    "headings": "Phase 1: Align context, source code, and past decisions Phase 2: Start from user usage with a throwaway prototype Phase 3: Break work into verifiable stages with multi-phase-plan Phase 4: Implement in phases, clean up, and run adversarial review Phase 5: Open PRs, babysit CI, and verify before merging How to recover when the workflow drifts",
-    "excerpt": "From zero to merged PR: Ship a complete feature with pstack When building a cross-module feature, the most common mistake is asking the AI to write code right away. Without shared context or tested interactions, all chan"
+    "headings": "Lock repeated mistakes out of the repo with /correct Turn session lessons into skill edits with /reflect Build custom workflow skills and blind-test them (eval) Generate a personal mode skill and author task skills Blind-test skill changes with eval Keep docs crisp with /technical-writing, /unslop, and /bro Where to go next",
+    "excerpt": "Team standards and custom skills Correcting an AI in chat only protects the current conversation; a fresh session will make the same mistake again. A new agent looks at the files it opens and copies nearby patterns, so l"
   },
   {
-    "title": "18. Lock Down Contracts Before Coding with README-Driven and Grill-Driven Design",
-    "section": "Part III · Parallel Agents, Shipping & Team Rollout",
-    "url": "how-to/14-readme-and-grill-driven-design.html",
+    "title": "17. Architecture, adapters, and safe automation",
+    "section": "Part III · Parallel Collaboration, Shipping & Team Rollout",
+    "url": "explanation/02-architecture-and-safe-automation.html",
     "isArticle": false,
-    "headings": "Write the caller README first to lock down the target contract Dig up hidden assumptions with /in-your-own-words and /sharpen Stress-test with a prototype and /interrogate Lock the finalized contract into verifiable tasks Common drift and one-line corrections",
-    "excerpt": "Lock Down Contracts Before Coding with README-Driven and Grill-Driven Design When you ask an AI to design a new module directly, it often locks onto the first structure it thinks of. However, discussing a design in plain"
+    "headings": "The /poteto-mode lazy-loading router and subagent isolation Role-based model routing and multi-host adapters Codebase as durable memory and the four stages to safe automation Where to go next",
+    "excerpt": "Architecture, adapters, and safe automation Understanding how pstack works under the hood comes down to three ideas: how the router protects a finite context window, how model routing and host adapters keep workflows por"
   },
   {
-    "title": "19. Lock team standards in code and build custom Skills",
-    "section": "Part III · Parallel Agents, Shipping & Team Rollout",
-    "url": "how-to/10-team-standards-and-custom-skills.html",
+    "title": "18. Cost boundaries, upgrades, and troubleshooting FAQ",
+    "section": "Part III · Parallel Collaboration, Shipping & Team Rollout",
+    "url": "how-to/14-cost-boundaries-and-troubleshooting.html",
     "isArticle": false,
-    "headings": "Lock repeat mistakes into the repo with /correct Save session lessons into existing Skills with /reflect Build personal workflow Skills and run blind eval tests 1. Generate a personal habit Skill and author everyday Skills 2. Verify Skill changes with blind eval tests Keep docs clear with /technical-writing, /unslop, and /bro Wire a bot control page safely with /make-bot-ui",
-    "excerpt": "Lock team standards in code and build custom Skills Correcting an AI in chat only fixes the current session. A fresh session repeats the same mistake. New agents look at the open files in front of them and copy nearby pa"
+    "headings": "When not to use /poteto-mode and how to exit Keep token and model costs in check Zero-cost routing and troubleshooting with /poteto-help Upgrade and migration notes Where to go next",
+    "excerpt": "Cost boundaries, upgrades, and troubleshooting FAQ pstack trades extra tokens and wall-clock time for subagents, independent verification, and multi-model review panels. Running the full workflow on a one-line fix burns "
   },
   {
-    "title": "20. Playbooks quick reference for all 22 checklists",
-    "section": "Part IV · Reference Appendices",
+    "title": "19. Playbooks quick reference for all 22 checklists",
+    "section": "Part IV · Reference Appendices & Glossary",
     "url": "reference/01-playbooks-reference.html",
     "isArticle": false,
-    "headings": "Quick engineering glossary Research and triage Implementation Verification and optimization PR and delivery Automation and meta Fallback when no playbook matches",
+    "headings": "Quick engineering glossary Research and triage Implementation Verification and optimization PR and delivery Automation and meta Fallback when no playbook matches Where to go next",
     "excerpt": "Playbooks quick reference for all 22 checklists /poteto-mode is the main task entry point in pstack. When you send a request, the agent matches it to one of 22 built-in checklists (playbooks), loads the steps into a to-d"
   },
   {
-    "title": "21. Complete reference for 35 skills and 2 built-in agents",
-    "section": "Part IV · Reference Appendices",
+    "title": "20. Complete reference for 35 skills and 2 built-in agents",
+    "section": "Part IV · Reference Appendices & Glossary",
     "url": "reference/02-skills-reference.html",
     "isArticle": false,
-    "headings": "Invocation modes and common boundaries Quick reference for the 35 functional skills Entry, setup, and help (3 skills) Requirement shaping and communication (6 skills) Code understanding and context retrieval (4 skills) Architecture, coding, and code review (7 skills) Parallel collaboration, long-running jobs, and tool setup (5 skills) Session progress sync (2 skills) Runtime and formal verification (5 skills) Learning capture and team standards (3 skills) Quick reference for the 2 built-in agents Confusable capabilities and host command boundaries How to choose between similar skills Common slash commands not built into pstack",
+    "headings": "Invocation modes and common boundaries Quick reference for the 35 functional skills Entry, setup, and help (3 skills) Requirement shaping and communication (6 skills) Code understanding and context retrieval (4 skills) Architecture, coding, and code review (7 skills) Parallel collaboration, long-running jobs, and tool setup (5 skills) Session progress sync (2 skills) Runtime and formal verification (5 skills) Learning capture and team standards (3 skills) Quick reference for the 2 built-in agents Confusable capabilities and host command boundaries How to choose between similar skills Common slash commands not built into pstack Cursor-only features and Antigravity skip behavior Where to go next",
     "excerpt": "Complete reference for 35 skills and 2 built-in agents This reference is based on the local pstack plugin source code (v0.15.50). It covers all 35 functional Skills (on-demand task instruction packages) and 2 built-in Ag"
   },
   {
-    "title": "22. 24 engineering principles reference",
-    "section": "Part IV · Reference Appendices",
+    "title": "21. 24 engineering principles reference",
+    "section": "Part IV · Reference Appendices & Glossary",
     "url": "reference/03-principles-reference.html",
     "isArticle": false,
-    "headings": "How to use this reference Core design principles (10) Architecture and data boundary principles (6) Verification and debugging principles (5) Delegation and collaboration principles (2) Meta principle (1) Common correction prompts in chat",
+    "headings": "How to use this reference Core design principles (10) Architecture and data boundary principles (6) Verification and debugging principles (5) Delegation and collaboration principles (2) Meta principle (1) High-frequency correction prompts Where to go next",
     "excerpt": "24 engineering principles reference In pstack (v0.15.50), an engineering principle is a decision rule, not a step-by-step Playbook checklist and not a standalone Skill tool. /poteto-mode loads each principle on demand wh"
+  },
+  {
+    "title": "22. Specialized reference, cross-host setup, and glossary",
+    "section": "Part IV · Reference Appendices & Glossary",
+    "url": "reference/04-specialized-reference-and-glossary.html",
+    "isArticle": false,
+    "headings": "The 16 TypeScript engineering rules /statechart parameters, Pele, and Lean 4 quick reference TLA+ view API, budgets, and Pele rendering Lean 4 (v4.34.1) outputs, view soundness, and exit codes /make-bot-ui control page wiring quick reference Handbook glossary Cross-host installation and upgrade reference Where to go next",
+    "excerpt": "Specialized reference, cross-host setup, and glossary This page brings together five frequently consulted references: all 16 TypeScript engineering rules from /typescript-best-practices, the /statechart TLA+, Pele, and L"
   },
   {
     "title": "为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构",

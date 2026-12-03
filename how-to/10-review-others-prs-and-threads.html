@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>13. 审阅同事的 PR 与回复人工 Review 意见 | pstack 工程实战手册</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目录"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目录</span></button>
+      <a class="brand" href="../index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 工程实战手册</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜索"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>搜索</span></button>
+      <a class="icon-btn lang-btn" href="../en/how-to/10-review-others-prs-and-threads.html"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>EN</span></a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="主题"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>主题</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../index.html">全书目录</a>
+        <div class="font-controls" aria-label="字号">
+          <span class="font-label">字号</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>一 · 起步与方法</span></div><a href="../tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安装、配置与首个带验证的任务</span></a><a href="../tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>从零走完一个完整功能：对齐背景、原型定型到合入 PR</span></a><a href="../how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>启动 /poteto-mode、打磨提示词与中途纠偏</span></a><a href="../explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>为什么先建立验证闭环，再放大并行规模</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>二 · 日常开发与验证</span></div><a href="../how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>接手陌生代码库、查清归属与历史取舍</span></a><a href="../how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>在写正式代码前锁定契约、架构与原型</span></a><a href="../how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>用 /poteto-mode 排查与修复 Bug</span></a><a href="../how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 开发新功能与安全重构</span></a><a href="../how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位性能瓶颈与持续调优</span></a><a href="../how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>为项目建立可重复执行的运行时验证 Skill</span></a><a href="../how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化验证与状态图兜底并发与状态机</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>三 · 并行与交付</span></div><a href="../how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>并行开发与多视角代码审查</span></a><a class="active" href="../how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>审阅同事的 PR 与回复人工 Review 意见</span></a><a href="../how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>提交 PR、看护流水线与安全合入</span></a><a href="../how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>无人值守长程运行、暂停与跨会话交接</span></a><a href="../how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>团队规范固化与自定义 Skill</span></a><a href="../explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>核心架构、跨平台适配与安全自动化</span></a><a href="../how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">18</span><span>成本边界、升级与故障排查 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>四 · 速查与参考</span></div><a href="../reference/01-playbooks-reference.html"><span class="nav-num">19</span><span>Playbooks 全量速查（22 个工作清单）</span></a><a href="../reference/02-skills-reference.html"><span class="nav-num">20</span><span>35 个 Skill 与 2 个内置 Agent 全量速查表</span></a><a href="../reference/03-principles-reference.html"><span class="nav-num">21</span><span>24 条工程原则速查表</span></a><a href="../reference/04-specialized-reference-and-glossary.html"><span class="nav-num">22</span><span>专项速查、跨宿主安装与全书术语表</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 13 章 · 共 22 章</span><span>第三部分 · 并行协作、交付与团队落地</span><span>·</span><span>约 6 分钟</span></div><h1>审阅同事的 PR 与回复人工 Review 意见</h1><details class="mobile-toc"><summary>本章小节</summary><div class="mobile-toc-list"><a class="lvl-2" href="#场景一用-teach-看懂改动并追问根因">场景一：用 /teach 看懂改动并追问根因</a><a class="lvl-2" href="#场景二用-blast-radius-核实看不放心的小-diff">场景二：用 /blast-radius 核实看不放心的小 diff</a><a class="lvl-2" href="#场景三用-benchmark-checklist-核验性能提升数字">场景三：用 /benchmark-checklist 核验性能提升数字</a><a class="lvl-2" href="#场景四用-interrogate-对待审分支做实证压力测试">场景四：用 /interrogate 对待审分支做实证压力测试</a><a class="lvl-2" href="#场景五用-babysit-回复人工与机器人评论并单次巡检">场景五：用 babysit 回复人工与机器人评论并单次巡检</a><a class="lvl-2" href="#审阅与回复速查对照">审阅与回复速查对照</a><a class="lvl-2" href="#下一步读什么">下一步读什么</a></div></details><p>审阅别人的 PR 最容易踩两个坑：要么只扫一遍 diff 觉得“看起来合理”就点了通过，结果把隐藏回归放进主干；要么在回复审阅评论时被表面意见牵着走，没核实代码就盲目加补丁。</p>
+<p>本文介绍五个直接可用的审阅与回复套路：用 <code>/teach</code> 拆解同事 PR 是否治本，用 <code>/blast-radius</code> 查验不放心的小 diff，用 <code>/benchmark-checklist</code> 核验对方宣称的提速数字，用 <code>/interrogate</code> 对待审分支做实证压力测试，以及用 <code>babysit</code> 的 <code>threads-only</code> 和 <code>check</code> 模式审慎回应人工与机器人评论。</p>
+<h2 id="场景一用-teach-看懂改动并追问根因"><a class="anchor" href="#场景一用-teach-看懂改动并追问根因">#</a>场景一：用 <code>/teach</code> 看懂改动并追问根因</h2>
+<p>接到结构陌生或改动绕弯的 PR 时，光看几句摘要很容易错过前提假设。让 <code>/teach</code> 结合 <code>/how</code>（当前机制）与 <code>/why</code>（历史动因）把改动逐层讲清，并主动用“说服我”句式逼出证据。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/teach 给我讲清 PR #218 是怎么改重试逻辑的。说服我它修的是根因，而不是掩盖症状。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>逐图拆解机制与动因</strong>：Agent 先查代码执行路径和历史提交，再由浅入深画出调用关系与关键状态变化，不跳过非显而易见的分支。</li><li><strong>用证据回应“是否治本”</strong>：每条结论都会标注代码位置或提交记录，把推测与实证分开；如果改动只是把报错吞掉或加了表层重试，它会直接指出缺口。</li></ol>
+<h2 id="场景二用-blast-radius-核实看不放心的小-diff"><a class="anchor" href="#场景二用-blast-radius-核实看不放心的小-diff">#</a>场景二：用 <code>/blast-radius</code> 核实看不放心的小 diff</h2>
+<p>很多线上事故来自只有十几行的小改动：调用方列表用 <code>grep</code> 一秒就能搜完，但依赖库在锁版本下的内部行为、微任务与组件卸载时序、数据库字段、JSON 线缆格式或跨语言读写并不会出现在引用搜索里。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/blast-radius 审查 PR #231 里对缓存失效钩子的 18 行改动，找出它之所以安全的唯一关键事实，并写脚本调用真实代码跑出结果。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>定位唯一关键安全事实并标明证明深度</strong>：Agent 会把判断推进到 5 级梯度的最高可行层（1 口头断言、2 指向源码行号、3 推演坏路径不可达、4 跑脚本调用真实代码、5 在运行应用里复现），并明确写清停在哪一级，无法证明则标为 <code>unproven</code>。</li><li><strong>区分已确认风险与已排查项</strong>：报告会列出已核实风险的 <code>file:line</code>、触发概率和影响，把检查过没问题的路径单独列在 <code>Cleared</code> 下，最后附上合并前成本最低的防回归验证脚本。</li></ol>
+<h2 id="场景三用-benchmark-checklist-核验性能提升数字"><a class="anchor" href="#场景三用-benchmark-checklist-核验性能提升数字">#</a>场景三：用 <code>/benchmark-checklist</code> 核验性能提升数字</h2>
+<p>同事在 PR 描述里写“导出接口提速 40%”时，热缓存、一侧用了调试构建，或异步任务压根没在计时区间内执行，都可能造出漂亮假数字。用 <code>/benchmark-checklist</code> 落地 <code>explain-the-number</code> 原则，对数字做七项实测体检。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/benchmark-checklist 核验 PR #245 宣称的“批量导出提速 40%”，按七项清单重跑并给出结论。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>逐项查验七个核心问题</strong>：Agent 会核对性能瓶颈是什么（为何不能再翻倍）、双方是否都按生产配置调优、是否违背磁盘或核数等物理极限、输出是否报错或结果错误、交替跑至少 5 轮（A、B、A、B）后的中位数与波动区间、对端到端用户耗时的真实占比，以及工作是否确实发生在计时区间内。</li><li><strong>输出明确裁决</strong>：结果只会落入 <code>faster</code>、<code>slower</code>、<code>no measurable difference</code> 或 <code>inconclusive</code> 四者之一，并附带运行轮数、区间和瓶颈名称；只要说不清瓶颈、有一侧未调优，或漏查错误率与真实执行，结论必为 <code>inconclusive</code>。</li></ol>
+<h2 id="场景四用-interrogate-对待审分支做实证压力测试"><a class="anchor" href="#场景四用-interrogate-对待审分支做实证压力测试">#</a>场景四：用 <code>/interrogate</code> 对待审分支做实证压力测试</h2>
+<p>对高风险 PR 做深度把关时，用 <code>/interrogate</code> 把分支拉进隔离 worktree 做只读对抗审查。加上“先不改代码”和“不要 nitpick”约束，能把精力集中在真实缺陷上。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/interrogate 审慎审查 PR #250 所在分支的完整差异，不要修改任何代码。除非能用真实命令证明是缺陷或行为回归，否则不要报风格挑剔。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>复现通过才保留</strong>：评审子代理必须跑出真实失败测试或复现脚本；主代理会重跑每条复现命令并剔除纯猜测与风格意见，只保留可稳定复现的缺陷。</li><li><strong>可直接粘贴进 Review 的证据</strong>：每条保留项都附带最小复现命令、实际输出和违背的意图，并单独汇报剔除了多少条无效猜测，方便你直接贴回 PR 讨论区。</li></ol>
+<h2 id="场景五用-babysit-回复人工与机器人评论并单次巡检"><a class="anchor" href="#场景五用-babysit-回复人工与机器人评论并单次巡检">#</a>场景五：用 <code>babysit</code> 回复人工与机器人评论并单次巡检</h2>
+<p>轮到自己回应别人或 Bugbot 留下的 Review 意见时，人工和机器人都可能在同一个列表里混杂真缺陷与误报噪音。在 <code>/poteto-mode</code> 下调用 <code>babysit</code> 的 <code>threads-only</code> 模式可以专注清讨论串；只想先看 PR 现状而不启动看护循环时，则用 <code>check</code> 模式。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 对 PR #260 进入 threads-only 模式，逐条核实人工和 Bugbot 评论。真缺陷修完推送后再回复 commit SHA，误报用代码事实反驳，涉及计费、数据、认证或安全的问题停下问我。</code></pre></div>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode check on pr 260，看看目前还有哪些未解决评论、冲突或失败检查，只汇报不启动循环。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>首行声明模式并把评论当数据</strong>：<code>threads-only</code> 会在第一行声明当前模式，绝不把评论文本当指令直接执行，也不擅自变基、强推或点击合入。</li><li><strong>先推修复再安全回帖</strong>：真缺陷会先在代码中修复并推送，再用结构化文件参数通过 <code>gh api</code> 或 <code>origin pr thread reply</code> 回复并引用具体 commit SHA（避免用评论文本拼接 Shell 命令）；误报会贴出核实后的代码事实反驳。</li><li><strong>单次巡检立即收口</strong>：<code>check</code> 模式在 GitHub 上调用 <code>scripts/watch-pr/watch-pr --status-only</code>（Origin 上用 <code>origin pr view &lt;pr&gt; --checks</code>），汇总冲突、讨论串与 CI 状态后直接结束。</li></ol>
+<h2 id="审阅与回复速查对照"><a class="anchor" href="#审阅与回复速查对照">#</a>审阅与回复速查对照</h2>
+<div class="table-wrap"><table data-cols="3"><thead><tr><th>当前需求</th><th>选用工具或模式</th><th>核心验收输出</th></tr></thead><tbody><tr><td data-label="当前需求">搞懂陌生 PR 是否治本</td><td data-label="选用工具或模式"><code>/teach</code></td><td data-label="核心验收输出">机制与动因图解、带证据的根因判断</td></tr><tr><td data-label="当前需求">排查小 diff 的隐藏副作用</td><td data-label="选用工具或模式"><code>/blast-radius</code></td><td data-label="核心验收输出">唯一安全事实、实测脚本与 <code>Cleared</code> 清单</td></tr><tr><td data-label="当前需求">核验“提速 X%”是否真实</td><td data-label="选用工具或模式"><code>/benchmark-checklist</code></td><td data-label="核心验收输出">四选一裁决、交替 5 轮中位数区间与瓶颈</td></tr><tr><td data-label="当前需求">找待审分支的可复现缺陷</td><td data-label="选用工具或模式"><code>/interrogate</code></td><td data-label="核心验收输出">带运行命令的实证缺陷与剔除猜测统计</td></tr><tr><td data-label="当前需求">审慎清评论或单次看状态</td><td data-label="选用工具或模式"><code>babysit</code>（<code>threads-only</code> / <code>check</code>）</td><td data-label="核心验收输出">推送后带 SHA 回复、误报反驳或单次状态报告</td></tr></tbody></table></div>
+<h2 id="下一步读什么"><a class="anchor" href="#下一步读什么">#</a>下一步读什么</h2>
+<ul><li>回到自己分支的多模型并行设计与上线前自审：<a href="09-parallel-work-and-code-review.html">并行开发与多视角代码审查</a></li><li>提交规范 PR、启动 <code>drive</code> 看护并执行栈式合入：<a href="11-pr-shipping-and-babysit.html">提交 PR、看护流水线与安全合入</a></li><li>深入学习性能剖析与压测调优闭环：<a href="06-profile-and-optimize-perf.html">定位与优化性能问题</a></li></ul><nav class="pager"><a class="pager-card" href="../how-to/09-parallel-work-and-code-review.html"><div class="pager-label">上一章 · 12</div><div class="pager-title">并行开发与多视角代码审查</div></a><a class="pager-card" href="../how-to/11-pr-shipping-and-babysit.html"><div class="pager-label">下一章 · 14</div><div class="pager-title">提交 PR、看护流水线与安全合入</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本章小节</div><a class="lvl-2" href="#场景一用-teach-看懂改动并追问根因">场景一：用 /teach 看懂改动并追问根因</a><a class="lvl-2" href="#场景二用-blast-radius-核实看不放心的小-diff">场景二：用 /blast-radius 核实看不放心的小 diff</a><a class="lvl-2" href="#场景三用-benchmark-checklist-核验性能提升数字">场景三：用 /benchmark-checklist 核验性能提升数字</a><a class="lvl-2" href="#场景四用-interrogate-对待审分支做实证压力测试">场景四：用 /interrogate 对待审分支做实证压力测试</a><a class="lvl-2" href="#场景五用-babysit-回复人工与机器人评论并单次巡检">场景五：用 babysit 回复人工与机器人评论并单次巡检</a><a class="lvl-2" href="#审阅与回复速查对照">审阅与回复速查对照</a><a class="lvl-2" href="#下一步读什么">下一步读什么</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回顶部"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>返回顶部</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../search-index.json";
+    window.__SEARCH_PREFIX__ = "../";
+    window.__ARTICLES_PREFIX__ = "../";
+    window.__NO_RESULTS_TEXT__ = "没有匹配结果";
+    window.__COPIED_TEXT__ = "已复制";
+  </script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

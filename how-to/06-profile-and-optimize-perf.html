@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>09. 用 /poteto-mode 定位性能瓶颈与持续调优 | pstack 工程实战手册</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目录"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目录</span></button>
+      <a class="brand" href="../index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 工程实战手册</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜索"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>搜索</span></button>
+      <a class="icon-btn lang-btn" href="../en/how-to/06-profile-and-optimize-perf.html"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>EN</span></a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="主题"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>主题</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../index.html">全书目录</a>
+        <div class="font-controls" aria-label="字号">
+          <span class="font-label">字号</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>一 · 起步与方法</span></div><a href="../tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安装、配置与首个带验证的任务</span></a><a href="../tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>从零走完一个完整功能：对齐背景、原型定型到合入 PR</span></a><a href="../how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>启动 /poteto-mode、打磨提示词与中途纠偏</span></a><a href="../explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>为什么先建立验证闭环，再放大并行规模</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>二 · 日常开发与验证</span></div><a href="../how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>接手陌生代码库、查清归属与历史取舍</span></a><a href="../how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>在写正式代码前锁定契约、架构与原型</span></a><a href="../how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>用 /poteto-mode 排查与修复 Bug</span></a><a href="../how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 开发新功能与安全重构</span></a><a class="active" href="../how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位性能瓶颈与持续调优</span></a><a href="../how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>为项目建立可重复执行的运行时验证 Skill</span></a><a href="../how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化验证与状态图兜底并发与状态机</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>三 · 并行与交付</span></div><a href="../how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>并行开发与多视角代码审查</span></a><a href="../how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>审阅同事的 PR 与回复人工 Review 意见</span></a><a href="../how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>提交 PR、看护流水线与安全合入</span></a><a href="../how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>无人值守长程运行、暂停与跨会话交接</span></a><a href="../how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>团队规范固化与自定义 Skill</span></a><a href="../explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>核心架构、跨平台适配与安全自动化</span></a><a href="../how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">18</span><span>成本边界、升级与故障排查 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>四 · 速查与参考</span></div><a href="../reference/01-playbooks-reference.html"><span class="nav-num">19</span><span>Playbooks 全量速查（22 个工作清单）</span></a><a href="../reference/02-skills-reference.html"><span class="nav-num">20</span><span>35 个 Skill 与 2 个内置 Agent 全量速查表</span></a><a href="../reference/03-principles-reference.html"><span class="nav-num">21</span><span>24 条工程原则速查表</span></a><a href="../reference/04-specialized-reference-and-glossary.html"><span class="nav-num">22</span><span>专项速查、跨宿主安装与全书术语表</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 09 章 · 共 22 章</span><span>第二部分 · 日常开发与验证闭环</span><span>·</span><span>约 7 分钟</span></div><h1>用 /poteto-mode 定位性能瓶颈与持续调优</h1><details class="mobile-toc"><summary>本章小节</summary><div class="mobile-toc-list"><a class="lvl-2" href="#场景一修复慢接口或慢作业perf-issue">场景一：修复慢接口或慢作业（perf-issue）</a><a class="lvl-2" href="#场景二分析已采集的采样文件trace-forensics">场景二：分析已采集的采样文件（trace-forensics）</a><a class="lvl-2" href="#场景三多轮持续优化指标hillclimb">场景三：多轮持续优化指标（hillclimb）</a><a class="lvl-2" href="#用-benchmark-checklist-核查每一组性能数字">用 /benchmark-checklist 核查每一组性能数字</a><a class="lvl-2" href="#下一步读什么">下一步读什么</a></div></details><p>让 AI 直接优化慢代码时，它常顺手加层缓存或改循环交差，甚至没实测就宣称“提速明显”。脱离测量的优化不仅可能无效，还会引入隐蔽缺陷。</p>
+<p>在 <code>pstack</code> 中，性能优化遵循 <code>explain-the-number</code> 原则：在信任、汇报或基于任何性能数字行动前，必须先说清限制该数字的真实瓶颈，并排除测错对象或静默报错。日常用 <code>perf-issue</code> 修单次慢接口或慢作业，用 <code>trace-forensics</code> 查已保存的采样文件，用 <code>hillclimb</code> 推进多轮调优，并用 <code>/benchmark-checklist</code> 核查每组数据。</p>
+<h2 id="场景一修复慢接口或慢作业perf-issue"><a class="anchor" href="#场景一修复慢接口或慢作业perf-issue">#</a>场景一：修复慢接口或慢作业（<code>perf-issue</code>）</h2>
+<p>面对明确变慢的接口或作业时，直接给出现象与目标。Agent 会先采集基线采样（baseline trace，即优化前在真实负载下记录的耗时与调用分布，作为改动前后的对比标尺），再定位修改。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 订单汇总接口 GET /api/orders/summary 的 P95 耗时达到 900 ms，目标是降到 250 ms 以内。先采集基线采样并用 benchmark-checklist 核查，再按性能优化流程定位并修复，最后对比前后采样产物。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>先采基线再核查</strong>：Agent 调用对应控制技能抓取基线采样，并用 <code>/benchmark-checklist</code> 确认采样可信后，再结合采样定位瓶颈。</li><li><strong>按 7 条性能优化口诀逐级尝试</strong>：严格按改动成本从低到高排查，只要前面更轻量的做法已达标就立刻停止，不盲目大改算法：<ul><li><strong>不做</strong>：删掉结果无人使用的计算，而不是把它变快。</li><li><strong>做一次但不重复做</strong>：复用或缓存已经算出的结果。</li><li><strong>少做一点</strong>：缩减处理范围、字段或批量大小。</li><li><strong>晚点再做</strong>：延迟加载，等真正需要时再执行。</li><li><strong>趁人不注意时做</strong>：移到后台异步或提前预计算。</li><li><strong>并发做</strong>：将互不依赖的耗时步骤并行执行。</li><li><strong>更便宜地做</strong>：前六条试完仍未达标，再换算法或数据结构。</li></ul></li><li><strong>验证单元与对比产物</strong>：跨函数边界的改动会先用 <code>/architect</code> 定结构，再交给子代理实现并逐个单元验证，最后采一份修复后采样，把前后文件导入 SQLite 对比。结论模糊（Inconclusive）或测错路径均不算通过；最终汇报基线值、修复后数值、变化幅度与采样路径。</li></ol>
+<p><strong>只知道“慢”、说不清慢在哪时</strong>：比如“列表页数据一多就卡，滚动时更明显”，这类描述很难直接写出验收标准。先用 <code>/reframe</code> 把现象换成可测量的说法：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/reframe 列表页数据一多就卡，滚动的时候尤其明显，数据少的时候没问题。</code></pre></div>
+<p>它会帮你区分几种可能（渲染节点太多、每次滚动都在重新计算、主线程被长任务占住），说明分别该测什么指标，并给出对应的术语，比如“虚拟列表”“长任务”。选定最可能的一种后，再按上面的格式写出带基线和目标值的 <code>/poteto-mode</code> 提示词。</p>
+<h2 id="场景二分析已采集的采样文件trace-forensics"><a class="anchor" href="#场景二分析已采集的采样文件trace-forensics">#</a>场景二：分析已采集的采样文件（<code>trace-forensics</code>）</h2>
+<p>不同于连接活体进程的 <code>runtime-forensics</code>，<code>trace-forensics</code> 处理<strong>已保存到本地的采样产物</strong>（如 <code>.cpuprofile</code>、<code>.json.gz</code>、<code>.heapsnapshot</code> 或卡顿转储文件）。它只读现有数据，不重跑程序。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 请按 trace-forensics 流程分析 artifacts/worker.cpuprofile，找出耗时最长的调用路径和对应的源码文件与行号，只给诊断结论，不要修改代码。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>子代理隔离解析</strong>：面对大体积采样文件，Agent 派子代理先把样本、栈帧或节点导入 SQLite 查询，只把精简结论带回主对话，避免撑爆上下文。</li><li><strong>定位热点与引用链</strong>：针对耗时梳理热点调用树（call tree）；针对内存泄漏顺着 GC 根引用链（retainer chain，即阻止垃圾回收的引用路径）找源头；针对卡顿转储定位阻塞线程与等待原因。</li><li><strong>映射源码与确定度</strong>：热点栈帧会对照符号信息映射到文件与行号（缺符号会如实说明）。有前后成对文件则对比确认，只有单份时标明为“当前采样支持的最强假设”，只交回只读诊断，不改代码。</li></ol>
+<h2 id="场景三多轮持续优化指标hillclimb"><a class="anchor" href="#场景三多轮持续优化指标hillclimb">#</a>场景三：多轮持续优化指标（<code>hillclimb</code>）</h2>
+<p>当目标不是修一处就收工，而是把核心指标持续压到目标线时，用 <code>hillclimb</code> 循环。它坚持严格单步实验纪律：<strong>每轮只改一个假设、测一次，指标越过噪声且回归全绿才保留并单提交，否则完整回退</strong>，绝不堆叠未验证的改动。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 夜间账单结算作业目前中位耗时 48 秒，目标是连续调优到降低 50% 以上，且至少迭代 10 轮。请按 hillclimb 流程先建立并冻结测量脚本，用 decision.tsv 记录每轮尝试。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>校准并冻结测量脚本</strong>：先选定能复现慢现象的真实负载，定死唯一指标、方向和“达标幅度配最少轮次”的停止条件（防早期波动误停）。测量脚本（harness）须通过高低档位灵敏度验证和 <code>/benchmark-checklist</code> 核查，确保打印错误数与实际工作量后正式冻结，后续取多轮中位数并配全绿回归门禁。</li><li><strong>维护决策台账</strong>：通过 <code>/show-me-your-work</code> 维护不入库的 <code>decision.tsv</code>，逐轮记录假设、改动、前后指标、回归结果与保留或回退结论。</li><li><strong>迭代与突破平台期</strong>：每轮从架构原理提具体假设（参考 7 条口诀的顺序，但不早停，直到满足停止条件）；互不冲突的假设派给各自 worktree 的子代理并行试探。遇到平台期时切换类别、合并接近门槛的改动或精简代码，始终保证正确性与简洁性优先于数字。</li></ol>
+<h2 id="用-benchmark-checklist-核查每一组性能数字"><a class="anchor" href="#用-benchmark-checklist-核查每一组性能数字">#</a>用 <code>/benchmark-checklist</code> 核查每一组性能数字</h2>
+<p><code>/benchmark-checklist</code> 是 <code>explain-the-number</code> 原则的可执行落点。<code>perf-issue</code> 和 <code>hillclimb</code> 会自动触发它；当你自己在流程外跑了基准测试、准备把提速数据写进 PR，或怀疑别人的加速数字“好得不太真实”时，直接单独调用（评审他人 PR 的提速声明也可结合<a href="10-review-others-prs-and-threads.html">评审他人 PR、拆解评论与核验加速声明</a>）：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/benchmark-checklist 核查这次订单导出提速 40% 的基准数据：确认真实瓶颈限制器、两边配置一致性和交替 5 轮中位数波动，再决定要不要写进 PR 说明。</code></pre></div>
+<p>临时摸底只跑一次时，也必须核对第 4、7 项并注明仅跑一轮。开测前先写明预期结论、读懂脚本计时口径，并用 <code>uptime</code> 和 <code>nproc</code> 看清机器负载与核数，再凭实跑证据回答 7 个问题：</p>
+<ol><li><strong>为什么没快一倍</strong>：找出卡住上限的瓶颈限制器（单核 CPU、I/O、系统调用或压测端先打满）；开剖析器的跑分不计入正式成绩。</li><li><strong>两边都按生产配置运行了吗</strong>：发布构建、批量事务、连接池和缓存冷热状态须一致，不能拿默认配置充代码差距。</li><li><strong>有没有突破物理极限</strong>：核对带宽、算力及局部占比上限（删掉占 10% 的步骤最多整体快约 11%），超限说明测漏了真实工作。</li><li><strong>有没有静默报错</strong>：统计失败率并校验输出正确性；报错拦截往往极快，极易制造假提速。</li><li><strong>能否稳定复现</strong>：至少交替跑 5 轮 A/B，看中位数与波动区间；差异小于波动即无可测差异。</li><li><strong>对端到端路径重要吗</strong>：微基准旁附上真实数据量与并发下的端到端耗时，确认局部收益能传导给终端等待时间。</li><li><strong>工作真在计时区间跑了吗</strong>：确认请求到服务端、数据读写完成且结果被消费，排除未遍历生成器、未 <code>await</code> 异步或被优化掉的空跑。</li></ol>
+<p>最终汇报把判定放最前（更快、更慢、无可测差异或结论待定），附带单位的数字、轮次、波动区间及限制器；若说不出限制器或有一边未按生产调优，必须判为结论待定（inconclusive）。</p>
+<h2 id="下一步读什么"><a class="anchor" href="#下一步读什么">#</a>下一步读什么</h2>
+<ul><li>如果性能问题伴随偶发报错或活体进程空转，先回到<a href="04-investigate-and-fix-bugs.html">用 <code>/poteto-mode</code> 排查与修复 Bug</a>做 <code>runtime-forensics</code> 取证。</li><li>需要核验同事 PR 里的提速声明或处理基准评审争议时，阅读<a href="10-review-others-prs-and-threads.html">评审他人 PR、拆解评论与核验加速声明</a>。</li><li>想了解多轮 <code>hillclimb</code> 调优的成本控制与适用边界，查看<a href="14-cost-boundaries-and-troubleshooting.html">成本控制、适用边界与常见问题排查</a>。</li></ul><nav class="pager"><a class="pager-card" href="../how-to/05-build-features-and-refactor.html"><div class="pager-label">上一章 · 08</div><div class="pager-title">用 /poteto-mode 开发新功能与安全重构</div></a><a class="pager-card" href="../how-to/07-build-runtime-verification.html"><div class="pager-label">下一章 · 10</div><div class="pager-title">为项目建立可重复执行的运行时验证 Skill</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本章小节</div><a class="lvl-2" href="#场景一修复慢接口或慢作业perf-issue">场景一：修复慢接口或慢作业（perf-issue）</a><a class="lvl-2" href="#场景二分析已采集的采样文件trace-forensics">场景二：分析已采集的采样文件（trace-forensics）</a><a class="lvl-2" href="#场景三多轮持续优化指标hillclimb">场景三：多轮持续优化指标（hillclimb）</a><a class="lvl-2" href="#用-benchmark-checklist-核查每一组性能数字">用 /benchmark-checklist 核查每一组性能数字</a><a class="lvl-2" href="#下一步读什么">下一步读什么</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回顶部"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>返回顶部</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../search-index.json";
+    window.__SEARCH_PREFIX__ = "../";
+    window.__ARTICLES_PREFIX__ = "../";
+    window.__NO_RESULTS_TEXT__ = "没有匹配结果";
+    window.__COPIED_TEXT__ = "已复制";
+  </script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

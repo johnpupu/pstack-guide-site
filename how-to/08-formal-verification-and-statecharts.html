@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>11. 用形式化验证与状态图兜底并发与状态机 | pstack 工程实战手册</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目录"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目录</span></button>
+      <a class="brand" href="../index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 工程实战手册</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜索"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>搜索</span></button>
+      <a class="icon-btn lang-btn" href="../en/how-to/08-formal-verification-and-statecharts.html"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>EN</span></a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="主题"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>主题</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../index.html">全书目录</a>
+        <div class="font-controls" aria-label="字号">
+          <span class="font-label">字号</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>一 · 起步与方法</span></div><a href="../tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安装、配置与首个带验证的任务</span></a><a href="../tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>从零走完一个完整功能：对齐背景、原型定型到合入 PR</span></a><a href="../how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>启动 /poteto-mode、打磨提示词与中途纠偏</span></a><a href="../explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>为什么先建立验证闭环，再放大并行规模</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>二 · 日常开发与验证</span></div><a href="../how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>接手陌生代码库、查清归属与历史取舍</span></a><a href="../how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>在写正式代码前锁定契约、架构与原型</span></a><a href="../how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>用 /poteto-mode 排查与修复 Bug</span></a><a href="../how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 开发新功能与安全重构</span></a><a href="../how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位性能瓶颈与持续调优</span></a><a href="../how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>为项目建立可重复执行的运行时验证 Skill</span></a><a class="active" href="../how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化验证与状态图兜底并发与状态机</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>三 · 并行与交付</span></div><a href="../how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>并行开发与多视角代码审查</span></a><a href="../how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>审阅同事的 PR 与回复人工 Review 意见</span></a><a href="../how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>提交 PR、看护流水线与安全合入</span></a><a href="../how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>无人值守长程运行、暂停与跨会话交接</span></a><a href="../how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>团队规范固化与自定义 Skill</span></a><a href="../explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>核心架构、跨平台适配与安全自动化</span></a><a href="../how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">18</span><span>成本边界、升级与故障排查 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>四 · 速查与参考</span></div><a href="../reference/01-playbooks-reference.html"><span class="nav-num">19</span><span>Playbooks 全量速查（22 个工作清单）</span></a><a href="../reference/02-skills-reference.html"><span class="nav-num">20</span><span>35 个 Skill 与 2 个内置 Agent 全量速查表</span></a><a href="../reference/03-principles-reference.html"><span class="nav-num">21</span><span>24 条工程原则速查表</span></a><a href="../reference/04-specialized-reference-and-glossary.html"><span class="nav-num">22</span><span>专项速查、跨宿主安装与全书术语表</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 11 章 · 共 22 章</span><span>第二部分 · 日常开发与验证闭环</span><span>·</span><span>约 7 分钟</span></div><h1>用形式化验证与状态图兜底并发与状态机</h1><details class="mobile-toc"><summary>本章小节</summary><div class="mobile-toc-list"><a class="lvl-2" href="#场景一为关键不变量创建形式化验证create-formal-verification-skill">场景一：为关键不变量创建形式化验证（/create-formal-verification-skill）</a><a class="lvl-2" href="#场景二代码重构后同步维护模型maintain-formal-verification-skill">场景二：代码重构后同步维护模型（/maintain-formal-verification-skill）</a><a class="lvl-2" href="#场景三把-tla-模型画成业务可读状态图statechart">场景三：把 TLA+ 模型画成业务可读状态图（/statechart）</a><a class="lvl-2" href="#场景四原生可视化-lean-4-证明v01550">场景四：原生可视化 Lean 4 证明（v0.15.50）</a><a class="lvl-2" href="#常见误区与快速纠偏">常见误区与快速纠偏</a><a class="lvl-2" href="#下一步读什么">下一步读什么</a></div></details><figure class="illus-card"><img src="../assets/illustrations/05-formal-statechart.jpg" alt="通过 TLA+ 与 Lean 4 把并发状态空间和证明树转为业务可读图表，提前暴露单测难以触及的违例路径。" loading="lazy" /><figcaption>通过 TLA+ 与 Lean 4 把并发状态空间和证明树转为业务可读图表，提前暴露单测难以触及的违例路径。</figcaption></figure><p>单元测试和实机验证覆盖的是你主动跑过的路径。像“两个请求同时扣减同一件商品库存导致超卖”“租约在写入中途过期”这类并发死角，常规测试很难稳定复现。</p>
+<p>动手建锁或建模前，先问一个架构问题（<code>separate-before-serializing-shared-state</code> 原则）：多个并发执行方是不是必须写同一个文件、键或状态对象？如果它们只是发布各自独立的事实，优先拆成各自专属的文件、键或状态目录，只在读取端合并，先消除共享冲突；只有当单一共享写目标本身是不可妥协的业务不变量（如可用库存不能为负、同一笔任务绝不能同时跑两次）时，再用锁、单写者或 CAS 做结构化串行，并用形式化验证在边界内穷举交错顺序。</p>
+<p>在 <code>pstack</code> 中，三个命令构成完整闭环：<code>/create-formal-verification-skill</code> 建立验证资产，<code>/maintain-formal-verification-skill</code> 在代码演进后保持模型同步，<code>/statechart</code> 则把 TLA+ 模型画成业务可读状态图，并支持直接可视化 Lean 4 证明。</p>
+<h2 id="场景一为关键不变量创建形式化验证create-formal-verification-skill"><a class="anchor" href="#场景一为关键不变量创建形式化验证create-formal-verification-skill">#</a>场景一：为关键不变量创建形式化验证（<code>/create-formal-verification-skill</code>）</h2>
+<p>遇到并发锁、租约续期、超时重试幂等或复杂状态机等出错代价高、单测够不到的区域，直接交给 <code>/create-formal-verification-skill</code> 生成可重复执行的项目级验证 Skill。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/create-formal-verification-skill 仓库里的库存预占和超时释放逻辑，在高并发下单和取消同时触发时可能出现超卖。请为这部分代码建立形式化验证，确认「已预占与剩余库存之和始终等于总库存」这一不变量是否成立。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>按问题挑最合适的验证工具</strong>：Agent 从源码挑出最关键的业务承诺（而不是最容易测的边缘逻辑）。排查并发事件交错顺序时，默认用 <strong>TLA+</strong> 做模型检测；排查代码自身的数据结构或边界安全时，优先用该语言配套的代码级验证器；若无现成验证器，则对真实代码做生成式输入测试，并说明选型理由。</li><li><strong>产出锚定源码的项目级 Skill</strong>：在仓库生成专属验证 Skill（如 <code>/verify-stock</code>），每一步原子操作都对应真实函数与文件路径，同时记录验证边界、前置假设以及最后一次确认一致的 <code>sync commit</code>。</li><li><strong>先故意改坏源码证明检查有效</strong>：交付前，Agent 必须跑通新 Skill，并在本地临时破坏一行源码（如拿掉锁或调换扣减顺序），确认验证能准确抓到失败后再还原临时改动。若当前代码已违背不变量，它会按代码术语逐步输出反例，绝不放宽规则或擅自修改业务代码。</li></ol>
+<h2 id="场景二代码重构后同步维护模型maintain-formal-verification-skill"><a class="anchor" href="#场景二代码重构后同步维护模型maintain-formal-verification-skill">#</a>场景二：代码重构后同步维护模型（<code>/maintain-formal-verification-skill</code>）</h2>
+<p>形式化验证最大的隐患不是报错，而是“业务代码早就改了，模型还停在老版本却继续秒过”。每次大改或合入核心状态逻辑后，运行 <code>/maintain-formal-verification-skill</code> 重新对齐源码。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/maintain-formal-verification-skill 刚刚合并了订单超时关闭的重构 PR，请核对库存与订单相关的形式化验证是否还和当前代码一致，区分是验证模型过期还是出现了新 Bug。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>严守边界，先原样重跑再查差异</strong>：Agent 只改模型、辅助脚本和验证 Skill 本身，绝不碰业务代码。它会先按原样跑一次旧检查，再从 <code>sync commit</code> 逐条审查到当前提交的源码改动，包括被重命名、拆分的函数与新接入同一状态字段的写入点。</li><li><strong>更新模型并再次注入故障反证</strong>：对照代码更新模型并通过后，Agent 会再次临时改坏代码，证明更新后的检查仍具备抓 Bug 能力。</li><li><strong>交付四选一明确结论</strong>：每项检查收到明确判定，<code>in sync</code>（依然同步）、<code>updated</code>（已按新代码更新并通过）、<code>bug</code>（模型已对齐，但代码确实违背不变量，附反例步骤与引入提交）或 <code>blocked</code>（受阻原因），验证资产变更独立提交。</li></ol>
+<h2 id="场景三把-tla-模型画成业务可读状态图statechart"><a class="anchor" href="#场景三把-tla-模型画成业务可读状态图statechart">#</a>场景三：把 TLA+ 模型画成业务可读状态图（<code>/statechart</code>）</h2>
+<p>纯文本反例适合工程师排错，但很难拿去和产品经理、设计师核对状态流转。用 <code>/statechart</code> 在仓库外临时目录运行 <code>TLC</code>（首次运行自动通过 <code>mise</code> 安装 <code>TLC</code> 与 Java），通过视图文件（<code>--view</code>）把枯燥字段翻译成业务词，输出带违规标记的 Mermaid 状态图。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/statechart 为退款审批与打款 TLA+ 模型生成状态图。用中文业务词替换变量名，按审核与打款两个并行区域展示，标出违背「已退款订单不能再次打款」的最短路径，并对照真实代码走一遍。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>自动匹配图型并保持可读</strong>：视图模块按 <code>state()</code> 返回值自动生成扁平状态图、嵌套状态图或并行区域（Regions）状态图；合理合并等价中间态与同结果箭头，把图表尽量控制在 20 条箭头以内。当状态总数超过 500 个且存在违规时，只绘制最短违例路径以免图纸过载。</li><li><strong>清晰标注违例节点</strong>：图中 <code>breaks</code> 表示该节点背后所有底层状态都违背规则，<code>mayBreak</code> 表示仅部分底层状态违规，<code>bugPath</code> 标出最短触发路径；不要把正常态和必错态混成一个标签，以免把精确报错稀释成 <code>mayBreak</code>。</li><li><strong>回放真实代码复核</strong>：凡是图里标出的违例路径，Agent 都会逐条在测试或本地环境里重放；如果真实代码根本走不通该路径，会优先判定是模型写错了，并在交付时列出模型省略的外部细节。</li></ol>
+<h2 id="场景四原生可视化-lean-4-证明v01550"><a class="anchor" href="#场景四原生可视化-lean-4-证明v01550">#</a>场景四：原生可视化 Lean 4 证明（<code>v0.15.50</code>）</h2>
+<p>从 <code>v0.15.50</code> 起，<code>/statechart</code> 已内置原生 Lean 4 证明编译模式，可直接读取固定到 Lean <code>v4.34.1</code> 的 <code>.lean</code> 文件或独立 <code>.lean</code> 文件，不必手工改写成 TLA+。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/statechart 分析 refund_proof.lean 中的 theorem refund_preserves_balance，把引理依赖图和证明树转成业务可读的中文图，并检查是否残留 sorry、未检原生代码或自定义公理。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>隔离构建并先交白话依赖图</strong>：遇到 Lake 包时，Agent 会先复制到仓库外临时目录再调用构建，避免在原仓库留下 <code>.lake/</code>。单次运行生成引理依赖图 <code>lemmas.mmd</code>（优先展示，粗线标出未证明路径）、可选下钻的证明树 <code>proof.mmd</code>（默认隐藏繁杂 tactic，按需加 <code>--tactics</code> 展开）以及完整审计报告 <code>report.md</code>。</li><li><strong>编译器强制执行可靠性护栏</strong>：<code>--view</code> 可以把引理和分支翻译成白话或隐藏干净的辅助引理，但编译器严禁隐藏目标定理、含 <code>sorry</code> 或失败步骤的节点、未检原生代码（如 <code>native_decide</code>）或自定义公理，也绝不允许把未证明分支染绿。</li></ol>
+<p><code>--view</code> 视图接口的完整函数签名、超过 20 条箭头的隐藏规则、Pele SVG 渲染上限与样式参数，以及 Lean 4 详细退出码定义，统一查阅<a href="../reference/04-specialized-reference-and-glossary.html">专项参考与术语表</a>。</p>
+<h2 id="常见误区与快速纠偏"><a class="anchor" href="#常见误区与快速纠偏">#</a>常见误区与快速纠偏</h2>
+<div class="table-wrap"><table data-cols="3"><thead><tr><th>你看到的现象</th><th>说明哪里出了问题</th><th>直接回复这句话</th></tr></thead><tbody><tr><td data-label="你看到的现象">模型跑通后 Agent 宣布代码绝不会出并发 Bug</td><td data-label="说明哪里出了问题">形式化验证只在设定的边界与假设内成立，不等于覆盖全系统</td><td data-label="直接回复这句话"><code>请说明这次验证的边界、前置假设以及未覆盖的代码路径。</code></td></tr><tr><td data-label="你看到的现象">发现反例后 Agent 提议放宽不变量或加过滤条件</td><td data-label="说明哪里出了问题">在削弱规则掩盖缺陷，而不是如实暴露问题</td><td data-label="直接回复这句话"><code>不要放宽不变量或擅自改业务代码，请按代码术语列出触发反例的完整步骤。</code></td></tr><tr><td data-label="你看到的现象">重构状态逻辑后旧验证依然秒过</td><td data-label="说明哪里出了问题">模型已与当前代码脱节，未覆盖新写入入口</td><td data-label="直接回复这句话"><code>运行 /maintain-formal-verification-skill，从上次 sync commit 起核对所有改动并重新做故障反证。</code></td></tr><tr><td data-label="你看到的现象">并发写同一状态文件，Agent 直接上手写复杂锁协议</td><td data-label="说明哪里出了问题">跳过了 <code>separate-before-serializing-shared-state</code>，没先判断是否可拆分写目标</td><td data-label="直接回复这句话"><code>先评估各执行方能否写入独立文件或键、在读取端合并；确认必须共享单写目标后再设计锁并建模验证。</code></td></tr></tbody></table></div>
+<h2 id="下一步读什么"><a class="anchor" href="#下一步读什么">#</a>下一步读什么</h2>
+<ul><li>想先搭起日常每次改动都能自动跑的实机驱动与证据手册，回到<a href="07-build-runtime-verification.html">为项目建立可重复执行的运行时验证 Skill</a>。</li><li>准备用多路并行和对抗审查加速复杂功能落地与质量把关，继续看<a href="09-parallel-work-and-code-review.html">并行推进、方案竞速与对抗审查</a>。</li><li>需要查询 <code>/statechart</code> 的 <code>--view</code> 导出签名、Pele 渲染上限与 Lean 4 退出码细节，查阅<a href="../reference/04-specialized-reference-and-glossary.html">专项参考与术语表</a>。</li></ul><nav class="pager"><a class="pager-card" href="../how-to/07-build-runtime-verification.html"><div class="pager-label">上一章 · 10</div><div class="pager-title">为项目建立可重复执行的运行时验证 Skill</div></a><a class="pager-card" href="../how-to/09-parallel-work-and-code-review.html"><div class="pager-label">下一章 · 12</div><div class="pager-title">并行开发与多视角代码审查</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本章小节</div><a class="lvl-2" href="#场景一为关键不变量创建形式化验证create-formal-verification-skill">场景一：为关键不变量创建形式化验证（/create-formal-verification-skill）</a><a class="lvl-2" href="#场景二代码重构后同步维护模型maintain-formal-verification-skill">场景二：代码重构后同步维护模型（/maintain-formal-verification-skill）</a><a class="lvl-2" href="#场景三把-tla-模型画成业务可读状态图statechart">场景三：把 TLA+ 模型画成业务可读状态图（/statechart）</a><a class="lvl-2" href="#场景四原生可视化-lean-4-证明v01550">场景四：原生可视化 Lean 4 证明（v0.15.50）</a><a class="lvl-2" href="#常见误区与快速纠偏">常见误区与快速纠偏</a><a class="lvl-2" href="#下一步读什么">下一步读什么</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回顶部"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>返回顶部</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../search-index.json";
+    window.__SEARCH_PREFIX__ = "../";
+    window.__ARTICLES_PREFIX__ = "../";
+    window.__NO_RESULTS_TEXT__ = "没有匹配结果";
+    window.__COPIED_TEXT__ = "已复制";
+  </script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

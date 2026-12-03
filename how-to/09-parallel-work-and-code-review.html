@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>12. 并行开发与多视角代码审查 | pstack 工程实战手册</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目录"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目录</span></button>
+      <a class="brand" href="../index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 工程实战手册</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜索"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>搜索</span></button>
+      <a class="icon-btn lang-btn" href="../en/how-to/09-parallel-work-and-code-review.html"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>EN</span></a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="主题"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>主题</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../index.html">全书目录</a>
+        <div class="font-controls" aria-label="字号">
+          <span class="font-label">字号</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>一 · 起步与方法</span></div><a href="../tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安装、配置与首个带验证的任务</span></a><a href="../tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>从零走完一个完整功能：对齐背景、原型定型到合入 PR</span></a><a href="../how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>启动 /poteto-mode、打磨提示词与中途纠偏</span></a><a href="../explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>为什么先建立验证闭环，再放大并行规模</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>二 · 日常开发与验证</span></div><a href="../how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>接手陌生代码库、查清归属与历史取舍</span></a><a href="../how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>在写正式代码前锁定契约、架构与原型</span></a><a href="../how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>用 /poteto-mode 排查与修复 Bug</span></a><a href="../how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 开发新功能与安全重构</span></a><a href="../how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位性能瓶颈与持续调优</span></a><a href="../how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>为项目建立可重复执行的运行时验证 Skill</span></a><a href="../how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化验证与状态图兜底并发与状态机</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>三 · 并行与交付</span></div><a class="active" href="../how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>并行开发与多视角代码审查</span></a><a href="../how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>审阅同事的 PR 与回复人工 Review 意见</span></a><a href="../how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>提交 PR、看护流水线与安全合入</span></a><a href="../how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>无人值守长程运行、暂停与跨会话交接</span></a><a href="../how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>团队规范固化与自定义 Skill</span></a><a href="../explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>核心架构、跨平台适配与安全自动化</span></a><a href="../how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">18</span><span>成本边界、升级与故障排查 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>四 · 速查与参考</span></div><a href="../reference/01-playbooks-reference.html"><span class="nav-num">19</span><span>Playbooks 全量速查（22 个工作清单）</span></a><a href="../reference/02-skills-reference.html"><span class="nav-num">20</span><span>35 个 Skill 与 2 个内置 Agent 全量速查表</span></a><a href="../reference/03-principles-reference.html"><span class="nav-num">21</span><span>24 条工程原则速查表</span></a><a href="../reference/04-specialized-reference-and-glossary.html"><span class="nav-num">22</span><span>专项速查、跨宿主安装与全书术语表</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 12 章 · 共 22 章</span><span>第三部分 · 并行协作、交付与团队落地</span><span>·</span><span>约 7 分钟</span></div><h1>并行开发与多视角代码审查</h1><details class="mobile-toc"><summary>本章小节</summary><div class="mobile-toc-list"><a class="lvl-2" href="#场景一多方案竞争与择优融合arena">场景一：多方案竞争与择优融合（/arena）</a><a class="lvl-2" href="#场景二分片覆盖与并行跑批swarm">场景二：分片覆盖与并行跑批（/swarm）</a><a class="lvl-2" href="#场景三对抗式找茬与影响面核查interrogate-与-blast-radius">场景三：对抗式找茬与影响面核查（/interrogate 与 /blast-radius）</a><a class="lvl-2" href="#场景四清理噪声注释与收紧-typescript-类型">场景四：清理噪声注释与收紧 TypeScript 类型</a><a class="lvl-2" href="#使用时的常见误区与纠正话术">使用时的常见误区与纠正话术</a><a class="lvl-2" href="#下一步读什么">下一步读什么</a></div></details><figure class="illus-card"><img src="../assets/illustrations/06-parallel-arena.jpg" alt="多工位隔离竞优与怀疑式审查：让 /architect、/arena 与 /interrogate 各司其职。" loading="lazy" /><figcaption>多工位隔离竞优与怀疑式审查：让 /architect、/arena 与 /interrogate 各司其职。</figcaption></figure><figure class="diagram-card">
+  <svg class="diagram-svg" viewBox="0 0 790 124" role="img" aria-label="多代理协作模式对比图">
+    <defs>
+      <marker id="arrow-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--text-muted)"/>
+      </marker>
+    </defs>
+    <rect x="16" y="24" width="236" height="76" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="134" y="57" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">/arena · 多方案竞优</text>
+  <text x="134" y="75" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">同题隔离实现 -> 裁判嫁接</text><rect x="277" y="24" width="236" height="76" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="395" y="57" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">/swarm · 分片并行</text>
+  <text x="395" y="75" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">互不重叠切片 -> 汇总总表</text><rect x="538" y="24" width="236" height="76" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="656" y="57" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">/interrogate · 对抗审查</text>
+  <text x="656" y="75" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">只认真实复现报错</text>
+  </svg>
+  <figcaption>按目标选用多代理模式：设计比选走 /arena，批量核查走 /swarm，上线前找茬走 /interrogate。</figcaption>
+</figure><p>只让一个 AI 顺着单条思路写代码，容易在第一步选错结构，或修完眼前报错却漏掉下游副作用。把任务拆给多个独立代理并行执行，能更早暴露设计盲区。</p>
+<p>本文聚焦自己分支上的并行设计与上线前自审，涵盖六个常用工具：用 <code>/arena</code> 让多个方案竞争并择优融合，用 <code>/swarm</code> 并行跑批检查，用 <code>/interrogate</code> 做只认实证的对抗审查，用 <code>/blast-radius</code> 核实改动波及的边界，用 <code>/no-comments</code> 与 <code>comment-sicko</code> 清理遮掩坏代码的注释，以及用 <code>/typescript-best-practices</code> 收紧类型约束。如果要审阅同事的 PR 或处理外部 Review 意见，请阅读<a href="10-review-others-prs-and-threads.html">审阅同事的 PR 与回复人工 Review 意见</a>。</p>
+<h2 id="场景一多方案竞争与择优融合arena"><a class="anchor" href="#场景一多方案竞争与择优融合arena">#</a>场景一：多方案竞争与择优融合（<code>/arena</code>）</h2>
+<p>当一个模块没有唯一标准答案（例如重构鉴权中间件或设计任务重试队列）时，使用 <code>/arena</code> 比单次生成更稳妥。它会先定好评分标准（Rubric，即几条可客观打分的验收指标），让多个模型各自在隔离工作区独立实现，再由跨模型裁判逐条打分，最后选出结构最清晰的底稿并手工嫁接其他方案的亮点。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/arena 为订单退款流程设计幂等校验层，要求支持并发去重和支付回调乱序到达，并附带可独立运行的单测。各方案先说明设计取舍，再按可扩展性和边界清晰度评分合并。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>定标与隔离</strong>：Agent 列出 3 到 6 条可打分的标准，并按 <code>separate-before-serializing-shared-state</code> 原则为每个候选方案分配独立的 Git worktree 或输出目录，避免多个代理同时改写同一份状态。</li><li><strong>并行出稿与交叉评分</strong>：多个候选代理同时开工并写明淘汰过的备选思路；完成后，只读裁判代理按评分表逐项打分并推荐底稿。</li><li><strong>择优嫁接与验证</strong>：主代理通读全部分支，选出最易维护的底稿并手工融入其他方案的一两处长处（若高度一致则直接采用共识，分歧过大则收紧需求重跑），最后运行测试验证成品。</li></ol>
+<h2 id="场景二分片覆盖与并行跑批swarm"><a class="anchor" href="#场景二分片覆盖与并行跑批swarm">#</a>场景二：分片覆盖与并行跑批（<code>/swarm</code>）</h2>
+<p><code>/arena</code> 解决“同一件事谁写得更好”，<code>/swarm</code> 则解决“同类检查或独立子任务太多，单线程太慢”。你可以把任务切成互不重叠的切片（如按目录或接口分组），或让多个代理赛跑，并提前约定选优规则（如最先通过 <code>first pass</code>、全部排名 <code>rank all</code> 或择优 <code>best-of</code>）。</p>
+<p>并发执行同样遵循 <code>separate-before-serializing-shared-state</code> 原则：每个子代理只写各自独立的文件、分支或结果目录，汇总时再由主代理合并读取；只有当单一共享写入目标是硬性不变式时，才通过锁文件、单一写入者或分阶段串行来结构化序列化，不靠口头提醒防冲突。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/swarm 检查 src/api/ 下全部 12 个后台管理接口在当前提交 8f3a21c 上是否都校验了管理员角色与分页上限。按模块分成 4 个切片并行核查，发现缺陷请附复现命令与响应。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>明确口径与版本锚点</strong>：Agent 约定完成条件与分组规则；涉及校验或性能测量时，任务书会写明具体的 Git 提交哈希（SHA）与采样口径。</li><li><strong>独立汇报</strong>：每个子代理只返回 <code>PASS</code>、<code>ISSUES</code> 或 <code>BLOCKED</code> 状态与运行证据，发现问题会列出全部可证明的缺陷。</li><li><strong>汇总总表</strong>：漏写 SHA 或测量口径的结果会被打回重跑一次，再漏则记为检查缺口（Gap，不计入通过），最终输出一张结果表和单行问题清单。</li></ol>
+<h2 id="场景三对抗式找茬与影响面核查interrogate-与-blast-radius"><a class="anchor" href="#场景三对抗式找茬与影响面核查interrogate-与-blast-radius">#</a>场景三：对抗式找茬与影响面核查（<code>/interrogate</code> 与 <code>/blast-radius</code>）</h2>
+<p>合入 PR 前，“看起来没问题”常会放过隐蔽缺陷。<code>pstack</code> 把上线前的深度自审拆成两步：</p>
+<ul><li><code>/interrogate</code>（对抗式审查）：先用 <code>/in-your-own-words</code> 复述改动意图，再把分支差异和未提交改动复制进多个独立 worktree。评审代理必须运行真实测试或复现脚本，证明缺陷确实破坏了预期意图；风格挑剔和未运行的猜测会被剔除。</li><li><code>/blast-radius</code>（影响面排查）：专门找 <code>grep</code> 搜不到的潜在破坏点，如依赖库在锁版本下的内部行为、异步微任务与组件卸载时序、数据库字段、JSON 线缆格式或跨语言读写。它会找出“改动之所以安全的唯一关键事实”，并写脚本调用真实代码验证。</li></ul>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/interrogate 审查当前分支相对 main 的支付回调改动，只保留能用真实命令复现的缺陷。之后运行 /blast-radius 核查序列化格式与异步重试是否影响下游对账任务。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>只留跑出来的实证</strong>：<code>/interrogate</code> 会重跑每条复现命令，只保留能稳定复现且违背意图的发现、合并同源问题，并汇报剔除的猜测数量；若无问题会如实报告“无已验证发现”，不擅自改代码。</li><li><strong>用实测代替口头保证</strong>：<code>/blast-radius</code> 会标明安全关键事实的验证深度（从口头推断、指出行号，到脚本实测或运行应用复现），分开列出已确认风险与已排查项，并附上合并前成本最低的防回归脚本；改动面较大时会自动套用 <code>/arena</code> 多模型排查。</li></ol>
+<h2 id="场景四清理噪声注释与收紧-typescript-类型"><a class="anchor" href="#场景四清理噪声注释与收紧-typescript-类型">#</a>场景四：清理噪声注释与收紧 TypeScript 类型</h2>
+<p>AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕过报错的 <code>eslint-disable</code> 与 <code>@ts-ignore</code>。运行 <code>/no-comments</code> 时，子代理 <code>comment-sicko</code> 会扫描改动或相对 <code>main</code> 的差异，只放行五类注释：版权头、经 <code>/why</code> 或上下文查实的外部依赖坑、<code>// prettier-ignore</code> 或纯格式规则屏蔽、公开 API 文档注释，以及指向 Issue 或 RFC 的约束链接；其余一律删除，并将坏代码标为 <code>MUST KILL</code>。</p>
+<p>主代理复核报告并拦截越界修改；需要重构结构时先调用 <code>/architect</code> 规划再从根因修复；遇到“不要删除”类约束注释，会先提议用类型、单测或 CI 规则固化，经你确认落码后再删除注释。</p>
+<p>针对 <code>.ts</code> 与 <code>.tsx</code> 文件，配合 <code>/typescript-best-practices</code> 可把隐患提前拦截在编译期：</p>
+<ul><li><strong>可辨识联合类型</strong>：用 <code>kind</code> 标签区分状态，并在 <code>switch</code> 默认分支加 <code>const _exhaustive: never = x;</code>，防止漏掉分支。</li><li><strong>边界校验不漏进内部</strong>：外部输入先视为 <code>unknown</code>，在入口用 Schema 库（如 <code>z.infer</code>）解析为领域类型或品牌类型（Branded type），不让 <code>any</code>、<code>Record&lt;string, unknown&gt;</code> 和 <code>as</code> 强转渗入内层。</li><li><strong>构造合法形状与真实测试</strong>：用 <code>[T, ...T[]]</code> 表达非空集合，优先用对象传参（热路径除外），用真实测试与结构化日志代替过度 mock 与 <code>console.log</code>。完整的 16 条 TypeScript 规则对照可查阅<a href="../reference/04-specialized-reference-and-glossary.html">专项参考与术语表</a>。</li></ul>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/no-comments 检查当前分支新增的注释和 lint 屏蔽标记。清理后按 /typescript-best-practices 审查 src/billing/ 的类型定义，消除 any 与多余的 as 强转。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li><strong>先清障再修根因</strong>：<code>comment-sicko</code> 只删噪声注释并标出 <code>MUST KILL</code>，不直接改业务代码；主代理复核后再做最小根因修复，并汇总删改行数、恢复项与待固化约束。</li><li><strong>收紧类型且行为不变</strong>：入口完成边界解析，移除谎报安全的类型守卫，并用真实测试验证行为一致。</li></ol>
+<h2 id="使用时的常见误区与纠正话术"><a class="anchor" href="#使用时的常见误区与纠正话术">#</a>使用时的常见误区与纠正话术</h2>
+<div class="table-wrap"><table data-cols="3"><thead><tr><th>你看到的现象</th><th>实际意味着什么</th><th>直接回复这句话</th></tr></thead><tbody><tr><td data-label="你看到的现象"><code>/interrogate</code> 报了一堆命名建议和假设风险</td><td data-label="实际意味着什么">审查流于主观挑刺，未用运行命令筛选</td><td data-label="直接回复这句话"><code>按 interrogate 规则，删掉所有未附带真实运行命令和失败输出的条目。</code></td></tr><tr><td data-label="你看到的现象"><code>/blast-radius</code> 只列调用方名单和口头保证</td><td data-label="实际意味着什么">只做了 grep 搜索，没验证隐藏的边界事实</td><td data-label="直接回复这句话"><code>找出这处改动依赖的核心安全事实，写出调用真实代码的脚本跑出结果。</code></td></tr><tr><td data-label="你看到的现象"><code>/no-comments</code> 删完注释又补了一层 <code>if</code> 判空</td><td data-label="实际意味着什么">用局部补丁掩盖了 <code>MUST KILL</code> 指向的根因</td><td data-label="直接回复这句话"><code>不要补判空或绕过报错，按 comment-sicko 的标记直接修复或重构根因。</code></td></tr></tbody></table></div>
+<h2 id="下一步读什么"><a class="anchor" href="#下一步读什么">#</a>下一步读什么</h2>
+<ul><li>审阅他人提交的 PR、核验性能宣称与回复 Review 意见：<a href="10-review-others-prs-and-threads.html">审阅同事的 PR 与回复人工 Review 意见</a></li><li>完成自审后提交 PR、看护流水线并安全合入：<a href="11-pr-shipping-and-babysit.html">提交 PR、看护流水线与安全合入</a></li><li>查阅 TypeScript 16 条完整规则清单：<a href="../reference/04-specialized-reference-and-glossary.html">专项参考与术语表</a></li></ul><nav class="pager"><a class="pager-card" href="../how-to/08-formal-verification-and-statecharts.html"><div class="pager-label">上一章 · 11</div><div class="pager-title">用形式化验证与状态图兜底并发与状态机</div></a><a class="pager-card" href="../how-to/10-review-others-prs-and-threads.html"><div class="pager-label">下一章 · 13</div><div class="pager-title">审阅同事的 PR 与回复人工 Review 意见</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本章小节</div><a class="lvl-2" href="#场景一多方案竞争与择优融合arena">场景一：多方案竞争与择优融合（/arena）</a><a class="lvl-2" href="#场景二分片覆盖与并行跑批swarm">场景二：分片覆盖与并行跑批（/swarm）</a><a class="lvl-2" href="#场景三对抗式找茬与影响面核查interrogate-与-blast-radius">场景三：对抗式找茬与影响面核查（/interrogate 与 /blast-radius）</a><a class="lvl-2" href="#场景四清理噪声注释与收紧-typescript-类型">场景四：清理噪声注释与收紧 TypeScript 类型</a><a class="lvl-2" href="#使用时的常见误区与纠正话术">使用时的常见误区与纠正话术</a><a class="lvl-2" href="#下一步读什么">下一步读什么</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回顶部"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>返回顶部</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../search-index.json";
+    window.__SEARCH_PREFIX__ = "../";
+    window.__ARTICLES_PREFIX__ = "../";
+    window.__NO_RESULTS_TEXT__ = "没有匹配结果";
+    window.__COPIED_TEXT__ = "已复制";
+  </script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

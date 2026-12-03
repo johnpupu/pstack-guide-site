@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>02. 从零走完一个完整功能：对齐背景、原型定型到合入 PR | pstack 工程实战手册</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目录"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目录</span></button>
+      <a class="brand" href="../index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 工程实战手册</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜索"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>搜索</span></button>
+      <a class="icon-btn lang-btn" href="../en/tutorials/02-end-to-end-feature-walkthrough.html"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>EN</span></a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="主题"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>主题</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../index.html">全书目录</a>
+        <div class="font-controls" aria-label="字号">
+          <span class="font-label">字号</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>一 · 起步与方法</span></div><a href="../tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安装、配置与首个带验证的任务</span></a><a class="active" href="../tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>从零走完一个完整功能：对齐背景、原型定型到合入 PR</span></a><a href="../how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>启动 /poteto-mode、打磨提示词与中途纠偏</span></a><a href="../explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>为什么先建立验证闭环，再放大并行规模</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>二 · 日常开发与验证</span></div><a href="../how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>接手陌生代码库、查清归属与历史取舍</span></a><a href="../how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>在写正式代码前锁定契约、架构与原型</span></a><a href="../how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>用 /poteto-mode 排查与修复 Bug</span></a><a href="../how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 开发新功能与安全重构</span></a><a href="../how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位性能瓶颈与持续调优</span></a><a href="../how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>为项目建立可重复执行的运行时验证 Skill</span></a><a href="../how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化验证与状态图兜底并发与状态机</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>三 · 并行与交付</span></div><a href="../how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>并行开发与多视角代码审查</span></a><a href="../how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>审阅同事的 PR 与回复人工 Review 意见</span></a><a href="../how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>提交 PR、看护流水线与安全合入</span></a><a href="../how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>无人值守长程运行、暂停与跨会话交接</span></a><a href="../how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>团队规范固化与自定义 Skill</span></a><a href="../explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>核心架构、跨平台适配与安全自动化</span></a><a href="../how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">18</span><span>成本边界、升级与故障排查 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>四 · 速查与参考</span></div><a href="../reference/01-playbooks-reference.html"><span class="nav-num">19</span><span>Playbooks 全量速查（22 个工作清单）</span></a><a href="../reference/02-skills-reference.html"><span class="nav-num">20</span><span>35 个 Skill 与 2 个内置 Agent 全量速查表</span></a><a href="../reference/03-principles-reference.html"><span class="nav-num">21</span><span>24 条工程原则速查表</span></a><a href="../reference/04-specialized-reference-and-glossary.html"><span class="nav-num">22</span><span>专项速查、跨宿主安装与全书术语表</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 02 章 · 共 22 章</span><span>第一部分 · 起步与核心方法</span><span>·</span><span>约 6 分钟</span></div><h1>从零走完一个完整功能：对齐背景、原型定型到合入 PR</h1><details class="mobile-toc"><summary>本章小节</summary><div class="mobile-toc-list"><a class="lvl-2" href="#第一步对齐背景源码与历史决策">第一步：对齐背景、源码与历史决策</a><a class="lvl-2" href="#第二步用一次性原型探路并确定接口">第二步：用一次性原型探路并确定接口</a><a class="lvl-2" href="#第三步用-multi-phase-plan-拆出可验证的-pr-阶段">第三步：用 multi-phase-plan 拆出可验证的 PR 阶段</a><a class="lvl-2" href="#第四步分阶段实现清理与对抗审查">第四步：分阶段实现、清理与对抗审查</a><a class="lvl-2" href="#第五步开-pr看护流水线并验真合入">第五步：开 PR、看护流水线并验真合入</a><a class="lvl-2" href="#流程跑偏时怎么拉回正轨">流程跑偏时怎么拉回正轨</a><a class="lvl-2" href="#下一步读什么">下一步读什么</a></div></details><figure class="diagram-card">
+  <svg class="diagram-svg" viewBox="0 0 790 120" role="img" aria-label="端到端功能交付流程图">
+    <defs>
+      <marker id="arrow-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--text-muted)"/>
+      </marker>
+    </defs>
+    <rect x="14" y="26" width="134" height="68" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="81" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">1. 对齐上下文</text>
+  <text x="81" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">/recall /how /why</text><line x1="148" y1="60" x2="170" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="170" y="26" width="134" height="68" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="237" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">2. 原型试探</text>
+  <text x="237" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">从用户用法出发</text><line x1="304" y1="60" x2="326" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="326" y="26" width="134" height="68" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="393" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">3. 拆分阶段计划</text>
+  <text x="393" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">multi-phase-plan</text><line x1="460" y1="60" x2="482" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="482" y="26" width="134" height="68" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="549" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">4. 实现与清理</text>
+  <text x="549" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">/no-comments</text><line x1="616" y1="60" x2="638" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="638" y="26" width="138" height="68" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="707" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">5. 审查与合入</text>
+  <text x="707" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">/interrogate + PR</text>
+  </svg>
+  <figcaption>端到端功能交付流：先对齐背景并用原型定型，再拆分成可独立验证的小型 PR 依次合入。</figcaption>
+</figure><p>跑通单个接口的小任务后，下一步是把 <code>pstack</code> 用到跨模块的真实功能上。这类需求最常见的失误是一上来就写代码：背景没对齐、交互没试过、大改动全塞进一个大 PR 里，审阅看不动，修补也容易带出回归。</p>
+<p>本篇教程以一个具体需求为例（为工单系统新增“超时未响应自动升级转派”规则），带你按五个步骤从零走到 PR 合入，建立完整的阶段体感。每个阶段的深入选项和边界规则都在对应的实践指南里展开，这里只走通主路径。</p>
+<h2 id="第一步对齐背景源码与历史决策"><a class="anchor" href="#第一步对齐背景源码与历史决策">#</a>第一步：对齐背景、源码与历史决策</h2>
+<p>接手跨模块功能前，先让 Agent 把四件事核对清楚：过去聊过什么、代码现在怎么跑、当初为什么这样写，以及它到底有没有听懂你的目标。</p>
+<p>这里依次用到四个只读命令：<code>/recall</code> 检索近期对话与遗留上下文；<code>/how</code> 派出只读子代理讲清当前执行流与关键类型；<code>/why</code> 翻查提交历史与 PR 讨论，区分事实与推测；<code>/in-your-own-words</code> 让 Agent 用自己的话复述目标。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/recall 我上周讨论过的工单流转重构，再结合当前需求：我们要新增“超时未响应自动升级转派”功能。先用 /how 讲清现有工单状态机和派单调度链路，用 /why 查清为什么现在只有人工转派、当初有没有故意限制自动触发，最后用 /in-your-own-words 复述你理解的改动目标，先不要写代码。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li>Agent 汇总近期相关讨论，再顺着派单入口给出当前运行流、核心类型和模块边界。</li><li>涉及历史设计时，它会引用真实提交或 PR 记录；如果当年没有留下原因，它会明确写“记录未说明”，不会编造背景。</li><li>最后用几句话复述需求目标与范围；确认理解无误后，再进入原型与设计。</li></ol>
+<p>想系统掌握代码阅读与影响面排查，见 <a href="../how-to/02-understand-unfamiliar-code.html">理解陌生代码与追踪影响面</a>。</p>
+<h2 id="第二步用一次性原型探路并确定接口"><a class="anchor" href="#第二步用一次性原型探路并确定接口">#</a>第二步：用一次性原型探路并确定接口</h2>
+<p>方案还没拍板时，不要往生产目录写正式代码。先用 <code>prototype</code> 清单在临时目录做<strong>一次性原型</strong>（不接生产框架、不写抽象层或单元测试，把候选方案放在同一个切换开关后直接对比，拿截图或日志拍板后就删掉）。方向确定后，再由 <code>/architect</code> 定出跨模块的数据结构与接口形状。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 针对“超时升级规则配置”，我们还没定是用“固定阈值表”还是“多级阶梯策略”。请在临时目录做个可切换对比的一次性原型，模拟不同工单优先级的触发结果并截图给我对比，不要改项目源码。方向确定后，再用 /architect 给出正式的数据模型与调度接口设计。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li>Agent 在独立临时目录搭出两个可切换变体，跑真实模拟数据并附上截图或触发日志，同时标明这是只用于拍板、不可合入的原型。</li><li>你选定方向后，<code>/architect</code> 追踪受影响的子系统，输出职责清晰的数据模型与调度接口定义。</li></ol>
+<p>想了解先写 README 契约、原型对比与 <code>/architect</code> 选型细节，见 <a href="../how-to/03-design-contracts-and-prototypes.html">先写契约与原型，再定设计</a>。</p>
+<h2 id="第三步用-multi-phase-plan-拆出可验证的-pr-阶段"><a class="anchor" href="#第三步用-multi-phase-plan-拆出可验证的-pr-阶段">#</a>第三步：用 <code>multi-phase-plan</code> 拆出可验证的 PR 阶段</h2>
+<p>设计定型且改动超出两三个文件时，先按 <code>multi-phase-plan</code> 清单把工作拆成多阶段计划。这个清单要求先把未决技术疑问用原型验证掉，且本轮只交付计划文件，写完即停，不顺手改业务代码。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 把刚才确认的“工单超时升级”设计拆成多阶段 PR 计划。要求拆成小而独立的可合入单元，写清依赖关系和每个 PR 的三层验证门槛，交付计划路径后先停下等我确认。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li>计划开头列出整体改动说明、按合入顺序排列的 PR 编号，以及一张依赖图（标注哪些 PR 可以并行拉出、哪些必须等前置 PR，以及各自允许触碰的文件范围）。</li><li>每个 PR 独立成节，包含单一目标、可见结果和三类验证门槛：单元测试（unit）、在真实界面或命令行跑通场景的实时验证（live），以及带主干基线和失败阈值的性能验证（perf）。确认计划后再进入编码。</li></ol>
+<h2 id="第四步分阶段实现清理与对抗审查"><a class="anchor" href="#第四步分阶段实现清理与对抗审查">#</a>第四步：分阶段实现、清理与对抗审查</h2>
+<p>放行后按计划逐个 PR 走 <code>feature</code> 清单推进：主 Agent 把控接口与验收，编码交给子代理，先在真实运行环境拿出实测证据，再整理成小步提交。提交前过两道关：</p>
+<ul><li><strong>清理噪音</strong>：用 <code>/deslop</code>（配套插件 <code>cursor-team-kit</code>；未装时可直接要求删掉冗余防御判断和无关改动）和 <code>/unslop</code> 收紧代码与说明；再用 <code>/no-comments</code> 请独立审阅者清掉多余注释，把真正的约束转为类型或测试。</li><li><strong>对抗审查</strong>：用 <code>/interrogate</code> 让不同模型对着真实代码跑命令找漏洞，只保留复现证实的真缺陷。</li></ul>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 按计划执行 PR-1（超时规则模型与调度核心）。完成后跑真实调度命令验证，接着执行 /no-comments 清理 diff，并用 /interrogate 重点核查重复触发与并发边界，最后输出改动与验证证据。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li>Agent 严格按 PR-1 的文件范围和验证门槛推进，贴出真实调度命令的前后运行证据，再整理小粒度提交。</li><li><code>/no-comments</code> 删掉复述代码的废话注释，并建议把“禁止修改”类提示改成测试或类型约束。</li><li><code>/interrogate</code> 列出经复现证实的真实隐患（以及未成立而丢弃的质疑），方便你按优先级修补。</li></ol>
+<p>关于多模型审查与并行分片执行的完整用法，见 <a href="../how-to/09-parallel-work-and-code-review.html">并行执行与对抗性代码审查</a>。</p>
+<h2 id="第五步开-pr看护流水线并验真合入"><a class="anchor" href="#第五步开-pr看护流水线并验真合入">#</a>第五步：开 PR、看护流水线并验真合入</h2>
+<p>本地实测通过后进入交付链路：<code>opening-a-pr</code> 在隔离的 <code>worktree</code>（Git 独立工作目录）里整理提交、核对 diff 并开出正式 PR；<code>babysit</code> 按冲突、讨论串、CI 的顺序把 PR 推进到可合入状态（不会擅自变基、强推或代点合入）；若拆成了 PR 栈（后一个 PR 基于前一个 PR 分支），<code>shipping</code> 会派独立验证 Agent 逐个在真实环境验真，再自底向上合入底部连续通过的那一段。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>复制</button></div><pre><code class="language-text">/poteto-mode 按 opening-a-pr 在独立 worktree 为当前阶段开出正式 PR，再用 babysit 的 drive 模式把讨论串和 CI 处理到可合入状态。PR 栈全部就绪后，执行 shipping 独立验真并自底向上合入。</code></pre></div>
+<p><strong>发送后你会看到什么</strong>：</p>
+<ol><li>开出的 PR 为非草稿状态，正文控制在 40 行内，只保留必要的背景、改动、影响面与验证证据。</li><li><code>babysit</code> 过滤误报噪音、修复真实问题并回复提交哈希；遇到冲突或基线过旧时主动停下，报出需要变基的分支。</li><li><code>shipping</code> 不会只看 CI 全绿就合入，而是由独立 Agent 走完真实使用路径后再自底向上合并，遇首个验真失败的 PR 即停。</li></ol>
+<p>关于开 PR、看护讨论串与栈式合入的完整规则，见 <a href="../how-to/11-pr-shipping-and-babysit.html">PR 提交、看护与栈式合入</a>。</p>
+<h2 id="流程跑偏时怎么拉回正轨"><a class="anchor" href="#流程跑偏时怎么拉回正轨">#</a>流程跑偏时怎么拉回正轨</h2>
+<div class="table-wrap"><table data-cols="3"><thead><tr><th>你看到的现象</th><th>说明跳过了哪道门禁</th><th>直接回复这句话</th></tr></thead><tbody><tr><td data-label="你看到的现象">还没理清现状和目标就开始提方案</td><td data-label="说明跳过了哪道门禁">跳过了上下文与目标对齐</td><td data-label="直接回复这句话"><code>先停下设计，按 /recall、/how、/why 核对现状，再用 /in-your-own-words 复述目标。</code></td></tr><tr><td data-label="你看到的现象">用正式目录和完整架构来试探想法</td><td data-label="说明跳过了哪道门禁">混淆了一次性原型与正式开发</td><td data-label="直接回复这句话"><code>这个方案还没定，改到临时目录按 prototype 做可切换对比，不要改生产代码。</code></td></tr><tr><td data-label="你看到的现象">计划刚写完就开始顺手改业务代码</td><td data-label="说明跳过了哪道门禁">越过了 <code>multi-phase-plan</code> 停顿门禁</td><td data-label="直接回复这句话"><code>multi-phase-plan 只交付计划文件，先回退代码修改，等我确认后再开工。</code></td></tr><tr><td data-label="你看到的现象">提交前没清废话注释，或直接合入 PR</td><td data-label="说明跳过了哪道门禁">跳过了清理或独立验真门禁</td><td data-label="直接回复这句话"><code>先对 diff 执行 /no-comments 和 /interrogate，合入前按 shipping 走独立验真。</code></td></tr></tbody></table></div>
+<h2 id="下一步读什么"><a class="anchor" href="#下一步读什么">#</a>下一步读什么</h2>
+<ul><li>想把日常提示词写得更准、学会在运行中途用一句话纠偏，看 <a href="../how-to/01-frame-prompts-and-steer.html">启动 <code>/poteto-mode</code>、打磨提示词与中途纠偏</a>。</li><li>想了解这套分阶段验证背后的工程逻辑，看 <a href="../explanation/01-why-verification-precedes-scale.html">为什么先建立验证闭环，再放大并行规模</a>。</li><li>想深入掌握功能开发与渐进式重构的日常做法，看 <a href="../how-to/05-build-features-and-refactor.html">功能开发、重构与范围控制</a>。</li></ul><nav class="pager"><a class="pager-card" href="../tutorials/01-first-verified-task.html"><div class="pager-label">上一章 · 01</div><div class="pager-title">快速上手：安装、配置与首个带验证的任务</div></a><a class="pager-card" href="../how-to/01-frame-prompts-and-steer.html"><div class="pager-label">下一章 · 03</div><div class="pager-title">启动 /poteto-mode、打磨提示词与中途纠偏</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本章小节</div><a class="lvl-2" href="#第一步对齐背景源码与历史决策">第一步：对齐背景、源码与历史决策</a><a class="lvl-2" href="#第二步用一次性原型探路并确定接口">第二步：用一次性原型探路并确定接口</a><a class="lvl-2" href="#第三步用-multi-phase-plan-拆出可验证的-pr-阶段">第三步：用 multi-phase-plan 拆出可验证的 PR 阶段</a><a class="lvl-2" href="#第四步分阶段实现清理与对抗审查">第四步：分阶段实现、清理与对抗审查</a><a class="lvl-2" href="#第五步开-pr看护流水线并验真合入">第五步：开 PR、看护流水线并验真合入</a><a class="lvl-2" href="#流程跑偏时怎么拉回正轨">流程跑偏时怎么拉回正轨</a><a class="lvl-2" href="#下一步读什么">下一步读什么</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回顶部"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>返回顶部</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../search-index.json";
+    window.__SEARCH_PREFIX__ = "../";
+    window.__ARTICLES_PREFIX__ = "../";
+    window.__NO_RESULTS_TEXT__ = "没有匹配结果";
+    window.__COPIED_TEXT__ = "已复制";
+  </script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
