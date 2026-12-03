@@ -333,8 +333,58 @@ h2:hover .anchor, h3:hover .anchor { opacity: 1; text-decoration: none; }
 .table-wrap { overflow-x: auto; margin: 16px 0 20px; border: 1px solid var(--border); border-radius: 8px; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-th { background: var(--bg-soft); font-weight: 600; }
+th { background: var(--bg-soft); font-weight: 600; white-space: nowrap; }
+td:first-child code { white-space: nowrap; }
 tr:last-child td { border-bottom: none; }
+.ref-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+#ref-filter {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 14px;
+}
+.ref-count { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+.ref-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 24px; }
+.ref-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  padding: 14px 16px;
+}
+.ref-card[hidden] { display: none; }
+.ref-card-head {
+  font-weight: 700;
+  font-size: 15.5px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ref-card-head code {
+  font-size: 14px;
+  padding: 3px 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ref-dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.ref-row { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 6px 14px; align-items: baseline; }
+.ref-row dt { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+.ref-row dd { margin: 0; font-size: 14.5px; line-height: 1.65; overflow-wrap: anywhere; }
 blockquote {
   margin: 14px 0;
   padding: 10px 16px;
@@ -468,6 +518,32 @@ blockquote p:last-child { margin-bottom: 0; }
   .toc-list li a { padding: 11px 4px; }
   .code-wrap pre { padding: 12px; font-size: 13px; }
   th, td { padding: 8px 10px; font-size: 13px; }
+  td:first-child code { white-space: normal; }
+  table[data-cols="3"] thead, table[data-cols="4"] thead, table[data-cols="5"] thead { display: none; }
+  table[data-cols="3"] tr, table[data-cols="4"] tr, table[data-cols="5"] tr {
+    display: block;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px;
+  }
+  table[data-cols="3"] tr:last-child, table[data-cols="4"] tr:last-child, table[data-cols="5"] tr:last-child {
+    border-bottom: none;
+  }
+  table[data-cols="3"] td, table[data-cols="4"] td, table[data-cols="5"] td {
+    display: block;
+    border: none;
+    padding: 4px 0;
+  }
+  table[data-cols="3"] td::before, table[data-cols="4"] td::before, table[data-cols="5"] td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .ref-card { padding: 12px 14px; }
+  .ref-row { grid-template-columns: 1fr; gap: 2px; }
+  .ref-row dt { font-size: 12px; }
   .deep-grid, .pager { grid-template-columns: 1fr; }
   .home-link, .nav-group a { padding: 9px 10px; }
   .sidebar {

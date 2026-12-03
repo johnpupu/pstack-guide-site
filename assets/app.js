@@ -160,4 +160,23 @@
       mobBar.hidden = true;
     }
   });
+
+  var refFilter = document.getElementById('ref-filter');
+  var refCount = document.getElementById('ref-count');
+  if (refFilter) {
+    var refCards = Array.prototype.slice.call(document.querySelectorAll('.ref-card'));
+    var updateRefFilter = function () {
+      var q = refFilter.value.trim().toLowerCase();
+      var shown = 0;
+      refCards.forEach(function (card) {
+        var hit = !q || card.textContent.toLowerCase().includes(q);
+        card.hidden = !hit;
+        if (hit) shown++;
+      });
+      if (refCount) {
+        refCount.textContent = refCount.getAttribute('data-tpl').replace('{n}', String(shown));
+      }
+    };
+    refFilter.addEventListener('input', updateRefFilter);
+  }
 })();
