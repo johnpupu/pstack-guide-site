@@ -9,6 +9,8 @@
     (function(){
       var t = localStorage.getItem('pstack-guide-theme');
       if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
     })();
   </script>
 </head>
@@ -16,27 +18,38 @@
   <header class="topbar">
     <div class="topbar-left">
       <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目录">目录</button>
-      <a class="brand" href="../index.html">pstack 工程实战手册 <span class="badge">v0.15.48</span></a>
+      <a class="brand" href="../index.html"><span class="brand-text">pstack 工程实战手册</span> <span class="badge">v0.15.48</span></a>
     </div>
     <div class="topbar-right">
-      <div class="search-box">
+      <div class="search-box desktop-search">
         <input id="search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
         <div id="search-results" class="search-results" hidden></div>
       </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜索">搜索</button>
       <a class="icon-btn lang-btn" href="../en/explanation/01-why-verification-precedes-scale.html">EN</a>
       <button id="theme-toggle" class="icon-btn" type="button" aria-label="主题">主题</button>
     </div>
   </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-top">
         <a class="home-link" href="../index.html">全书目录</a>
+        <div class="font-controls" aria-label="字号">
+          <span class="font-label">字号</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
       </div>
       <div class="nav-group"><div class="nav-group-title">一 · 起步与理念</div><a href="../tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安装、配置与首个带验证的任务</span></a><a class="active" href="../explanation/01-why-verification-precedes-scale.html"><span class="nav-num">02</span><span>为什么先建立验证闭环，再放大并行规模</span></a><a href="../explanation/02-router-and-lazy-loading.html"><span class="nav-num">03</span><span>/poteto-mode 如何作为轻量路由器按需加载规则</span></a><a href="../explanation/03-model-routing-and-harness.html"><span class="nav-num">04</span><span>角色化模型路由与多宿主平台适配</span></a><a href="../explanation/04-codebase-as-memory-and-safe-automation.html"><span class="nav-num">05</span><span>为什么把记忆放进代码库，以及安全自动化的四个阶段</span></a></div><div class="nav-group"><div class="nav-group-title">二 · 日常开发与验证</div><a href="../how-to/01-investigate-and-fix-bugs.html"><span class="nav-num">06</span><span>用 /poteto-mode 排查与修复 Bug</span></a><a href="../how-to/02-frame-and-sharpen-prompts.html"><span class="nav-num">07</span><span>启动 /poteto-mode 并打磨高质量提示词</span></a><a href="../how-to/03-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 与 /architect 开发新功能与重构</span></a><a href="../how-to/04-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位性能瓶颈与持续调优</span></a><a href="../how-to/05-build-runtime-verification.html"><span class="nav-num">10</span><span>为项目建立可重复执行的运行时验证 Skill</span></a><a href="../how-to/06-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化验证与状态图兜底并发与状态机</span></a><a href="../how-to/11-statechart-modeling-and-lean4.html"><span class="nav-num">12</span><span>用 /statechart 建模状态图与可视化 Lean 4 证明</span></a></div><div class="nav-group"><div class="nav-group-title">三 · 并行与交付</div><a href="../how-to/07-parallel-work-and-code-review.html"><span class="nav-num">13</span><span>并行开发与多视角代码审查</span></a><a href="../how-to/12-typescript-16-rules-in-practice.html"><span class="nav-num">14</span><span>用 /typescript-best-practices 落地 16 条 TypeScript 规范</span></a><a href="../how-to/08-pr-shipping-and-babysit.html"><span class="nav-num">15</span><span>用 /poteto-mode 提交 PR、看护流水线与安全合入</span></a><a href="../how-to/09-overnight-and-handover.html"><span class="nav-num">16</span><span>无人值守长程运行、暂停与跨会话交接</span></a><a href="../how-to/13-end-to-end-feature-workflow.html"><span class="nav-num">17</span><span>从零到合入 PR：用 pstack 跑通完整功能交付流</span></a><a href="../how-to/14-readme-and-grill-driven-design.html"><span class="nav-num">18</span><span>用 README 驱动与提问式设计在编码前锁定契约</span></a><a href="../how-to/10-team-standards-and-custom-skills.html"><span class="nav-num">19</span><span>团队规范固化与自定义 Skill</span></a></div><div class="nav-group"><div class="nav-group-title">四 · 速查附录</div><a href="../reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>Playbooks 全量速查（22 个工作清单）</span></a><a href="../reference/02-skills-reference.html"><span class="nav-num">21</span><span>35 个 Skill 与 2 个内置 Agent 全量速查表</span></a><a href="../reference/03-principles-reference.html"><span class="nav-num">22</span><span>24 条工程原则速查表</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
     </aside>
     <div id="sidebar-backdrop" class="backdrop" hidden></div>
     <main class="content">
-      <article><div class="chapter-meta"><span class="chapter-pill">第 02 章 · 共 22 章</span><span>第一部分 · 起步与核心理念</span><span>·</span><span>约 5 分钟</span></div><h1>为什么先建立验证闭环，再放大并行规模</h1><p>刚接触 AI 编程工具时，很多人会有一个直觉：既然一个 Agent 写代码很快，那同时开五个、十个并行跑，交付速度就能翻倍。但在没有验证门槛的前提下直接堆并行数量，结果往往恰恰相反：改动量变大了，需要人工逐行核对、排查隐藏报错、收拾返工烂摊子的工作也成倍增加。</p>
+      <article><div class="chapter-meta"><span class="chapter-pill">第 02 章 · 共 22 章</span><span>第一部分 · 起步与核心理念</span><span>·</span><span>约 5 分钟</span></div><h1>为什么先建立验证闭环，再放大并行规模</h1><details class="mobile-toc"><summary>本章小节</summary><div class="mobile-toc-list"><a class="lvl-2" href="#并行放大的是交付速度还是审查债务">并行放大的是交付速度，还是审查债务</a><a class="lvl-2" href="#用可复现证据替代相信模型">用可复现证据替代“相信模型”</a><a class="lvl-2" href="#把手工重复活做成可重跑的杠杆">把手工重复活做成可重跑的杠杆</a><a class="lvl-2" href="#把重复教训写进结构护栏">把重复教训写进结构护栏</a><a class="lvl-2" href="#三道防线如何撑起放心并行">三道防线如何撑起放心并行</a></div></details><p>刚接触 AI 编程工具时，很多人会有一个直觉：既然一个 Agent 写代码很快，那同时开五个、十个并行跑，交付速度就能翻倍。但在没有验证门槛的前提下直接堆并行数量，结果往往恰恰相反：改动量变大了，需要人工逐行核对、排查隐藏报错、收拾返工烂摊子的工作也成倍增加。</p>
 <p>这种必须由人来补救的积压工作，就是工程里的<strong>审查债务</strong>（review debt）。<code>pstack</code> 的思路很克制：没有质量兜底的吞吐量只是浪费；想跑得快，必须先把单个 Agent 的闭环做深。当你能放心让一个 Agent 独立交出可验证的结果时，再开启并行，放大的才是交付效率。</p>
 <h2 id="并行放大的是交付速度还是审查债务"><a class="anchor" href="#并行放大的是交付速度还是审查债务">#</a>并行放大的是交付速度，还是审查债务</h2>
 <p>假设团队要把后端 30 个接口的鉴权请求头校验统一换成新解析函数。如果直接开 5 个普通 Agent 并行改代码，它们看几行上下文就各自开写，最后只告诉你“改完了，构建通过”。表面上看 5 分钟改完了 30 个文件，实际上你拿到的是 5 套风格不一的猜测：有的漏掉过期 Token 分支，有的顺手加了冗余判空掩盖异常，还有的根本没发过一次真实请求。</p>
@@ -61,6 +74,7 @@
     </main>
     <aside class="toc"><div class="toc-title">本章小节</div><a class="lvl-2" href="#并行放大的是交付速度还是审查债务">并行放大的是交付速度，还是审查债务</a><a class="lvl-2" href="#用可复现证据替代相信模型">用可复现证据替代“相信模型”</a><a class="lvl-2" href="#把手工重复活做成可重跑的杠杆">把手工重复活做成可重跑的杠杆</a><a class="lvl-2" href="#把重复教训写进结构护栏">把重复教训写进结构护栏</a><a class="lvl-2" href="#三道防线如何撑起放心并行">三道防线如何撑起放心并行</a></aside>
   </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回顶部">返回顶部</button>
   <script>
     window.__SEARCH_INDEX_URL__ = "../search-index.json";
     window.__SEARCH_PREFIX__ = "../";

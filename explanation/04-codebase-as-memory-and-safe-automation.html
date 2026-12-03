@@ -9,6 +9,8 @@
     (function(){
       var t = localStorage.getItem('pstack-guide-theme');
       if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
     })();
   </script>
 </head>
@@ -16,27 +18,38 @@
   <header class="topbar">
     <div class="topbar-left">
       <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目录">目录</button>
-      <a class="brand" href="../index.html">pstack 工程实战手册 <span class="badge">v0.15.48</span></a>
+      <a class="brand" href="../index.html"><span class="brand-text">pstack 工程实战手册</span> <span class="badge">v0.15.48</span></a>
     </div>
     <div class="topbar-right">
-      <div class="search-box">
+      <div class="search-box desktop-search">
         <input id="search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
         <div id="search-results" class="search-results" hidden></div>
       </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜索">搜索</button>
       <a class="icon-btn lang-btn" href="../en/explanation/04-codebase-as-memory-and-safe-automation.html">EN</a>
       <button id="theme-toggle" class="icon-btn" type="button" aria-label="主题">主题</button>
     </div>
   </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-top">
         <a class="home-link" href="../index.html">全书目录</a>
+        <div class="font-controls" aria-label="字号">
+          <span class="font-label">字号</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
       </div>
       <div class="nav-group"><div class="nav-group-title">一 · 起步与理念</div><a href="../tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安装、配置与首个带验证的任务</span></a><a href="../explanation/01-why-verification-precedes-scale.html"><span class="nav-num">02</span><span>为什么先建立验证闭环，再放大并行规模</span></a><a href="../explanation/02-router-and-lazy-loading.html"><span class="nav-num">03</span><span>/poteto-mode 如何作为轻量路由器按需加载规则</span></a><a href="../explanation/03-model-routing-and-harness.html"><span class="nav-num">04</span><span>角色化模型路由与多宿主平台适配</span></a><a class="active" href="../explanation/04-codebase-as-memory-and-safe-automation.html"><span class="nav-num">05</span><span>为什么把记忆放进代码库，以及安全自动化的四个阶段</span></a></div><div class="nav-group"><div class="nav-group-title">二 · 日常开发与验证</div><a href="../how-to/01-investigate-and-fix-bugs.html"><span class="nav-num">06</span><span>用 /poteto-mode 排查与修复 Bug</span></a><a href="../how-to/02-frame-and-sharpen-prompts.html"><span class="nav-num">07</span><span>启动 /poteto-mode 并打磨高质量提示词</span></a><a href="../how-to/03-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 与 /architect 开发新功能与重构</span></a><a href="../how-to/04-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位性能瓶颈与持续调优</span></a><a href="../how-to/05-build-runtime-verification.html"><span class="nav-num">10</span><span>为项目建立可重复执行的运行时验证 Skill</span></a><a href="../how-to/06-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化验证与状态图兜底并发与状态机</span></a><a href="../how-to/11-statechart-modeling-and-lean4.html"><span class="nav-num">12</span><span>用 /statechart 建模状态图与可视化 Lean 4 证明</span></a></div><div class="nav-group"><div class="nav-group-title">三 · 并行与交付</div><a href="../how-to/07-parallel-work-and-code-review.html"><span class="nav-num">13</span><span>并行开发与多视角代码审查</span></a><a href="../how-to/12-typescript-16-rules-in-practice.html"><span class="nav-num">14</span><span>用 /typescript-best-practices 落地 16 条 TypeScript 规范</span></a><a href="../how-to/08-pr-shipping-and-babysit.html"><span class="nav-num">15</span><span>用 /poteto-mode 提交 PR、看护流水线与安全合入</span></a><a href="../how-to/09-overnight-and-handover.html"><span class="nav-num">16</span><span>无人值守长程运行、暂停与跨会话交接</span></a><a href="../how-to/13-end-to-end-feature-workflow.html"><span class="nav-num">17</span><span>从零到合入 PR：用 pstack 跑通完整功能交付流</span></a><a href="../how-to/14-readme-and-grill-driven-design.html"><span class="nav-num">18</span><span>用 README 驱动与提问式设计在编码前锁定契约</span></a><a href="../how-to/10-team-standards-and-custom-skills.html"><span class="nav-num">19</span><span>团队规范固化与自定义 Skill</span></a></div><div class="nav-group"><div class="nav-group-title">四 · 速查附录</div><a href="../reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>Playbooks 全量速查（22 个工作清单）</span></a><a href="../reference/02-skills-reference.html"><span class="nav-num">21</span><span>35 个 Skill 与 2 个内置 Agent 全量速查表</span></a><a href="../reference/03-principles-reference.html"><span class="nav-num">22</span><span>24 条工程原则速查表</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
     </aside>
     <div id="sidebar-backdrop" class="backdrop" hidden></div>
     <main class="content">
-      <article><div class="chapter-meta"><span class="chapter-pill">第 05 章 · 共 22 章</span><span>第一部分 · 起步与核心理念</span><span>·</span><span>约 6 分钟</span></div><h1>为什么把记忆放进代码库，以及安全自动化的四个阶段</h1><p>很多工程师刚开始用 AI 写代码时，会把聊天窗口当成搭档的脑子：今天在对话里叮嘱过“接口报错要统一走错误码封装”，就以为下周它还记得。但在真实协作里，聊天记录是<strong>易失的</strong>（ephemeral，关闭或重开即失效）。一旦新建会话、上下文被压缩，或启动并行子代理，口头约定就会消失。</p>
+      <article><div class="chapter-meta"><span class="chapter-pill">第 05 章 · 共 22 章</span><span>第一部分 · 起步与核心理念</span><span>·</span><span>约 6 分钟</span></div><h1>为什么把记忆放进代码库，以及安全自动化的四个阶段</h1><details class="mobile-toc"><summary>本章小节</summary><div class="mobile-toc-list"><a class="lvl-2" href="#聊天记录为什么留不住工程经验">聊天记录为什么留不住工程经验</a><a class="lvl-2" href="#代码库里的五类-agent-记忆载体">代码库里的五类 Agent 记忆载体</a><a class="lvl-2" href="#开启无人值守自动化前的四个阶段">开启无人值守自动化前的四个阶段</a><a class="lvl-3" href="#阶段一直接验证先亲眼跑通一次">阶段一：直接验证（先亲眼跑通一次）</a><a class="lvl-3" href="#阶段二可复现的工作流把判断信号交给-agent">阶段二：可复现的工作流（把判断信号交给 Agent）</a><a class="lvl-3" href="#阶段三代码库成为共享记忆交接不依赖窗口">阶段三：代码库成为共享记忆（交接不依赖窗口）</a><a class="lvl-3" href="#阶段四安全的无人值守自动化幂等与-loop">阶段四：安全的无人值守自动化（幂等与 /loop）</a><a class="lvl-2" href="#准备启用自动循环前的自检清单">准备启用自动循环前的自检清单</a></div></details><p>很多工程师刚开始用 AI 写代码时，会把聊天窗口当成搭档的脑子：今天在对话里叮嘱过“接口报错要统一走错误码封装”，就以为下周它还记得。但在真实协作里，聊天记录是<strong>易失的</strong>（ephemeral，关闭或重开即失效）。一旦新建会话、上下文被压缩，或启动并行子代理，口头约定就会消失。</p>
 <p><code>pstack</code> 的做法是把记忆放进代码库本身。所有需要长期复用的经验，都要沉淀为仓库里的结构检查、验证脚本、本地 Skill、规则表和决策日志。先把代码库改造成可靠的工作台，后续开启 <code>/loop</code> 做无人值守自动化才不会变成批量制造返工。</p>
 <h2 id="聊天记录为什么留不住工程经验"><a class="anchor" href="#聊天记录为什么留不住工程经验">#</a>聊天记录为什么留不住工程经验</h2>
 <p>假设你在某个会话里纠正过 Agent：“订单金额必须用整数分计算，不能用浮点数相减。”当时它改好了，但几天后同事新开会话改退款接口，或用 <code>poteto-agent</code> 并行改多个服务时，新 Agent 看不到旧对话。它只会打开手头几个文件，照着最近的旧写法直接复制，结果又把浮点数减法写进了新代码。</p>
@@ -76,6 +89,7 @@
     </main>
     <aside class="toc"><div class="toc-title">本章小节</div><a class="lvl-2" href="#聊天记录为什么留不住工程经验">聊天记录为什么留不住工程经验</a><a class="lvl-2" href="#代码库里的五类-agent-记忆载体">代码库里的五类 Agent 记忆载体</a><a class="lvl-2" href="#开启无人值守自动化前的四个阶段">开启无人值守自动化前的四个阶段</a><a class="lvl-3" href="#阶段一直接验证先亲眼跑通一次">阶段一：直接验证（先亲眼跑通一次）</a><a class="lvl-3" href="#阶段二可复现的工作流把判断信号交给-agent">阶段二：可复现的工作流（把判断信号交给 Agent）</a><a class="lvl-3" href="#阶段三代码库成为共享记忆交接不依赖窗口">阶段三：代码库成为共享记忆（交接不依赖窗口）</a><a class="lvl-3" href="#阶段四安全的无人值守自动化幂等与-loop">阶段四：安全的无人值守自动化（幂等与 /loop）</a><a class="lvl-2" href="#准备启用自动循环前的自检清单">准备启用自动循环前的自检清单</a></aside>
   </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回顶部">返回顶部</button>
   <script>
     window.__SEARCH_INDEX_URL__ = "../search-index.json";
     window.__SEARCH_PREFIX__ = "../";

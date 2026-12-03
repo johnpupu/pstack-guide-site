@@ -9,6 +9,8 @@
     (function(){
       var t = localStorage.getItem('pstack-guide-theme');
       if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
     })();
   </script>
 </head>
@@ -16,27 +18,38 @@
   <header class="topbar">
     <div class="topbar-left">
       <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Menu">Menu</button>
-      <a class="brand" href="../../en/index.html">pstack Engineering Handbook <span class="badge">v0.15.48</span></a>
+      <a class="brand" href="../../en/index.html"><span class="brand-text">pstack Engineering Handbook</span> <span class="badge">v0.15.48</span></a>
     </div>
     <div class="topbar-right">
-      <div class="search-box">
+      <div class="search-box desktop-search">
         <input id="search-input" type="search" placeholder="Search chapters, commands, principles (Ctrl+K)" autocomplete="off" />
         <div id="search-results" class="search-results" hidden></div>
       </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="Search">Search</button>
       <a class="icon-btn lang-btn" href="../../how-to/08-pr-shipping-and-babysit.html">中文</a>
       <button id="theme-toggle" class="icon-btn" type="button" aria-label="Theme">Theme</button>
     </div>
   </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="Search chapters, commands, principles (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-top">
         <a class="home-link" href="../../en/index.html">Book Contents</a>
+        <div class="font-controls" aria-label="Font">
+          <span class="font-label">Font</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
       </div>
       <div class="nav-group"><div class="nav-group-title">I · Getting Started</div><a href="../../en/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>Quickstart: install, configure, and run your first verified task</span></a><a href="../../en/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">02</span><span>Why Verification Precedes Scale</span></a><a href="../../en/explanation/02-router-and-lazy-loading.html"><span class="nav-num">03</span><span>How /poteto-mode Loads Rules on Demand as a Lightweight Router</span></a><a href="../../en/explanation/03-model-routing-and-harness.html"><span class="nav-num">04</span><span>Role-based model routing and multi-host harness</span></a><a href="../../en/explanation/04-codebase-as-memory-and-safe-automation.html"><span class="nav-num">05</span><span>Why Put Memory in the Codebase, and the Four Stages of Safe Automation</span></a></div><div class="nav-group"><div class="nav-group-title">II · Daily Workflows</div><a href="../../en/how-to/01-investigate-and-fix-bugs.html"><span class="nav-num">06</span><span>Investigate and fix bugs with /poteto-mode</span></a><a href="../../en/how-to/02-frame-and-sharpen-prompts.html"><span class="nav-num">07</span><span>Start /poteto-mode and sharpen your prompts</span></a><a href="../../en/how-to/03-build-features-and-refactor.html"><span class="nav-num">08</span><span>Build features and refactor with /poteto-mode and /architect</span></a><a href="../../en/how-to/04-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>Profile bottlenecks and optimize performance with /poteto-mode</span></a><a href="../../en/how-to/05-build-runtime-verification.html"><span class="nav-num">10</span><span>Build repeatable runtime verification skills for your project</span></a><a href="../../en/how-to/06-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>Catch concurrency and state machine bugs with formal verification and statecharts</span></a><a href="../../en/how-to/11-statechart-modeling-and-lean4.html"><span class="nav-num">12</span><span>Model statecharts and visualize Lean 4 proofs with /statechart</span></a></div><div class="nav-group"><div class="nav-group-title">III · Scale &amp; Delivery</div><a href="../../en/how-to/07-parallel-work-and-code-review.html"><span class="nav-num">13</span><span>Parallel development and multi-angle code review</span></a><a href="../../en/how-to/12-typescript-16-rules-in-practice.html"><span class="nav-num">14</span><span>Enforce 16 TypeScript rules with /typescript-best-practices</span></a><a class="active" href="../../en/how-to/08-pr-shipping-and-babysit.html"><span class="nav-num">15</span><span>Ship PRs, babysit CI, and merge safely with /poteto-mode</span></a><a href="../../en/how-to/09-overnight-and-handover.html"><span class="nav-num">16</span><span>Overnight runs, pausing, and session handover</span></a><a href="../../en/how-to/13-end-to-end-feature-workflow.html"><span class="nav-num">17</span><span>From zero to merged PR: Ship a complete feature with pstack</span></a><a href="../../en/how-to/14-readme-and-grill-driven-design.html"><span class="nav-num">18</span><span>Lock Down Contracts Before Coding with README-Driven and Grill-Driven Design</span></a><a href="../../en/how-to/10-team-standards-and-custom-skills.html"><span class="nav-num">19</span><span>Lock team standards in code and build custom Skills</span></a></div><div class="nav-group"><div class="nav-group-title">IV · Appendices</div><a href="../../en/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>Playbooks quick reference for all 22 checklists</span></a><a href="../../en/reference/02-skills-reference.html"><span class="nav-num">21</span><span>Complete reference for 35 skills and 2 built-in agents</span></a><a href="../../en/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24 engineering principles reference</span></a></div><div class="nav-group"><div class="nav-group-title">Deep-Dive Essays (ZH)</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
     </aside>
     <div id="sidebar-backdrop" class="backdrop" hidden></div>
     <main class="content">
-      <article><div class="chapter-meta"><span class="chapter-pill">Chapter 15 of 22</span><span>Part III · Parallel Agents, Shipping &amp; Team Rollout</span><span>·</span><span>6 min read</span></div><h1>Ship PRs, babysit CI, and merge safely with /poteto-mode</h1><p>Passing tests locally is only half of shipping. When you let an AI open PRs, watch CI, and merge to trunk on its own, it often skips real verification or runs <code>force-push</code> and overwrites history when it hits a conflict.</p>
+      <article><div class="chapter-meta"><span class="chapter-pill">Chapter 15 of 22</span><span>Part III · Parallel Agents, Shipping &amp; Team Rollout</span><span>·</span><span>6 min read</span></div><h1>Ship PRs, babysit CI, and merge safely with /poteto-mode</h1><details class="mobile-toc"><summary>On This Page</summary><div class="mobile-toc-list"><a class="lvl-2" href="#scenario-1-open-a-review-ready-pr-opening-a-pr">Scenario 1: Open a review-ready PR (opening-a-pr)</a><a class="lvl-2" href="#scenario-2-babysit-pr-checks-and-review-threads-babysit">Scenario 2: Babysit PR checks and review threads (babysit)</a><a class="lvl-2" href="#scenario-3-independent-verification-and-stacked-merging-shipping">Scenario 3: Independent verification and stacked merging (shipping)</a><a class="lvl-2" href="#scenario-4-split-large-changes-into-a-multi-phase-pr-plan-multi-phase-plan">Scenario 4: Split large changes into a multi-phase PR plan (multi-phase-plan)</a><a class="lvl-2" href="#scenario-5-clean-up-stale-worktrees-and-disk-space-worktree-cleanup">Scenario 5: Clean up stale worktrees and disk space (worktree-cleanup)</a><a class="lvl-2" href="#how-to-correct-the-ai-when-it-oversteps-or-skips-steps">How to correct the AI when it oversteps or skips steps</a></div></details><p>Passing tests locally is only half of shipping. When you let an AI open PRs, watch CI, and merge to trunk on its own, it often skips real verification or runs <code>force-push</code> and overwrites history when it hits a conflict.</p>
 <p><code>/poteto-mode</code> splits shipping into five playbooks: opening a PR (<code>opening-a-pr</code>), babysitting CI (<code>babysit</code>), stacked verification and merging (<code>shipping</code>), multi-phase planning (<code>multi-phase-plan</code>), and workspace cleanup (<code>worktree-cleanup</code>). Each playbook enforces its own permission boundaries.</p>
 <h2 id="scenario-1-open-a-review-ready-pr-opening-a-pr"><a class="anchor" href="#scenario-1-open-a-review-ready-pr-opening-a-pr">#</a>Scenario 1: Open a review-ready PR (<code>opening-a-pr</code>)</h2>
 <p>Switching branches in the main repository mixes uncommitted files with parallel changes. A <code>worktree</code> (a separate checked-out working directory in Git) isolates your changes. Setting each PR's target branch to the previous PR's branch creates a &quot;PR stack&quot;.</p>
@@ -68,6 +81,7 @@
     </main>
     <aside class="toc"><div class="toc-title">On This Page</div><a class="lvl-2" href="#scenario-1-open-a-review-ready-pr-opening-a-pr">Scenario 1: Open a review-ready PR (opening-a-pr)</a><a class="lvl-2" href="#scenario-2-babysit-pr-checks-and-review-threads-babysit">Scenario 2: Babysit PR checks and review threads (babysit)</a><a class="lvl-2" href="#scenario-3-independent-verification-and-stacked-merging-shipping">Scenario 3: Independent verification and stacked merging (shipping)</a><a class="lvl-2" href="#scenario-4-split-large-changes-into-a-multi-phase-pr-plan-multi-phase-plan">Scenario 4: Split large changes into a multi-phase PR plan (multi-phase-plan)</a><a class="lvl-2" href="#scenario-5-clean-up-stale-worktrees-and-disk-space-worktree-cleanup">Scenario 5: Clean up stale worktrees and disk space (worktree-cleanup)</a><a class="lvl-2" href="#how-to-correct-the-ai-when-it-oversteps-or-skips-steps">How to correct the AI when it oversteps or skips steps</a></aside>
   </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="Top">Top</button>
   <script>
     window.__SEARCH_INDEX_URL__ = "../../en/search-index.json";
     window.__SEARCH_PREFIX__ = "../../en/";
