@@ -1,155 +1,177 @@
 [
   {
-    "title": "快速上手：安装、配置与首个带验证的任务",
-    "section": "上手教程",
+    "title": "01. 快速上手：安装、配置与首个带验证的任务",
+    "section": "第一部分 · 起步与核心理念",
     "url": "tutorials/01-first-verified-task.html",
+    "isArticle": false,
     "headings": "第一步：安装 pstack 插件 第二步：运行 /setup-pstack 配置模型与推理预算 第三步：用 /poteto-mode 跑通首个带验证的任务 第四步：验收结果与下一步",
     "excerpt": "快速上手：安装、配置与首个带验证的任务 初次让 AI 辅助写代码时，最常见的问题是它改完文件就宣布“完成”，或者只跑通了编译就交差，结果接口在真实请求里依然报错。pstack 把“先定数据结构、写最小改动、再在真实环境里跑通验证”固定成默认流程。这篇教程带你完成三件事：安装插件、用 /setup-pstack 配好模型预算，以及用 /poteto-mode 跑通第一个带实测验收的日常 API 任务。 第一步：安装 pstack 插件 根"
   },
   {
-    "title": "用 /poteto-mode 排查与修复 Bug",
-    "section": "操作指南",
-    "url": "how-to/01-investigate-and-fix-bugs.html",
-    "headings": "场景一：只读代码排查（investigation） 场景二：运行中进程诊断（runtime-forensics） 场景三：复现并修复缺陷（bug-fix） 遇到 AI 偷懒或跑偏怎么纠正",
-    "excerpt": "用 /poteto-mode 排查与修复 Bug 直接让 AI 修 Bug 时，它经常看几行代码就猜一个原因，顺手加几层判空补丁交差。补丁表面上止住了报错，实际上掩盖了真正的问题。 /poteto-mode 是 pstack 的任务总入口。它会根据你的描述自动选出对应的工作清单（Playbook），要求 Agent 先用真实运行结果证明问题存在，再定位根因并验证修复。本文覆盖三个排查与修障场景：只读代码排查、运行中进程诊断、复现并修复缺"
-  },
-  {
-    "title": "启动 /poteto-mode 并打磨高质量提示词",
-    "section": "操作指南",
-    "url": "how-to/02-frame-and-sharpen-prompts.html",
-    "headings": "启动 /poteto-mode 与切换任务 写清意图与验收标准，不要手写技能列表 动手改代码前的四个打磨技巧 1. 用 /in-your-own-words 核对理解 2. 用 /sharpen 把提示词改深 3. 用 /reframe 补齐专业术语 4. 用 /teach 在改动前看懂代码与取舍 执行跑偏时，用一句话中途纠偏",
-    "excerpt": "启动 /poteto-mode 并打磨高质量提示词 向 AI 提需求时，最常见的两个误区是写得太虚或管得太细。只说“帮我优化一下”会让 Agent 自己猜验收标准；反过来把操作步骤和 Skill 顺序全写死，又会打乱内置工作清单（Playbook）的门禁流程。 本文介绍如何启动并持续保持 /poteto-mode，如何在长对话中用 new task 切换任务，如何写出自带验收标准的提示词，以及在动手改代码前如何用四个技巧打磨需求、并在跑"
-  },
-  {
-    "title": "用 /poteto-mode 与 /architect 开发新功能与重构",
-    "section": "操作指南",
-    "url": "how-to/03-build-features-and-refactor.html",
-    "headings": "动手写代码前先定边界（/architect） 场景一：开发新功能（feature） 场景二：不改行为的结构重构（refactoring） 场景三：用一次性原型定方案（prototype） 场景四：像素级界面迁移对齐（visual-parity） 常见跑偏与快速纠偏",
-    "excerpt": "用 /poteto-mode 与 /architect 开发新功能与重构 直接让 AI 加新功能或整理旧代码时，它常常在还没理清数据结构和模块边界前就动手写逻辑：新功能靠一堆布尔开关硬拼状态，重构则顺手改掉原有行为或留下一堆兼容垫片。 /architect 负责在动代码前先定好模块边界和接口形状，/poteto-mode 则会根据你的意图自动匹配 feature、refactoring、prototype 或 visual-parity"
-  },
-  {
-    "title": "用 /poteto-mode 定位性能瓶颈与持续调优",
-    "section": "操作指南",
-    "url": "how-to/04-profile-and-optimize-perf.html",
-    "headings": "场景一：修复慢接口或慢作业（perf-issue） 场景二：分析已采集的采样文件（trace-forensics） 场景三：多轮持续优化指标（hillclimb） 用 /benchmark-checklist 核查每一组性能数字",
-    "excerpt": "用 /poteto-mode 定位性能瓶颈与持续调优 让 AI 直接优化慢代码时，它常顺手加层缓存或改循环交差，甚至没实测就宣称“提速明显”。脱离测量的优化不仅可能无效，还会引入隐蔽缺陷。 在 pstack 中，性能优化要求用真实运行数据说话：用 perf-issue 修单次慢接口或慢作业，用 trace-forensics 查已保存的采样文件，用 hillclimb 推进多轮调优，并用 /benchmark-checklist 核查每"
-  },
-  {
-    "title": "为项目建立可重复执行的运行时验证 Skill",
-    "section": "操作指南",
-    "url": "how-to/05-build-runtime-verification.html",
-    "headings": "用 /create-verification-skill 生成项目验证手册 日常开发中直接调用 /verify-* 用 /maintain-verification-skill 保持功能地图同步 常见跑偏情况与现场纠正",
-    "excerpt": "为项目建立可重复执行的运行时验证 Skill 每次开启新的 AI 对话，Agent 都像第一次接手这个仓库：不知道怎么拉起本地服务、不知道测试账号从哪来、也不清楚怎样模拟真实用户点击或执行命令。结果它往往只跑单测就交差，或者在本地留下一堆占着端口的孤儿进程。 pstack 提供了两个配套技能：/create-verification-skill 帮你在仓库里沉淀一套项目专属的驱动与取证手册（生成以 /verify-* 命名的本地 Ski"
-  },
-  {
-    "title": "用形式化验证与状态图兜底并发与状态机",
-    "section": "操作指南",
-    "url": "how-to/06-formal-verification-and-statecharts.html",
-    "headings": "场景一：为关键逻辑创建形式化验证（/create-formal-verification-skill） 场景二：代码改动后同步维护验证资产（/maintain-formal-verification-skill） 场景三：把 TLA+ 模型变成可读状态图（/statechart） 使用时的常见误区与纠正话术",
-    "excerpt": "用形式化验证与状态图兜底并发与状态机 单元测试只检查写用例的人想到的场景。但像「两个请求同时扣减同一件商品库存导致超卖」这类并发问题，靠常规单测很难稳定复现。 这里涉及两个概念：**竞态条件**（多操作交叉执行时偶尔踩出的异常）和**不变量**（不管流程怎么走都必须成立的底线，如「可用库存不能为负」「同一笔订单不能同时处于已退款和已完成」）。**形式化验证**会在给定边界内穷举所有步骤顺序或输入组合，提前找出单测漏掉的漏洞。 在 pst"
-  },
-  {
-    "title": "并行开发与多视角代码审查",
-    "section": "操作指南",
-    "url": "how-to/07-parallel-work-and-code-review.html",
-    "headings": "场景一：多方案竞争与择优融合（/arena） 场景二：分片覆盖与并行跑批（/swarm） 场景三：对抗式找茬与影响面核查（/interrogate 与 /blast-radius） 场景四：清理噪声注释与收紧 TypeScript 类型 使用时的常见误区与纠正话术",
-    "excerpt": "并行开发与多视角代码审查 只让一个 AI 顺着单条思路写代码，很容易在第一步选错结构，或修完眼前报错却漏掉下游副作用。把任务拆给多个独立代理并行执行，能更早暴露设计盲区。 本文介绍 pstack 中负责并行协作与上线前审查的六个工具：用 /arena 让多个方案竞争并择优融合，用 /swarm 并行跑批检查，用 /interrogate 做只认实证的对抗审查，用 /blast-radius 核实改动波及的边界，用 /no-comment"
-  },
-  {
-    "title": "用 /poteto-mode 提交 PR、看护流水线与安全合入",
-    "section": "操作指南",
-    "url": "how-to/08-pr-shipping-and-babysit.html",
-    "headings": "场景一：提交可直接审阅的 PR（opening-a-pr） 场景二：看护 PR 流水线与审阅意见（babysit） 场景三：独立验真与栈式合入（shipping） 场景四：大型改动拆分为多阶段 PR 计划（multi-phase-plan） 场景五：清理陈旧 worktree 与磁盘空间（worktree-cleanup） 遇到越权或偷懒怎么纠偏",
-    "excerpt": "用 /poteto-mode 提交 PR、看护流水线与安全合入 本地跑通测试只是交付的一半。让 AI 直接开 PR、盯 CI 并合入主干时，它常会跳过真实验证，或在遇到冲突时擅自强推覆盖历史。 /poteto-mode 将交付拆成五份清单：提交 PR（opening-a-pr）、看护流水线（babysit）、栈式验真合入（shipping）、多阶段计划（multi-phase-plan）与工作区清理（worktree-cleanup），"
-  },
-  {
-    "title": "无人值守长程运行、暂停与跨会话交接",
-    "section": "操作指南",
-    "url": "how-to/09-overnight-and-handover.html",
-    "headings": "单任务安全过夜：autonomous-run 与 /loop 批量并行交付：autopilot-full 与 autopilot-stack 没有现成清单时：用 /figure-it-out 自定闭环 中途叫停与跨会话接管：pause-safely 与 session-pickup 用 pause-safely 安全暂停 用 session-pickup 接管前任分支 回来后快速对齐进度与留痕",
-    "excerpt": "无人值守长程运行、暂停与跨会话交接 让 AI 独自运行几小时时，最容易出现两种问题：没有客观完成条件导致半路草率交差，或留下一堆未提交半成品导致新会话只能重做。 pstack 把长程任务拆成可核对、可中断、可接管的闭环。本文说明如何安全跑通单任务与批量 PR 无人值守流程、如何为复杂任务自定工作流、如何在中途干净暂停或跨会话接管分支，以及回来后怎样在几分钟内对齐进度。 单任务安全过夜：autonomous-run 与 /loop 当你希"
-  },
-  {
-    "title": "团队规范固化与自定义 Skill",
-    "section": "操作指南",
-    "url": "how-to/10-team-standards-and-custom-skills.html",
-    "headings": "用 /correct 把反复踩的坑锁进仓库结构 用 /reflect 把单次对话教训沉淀到已有 Skill 制作个人工作流 Skill 并做盲测（eval） 1. 生成个人习惯 Skill 与日常编写 2. 用 eval 做盲测验证 用 /technical-writing、/unslop 和 /bro 保持文档清晰 用 /make-bot-ui 安全接线机器人控制页面",
-    "excerpt": "团队规范固化与自定义 Skill 口头纠正 AI 只能管住当前对话，新开会话后还是会重复踩坑。新启动的 Agent 只看眼前打开的文件，会照着附近最像的代码抄，所以长篇提示词规则往往失效。 本文说明怎样用 /correct 把重复错误拦在代码结构里，用 /reflect 把对话教训沉淀到现有 Skill，用 /automate-me、authoring-a-skill 与 eval 制作并盲测个人工作流 Skill，用 /technic"
-  },
-  {
-    "title": "用 /statechart 建模状态图与可视化 Lean 4 证明",
-    "section": "操作指南",
-    "url": "how-to/11-statechart-modeling-and-lean4.html",
-    "headings": "场景一：选对图型并把变量名翻译成业务语言 场景二：读懂 breaks、mayBreak 与违例路径报告 场景三：超过 20 条箭头与 500 个状态时的裁剪和 Pele 渲染 场景四：把 Lean 4 证明转成可读状态图 常见问题与排查表",
-    "excerpt": "用 /statechart 建模状态图与可视化 Lean 4 证明 形式化验证跑出反例时，一长串变量快照很难直接拿去和产品经理或设计师对齐。/statechart 会在仓库外临时目录里用模型检查器 TLC 遍历 TLA+ 规格（SPEC.tla），再通过视图文件（--view）把状态和跳转翻译成业务用语的 Mermaid 状态图，并标出违背规则的最短路径。 如果你刚入门形式化验证，可先用 /create-formal-verificat"
-  },
-  {
-    "title": "用 /typescript-best-practices 落地 16 条 TypeScript 规范",
-    "section": "操作指南",
-    "url": "how-to/12-typescript-16-rules-in-practice.html",
-    "headings": "把状态、类型和参数建对 判别联合与 never 穷尽检查 品牌化原始类型（Branded Types） 建设性建模与最小完备类型 选项对象传参 守住外部数据边界，少用 any 和 as 外部数据先用 unknown，在边界一次性解析 收窄优先级、真实守卫与 satisfies 用真测试和结构化日志收尾 跑真实测试，不靠脆弱 mock 用结构化日志替代 console.log 日常调用与纠偏短句",
-    "excerpt": "用 /typescript-best-practices 落地 16 条 TypeScript 规范 让 AI 直接写或改 TypeScript 代码时，它经常为了图省事，把接口返回值标成 any，用 as 硬转类型，在状态对象里堆满可选字段，甚至把调试用的 console.log 留在交付代码里。编译器虽然过了，线上却一碰就炸。 /typescript-best-practices 是 pstack 里专门管 .ts 和 .tsx 文"
-  },
-  {
-    "title": "从零到合入 PR：用 pstack 跑通完整功能交付流",
-    "section": "操作指南",
-    "url": "how-to/13-end-to-end-feature-workflow.html",
-    "headings": "阶段一：对齐上下文、源码与历史决策 阶段二：从用户使用出发，用一次性原型探路 阶段三：用 multi-phase-plan 拆出可验证阶段 阶段四：分阶段实现、清理与对抗审查 阶段五：打开 PR、看护流水线并验真合入 流程跑偏时怎么快速拉回正轨",
-    "excerpt": "从零到合入 PR：用 pstack 跑通完整功能交付流 开发跨模块功能时，最容易踩的坑是一上来就让 AI 写代码。背景没对齐、交互没试过、大改动全塞进一个大 PR 里，审阅看不动，修补也容易带出回归。 用 pstack 交付复杂功能，把链路拆成五个阶段会稳得多：先对齐上下文与历史，再从用户视角做一次性原型定设计，接着拆成可独立验证的多阶段计划，最后分步实现、清理审查并验真合入。下面以“为工单系统新增超时未响应自动升级转派规则”为例走一遍"
-  },
-  {
-    "title": "用 README 驱动与提问式设计在编码前锁定契约",
-    "section": "操作指南",
-    "url": "how-to/14-readme-and-grill-driven-design.html",
-    "headings": "先写调用方 README，锁定目标契约 用 /in-your-own-words 与 /sharpen 深挖假设 用原型和 /interrogate 做怀疑式挑刺 将定稿契约锁定为可验证任务 常见跑偏与一句话纠偏",
-    "excerpt": "用 README 驱动与提问式设计在编码前锁定契约 直接让 AI 设计新模块时，它往往会锁死自己想到的第一个结构；反过来只靠纯文字讨论设计方案，又容易在脱离真实代码的情况下空谈风险。 README 驱动与提问式设计（RGDD）把顺序倒过来：先写给调用方看的使用教程或 README 作为目标“调用契约”（即接口签名、入参出参和异常行为的明确约定），再用 /in-your-own-words、/sharpen、最小原型和 /interrog"
-  },
-  {
-    "title": "为什么先建立验证闭环，再放大并行规模",
-    "section": "机制说明",
+    "title": "02. 为什么先建立验证闭环，再放大并行规模",
+    "section": "第一部分 · 起步与核心理念",
     "url": "explanation/01-why-verification-precedes-scale.html",
+    "isArticle": false,
     "headings": "并行放大的是交付速度，还是审查债务 用可复现证据替代“相信模型” 把手工重复活做成可重跑的杠杆 把重复教训写进结构护栏 三道防线如何撑起放心并行",
     "excerpt": "为什么先建立验证闭环，再放大并行规模 刚接触 AI 编程工具时，很多人会有一个直觉：既然一个 Agent 写代码很快，那同时开五个、十个并行跑，交付速度就能翻倍。但在没有验证门槛的前提下直接堆并行数量，结果往往恰恰相反：改动量变大了，需要人工逐行核对、排查隐藏报错、收拾返工烂摊子的工作也成倍增加。 这种必须由人来补救的积压工作，就是工程里的**审查债务**（review debt）。pstack 的思路很克制：没有质量兜底的吞吐量只是浪"
   },
   {
-    "title": "/poteto-mode 如何作为轻量路由器按需加载规则",
-    "section": "机制说明",
+    "title": "03. /poteto-mode 如何作为轻量路由器按需加载规则",
+    "section": "第一部分 · 起步与核心理念",
     "url": "explanation/02-router-and-lazy-loading.html",
+    "isArticle": false,
     "headings": "四个核心角色的职责分工 为什么按需加载能保护推理质量",
     "excerpt": "/poteto-mode 如何作为轻量路由器按需加载规则 刚接触 pstack 的工程师常会疑惑：既然插件自带几十项规范和工具，为什么不把它们全部塞进对话开头，让 AI 一次性记住？关键在于“上下文窗口”（Context Window）容量有限。你可以把它想成 AI 在当前对话里能同时摊开阅读的桌面空间，业务代码、报错日志、历史对话和规则提示词都得挤在上面。 本地 pstack 共包含 59 个技能目录（35 个功能型 Skill 与 "
   },
   {
-    "title": "角色化模型路由与多宿主平台适配",
-    "section": "机制说明",
+    "title": "04. 角色化模型路由与多宿主平台适配",
+    "section": "第一部分 · 起步与核心理念",
     "url": "explanation/03-model-routing-and-harness.html",
+    "isArticle": false,
     "headings": "为什么按角色分配模型与推理预算 三大宿主平台如何映射名称与处理专属功能 Claude Code 的命名空间与更新机制 Antigravity 的工具翻译、枚举档位与降级策略",
     "excerpt": "角色化模型路由与多宿主平台适配 把所有任务交给最深推理档位的单一模型，会让批量检查和验证跑得慢、开销高；全用轻量模型又容易在复杂架构与缺陷排查上失手。/setup-pstack 通过按角色分配模型和推理预算来平衡质量与 Token 成本，而多宿主适配层（Harness，指将通用技能指令翻译成不同编辑器或 CLI 工具底层接口的映射规则）则保证 Cursor、Claude Code 与 Antigravity 能共用同一套工程流程。 为什"
   },
   {
-    "title": "为什么把记忆放进代码库，以及安全自动化的四个阶段",
-    "section": "机制说明",
+    "title": "05. 为什么把记忆放进代码库，以及安全自动化的四个阶段",
+    "section": "第一部分 · 起步与核心理念",
     "url": "explanation/04-codebase-as-memory-and-safe-automation.html",
+    "isArticle": false,
     "headings": "聊天记录为什么留不住工程经验 代码库里的五类 Agent 记忆载体 开启无人值守自动化前的四个阶段 阶段一：直接验证（先亲眼跑通一次） 阶段二：可复现的工作流（把判断信号交给 Agent） 阶段三：代码库成为共享记忆（交接不依赖窗口） 阶段四：安全的无人值守自动化（幂等与 /loop） 准备启用自动循环前的自检清单",
     "excerpt": "为什么把记忆放进代码库，以及安全自动化的四个阶段 很多工程师刚开始用 AI 写代码时，会把聊天窗口当成搭档的脑子：今天在对话里叮嘱过“接口报错要统一走错误码封装”，就以为下周它还记得。但在真实协作里，聊天记录是**易失的**（ephemeral，关闭或重开即失效）。一旦新建会话、上下文被压缩，或启动并行子代理，口头约定就会消失。 pstack 的做法是把记忆放进代码库本身。所有需要长期复用的经验，都要沉淀为仓库里的结构检查、验证脚本、本"
   },
   {
-    "title": "Playbooks 全量速查（22 个工作清单）",
-    "section": "速查参考",
+    "title": "06. 用 /poteto-mode 排查与修复 Bug",
+    "section": "第二部分 · 日常开发与验证闭环",
+    "url": "how-to/01-investigate-and-fix-bugs.html",
+    "isArticle": false,
+    "headings": "场景一：只读代码排查（investigation） 场景二：运行中进程诊断（runtime-forensics） 场景三：复现并修复缺陷（bug-fix） 遇到 AI 偷懒或跑偏怎么纠正",
+    "excerpt": "用 /poteto-mode 排查与修复 Bug 直接让 AI 修 Bug 时，它经常看几行代码就猜一个原因，顺手加几层判空补丁交差。补丁表面上止住了报错，实际上掩盖了真正的问题。 /poteto-mode 是 pstack 的任务总入口。它会根据你的描述自动选出对应的工作清单（Playbook），要求 Agent 先用真实运行结果证明问题存在，再定位根因并验证修复。本文覆盖三个排查与修障场景：只读代码排查、运行中进程诊断、复现并修复缺"
+  },
+  {
+    "title": "07. 启动 /poteto-mode 并打磨高质量提示词",
+    "section": "第二部分 · 日常开发与验证闭环",
+    "url": "how-to/02-frame-and-sharpen-prompts.html",
+    "isArticle": false,
+    "headings": "启动 /poteto-mode 与切换任务 写清意图与验收标准，不要手写技能列表 动手改代码前的四个打磨技巧 1. 用 /in-your-own-words 核对理解 2. 用 /sharpen 把提示词改深 3. 用 /reframe 补齐专业术语 4. 用 /teach 在改动前看懂代码与取舍 执行跑偏时，用一句话中途纠偏",
+    "excerpt": "启动 /poteto-mode 并打磨高质量提示词 向 AI 提需求时，最常见的两个误区是写得太虚或管得太细。只说“帮我优化一下”会让 Agent 自己猜验收标准；反过来把操作步骤和 Skill 顺序全写死，又会打乱内置工作清单（Playbook）的门禁流程。 本文介绍如何启动并持续保持 /poteto-mode，如何在长对话中用 new task 切换任务，如何写出自带验收标准的提示词，以及在动手改代码前如何用四个技巧打磨需求、并在跑"
+  },
+  {
+    "title": "08. 用 /poteto-mode 与 /architect 开发新功能与重构",
+    "section": "第二部分 · 日常开发与验证闭环",
+    "url": "how-to/03-build-features-and-refactor.html",
+    "isArticle": false,
+    "headings": "动手写代码前先定边界（/architect） 场景一：开发新功能（feature） 场景二：不改行为的结构重构（refactoring） 场景三：用一次性原型定方案（prototype） 场景四：像素级界面迁移对齐（visual-parity） 常见跑偏与快速纠偏",
+    "excerpt": "用 /poteto-mode 与 /architect 开发新功能与重构 直接让 AI 加新功能或整理旧代码时，它常常在还没理清数据结构和模块边界前就动手写逻辑：新功能靠一堆布尔开关硬拼状态，重构则顺手改掉原有行为或留下一堆兼容垫片。 /architect 负责在动代码前先定好模块边界和接口形状，/poteto-mode 则会根据你的意图自动匹配 feature、refactoring、prototype 或 visual-parity"
+  },
+  {
+    "title": "09. 用 /poteto-mode 定位性能瓶颈与持续调优",
+    "section": "第二部分 · 日常开发与验证闭环",
+    "url": "how-to/04-profile-and-optimize-perf.html",
+    "isArticle": false,
+    "headings": "场景一：修复慢接口或慢作业（perf-issue） 场景二：分析已采集的采样文件（trace-forensics） 场景三：多轮持续优化指标（hillclimb） 用 /benchmark-checklist 核查每一组性能数字",
+    "excerpt": "用 /poteto-mode 定位性能瓶颈与持续调优 让 AI 直接优化慢代码时，它常顺手加层缓存或改循环交差，甚至没实测就宣称“提速明显”。脱离测量的优化不仅可能无效，还会引入隐蔽缺陷。 在 pstack 中，性能优化要求用真实运行数据说话：用 perf-issue 修单次慢接口或慢作业，用 trace-forensics 查已保存的采样文件，用 hillclimb 推进多轮调优，并用 /benchmark-checklist 核查每"
+  },
+  {
+    "title": "10. 为项目建立可重复执行的运行时验证 Skill",
+    "section": "第二部分 · 日常开发与验证闭环",
+    "url": "how-to/05-build-runtime-verification.html",
+    "isArticle": false,
+    "headings": "用 /create-verification-skill 生成项目验证手册 日常开发中直接调用 /verify-* 用 /maintain-verification-skill 保持功能地图同步 常见跑偏情况与现场纠正",
+    "excerpt": "为项目建立可重复执行的运行时验证 Skill 每次开启新的 AI 对话，Agent 都像第一次接手这个仓库：不知道怎么拉起本地服务、不知道测试账号从哪来、也不清楚怎样模拟真实用户点击或执行命令。结果它往往只跑单测就交差，或者在本地留下一堆占着端口的孤儿进程。 pstack 提供了两个配套技能：/create-verification-skill 帮你在仓库里沉淀一套项目专属的驱动与取证手册（生成以 /verify-* 命名的本地 Ski"
+  },
+  {
+    "title": "11. 用形式化验证与状态图兜底并发与状态机",
+    "section": "第二部分 · 日常开发与验证闭环",
+    "url": "how-to/06-formal-verification-and-statecharts.html",
+    "isArticle": false,
+    "headings": "场景一：为关键逻辑创建形式化验证（/create-formal-verification-skill） 场景二：代码改动后同步维护验证资产（/maintain-formal-verification-skill） 场景三：把 TLA+ 模型变成可读状态图（/statechart） 使用时的常见误区与纠正话术",
+    "excerpt": "用形式化验证与状态图兜底并发与状态机 单元测试只检查写用例的人想到的场景。但像「两个请求同时扣减同一件商品库存导致超卖」这类并发问题，靠常规单测很难稳定复现。 这里涉及两个概念：**竞态条件**（多操作交叉执行时偶尔踩出的异常）和**不变量**（不管流程怎么走都必须成立的底线，如「可用库存不能为负」「同一笔订单不能同时处于已退款和已完成」）。**形式化验证**会在给定边界内穷举所有步骤顺序或输入组合，提前找出单测漏掉的漏洞。 在 pst"
+  },
+  {
+    "title": "12. 用 /statechart 建模状态图与可视化 Lean 4 证明",
+    "section": "第二部分 · 日常开发与验证闭环",
+    "url": "how-to/11-statechart-modeling-and-lean4.html",
+    "isArticle": false,
+    "headings": "场景一：选对图型并把变量名翻译成业务语言 场景二：读懂 breaks、mayBreak 与违例路径报告 场景三：超过 20 条箭头与 500 个状态时的裁剪和 Pele 渲染 场景四：把 Lean 4 证明转成可读状态图 常见问题与排查表",
+    "excerpt": "用 /statechart 建模状态图与可视化 Lean 4 证明 形式化验证跑出反例时，一长串变量快照很难直接拿去和产品经理或设计师对齐。/statechart 会在仓库外临时目录里用模型检查器 TLC 遍历 TLA+ 规格（SPEC.tla），再通过视图文件（--view）把状态和跳转翻译成业务用语的 Mermaid 状态图，并标出违背规则的最短路径。 如果你刚入门形式化验证，可先用 /create-formal-verificat"
+  },
+  {
+    "title": "13. 并行开发与多视角代码审查",
+    "section": "第三部分 · 并行协作、交付与团队落地",
+    "url": "how-to/07-parallel-work-and-code-review.html",
+    "isArticle": false,
+    "headings": "场景一：多方案竞争与择优融合（/arena） 场景二：分片覆盖与并行跑批（/swarm） 场景三：对抗式找茬与影响面核查（/interrogate 与 /blast-radius） 场景四：清理噪声注释与收紧 TypeScript 类型 使用时的常见误区与纠正话术",
+    "excerpt": "并行开发与多视角代码审查 只让一个 AI 顺着单条思路写代码，很容易在第一步选错结构，或修完眼前报错却漏掉下游副作用。把任务拆给多个独立代理并行执行，能更早暴露设计盲区。 本文介绍 pstack 中负责并行协作与上线前审查的六个工具：用 /arena 让多个方案竞争并择优融合，用 /swarm 并行跑批检查，用 /interrogate 做只认实证的对抗审查，用 /blast-radius 核实改动波及的边界，用 /no-comment"
+  },
+  {
+    "title": "14. 用 /typescript-best-practices 落地 16 条 TypeScript 规范",
+    "section": "第三部分 · 并行协作、交付与团队落地",
+    "url": "how-to/12-typescript-16-rules-in-practice.html",
+    "isArticle": false,
+    "headings": "把状态、类型和参数建对 判别联合与 never 穷尽检查 品牌化原始类型（Branded Types） 建设性建模与最小完备类型 选项对象传参 守住外部数据边界，少用 any 和 as 外部数据先用 unknown，在边界一次性解析 收窄优先级、真实守卫与 satisfies 用真测试和结构化日志收尾 跑真实测试，不靠脆弱 mock 用结构化日志替代 console.log 日常调用与纠偏短句",
+    "excerpt": "用 /typescript-best-practices 落地 16 条 TypeScript 规范 让 AI 直接写或改 TypeScript 代码时，它经常为了图省事，把接口返回值标成 any，用 as 硬转类型，在状态对象里堆满可选字段，甚至把调试用的 console.log 留在交付代码里。编译器虽然过了，线上却一碰就炸。 /typescript-best-practices 是 pstack 里专门管 .ts 和 .tsx 文"
+  },
+  {
+    "title": "15. 用 /poteto-mode 提交 PR、看护流水线与安全合入",
+    "section": "第三部分 · 并行协作、交付与团队落地",
+    "url": "how-to/08-pr-shipping-and-babysit.html",
+    "isArticle": false,
+    "headings": "场景一：提交可直接审阅的 PR（opening-a-pr） 场景二：看护 PR 流水线与审阅意见（babysit） 场景三：独立验真与栈式合入（shipping） 场景四：大型改动拆分为多阶段 PR 计划（multi-phase-plan） 场景五：清理陈旧 worktree 与磁盘空间（worktree-cleanup） 遇到越权或偷懒怎么纠偏",
+    "excerpt": "用 /poteto-mode 提交 PR、看护流水线与安全合入 本地跑通测试只是交付的一半。让 AI 直接开 PR、盯 CI 并合入主干时，它常会跳过真实验证，或在遇到冲突时擅自强推覆盖历史。 /poteto-mode 将交付拆成五份清单：提交 PR（opening-a-pr）、看护流水线（babysit）、栈式验真合入（shipping）、多阶段计划（multi-phase-plan）与工作区清理（worktree-cleanup），"
+  },
+  {
+    "title": "16. 无人值守长程运行、暂停与跨会话交接",
+    "section": "第三部分 · 并行协作、交付与团队落地",
+    "url": "how-to/09-overnight-and-handover.html",
+    "isArticle": false,
+    "headings": "单任务安全过夜：autonomous-run 与 /loop 批量并行交付：autopilot-full 与 autopilot-stack 没有现成清单时：用 /figure-it-out 自定闭环 中途叫停与跨会话接管：pause-safely 与 session-pickup 用 pause-safely 安全暂停 用 session-pickup 接管前任分支 回来后快速对齐进度与留痕",
+    "excerpt": "无人值守长程运行、暂停与跨会话交接 让 AI 独自运行几小时时，最容易出现两种问题：没有客观完成条件导致半路草率交差，或留下一堆未提交半成品导致新会话只能重做。 pstack 把长程任务拆成可核对、可中断、可接管的闭环。本文说明如何安全跑通单任务与批量 PR 无人值守流程、如何为复杂任务自定工作流、如何在中途干净暂停或跨会话接管分支，以及回来后怎样在几分钟内对齐进度。 单任务安全过夜：autonomous-run 与 /loop 当你希"
+  },
+  {
+    "title": "17. 从零到合入 PR：用 pstack 跑通完整功能交付流",
+    "section": "第三部分 · 并行协作、交付与团队落地",
+    "url": "how-to/13-end-to-end-feature-workflow.html",
+    "isArticle": false,
+    "headings": "阶段一：对齐上下文、源码与历史决策 阶段二：从用户使用出发，用一次性原型探路 阶段三：用 multi-phase-plan 拆出可验证阶段 阶段四：分阶段实现、清理与对抗审查 阶段五：打开 PR、看护流水线并验真合入 流程跑偏时怎么快速拉回正轨",
+    "excerpt": "从零到合入 PR：用 pstack 跑通完整功能交付流 开发跨模块功能时，最容易踩的坑是一上来就让 AI 写代码。背景没对齐、交互没试过、大改动全塞进一个大 PR 里，审阅看不动，修补也容易带出回归。 用 pstack 交付复杂功能，把链路拆成五个阶段会稳得多：先对齐上下文与历史，再从用户视角做一次性原型定设计，接着拆成可独立验证的多阶段计划，最后分步实现、清理审查并验真合入。下面以“为工单系统新增超时未响应自动升级转派规则”为例走一遍"
+  },
+  {
+    "title": "18. 用 README 驱动与提问式设计在编码前锁定契约",
+    "section": "第三部分 · 并行协作、交付与团队落地",
+    "url": "how-to/14-readme-and-grill-driven-design.html",
+    "isArticle": false,
+    "headings": "先写调用方 README，锁定目标契约 用 /in-your-own-words 与 /sharpen 深挖假设 用原型和 /interrogate 做怀疑式挑刺 将定稿契约锁定为可验证任务 常见跑偏与一句话纠偏",
+    "excerpt": "用 README 驱动与提问式设计在编码前锁定契约 直接让 AI 设计新模块时，它往往会锁死自己想到的第一个结构；反过来只靠纯文字讨论设计方案，又容易在脱离真实代码的情况下空谈风险。 README 驱动与提问式设计（RGDD）把顺序倒过来：先写给调用方看的使用教程或 README 作为目标“调用契约”（即接口签名、入参出参和异常行为的明确约定），再用 /in-your-own-words、/sharpen、最小原型和 /interrog"
+  },
+  {
+    "title": "19. 团队规范固化与自定义 Skill",
+    "section": "第三部分 · 并行协作、交付与团队落地",
+    "url": "how-to/10-team-standards-and-custom-skills.html",
+    "isArticle": false,
+    "headings": "用 /correct 把反复踩的坑锁进仓库结构 用 /reflect 把单次对话教训沉淀到已有 Skill 制作个人工作流 Skill 并做盲测（eval） 1. 生成个人习惯 Skill 与日常编写 2. 用 eval 做盲测验证 用 /technical-writing、/unslop 和 /bro 保持文档清晰 用 /make-bot-ui 安全接线机器人控制页面",
+    "excerpt": "团队规范固化与自定义 Skill 口头纠正 AI 只能管住当前对话，新开会话后还是会重复踩坑。新启动的 Agent 只看眼前打开的文件，会照着附近最像的代码抄，所以长篇提示词规则往往失效。 本文说明怎样用 /correct 把重复错误拦在代码结构里，用 /reflect 把对话教训沉淀到现有 Skill，用 /automate-me、authoring-a-skill 与 eval 制作并盲测个人工作流 Skill，用 /technic"
+  },
+  {
+    "title": "20. Playbooks 全量速查（22 个工作清单）",
+    "section": "第四部分 · 全量速查附录",
     "url": "reference/01-playbooks-reference.html",
+    "isArticle": false,
     "headings": "常见工程术语速解 Research & Triage（调研与取证） Implementation（实现与修复） Verification & Optimization（验证与优化） PR & Delivery（PR 与交付） Automation & Meta（自动化与元能力） 无匹配清单时的兜底方式",
     "excerpt": "Playbooks 全量速查（22 个工作清单） /poteto-mode 是 pstack 的任务总入口。收到需求后，Agent 不会凭感觉自由发挥，而是从内置的 22 份标准化工作清单（Playbook）中匹配最贴合的一份，把清单步骤放进待办列表并按顺序推进。本文档按 5 个工程阶段汇集全部 22 个 Playbook，方便你核对触发条件、核心流程、验证门槛与最终产出。 常见工程术语速解 如果你刚开始接触工程化 AI 协作，下表提前"
   },
   {
-    "title": "35 个 Skill 与 2 个内置 Agent 全量速查表",
-    "section": "速查参考",
+    "title": "21. 35 个 Skill 与 2 个内置 Agent 全量速查表",
+    "section": "第四部分 · 全量速查附录",
     "url": "reference/02-skills-reference.html",
+    "isArticle": false,
     "headings": "调用模式与通用边界 35 个非原则类 Skill 速查表 入口、配置与帮助（3 个） 需求打磨与沟通表达（6 个） 代码理解与上下文检索（4 个） 架构设计、编码与代码审查（7 个） 并行协作、长程托管与工具搭建（5 个） 会话进度同步（2 个） 运行时验证与形式化验证（5 个） 经验沉淀与团队规范固化（3 个） 2 个内置 Agent 速查表 易混能力对照与宿主命令边界 功能相近的 Skill 怎么选 常见但并非 pstack 自带的斜杠命令",
     "excerpt": "35 个 Skill 与 2 个内置 Agent 全量速查表 本速查表基于本地 pstack 插件源码（v0.15.48）整理，涵盖全部 35 个非原则类 Skill（可按需调用的任务指令包）与 2 个内置 Agent（由主会话派发执行的子代理）。文中 24 条 principle-* 编码原则属于单条约束规则，由 /poteto-mode 在执行中按需引用，不计入这 35 个工具型 Skill。 调用模式与通用边界 在使用下表前，先区"
   },
   {
-    "title": "24 条工程原则速查表",
-    "section": "速查参考",
+    "title": "22. 24 条工程原则速查表",
+    "section": "第四部分 · 全量速查附录",
     "url": "reference/03-principles-reference.html",
+    "isArticle": false,
     "headings": "如何使用本速查表 核心设计原则（Core，10 条） 架构与数据边界原则（Architecture，6 条） 验证与调试原则（Verification，5 条） 委派与协作原则（Delegation，2 条） 元原则（Meta，1 条） 对话中常见纠偏句式",
     "excerpt": "24 条工程原则速查表 在 pstack（v0.15.48）中，工程原则（Principle）不是从头走到尾的操作清单（那是 Playbook），也不是具体工具或脚本（那是 Skill），而是 /poteto-mode 在任务推进到特定拐点时按需加载（lazy loading）的决策准绳。触发对应条件时，Agent 必须先完整读取该原则的 SKILL.md 文件，再按约束做出工程取舍，并在回复中点名哪条原则改变了哪项具体决策。 全部 2"
   },
@@ -157,6 +179,7 @@
     "title": "为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构",
     "section": "深度系列文章",
     "url": "articles/01-architecture.html",
+    "isArticle": true,
     "headings": "深度第 1 篇",
     "excerpt": "单一入口 /poteto-mode 与 22 个 Playbook 路由、主从上下文隔离及分角色模型预算。"
   },
@@ -164,6 +187,7 @@
     "title": "从编译通过到证明能跑：pstack 的单任务开发与排障流程",
     "section": "深度系列文章",
     "url": "articles/02-dev-debug-loop.html",
+    "isArticle": true,
     "headings": "深度第 2 篇",
     "excerpt": "把写代码和验收代码拆开，用 /architect、CLI 与 Feature Map 实证交付。"
   },
@@ -171,6 +195,7 @@
     "title": "什么时候该上多代理：分清 /arena、/swarm 与 /interrogate",
     "section": "深度系列文章",
     "url": "articles/03-multi-agent.html",
+    "isArticle": true,
     "headings": "深度第 3 篇",
     "excerpt": "比方案、分片干活与找茬审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。"
   },
@@ -178,6 +203,7 @@
     "title": "24 条原则与 /correct：把一次纠偏变成永久防线",
     "section": "深度系列文章",
     "url": "articles/04-principles-correct.html",
+    "isArticle": true,
     "headings": "深度第 4 篇",
     "excerpt": "用一句原则把跑偏代理拉回正轨，并用四级修复阶梯改仓库而非改提示词。"
   },
@@ -185,6 +211,7 @@
     "title": "无人值守、安全合入与跨平台适配：pstack 的工程化收官",
     "section": "深度系列文章",
     "url": "articles/05-shipping-autonomous.html",
+    "isArticle": true,
     "headings": "深度第 5 篇",
     "excerpt": "退出谓词与晨间审计、非作者 Verdict 与 git patch-id 防漂移，以及跨平台适配器。"
   }

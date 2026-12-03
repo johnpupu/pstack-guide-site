@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>14. Enforce 16 TypeScript rules with /typescript-best-practices | pstack Engineering Handbook</title>
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Menu">Menu</button>
+      <a class="brand" href="../../en/index.html">pstack Engineering Handbook <span class="badge">v0.15.48</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="Search chapters, commands, principles (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <a class="icon-btn lang-btn" href="../../how-to/12-typescript-16-rules-in-practice.html">中文</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Theme">Theme</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../../en/index.html">Book Contents</a>
+      </div>
+      <div class="nav-group"><div class="nav-group-title">I · Getting Started</div><a href="../../en/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>Quickstart: install, configure, and run your first verified task</span></a><a href="../../en/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">02</span><span>Why Verification Precedes Scale</span></a><a href="../../en/explanation/02-router-and-lazy-loading.html"><span class="nav-num">03</span><span>How /poteto-mode Loads Rules on Demand as a Lightweight Router</span></a><a href="../../en/explanation/03-model-routing-and-harness.html"><span class="nav-num">04</span><span>Role-based model routing and multi-host harness</span></a><a href="../../en/explanation/04-codebase-as-memory-and-safe-automation.html"><span class="nav-num">05</span><span>Why Put Memory in the Codebase, and the Four Stages of Safe Automation</span></a></div><div class="nav-group"><div class="nav-group-title">II · Daily Workflows</div><a href="../../en/how-to/01-investigate-and-fix-bugs.html"><span class="nav-num">06</span><span>Investigate and fix bugs with /poteto-mode</span></a><a href="../../en/how-to/02-frame-and-sharpen-prompts.html"><span class="nav-num">07</span><span>Start /poteto-mode and sharpen your prompts</span></a><a href="../../en/how-to/03-build-features-and-refactor.html"><span class="nav-num">08</span><span>Build features and refactor with /poteto-mode and /architect</span></a><a href="../../en/how-to/04-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>Profile bottlenecks and optimize performance with /poteto-mode</span></a><a href="../../en/how-to/05-build-runtime-verification.html"><span class="nav-num">10</span><span>Build repeatable runtime verification skills for your project</span></a><a href="../../en/how-to/06-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>Catch concurrency and state machine bugs with formal verification and statecharts</span></a><a href="../../en/how-to/11-statechart-modeling-and-lean4.html"><span class="nav-num">12</span><span>Model statecharts and visualize Lean 4 proofs with /statechart</span></a></div><div class="nav-group"><div class="nav-group-title">III · Scale &amp; Delivery</div><a href="../../en/how-to/07-parallel-work-and-code-review.html"><span class="nav-num">13</span><span>Parallel development and multi-angle code review</span></a><a class="active" href="../../en/how-to/12-typescript-16-rules-in-practice.html"><span class="nav-num">14</span><span>Enforce 16 TypeScript rules with /typescript-best-practices</span></a><a href="../../en/how-to/08-pr-shipping-and-babysit.html"><span class="nav-num">15</span><span>Ship PRs, babysit CI, and merge safely with /poteto-mode</span></a><a href="../../en/how-to/09-overnight-and-handover.html"><span class="nav-num">16</span><span>Overnight runs, pausing, and session handover</span></a><a href="../../en/how-to/13-end-to-end-feature-workflow.html"><span class="nav-num">17</span><span>From zero to merged PR: Ship a complete feature with pstack</span></a><a href="../../en/how-to/14-readme-and-grill-driven-design.html"><span class="nav-num">18</span><span>Lock Down Contracts Before Coding with README-Driven and Grill-Driven Design</span></a><a href="../../en/how-to/10-team-standards-and-custom-skills.html"><span class="nav-num">19</span><span>Lock team standards in code and build custom Skills</span></a></div><div class="nav-group"><div class="nav-group-title">IV · Appendices</div><a href="../../en/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>Playbooks quick reference for all 22 checklists</span></a><a href="../../en/reference/02-skills-reference.html"><span class="nav-num">21</span><span>Complete reference for 35 skills and 2 built-in agents</span></a><a href="../../en/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24 engineering principles reference</span></a></div><div class="nav-group"><div class="nav-group-title">Deep-Dive Essays (ZH)</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">Chapter 14 of 22</span><span>Part III · Parallel Agents, Shipping &amp; Team Rollout</span><span>·</span><span>5 min read</span></div><h1>Enforce 16 TypeScript rules with /typescript-best-practices</h1><p>When you ask an AI to write or edit TypeScript directly, it often takes shortcuts. It types API responses as <code>any</code>, forces types with <code>as</code>, packs state objects with optional fields, and leaves debugging <code>console.log</code> calls in shipped code. The compiler passes, but production breaks at runtime.</p>
+<p><code>/typescript-best-practices</code> is the <code>pstack</code> skill that governs <code>.ts</code> and <code>.tsx</code> files. It requires the agent to apply the <code>type-system-discipline</code> principle first, then check the code against 16 concrete rules. The compiler catches mistakes before runtime.</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>Copy</button></div><pre><code class="language-text">/poteto-mode /typescript-best-practices Review and refactor state management and API response parsing in src/orders/. Keep only changes verified by real runs, and leave no any, unvalidated as casts, or console.log calls.</code></pre></div>
+<p><strong>What you will see next</strong>:</p>
+<ol><li>The agent reads the <code>.ts</code> and <code>.tsx</code> files in the target directory and checks every rule from the 16-rule list instead of silencing visible compiler errors.</li><li>It adds runtime validation at data entry points, tightens internal type definitions, and runs the local test suite and build to verify the changes.</li></ol>
+<h2 id="get-states-types-and-parameters-right"><a class="anchor" href="#get-states-types-and-parameters-right">#</a>Get states, types, and parameters right</h2>
+<p>This group of rules stops data structures from allowing contradictory states before the code ever runs.</p>
+<h3 id="discriminated-unions-and-never-exhaustiveness-checks"><a class="anchor" href="#discriminated-unions-and-never-exhaustiveness-checks">#</a>Discriminated unions and <code>never</code> exhaustiveness checks</h3>
+<p>A discriminated union gives each mutually exclusive state a shared literal tag, usually named <code>kind</code>. Each branch holds only the fields it needs instead of putting every optional property on one object. A <code>never</code> exhaustiveness check assigns the remaining value to <code>never</code> in the <code>default</code> branch of a <code>switch</code> statement. If you add a new state later and forget to handle it, the compiler fails immediately.</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">ts</span><button class="copy-btn" type="button" data-copy>Copy</button></div><pre><code class="language-ts">// Before: loading can be true while error is also set, creating conflicting states
+type OrderView = { loading: boolean; data?: Order; error?: string };
+
+// After: each branch holds only valid fields, and missing a branch fails compilation
+type OrderView =
+  | { kind: &quot;loading&quot; }
+  | { kind: &quot;ready&quot;; data: Order }
+  | { kind: &quot;error&quot;; message: string };
+
+function renderStatus(view: OrderView): string {
+  switch (view.kind) {
+    case &quot;loading&quot;:
+      return &quot;Loading&quot;;
+    case &quot;ready&quot;:
+      return `Order total: ${view.data.total}`;
+    case &quot;error&quot;:
+      return `Load failed: ${view.message}`;
+    default: {
+      const _exhaustive: never = view;
+      return _exhaustive;
+    }
+  }
+}</code></pre></div>
+<h3 id="branded-types"><a class="anchor" href="#branded-types">#</a>Branded types</h3>
+<p>In application code, both <code>userId</code> and <code>orderId</code> are strings underneath, so callers can easily swap their argument positions. A branded type intersects a base type with a read-only marker (<code>&amp; { readonly __brand: &quot;X&quot; }</code>). Only a type guard that checks the format (<code>isX</code>) may produce that branded type. Never apply a brand with <code>as</code>.</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">ts</span><button class="copy-btn" type="button" data-copy>Copy</button></div><pre><code class="language-ts">// Before: both parameters are strings, so swapping them still compiles
+function cancelOrder(userId: string, orderId: string) { /* ... */ }
+
+// After: callers must pass a validated OrderId, or compilation fails
+type OrderId = string &amp; { readonly __brand: &quot;OrderId&quot; };
+
+function isOrderId(input: string): input is OrderId {
+  return /^ord_[a-z0-9]{8,}$/.test(input);
+}
+
+function parseOrderId(input: string): OrderId {
+  if (!isOrderId(input)) throw new Error(`Invalid order ID: ${input}`);
+  return input;
+}</code></pre></div>
+<h3 id="constructive-modeling-and-simplest-total-types"><a class="anchor" href="#constructive-modeling-and-simplest-total-types">#</a>Constructive modeling and simplest total types</h3>
+<p>Instead of using a plain array and repeating <code>length === 0</code> checks everywhere, shape the type so invalid values cannot exist. Use <code>[T, ...T[]]</code> for a non-empty list, <code>[T, T][]</code> for paired items, and <code>start</code> plus <code>durationMs</code> for a time span so negative spans cannot happen. Do not over-constrain a type when a function handles an empty input cleanly, such as returning <code>0</code> for the sum of an empty array. Keep <code>T[]</code> in those cases. Upgrade to <code>NonEmpty&lt;T&gt;</code> only when the looser type forces a <code>!</code> assertion, a cast, or a <code>throw</code> for an unreachable case.</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">ts</span><button class="copy-btn" type="button" data-copy>Copy</button></div><pre><code class="language-ts">type NonEmpty&lt;T&gt; = [T, ...T[]];
+
+// Before: forced to use ! or throw on empty arrays everywhere
+function firstItem&lt;T&gt;(items: T[]): T {
+  return items[0]!;
+}
+
+// After: callers guarantee a non-empty array at entry, so reads are safe
+function firstItemSafe&lt;T&gt;(items: NonEmpty&lt;T&gt;): T {
+  return items[0];
+}</code></pre></div>
+<h3 id="option-object-parameters"><a class="anchor" href="#option-object-parameters">#</a>Option object parameters</h3>
+<p>When a function takes more than two parameters with similar types, positional arguments are easy to pass in the wrong order. Bundle those parameters into an options object so every call site labels each field and argument order no longer matters. The main exception is a hot loop, such as a per-frame render loop, a tokenizer, or a tight loop, where keeping positional parameters avoids per-call object allocation.</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">ts</span><button class="copy-btn" type="button" data-copy>Copy</button></div><pre><code class="language-ts">// Before: two booleans sit next to each other with no context at the call site
+sendNotice(&quot;ord_1001&quot;, true, false);
+
+// After: field names explain each value and order does not matter
+sendNotice({ orderId: parseOrderId(&quot;ord_1001&quot;), sendSms: true, silent: false });</code></pre></div>
+<h2 id="guard-external-data-boundaries-and-avoid-any-and-as"><a class="anchor" href="#guard-external-data-boundaries-and-avoid-any-and-as">#</a>Guard external data boundaries and avoid <code>any</code> and <code>as</code></h2>
+<p>Data from API responses, JSON parsing, local files, environment variables, or databases is untrusted before validation. Follow <code>boundary-discipline</code> and validate it once at the entry point.</p>
+<h3 id="type-external-data-as-unknown-and-parse-once-at-the-boundary"><a class="anchor" href="#type-external-data-as-unknown-and-parse-once-at-the-boundary">#</a>Type external data as <code>unknown</code> and parse once at the boundary</h3>
+<p>Type every external input as <code>unknown</code>, never <code>any</code>. Parse it with the runtime schema library already in your repository, such as <code>zod</code>, and derive the TypeScript type with <code>z.infer</code>. That prevents writing a validator in one file and a separate interface in another that drifts out of sync over time. Keep wide types like <code>Record&lt;string, unknown&gt;</code> inside boundary parser functions, and let internal business logic trust the parsed domain types.</p>
+<p>When you reuse generated types from existing modules or APIs, such as Protobuf, OpenAPI, or existing function return values, derive them with <code>Pick</code>, <code>Omit</code>, <code>Parameters</code>, <code>ReturnType</code>, <code>Awaited</code>, and <code>typeof</code> instead of copying a new <code>interface</code>.</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">ts</span><button class="copy-btn" type="button" data-copy>Copy</button></div><pre><code class="language-ts">import { z } from &quot;zod&quot;;
+
+// Before: accepts any and casts with as, so missing fields crash at runtime
+function handleWebhookBad(payload: any) {
+  const order = payload as { id: string; amount: number };
+  return order.amount.toFixed(2);
+}
+
+// After: unknown at entry, with schema validation and type inference in one place
+const WebhookSchema = z.object({
+  id: z.string().min(1),
+  amount: z.number().nonnegative(),
+});
+type WebhookOrder = z.infer&lt;typeof WebhookSchema&gt;;
+
+function handleWebhook(payload: unknown): string {
+  const order: WebhookOrder = WebhookSchema.parse(payload);
+  return order.amount.toFixed(2);
+}</code></pre></div>
+<h3 id="narrowing-hierarchy-honest-type-guards-and-satisfies"><a class="anchor" href="#narrowing-hierarchy-honest-type-guards-and-satisfies">#</a>Narrowing hierarchy, honest type guards, and <code>satisfies</code></h3>
+<p>When narrowing a wide type to a concrete type, use the strictest option available in this order: a <code>switch</code> or <code>if</code> discriminant check, then the <code>in</code> operator, then <code>typeof</code> or <code>instanceof</code>, then a custom type guard named <code>isX</code> or <code>hasX</code>, and finally a validated <code>as</code> cast. A custom type guard must check the real conditions. A lying guard that always returns <code>true</code> or skips fields is worse than <code>as</code> because it hides a bug behind a safe-looking function name.</p>
+<p>Use <code>satisfies</code> instead of <code>as</code> on configuration objects. An <code>as</code> cast widens exact literal types to <code>string</code>, while <code>satisfies</code> checks the object shape without losing each field's exact literal type.</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">ts</span><button class="copy-btn" type="button" data-copy>Copy</button></div><pre><code class="language-ts">type RouteConfig = Record&lt;string, { method: &quot;GET&quot; | &quot;POST&quot;; auth: boolean }&gt;;
+
+// Before: as drops the specific route names and literal types
+const routesBad = { login: { method: &quot;POST&quot;, auth: false } } as RouteConfig;
+
+// After: validates the fields while keeping routes.login.method typed as &quot;POST&quot;
+const routes = {
+  login: { method: &quot;POST&quot;, auth: false },
+} satisfies RouteConfig;</code></pre></div>
+<h2 id="finish-with-real-tests-and-structured-logging"><a class="anchor" href="#finish-with-real-tests-and-structured-logging">#</a>Finish with real tests and structured logging</h2>
+<p>Once the types are tight, two final steps decide whether the code is safe to ship: whether your tests verify real behavior, and whether logs help you trace failures.</p>
+<h3 id="run-real-tests-instead-of-fragile-mocks"><a class="anchor" href="#run-real-tests-instead-of-fragile-mocks">#</a>Run real tests instead of fragile mocks</h3>
+<p>Run tests against real local implementations whenever possible. Use the real test helpers from your testing framework and check that resources and subscriptions clean up properly. Verify frontend UI changes in a real running build. Mock only external dependencies that cannot run locally, such as a third-party payment gateway. Never replace core business logic with fake functions.</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">ts</span><button class="copy-btn" type="button" data-copy>Copy</button></div><pre><code class="language-ts">// Before: mocking the core store turns the test into a fake check
+vi.mock(&quot;./orderStore&quot;, () =&gt; ({ saveOrder: vi.fn().mockResolvedValue(true) }));
+
+// After: test real writes and cleanup against an in-memory or temporary store
+test(&quot;returns a saved order by ID&quot;, async () =&gt; {
+  await using store = await createTempOrderStore();
+  const id = parseOrderId(&quot;ord_20260101&quot;);
+  await store.save({ id, total: 99 });
+  expect(await store.find(id)).toEqual({ id, total: 99 });
+});</code></pre></div>
+<h3 id="replace-consolelog-with-structured-logging"><a class="anchor" href="#replace-consolelog-with-structured-logging">#</a>Replace <code>console.log</code> with structured logging</h3>
+<p>Shipped code must contain no <code>console.log</code> calls. When you need diagnostics or trace output, use your project's structured logger. Attach key business IDs and states as fields so you can search the full flow by ID.</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">ts</span><button class="copy-btn" type="button" data-copy>Copy</button></div><pre><code class="language-ts">// Before: plain text makes concurrent production logs hard to match to an order
+console.log(&quot;payment failed&quot;, rawId);
+
+// After: structured fields include context so you can search directly by orderId
+logger.error({ orderId, reason: err.message }, &quot;payment_failed&quot;);</code></pre></div>
+<h2 id="everyday-prompts-and-correction-replies"><a class="anchor" href="#everyday-prompts-and-correction-replies">#</a>Everyday prompts and correction replies</h2>
+<p>After finishing a new module or before opening a PR, ask the agent to run a final sweep with <code>/typescript-best-practices</code>:</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>Copy</button></div><pre><code class="language-text">/typescript-best-practices Check all .ts and .tsx files changed in the current git diff. Focus on any, unvalidated as casts, optional-field state bags, and console.log calls. Fix each issue and rerun the type checker and tests.</code></pre></div>
+<p><strong>What you will see next</strong>:</p>
+<ol><li>The agent lists each rule violation in the changed files, explains why it needs a fix, and shows the resulting type behavior.</li><li>After making edits, it reruns <code>tsc</code> and the relevant test suites and pastes the passing output instead of claiming &quot;improved&quot; without proof.</li></ol>
+<p>If the agent cuts corners during execution, send the matching reply from the table below:</p>
+<div class="table-wrap"><table><thead><tr><th>What you see</th><th>What went wrong</th><th>Reply with this message</th></tr></thead><tbody><tr><td>The agent writes <code>as MyType</code> directly on an external object</td><td>It skipped boundary validation and left runtime parsing unchecked</td><td><code>Do not cast external data with as. Accept unknown at entry, parse with the project's existing schema library at the boundary, and infer the type from that schema.</code></td></tr><tr><td>A state object gains three or four <code>?</code> optional fields</td><td>The type allows conflicting states to exist at the same time</td><td><code>Replace the optional fields with a discriminated union tagged by kind, and add a never exhaustiveness check in the switch default branch.</code></td></tr><tr><td>Unit tests use <code>vi.mock</code> on local modules</td><td>The tests run against fake implementations instead of real behavior</td><td><code>Remove the mocks for local modules. Run real test helpers and temporary resources instead, and mock only external services that cannot run locally.</code></td></tr><tr><td><code>console.log</code> remains in the code before commit</td><td>Debugging statements were left in shipped code</td><td><code>Remove all console.log calls. Convert any needed diagnostics to the structured logger with business ID context.</code></td></tr></tbody></table></div><nav class="pager"><a class="pager-card" href="../../en/how-to/07-parallel-work-and-code-review.html"><div class="pager-label">Previous Chapter · 13</div><div class="pager-title">Parallel development and multi-angle code review</div></a><a class="pager-card" href="../../en/how-to/08-pr-shipping-and-babysit.html"><div class="pager-label">Next Chapter · 15</div><div class="pager-title">Ship PRs, babysit CI, and merge safely with /poteto-mode</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">On This Page</div><a class="lvl-2" href="#get-states-types-and-parameters-right">Get states, types, and parameters right</a><a class="lvl-3" href="#discriminated-unions-and-never-exhaustiveness-checks">Discriminated unions and never exhaustiveness checks</a><a class="lvl-3" href="#branded-types">Branded types</a><a class="lvl-3" href="#constructive-modeling-and-simplest-total-types">Constructive modeling and simplest total types</a><a class="lvl-3" href="#option-object-parameters">Option object parameters</a><a class="lvl-2" href="#guard-external-data-boundaries-and-avoid-any-and-as">Guard external data boundaries and avoid any and as</a><a class="lvl-3" href="#type-external-data-as-unknown-and-parse-once-at-the-boundary">Type external data as unknown and parse once at the boundary</a><a class="lvl-3" href="#narrowing-hierarchy-honest-type-guards-and-satisfies">Narrowing hierarchy, honest type guards, and satisfies</a><a class="lvl-2" href="#finish-with-real-tests-and-structured-logging">Finish with real tests and structured logging</a><a class="lvl-3" href="#run-real-tests-instead-of-fragile-mocks">Run real tests instead of fragile mocks</a><a class="lvl-3" href="#replace-consolelog-with-structured-logging">Replace console.log with structured logging</a><a class="lvl-2" href="#everyday-prompts-and-correction-replies">Everyday prompts and correction replies</a></aside>
+  </div>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../../en/search-index.json";
+    window.__SEARCH_PREFIX__ = "../../en/";
+    window.__ARTICLES_PREFIX__ = "../../";
+    window.__NO_RESULTS_TEXT__ = "No matching results";
+    window.__COPIED_TEXT__ = "Copied";
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

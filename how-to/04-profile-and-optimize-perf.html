@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>用 /poteto-mode 定位性能瓶颈与持续调优 | pstack 工程实践指南</title>
+  <title>09. 用 /poteto-mode 定位性能瓶颈与持续调优 | pstack 工程实战手册</title>
   <link rel="stylesheet" href="../assets/style.css" />
   <script>
     (function(){
@@ -15,27 +15,28 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="打开目录">目录</button>
-      <a class="brand" href="../index.html">pstack 工程实践指南 <span class="badge">v0.15.48</span></a>
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目录">目录</button>
+      <a class="brand" href="../index.html">pstack 工程实战手册 <span class="badge">v0.15.48</span></a>
     </div>
     <div class="topbar-right">
       <div class="search-box">
-        <input id="search-input" type="search" placeholder="搜索文档、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <input id="search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
         <div id="search-results" class="search-results" hidden></div>
       </div>
-      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换深浅色">主题</button>
+      <a class="icon-btn lang-btn" href="../en/how-to/04-profile-and-optimize-perf.html">EN</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="主题">主题</button>
     </div>
   </header>
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-top">
-        <a class="home-link" href="../index.html">首页概览</a>
+        <a class="home-link" href="../index.html">全书目录</a>
       </div>
-      <div class="nav-group"><div class="nav-group-title">上手教程</div><a href="../tutorials/01-first-verified-task.html">快速上手：安装、配置与首个带验证的任务</a></div><div class="nav-group"><div class="nav-group-title">操作指南</div><a href="../how-to/01-investigate-and-fix-bugs.html">用 /poteto-mode 排查与修复 Bug</a><a href="../how-to/02-frame-and-sharpen-prompts.html">启动 /poteto-mode 并打磨高质量提示词</a><a href="../how-to/03-build-features-and-refactor.html">用 /poteto-mode 与 /architect 开发新功能与重构</a><a class="active" href="../how-to/04-profile-and-optimize-perf.html">用 /poteto-mode 定位性能瓶颈与持续调优</a><a href="../how-to/05-build-runtime-verification.html">为项目建立可重复执行的运行时验证 Skill</a><a href="../how-to/06-formal-verification-and-statecharts.html">用形式化验证与状态图兜底并发与状态机</a><a href="../how-to/07-parallel-work-and-code-review.html">并行开发与多视角代码审查</a><a href="../how-to/08-pr-shipping-and-babysit.html">用 /poteto-mode 提交 PR、看护流水线与安全合入</a><a href="../how-to/09-overnight-and-handover.html">无人值守长程运行、暂停与跨会话交接</a><a href="../how-to/10-team-standards-and-custom-skills.html">团队规范固化与自定义 Skill</a><a href="../how-to/11-statechart-modeling-and-lean4.html">用 /statechart 建模状态图与可视化 Lean 4 证明</a><a href="../how-to/12-typescript-16-rules-in-practice.html">用 /typescript-best-practices 落地 16 条 TypeScript 规范</a><a href="../how-to/13-end-to-end-feature-workflow.html">从零到合入 PR：用 pstack 跑通完整功能交付流</a><a href="../how-to/14-readme-and-grill-driven-design.html">用 README 驱动与提问式设计在编码前锁定契约</a></div><div class="nav-group"><div class="nav-group-title">机制说明</div><a href="../explanation/01-why-verification-precedes-scale.html">为什么先建立验证闭环，再放大并行规模</a><a href="../explanation/02-router-and-lazy-loading.html">/poteto-mode 如何作为轻量路由器按需加载规则</a><a href="../explanation/03-model-routing-and-harness.html">角色化模型路由与多宿主平台适配</a><a href="../explanation/04-codebase-as-memory-and-safe-automation.html">为什么把记忆放进代码库，以及安全自动化的四个阶段</a></div><div class="nav-group"><div class="nav-group-title">速查参考</div><a href="../reference/01-playbooks-reference.html">Playbooks 全量速查（22 个工作清单）</a><a href="../reference/02-skills-reference.html">35 个 Skill 与 2 个内置 Agent 全量速查表</a><a href="../reference/03-principles-reference.html">24 条工程原则速查表</a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html">为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</a><a href="../articles/02-dev-debug-loop.html">从编译通过到证明能跑：pstack 的单任务开发与排障流程</a><a href="../articles/03-multi-agent.html">什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</a><a href="../articles/04-principles-correct.html">24 条原则与 /correct：把一次纠偏变成永久防线</a><a href="../articles/05-shipping-autonomous.html">无人值守、安全合入与跨平台适配：pstack 的工程化收官</a></div>
+      <div class="nav-group"><div class="nav-group-title">一 · 起步与理念</div><a href="../tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安装、配置与首个带验证的任务</span></a><a href="../explanation/01-why-verification-precedes-scale.html"><span class="nav-num">02</span><span>为什么先建立验证闭环，再放大并行规模</span></a><a href="../explanation/02-router-and-lazy-loading.html"><span class="nav-num">03</span><span>/poteto-mode 如何作为轻量路由器按需加载规则</span></a><a href="../explanation/03-model-routing-and-harness.html"><span class="nav-num">04</span><span>角色化模型路由与多宿主平台适配</span></a><a href="../explanation/04-codebase-as-memory-and-safe-automation.html"><span class="nav-num">05</span><span>为什么把记忆放进代码库，以及安全自动化的四个阶段</span></a></div><div class="nav-group"><div class="nav-group-title">二 · 日常开发与验证</div><a href="../how-to/01-investigate-and-fix-bugs.html"><span class="nav-num">06</span><span>用 /poteto-mode 排查与修复 Bug</span></a><a href="../how-to/02-frame-and-sharpen-prompts.html"><span class="nav-num">07</span><span>启动 /poteto-mode 并打磨高质量提示词</span></a><a href="../how-to/03-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 与 /architect 开发新功能与重构</span></a><a class="active" href="../how-to/04-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位性能瓶颈与持续调优</span></a><a href="../how-to/05-build-runtime-verification.html"><span class="nav-num">10</span><span>为项目建立可重复执行的运行时验证 Skill</span></a><a href="../how-to/06-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化验证与状态图兜底并发与状态机</span></a><a href="../how-to/11-statechart-modeling-and-lean4.html"><span class="nav-num">12</span><span>用 /statechart 建模状态图与可视化 Lean 4 证明</span></a></div><div class="nav-group"><div class="nav-group-title">三 · 并行与交付</div><a href="../how-to/07-parallel-work-and-code-review.html"><span class="nav-num">13</span><span>并行开发与多视角代码审查</span></a><a href="../how-to/12-typescript-16-rules-in-practice.html"><span class="nav-num">14</span><span>用 /typescript-best-practices 落地 16 条 TypeScript 规范</span></a><a href="../how-to/08-pr-shipping-and-babysit.html"><span class="nav-num">15</span><span>用 /poteto-mode 提交 PR、看护流水线与安全合入</span></a><a href="../how-to/09-overnight-and-handover.html"><span class="nav-num">16</span><span>无人值守长程运行、暂停与跨会话交接</span></a><a href="../how-to/13-end-to-end-feature-workflow.html"><span class="nav-num">17</span><span>从零到合入 PR：用 pstack 跑通完整功能交付流</span></a><a href="../how-to/14-readme-and-grill-driven-design.html"><span class="nav-num">18</span><span>用 README 驱动与提问式设计在编码前锁定契约</span></a><a href="../how-to/10-team-standards-and-custom-skills.html"><span class="nav-num">19</span><span>团队规范固化与自定义 Skill</span></a></div><div class="nav-group"><div class="nav-group-title">四 · 速查附录</div><a href="../reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>Playbooks 全量速查（22 个工作清单）</span></a><a href="../reference/02-skills-reference.html"><span class="nav-num">21</span><span>35 个 Skill 与 2 个内置 Agent 全量速查表</span></a><a href="../reference/03-principles-reference.html"><span class="nav-num">22</span><span>24 条工程原则速查表</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
     </aside>
     <div id="sidebar-backdrop" class="backdrop" hidden></div>
     <main class="content">
-      <article><h1>用 /poteto-mode 定位性能瓶颈与持续调优</h1><p>让 AI 直接优化慢代码时，它常顺手加层缓存或改循环交差，甚至没实测就宣称“提速明显”。脱离测量的优化不仅可能无效，还会引入隐蔽缺陷。</p>
+      <article><div class="chapter-meta"><span class="chapter-pill">第 09 章 · 共 22 章</span><span>第二部分 · 日常开发与验证闭环</span><span>·</span><span>约 5 分钟</span></div><h1>用 /poteto-mode 定位性能瓶颈与持续调优</h1><p>让 AI 直接优化慢代码时，它常顺手加层缓存或改循环交差，甚至没实测就宣称“提速明显”。脱离测量的优化不仅可能无效，还会引入隐蔽缺陷。</p>
 <p>在 <code>pstack</code> 中，性能优化要求用真实运行数据说话：用 <code>perf-issue</code> 修单次慢接口或慢作业，用 <code>trace-forensics</code> 查已保存的采样文件，用 <code>hillclimb</code> 推进多轮调优，并用 <code>/benchmark-checklist</code> 核查每组数据。</p>
 <h2 id="场景一修复慢接口或慢作业perf-issue"><a class="anchor" href="#场景一修复慢接口或慢作业perf-issue">#</a>场景一：修复慢接口或慢作业（<code>perf-issue</code>）</h2>
 <p>面对明确变慢的接口或作业时，直接给出现象与目标。Agent 会先采集基线采样（baseline trace，即优化前在真实负载下记录的耗时与调用分布，用来作为改动前后的对比标尺），再定位修改。</p>
@@ -56,11 +57,17 @@
 <p>无论是采信 <code>perf-issue</code> 对比、冻结 <code>hillclimb</code> 脚本，还是技术选型，都要先过一遍 <code>/benchmark-checklist</code>。临时摸底只跑一次时，也必须核对第 4、7 项并注明仅跑一轮。</p>
 <p>开测前先写明预期结论、读懂脚本计时口径，并用 <code>uptime</code> 和 <code>nproc</code> 看清机器负载与核数，再凭实跑证据回答 7 个问题：</p>
 <ol><li><strong>为什么没快一倍</strong>：找出卡住上限的瓶颈限制器（单核 CPU、I/O、系统调用或压测端先打满）；开剖析器的跑分不计入正式成绩。</li><li><strong>两边都按生产配置运行了吗</strong>：发布构建、批量事务、连接池和缓存冷热状态须一致，不能拿默认配置充代码差距。</li><li><strong>有没有突破物理极限</strong>：核对带宽、算力及局部占比上限（删掉占 10% 的步骤最多整体快约 11%），超限说明测漏了真实工作。</li><li><strong>有没有静默报错</strong>：统计失败率并校验输出正确性；报错拦截往往极快，极易制造假提速。</li><li><strong>能否稳定复现</strong>：至少交替跑 5 轮 A/B，看中位数与波动区间；差异小于波动即无可测差异。</li><li><strong>对端到端路径重要吗</strong>：微基准旁附上真实数据量与并发下的端到端耗时，确认局部收益能传导给终端等待时间。</li><li><strong>工作真在计时区间跑了吗</strong>：确认请求到服务端、数据读写完成且结果被消费，排除未遍历生成器、未 <code>await</code> 异步或被优化掉的空跑。</li></ol>
-<p>最终汇报须把判定放最前（更快、更慢、无可测差异或结论待定），附带单位的数字、轮次、波动区间及限制器。</p><nav class="pager"><a class="pager-card" href="../how-to/03-build-features-and-refactor.html"><div class="pager-label">上一篇</div><div class="pager-title">用 /poteto-mode 与 /architect 开发新功能与重构</div></a><a class="pager-card" href="../how-to/05-build-runtime-verification.html"><div class="pager-label">下一篇</div><div class="pager-title">为项目建立可重复执行的运行时验证 Skill</div></a></nav></article>
+<p>最终汇报须把判定放最前（更快、更慢、无可测差异或结论待定），附带单位的数字、轮次、波动区间及限制器。</p><nav class="pager"><a class="pager-card" href="../how-to/03-build-features-and-refactor.html"><div class="pager-label">上一章 · 08</div><div class="pager-title">用 /poteto-mode 与 /architect 开发新功能与重构</div></a><a class="pager-card" href="../how-to/05-build-runtime-verification.html"><div class="pager-label">下一章 · 10</div><div class="pager-title">为项目建立可重复执行的运行时验证 Skill</div></a></nav></article>
     </main>
-    <aside class="toc"><div class="toc-title">本页目录</div><a class="lvl-2" href="#场景一修复慢接口或慢作业perf-issue">场景一：修复慢接口或慢作业（perf-issue）</a><a class="lvl-2" href="#场景二分析已采集的采样文件trace-forensics">场景二：分析已采集的采样文件（trace-forensics）</a><a class="lvl-2" href="#场景三多轮持续优化指标hillclimb">场景三：多轮持续优化指标（hillclimb）</a><a class="lvl-2" href="#用-benchmark-checklist-核查每一组性能数字">用 /benchmark-checklist 核查每一组性能数字</a></aside>
+    <aside class="toc"><div class="toc-title">本章小节</div><a class="lvl-2" href="#场景一修复慢接口或慢作业perf-issue">场景一：修复慢接口或慢作业（perf-issue）</a><a class="lvl-2" href="#场景二分析已采集的采样文件trace-forensics">场景二：分析已采集的采样文件（trace-forensics）</a><a class="lvl-2" href="#场景三多轮持续优化指标hillclimb">场景三：多轮持续优化指标（hillclimb）</a><a class="lvl-2" href="#用-benchmark-checklist-核查每一组性能数字">用 /benchmark-checklist 核查每一组性能数字</a></aside>
   </div>
-  <script>window.__SEARCH_INDEX_URL__ = "../search-index.json";</script>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../search-index.json";
+    window.__SEARCH_PREFIX__ = "../";
+    window.__ARTICLES_PREFIX__ = "../";
+    window.__NO_RESULTS_TEXT__ = "没有匹配结果";
+    window.__COPIED_TEXT__ = "已复制";
+  </script>
   <script src="../assets/app.js"></script>
 </body>
 </html>

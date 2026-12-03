@@ -31,7 +31,7 @@
       if (!code) return;
       navigator.clipboard.writeText(code.innerText).then(function () {
         var old = btn.textContent;
-        btn.textContent = '已复制';
+        btn.textContent = window.__COPIED_TEXT__ || 'Copied';
         setTimeout(function () { btn.textContent = old; }, 1200);
       });
     });
@@ -70,11 +70,11 @@
           );
         }).slice(0, 8);
         if (!matched.length) {
-          resultsEl.innerHTML = '<div class="search-item"><div class="search-item-meta">没有匹配结果</div></div>';
+          resultsEl.innerHTML = '<div class="search-item"><div class="search-item-meta">' + (window.__NO_RESULTS_TEXT__ || 'No results') + '</div></div>';
         } else {
-          var prefix = window.__SEARCH_INDEX_URL__.replace('search-index.json', '');
           resultsEl.innerHTML = matched.map(function (it) {
-            return '<a class="search-item" href="' + prefix + it.url + '"><div class="search-item-title">' +
+            var base = it.isArticle ? window.__ARTICLES_PREFIX__ : window.__SEARCH_PREFIX__;
+            return '<a class="search-item" href="' + base + it.url + '"><div class="search-item-title">' +
               it.title + '</div><div class="search-item-meta">' + it.section + '</div></a>';
           }).join('');
         }
