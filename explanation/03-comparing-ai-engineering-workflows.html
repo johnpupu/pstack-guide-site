@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>18. pstack 与主流 AI 工程工作流对比 | pstack 工程实战手册</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目录"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目录</span></button>
+      <a class="brand" href="../index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 工程实战手册</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜索"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>搜索</span></button>
+      <a class="icon-btn lang-btn" href="../en/explanation/03-comparing-ai-engineering-workflows.html"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>EN</span></a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="主题"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>主题</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜索章节、命令或原则 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../index.html">全书目录</a>
+        <div class="font-controls" aria-label="字号">
+          <span class="font-label">字号</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>一 · 起步与方法</span></div><a href="../tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安装、配置与首个带验证的任务</span></a><a href="../tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>从零走完一个完整功能：对齐背景、原型定型到合入 PR</span></a><a href="../how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>启动 /poteto-mode、打磨提示词与中途纠偏</span></a><a href="../explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>为什么先建立验证闭环，再放大并行规模</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>二 · 日常开发与验证</span></div><a href="../how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>接手陌生代码库、查清归属与历史取舍</span></a><a href="../how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>在写正式代码前锁定契约、架构与原型</span></a><a href="../how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>用 /poteto-mode 排查与修复 Bug</span></a><a href="../how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 开发新功能与安全重构</span></a><a href="../how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位性能瓶颈与持续调优</span></a><a href="../how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>为项目建立可重复执行的运行时验证 Skill</span></a><a href="../how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化验证与状态图兜底并发与状态机</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>三 · 并行与交付</span></div><a href="../how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>并行开发与多视角代码审查</span></a><a href="../how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>审阅同事的 PR 与回复人工 Review 意见</span></a><a href="../how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>提交 PR、看护流水线与安全合入</span></a><a href="../how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>无人值守长程运行、暂停与跨会话交接</span></a><a href="../how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>团队规范固化与自定义 Skill</span></a><a href="../explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>核心架构、跨平台适配与安全自动化</span></a><a class="active" href="../explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>pstack 与主流 AI 工程工作流对比</span></a><a href="../how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>成本边界、升级与故障排查 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>四 · 速查与参考</span></div><a href="../reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>Playbooks 全量速查（22 个工作清单）</span></a><a href="../reference/02-skills-reference.html"><span class="nav-num">21</span><span>35 个 Skill 与 2 个内置 Agent 全量速查表</span></a><a href="../reference/03-principles-reference.html"><span class="nav-num">22</span><span>24 条工程原则速查表</span></a><a href="../reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>专项速查、跨宿主安装与全书术语表</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 18 章 · 共 23 章</span><span>第三部分 · 并行协作、交付与团队落地</span><span>·</span><span>约 9 分钟</span></div><h1>pstack 与主流 AI 工程工作流对比</h1><details class="mobile-toc"><summary>本章小节</summary><div class="mobile-toc-list"><a class="lvl-2" href="#六套主流工作流定位总览">六套主流工作流定位总览</a><a class="lvl-2" href="#逐项拆解与-pstack-的核心差异">逐项拆解：与 pstack 的核心差异</a><a class="lvl-3" href="#1-对比-matt-pocock-的-grill-memattpocockskills">1. 对比 Matt Pocock 的 /grill-me（mattpocock/skills）</a><a class="lvl-3" href="#2-对比-obrasuperpowers">2. 对比 obra/superpowers</a><a class="lvl-3" href="#3-对比-garrytangstack">3. 对比 garrytan/gstack</a><a class="lvl-3" href="#4-对比-everyinccompound-engineering-plugin">4. 对比 EveryInc/compound-engineering-plugin</a><a class="lvl-3" href="#5-对比-githubspec-kit-与-bmad-method">5. 对比 github/spec-kit 与 BMAD-METHOD</a><a class="lvl-2" href="#如何选型与混搭">如何选型与混搭</a><a class="lvl-2" href="#下一步读什么">下一步读什么</a></div></details><p>很多团队跨过“对话式写代码”的阶段后，都会开始寻找更稳定的工程流程。除了 <code>pstack</code>，社区目前使用较多的还有 Matt Pocock 的 <code>mattpocock/skills</code>（代表命令 <code>/grill-me</code>）、<code>obra/superpowers</code>、<code>garrytan/gstack</code>、<code>EveryInc/compound-engineering-plugin</code> 以及规范驱动的 <code>github/spec-kit</code> 和 <code>BMAD-METHOD</code>。</p>
+<p>这几套方案都在反对“提示词一写完就让 AI 自由发挥”，但切入点、强制门禁和沉淀经验的方式不同。理解它们的边界，有助于决定何时单用 <code>pstack</code>，何时把不同流程的优势混搭起来。</p>
+<h2 id="六套主流工作流定位总览"><a class="anchor" href="#六套主流工作流定位总览">#</a>六套主流工作流定位总览</h2>
+<div class="table-wrap"><table data-cols="5"><thead><tr><th>方案（来源）</th><th>核心入口与代表命令</th><th>最强环节</th><th>沉淀经验的方式</th><th>最适合的团队与场景</th></tr></thead><tbody><tr><td data-label="方案（来源）"><code>pstack</code>（Lauren Tan）</td><td data-label="核心入口与代表命令"><code>/poteto-mode</code> 单入口按需路由 Playbook、Skill 与原则</td><td data-label="最强环节">运行时实证、存量排障调优、多模型审查（<code>/interrogate</code> <code>/arena</code>）、TLA+/Lean 4</td><td data-label="沉淀经验的方式"><code>/correct</code> 四级防错：优先改代码结构、测试与校验脚本，文字规则放最后</td><td data-label="最适合的团队与场景">存量复杂代码库、高可靠交付、需要统一覆盖排障/性能/重构/过夜运行的团队</td></tr><tr><td data-label="方案（来源）"><code>mattpocock/skills</code>（Matt Pocock）</td><td data-label="核心入口与代表命令"><code>/grill-me</code> -&gt; <code>/to-spec</code> -&gt; <code>/to-tickets</code> -&gt; <code>/tdd</code> -&gt; <code>/code-review</code></td><td data-label="最强环节">编码前按决策树逐轮反问（附推荐答案），把需求与边界问透</td><td data-label="沉淀经验的方式"><code>/grill-with-docs</code> 写架构决策记录与术语表</td><td data-label="最适合的团队与场景">需求模糊、接口边界未定、希望先和 AI 把设计聊透再写代码的场景</td></tr><tr><td data-label="方案（来源）"><code>obra/superpowers</code>（Jesse Vincent）</td><td data-label="核心入口与代表命令"><code>brainstorming</code> -&gt; <code>writing-plans</code> -&gt; <code>subagent-driven-development</code> -&gt; TDD</td><td data-label="最强环节">强制硬门禁：2 至 5 分钟原子任务、每任务独立子代理、强制红绿 TDD</td><td data-label="沉淀经验的方式">模块化技能与两阶段审查（先查规范一致，再查代码质量）</td><td data-label="最适合的团队与场景">单测基础完善、希望用强纪律防止 AI 跳过测试的研发团队</td></tr><tr><td data-label="方案（来源）"><code>garrytan/gstack</code>（Garry Tan / YC）</td><td data-label="核心入口与代表命令"><code>/office-hours</code> <code>/plan-ceo-review</code> -&gt; <code>/review</code> -&gt; <code>/browse</code> <code>/qa</code> -&gt; <code>/ship</code></td><td data-label="最强环节">产品/CEO 视角评审加内置常驻 Chromium 浏览器真点真测 QA 闭环</td><td data-label="沉淀经验的方式">角色化 <code>SKILL.md</code> 加带验证证据的 PR/CHANGELOG 发布流</td><td data-label="最适合的团队与场景">Web/SaaS 创业团队、强调前端真实交互验收与快速发版</td></tr><tr><td data-label="方案（来源）"><code>compound-engineering</code>（EveryInc）</td><td data-label="核心入口与代表命令"><code>/ce-explain</code> -&gt; <code>/ce-plan</code> -&gt; <code>/ce-work</code> -&gt; <code>review</code> -&gt; <code>/ce-compound</code></td><td data-label="最强环节">任务结束后的复利闭环：自动汇总教训供下一次计划检索</td><td data-label="沉淀经验的方式"><code>docs/solutions/</code>（带 YAML 元数据的知识库）加规则文件</td><td data-label="最适合的团队与场景">长期迭代同一业务仓库、希望团队知识随任务积累的工程团队</td></tr><tr><td data-label="方案（来源）"><code>github/spec-kit</code> 与 <code>BMAD-METHOD</code></td><td data-label="核心入口与代表命令"><code>/specify</code> -&gt; Plan -&gt; Tasks（Spec Kit）；多角色敏捷团队（BMAD）</td><td data-label="最强环节">规范驱动开发（SDD），强调先签字确认正式规格文档再生成代码</td><td data-label="沉淀经验的方式">版本化的 Markdown 规格文档或 YAML 敏捷蓝图</td><td data-label="最适合的团队与场景">从 0 到 1 建新模块、跨多款工具协作（Spec Kit）或完整敏捷角色模拟（BMAD）</td></tr></tbody></table></div>
+<h2 id="逐项拆解与-pstack-的核心差异"><a class="anchor" href="#逐项拆解与-pstack-的核心差异">#</a>逐项拆解：与 <code>pstack</code> 的核心差异</h2>
+<h3 id="1-对比-matt-pocock-的-grill-memattpocockskills"><a class="anchor" href="#1-对比-matt-pocock-的-grill-memattpocockskills">#</a>1. 对比 Matt Pocock 的 <code>/grill-me</code>（<code>mattpocock/skills</code>）</h3>
+<p>两套体系都反对“需求没对齐就埋头写代码”，但推进设计澄清的方法不同。</p>
+<p><code>/grill-me</code> 的核心机制是决策树与决策前沿：它会梳理出互相依赖的决策点，只追问前置条件已经落定的问题，并且每条问题都附带推荐答案，靠人机多轮采访把隐藏假设清零，再走 <code>/to-spec</code> 和 <code>/to-tickets</code>。</p>
+<p><code>pstack</code> 虽然也在编码前提供 <code>/in-your-own-words</code>、<code>/sharpen</code>、<code>/reframe</code> 和 RGDD，但更强调另一条边界：凡是能靠实验验证的技术选型，不要在对话里反复猜测，直接写最小原型用运行结果定夺，只把产品偏好留给人做决定，随后把重点放在运行时取证、对抗审查与合入。</p>
+<p>两者非常适合配合使用：需求模糊时先跑一轮 <code>/grill-me</code> 把产品和接口边界定清，再把定型契约交给 <code>/poteto-mode</code> 执行实现、验证与审查。</p>
+<h3 id="2-对比-obrasuperpowers"><a class="anchor" href="#2-对比-obrasuperpowers">#</a>2. 对比 <code>obra/superpowers</code></h3>
+<p>两套体系都强调用隔离上下文的子代理防污染、用 <code>git worktree</code> 隔离分支、先定计划再写代码，但对 TDD 的刚性与流程粒度看法不同。</p>
+<p><code>superpowers</code> 把红绿 TDD 设成硬门禁（先写业务代码再补测试会被规则要求删掉重来），并固定拆解成 2 至 5 分钟完成的原子子任务，每个任务配独立实施子代理和“规范一致 + 代码质量”两阶段审查。</p>
+<p><code>pstack</code> 的 <code>/tdd</code> 主张“宁可不加测试，也不加坏测试”：只要存在低成本本地测试路径就先写失败测试；但在需要重型脚手架或脆弱 Mock 的场景（如真实界面、异步链路），允许跳过单元测试，改用 <code>/create-verification-skill</code> 跑真实运行检查兜底，同时补充了性能采样与 TLA+/Lean 4 形式化建模能力。</p>
+<h3 id="3-对比-garrytangstack"><a class="anchor" href="#3-对比-garrytangstack">#</a>3. 对比 <code>garrytan/gstack</code></h3>
+<p>两者都拒绝“编译通过就算完”，要求以可重复执行的真实运行结果作为交付前提。</p>
+<p><code>gstack</code> 的特点是把创业团队角色（<code>/office-hours</code>、<code>/plan-ceo-review</code>、<code>/plan-eng-review</code>、<code>/review</code>、<code>/qa</code>、<code>/ship</code>）与一个内置常驻 Chromium 守护进程（<code>/browse</code>）打包成开箱即用的 Web 交付流水线，前后端全栈产品团队上手最快。</p>
+<p><code>pstack</code> 不绑定浏览器运行时，定位更偏通用工程底座：既能配合项目自己的浏览器验收脚本，也原生覆盖后端性能剖析（<code>trace-forensics</code>、<code>hillclimb</code>）、状态机形式化证明与长时过夜无人值守流程。</p>
+<h3 id="4-对比-everyinccompound-engineering-plugin"><a class="anchor" href="#4-对比-everyinccompound-engineering-plugin">#</a>4. 对比 <code>EveryInc/compound-engineering-plugin</code></h3>
+<p>两套流程都认为“不能指望 AI 靠聊天记忆改掉老毛病”，任务完成后必须把教训写回仓库。</p>
+<p><code>compound-engineering</code> 把 <code>/ce-compound</code> 做成显式收尾阶段，将踩坑经验、成功做法和设计取舍沉淀成带 YAML 元数据的 <code>docs/solutions/</code> 知识文档，供下一次 <code>/ce-plan</code> 自动检索复用。</p>
+<p><code>pstack</code> 的 <code>/correct</code> 则按四级防错阶梯推进：优先调整代码结构与类型约束让错误写不出来，其次补自动化测试与静态检查拦在合并前，把“写入规则文档让 AI 阅读”排在最后一位。前者偏重团队经验知识库，后者偏重代码级硬拦截。</p>
+<h3 id="5-对比-githubspec-kit-与-bmad-method"><a class="anchor" href="#5-对比-githubspec-kit-与-bmad-method">#</a>5. 对比 <code>github/spec-kit</code> 与 <code>BMAD-METHOD</code></h3>
+<p>两者同属规范驱动派，用显式阶段产物取代即兴对话。<code>github/spec-kit</code> 通过 <code>specify</code> CLI 串联轻量 Markdown 规格流水线，并兼容 40 多款编码工具；<code>BMAD-METHOD</code> 则通过架构师、产品经理、测试等敏捷人设与 YAML 蓝图协同产出设计。</p>
+<p>这类框架非常适合从 0 到 1 构建全新模块并长期留存正式规格文档。但在存量系统里排查线上缺陷、定位慢查询、做行为保真重构或处理 PR 讨论串时，每次都走一遍完整规格流会偏重；<code>pstack</code> 通过单入口按需加载 22 套 Playbook，在存量维护与高频日常任务里切换更轻量。</p>
+<h2 id="如何选型与混搭"><a class="anchor" href="#如何选型与混搭">#</a>如何选型与混搭</h2>
+<p>如果按团队当前主力场景做单选，可以参考下面的取舍：</p>
+<ul><li><strong>存量复杂系统日常维护、性能调优与严格代码审查</strong>：主用 <code>pstack</code>。</li><li><strong>0 到 1 的 Web/SaaS 产品迭代且强依赖浏览器验收</strong>：可直接用 <code>gstack</code>。</li><li><strong>单测基础完善、需要强制红绿 TDD 纪律防 AI 偷懒</strong>：优先看 <code>obra/superpowers</code>。</li><li><strong>重视正式规格留档、团队使用多种不同 IDE 与 CLI</strong>：参考 <code>github/spec-kit</code> 或 <code>BMAD-METHOD</code>。</li><li><strong>希望把每次排障与设计经验沉淀成可检索团队知识库</strong>：参考 <code>compound-engineering</code>。</li></ul>
+<p>实际落地中不必非此即彼，一套成本较低的混搭组合是：</p>
+<ol><li><strong>前期需求对齐</strong>：任务模糊时先用 <code>/grill-me</code>（或 <code>gstack</code> 的 <code>/office-hours</code>）通过多轮问答定清产品边界。</li><li><strong>编码、验证与审查</strong>：把收敛后的边界交给 <code>/poteto-mode</code> 执行原型对比、实现、运行时验证与 <code>/interrogate</code> 审查。</li><li><strong>长期防错沉淀</strong>：能写进类型、测试和脚本的，用 <code>pstack</code> 的 <code>/correct</code> 做硬拦截；偏业务上下文与排障思路的，按 <code>compound-engineering</code> 的做法归档到仓库文档目录。</li></ol>
+<h2 id="下一步读什么"><a class="anchor" href="#下一步读什么">#</a>下一步读什么</h2>
+<ul><li>回顾单入口路由与安全自动化四阶段设计：<a href="02-architecture-and-safe-automation.html">架构原理与安全自动化的四个阶段</a></li><li>在编码前锁定契约与原型对比：<a href="../how-to/03-design-contracts-and-prototypes.html">编码前设计契约、提问与最小原型</a></li><li>将高频踩坑转化为代码级防错约束：<a href="../how-to/13-team-standards-and-custom-skills.html">团队防错固化与自定义 Skill</a></li><li>查看 <code>pstack</code> 的适用边界与成本控制：<a href="../how-to/14-cost-boundaries-and-troubleshooting.html">何时不用 pstack、成本控制与排障 FAQ</a></li></ul><nav class="pager"><a class="pager-card" href="../explanation/02-architecture-and-safe-automation.html"><div class="pager-label">上一章 · 17</div><div class="pager-title">核心架构、跨平台适配与安全自动化</div></a><a class="pager-card" href="../how-to/14-cost-boundaries-and-troubleshooting.html"><div class="pager-label">下一章 · 19</div><div class="pager-title">成本边界、升级与故障排查 FAQ</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本章小节</div><a class="lvl-2" href="#六套主流工作流定位总览">六套主流工作流定位总览</a><a class="lvl-2" href="#逐项拆解与-pstack-的核心差异">逐项拆解：与 pstack 的核心差异</a><a class="lvl-3" href="#1-对比-matt-pocock-的-grill-memattpocockskills">1. 对比 Matt Pocock 的 /grill-me（mattpocock/skills）</a><a class="lvl-3" href="#2-对比-obrasuperpowers">2. 对比 obra/superpowers</a><a class="lvl-3" href="#3-对比-garrytangstack">3. 对比 garrytan/gstack</a><a class="lvl-3" href="#4-对比-everyinccompound-engineering-plugin">4. 对比 EveryInc/compound-engineering-plugin</a><a class="lvl-3" href="#5-对比-githubspec-kit-与-bmad-method">5. 对比 github/spec-kit 与 BMAD-METHOD</a><a class="lvl-2" href="#如何选型与混搭">如何选型与混搭</a><a class="lvl-2" href="#下一步读什么">下一步读什么</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回顶部"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>返回顶部</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../search-index.json";
+    window.__SEARCH_PREFIX__ = "../";
+    window.__ARTICLES_PREFIX__ = "../";
+    window.__NO_RESULTS_TEXT__ = "没有匹配结果";
+    window.__COPIED_TEXT__ = "已复制";
+  </script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

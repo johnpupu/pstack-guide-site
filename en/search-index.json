@@ -136,7 +136,15 @@
     "excerpt": "Architecture, adapters, and safe automation Understanding how pstack works under the hood comes down to three ideas: how the router protects a finite context window, how model routing and host adapters keep workflows por"
   },
   {
-    "title": "18. Cost boundaries, upgrades, and troubleshooting FAQ",
+    "title": "18. Comparing pstack with mainstream AI engineering workflows",
+    "section": "Part III · Parallel Collaboration, Shipping & Team Rollout",
+    "url": "explanation/03-comparing-ai-engineering-workflows.html",
+    "isArticle": false,
+    "headings": "Overview of six mainstream workflows Deep dive: how each differs from pstack 1. Versus Matt Pocock's /grill-me (mattpocock/skills) 2. Versus obra/superpowers 3. Versus garrytan/gstack 4. Versus EveryInc/compound-engineering-plugin 5. Versus github/spec-kit and BMAD-METHOD How to choose and combine them Where to go next",
+    "excerpt": "Comparing pstack with mainstream AI engineering workflows Once a team moves past ad-hoc chat prompting, the next question is which engineering harness gives the most reliable results. Alongside pstack, several open-sourc"
+  },
+  {
+    "title": "19. Cost boundaries, upgrades, and troubleshooting FAQ",
     "section": "Part III · Parallel Collaboration, Shipping & Team Rollout",
     "url": "how-to/14-cost-boundaries-and-troubleshooting.html",
     "isArticle": false,
@@ -144,7 +152,7 @@
     "excerpt": "Cost boundaries, upgrades, and troubleshooting FAQ pstack trades extra tokens and wall-clock time for subagents, independent verification, and multi-model review panels. Running the full workflow on a one-line fix burns "
   },
   {
-    "title": "19. Playbooks quick reference for all 22 checklists",
+    "title": "20. Playbooks quick reference for all 22 checklists",
     "section": "Part IV · Reference Appendices & Glossary",
     "url": "reference/01-playbooks-reference.html",
     "isArticle": false,
@@ -152,7 +160,7 @@
     "excerpt": "Playbooks quick reference for all 22 checklists /poteto-mode is the main task entry point in pstack. When you send a request, the agent matches it to one of 22 built-in checklists (playbooks), loads the steps into a to-d"
   },
   {
-    "title": "20. Complete reference for 35 skills and 2 built-in agents",
+    "title": "21. Complete reference for 35 skills and 2 built-in agents",
     "section": "Part IV · Reference Appendices & Glossary",
     "url": "reference/02-skills-reference.html",
     "isArticle": false,
@@ -160,7 +168,7 @@
     "excerpt": "Complete reference for 35 skills and 2 built-in agents This reference is based on the local pstack plugin source code (v0.15.50). It covers all 35 functional Skills (on-demand task instruction packages) and 2 built-in Ag"
   },
   {
-    "title": "21. 24 engineering principles reference",
+    "title": "22. 24 engineering principles reference",
     "section": "Part IV · Reference Appendices & Glossary",
     "url": "reference/03-principles-reference.html",
     "isArticle": false,
@@ -168,7 +176,7 @@
     "excerpt": "24 engineering principles reference In pstack (v0.15.50), an engineering principle is a decision rule, not a step-by-step Playbook checklist and not a standalone Skill tool. /poteto-mode loads each principle on demand wh"
   },
   {
-    "title": "22. Specialized reference, cross-host setup, and glossary",
+    "title": "23. Specialized reference, cross-host setup, and glossary",
     "section": "Part IV · Reference Appendices & Glossary",
     "url": "reference/04-specialized-reference-and-glossary.html",
     "isArticle": false,
