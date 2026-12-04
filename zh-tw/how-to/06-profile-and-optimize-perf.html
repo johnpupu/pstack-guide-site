@@ -40,10 +40,11 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="800" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@qiwihuix" />
   <meta name="twitter:title" content="用 /poteto-mode 定位效能瓶頸與持續調優 | pstack 工程實戰手冊" />
   <meta name="twitter:description" content="讓 AI 直接最佳化慢程式碼時，它常順手加層快取或改迴圈交差，甚至沒實測就宣稱「提速明顯」。脫離測量的最佳化不僅可能無效，還會引入隱蔽缺陷。 在 pstack 中，效能最佳化遵循 explain-the-number…" />
   <meta name="twitter:image" content="https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html#article","headline":"用 /poteto-mode 定位效能瓶頸與持續調優","description":"讓 AI 直接最佳化慢程式碼時，它常順手加層快取或改迴圈交差，甚至沒實測就宣稱「提速明顯」。脫離測量的最佳化不僅可能無效，還會引入隱蔽缺陷。 在 pstack 中，效能最佳化遵循 explain-the-number…","url":"https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html","inLanguage":"zh-Hant","image":"https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg","dateModified":"2026-12-04","author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com"},"isPartOf":{"@type":"Book","@id":"https://pstack.qiwihui.com/zh-tw/#book","name":"pstack 工程實戰手冊","url":"https://pstack.qiwihui.com/zh-tw/"},"articleSection":"第二部分 · 日常開發與驗證閉環","position":9},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 工程實戰手冊","item":"https://pstack.qiwihui.com/zh-tw/"},{"@type":"ListItem","position":2,"name":"第二部分 · 日常開發與驗證閉環","item":"https://pstack.qiwihui.com/zh-tw/"},{"@type":"ListItem","position":3,"name":"09. 用 /poteto-mode 定位效能瓶頸與持續調優","item":"https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html#article","headline":"用 /poteto-mode 定位效能瓶頸與持續調優","description":"讓 AI 直接最佳化慢程式碼時，它常順手加層快取或改迴圈交差，甚至沒實測就宣稱「提速明顯」。脫離測量的最佳化不僅可能無效，還會引入隱蔽缺陷。 在 pstack 中，效能最佳化遵循 explain-the-number…","url":"https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html","inLanguage":"zh-Hant","image":"https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg","dateModified":"2026-12-04","author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com","sameAs":["https://qiwihui.com","https://x.com/qiwihuix","https://www.youtube.com/@hackchris"]},"isPartOf":{"@type":"Book","@id":"https://pstack.qiwihui.com/zh-tw/#book","name":"pstack 工程實戰手冊","url":"https://pstack.qiwihui.com/zh-tw/"},"articleSection":"第二部分 · 日常開發與驗證閉環","position":9},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 工程實戰手冊","item":"https://pstack.qiwihui.com/zh-tw/"},{"@type":"ListItem","position":2,"name":"第二部分 · 日常開發與驗證閉環","item":"https://pstack.qiwihui.com/zh-tw/"},{"@type":"ListItem","position":3,"name":"09. 用 /poteto-mode 定位效能瓶頸與持續調優","item":"https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <link rel="stylesheet" href="../../assets/style.css" />
   <script>
@@ -121,6 +122,17 @@
 <p>最終彙報把判定放最前（更快、更慢、無可測差異或結論待定），附帶單位的數字、輪次、波動區間及限制器；若說不出限制器或有一邊未按生產調優，必須判為結論待定（inconclusive）。</p>
 <h2 id="下一步讀什麼"><a class="anchor" href="#下一步讀什麼">#</a>下一步讀什麼</h2>
 <ul><li>如果效能問題伴隨偶發報錯或活體程序空轉，先回到<a href="04-investigate-and-fix-bugs.html">用 <code>/poteto-mode</code> 排查與修復 Bug</a>做 <code>runtime-forensics</code> 取證。</li><li>需要核驗同事 PR 裡的提速聲明或處理基準評審爭議時，閱讀<a href="10-review-others-prs-and-threads.html">評審他人 PR、拆解評論與核驗加速聲明</a>。</li><li>想了解多輪 <code>hillclimb</code> 調優的成本控制與適用邊界，查看<a href="14-cost-boundaries-and-troubleshooting.html">成本控制、適用邊界與常見問題排查</a>。</li></ul><nav class="pager"><a class="pager-card" href="../../zh-tw/how-to/05-build-features-and-refactor.html"><div class="pager-label">上一章 · 08</div><div class="pager-title">用 /poteto-mode 開發新功能與安全重構</div></a><a class="pager-card" href="../../zh-tw/how-to/07-build-runtime-verification.html"><div class="pager-label">下一章 · 10</div><div class="pager-title">為專案建立可重複執行的執行期驗證 Skill</div></a></nav></article>
+      <footer class="site-footer">
+    <div class="site-footer-links">
+      <span class="site-footer-label">作者與維護：</span>
+      <a href="https://qiwihui.com" target="_blank" rel="noopener noreferrer">qiwihui.com</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://x.com/qiwihuix" target="_blank" rel="noopener noreferrer">X (@qiwihuix)</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://www.youtube.com/@hackchris" target="_blank" rel="noopener noreferrer">YouTube (@hackchris)</a>
+    </div>
+    <a class="support-btn" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>請作者喝杯咖啡</span></a>
+  </footer>
     </main>
     <aside class="toc"><div class="toc-title">本章小節</div><a class="lvl-2" href="#場景一修復慢介面或慢作業perf-issue">場景一：修復慢介面或慢作業（perf-issue）</a><a class="lvl-2" href="#場景二分析已擷取的取樣檔案trace-forensics">場景二：分析已擷取的取樣檔案（trace-forensics）</a><a class="lvl-2" href="#場景三多輪持續最佳化指標hillclimb">場景三：多輪持續最佳化指標（hillclimb）</a><a class="lvl-2" href="#用-benchmark-checklist-核查每一組效能數字">用 /benchmark-checklist 核查每一組效能數字</a><a class="lvl-2" href="#下一步讀什麼">下一步讀什麼</a></aside>
   </div>

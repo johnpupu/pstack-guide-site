@@ -40,10 +40,11 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="800" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@qiwihuix" />
   <meta name="twitter:title" content="为什么先建立验证闭环，再放大并行规模 | pstack 工程实战手册" />
   <meta name="twitter:description" content="刚接触 AI 编程工具时，很多人会有一个直觉：既然一个 Agent 写代码很快，那同时开五个、十个并行跑，交付速度就能翻倍。但在没有验证门槛的前提下直接堆并行数量，结果往往恰恰相反：改动量变大了，需要人工逐行核对、排查隐藏报错、收拾返工烂摊子的工作也成倍增加…" />
   <meta name="twitter:image" content="https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html#article","headline":"为什么先建立验证闭环，再放大并行规模","description":"刚接触 AI 编程工具时，很多人会有一个直觉：既然一个 Agent 写代码很快，那同时开五个、十个并行跑，交付速度就能翻倍。但在没有验证门槛的前提下直接堆并行数量，结果往往恰恰相反：改动量变大了，需要人工逐行核对、排查隐藏报错、收拾返工烂摊子的工作也成倍增加…","url":"https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html","inLanguage":"zh-Hans","image":"https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg","dateModified":"2026-12-04","author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com"},"isPartOf":{"@type":"Book","@id":"https://pstack.qiwihui.com/#book","name":"pstack 工程实战手册","url":"https://pstack.qiwihui.com/"},"articleSection":"第一部分 · 起步与核心方法","position":4},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 工程实战手册","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":2,"name":"第一部分 · 起步与核心方法","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":3,"name":"04. 为什么先建立验证闭环，再放大并行规模","item":"https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html#article","headline":"为什么先建立验证闭环，再放大并行规模","description":"刚接触 AI 编程工具时，很多人会有一个直觉：既然一个 Agent 写代码很快，那同时开五个、十个并行跑，交付速度就能翻倍。但在没有验证门槛的前提下直接堆并行数量，结果往往恰恰相反：改动量变大了，需要人工逐行核对、排查隐藏报错、收拾返工烂摊子的工作也成倍增加…","url":"https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html","inLanguage":"zh-Hans","image":"https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg","dateModified":"2026-12-04","author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com","sameAs":["https://qiwihui.com","https://x.com/qiwihuix","https://www.youtube.com/@hackchris"]},"isPartOf":{"@type":"Book","@id":"https://pstack.qiwihui.com/#book","name":"pstack 工程实战手册","url":"https://pstack.qiwihui.com/"},"articleSection":"第一部分 · 起步与核心方法","position":4},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 工程实战手册","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":2,"name":"第一部分 · 起步与核心方法","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":3,"name":"04. 为什么先建立验证闭环，再放大并行规模","item":"https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
   <script>
@@ -138,6 +139,17 @@
 <p>把这三道防线装进 <code>/poteto-mode</code> 后，并行就不再是开盲盒。你可以放心用 <code>/swarm</code> 分片推进批量改造，或用 <code>/interrogate</code>（让多个不同模型对抗审查改动、只保留复现证实的真缺陷，详见 <a href="../how-to/09-parallel-work-and-code-review.html">并行执行与对抗性代码审查</a>）把好审查关。先让单个闭环足够扎实，规模化并行才会真正成为效率放大器。</p>
 <h2 id="下一步读什么"><a class="anchor" href="#下一步读什么">#</a>下一步读什么</h2>
 <ul><li>想动手把这套验证思维落到日常开发第一步，先看 <a href="../how-to/02-understand-unfamiliar-code.html">理解陌生代码与追踪影响面</a>。</li><li>想为自己的项目沉淀可重复执行的自动化验证技能，看 <a href="../how-to/07-build-runtime-verification.html">构建项目级运行时验证技能</a>。</li><li>想进一步了解 <code>pstack</code> 的路由、按需加载、模型分工与安全自动化机制，看 <a href="02-architecture-and-safe-automation.html">架构原理：路由、模型分工与安全自动化</a>。</li></ul><nav class="pager"><a class="pager-card" href="../how-to/01-frame-prompts-and-steer.html"><div class="pager-label">上一章 · 03</div><div class="pager-title">启动 /poteto-mode、打磨提示词与中途纠偏</div></a><a class="pager-card" href="../how-to/02-understand-unfamiliar-code.html"><div class="pager-label">下一章 · 05</div><div class="pager-title">接手陌生代码库、查清归属与历史取舍</div></a></nav></article>
+      <footer class="site-footer">
+    <div class="site-footer-links">
+      <span class="site-footer-label">作者与维护：</span>
+      <a href="https://qiwihui.com" target="_blank" rel="noopener noreferrer">qiwihui.com</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://x.com/qiwihuix" target="_blank" rel="noopener noreferrer">X (@qiwihuix)</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://www.youtube.com/@hackchris" target="_blank" rel="noopener noreferrer">YouTube (@hackchris)</a>
+    </div>
+    <a class="support-btn" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>请作者喝杯咖啡</span></a>
+  </footer>
     </main>
     <aside class="toc"><div class="toc-title">本章小节</div><a class="lvl-2" href="#并行放大的是交付速度还是审查债务">并行放大的是交付速度，还是审查债务</a><a class="lvl-2" href="#用可复现证据替代相信模型">用可复现证据替代“相信模型”</a><a class="lvl-2" href="#把手工重复活做成可重跑的杠杆">把手工重复活做成可重跑的杠杆</a><a class="lvl-2" href="#把重复教训写进结构护栏">把重复教训写进结构护栏</a><a class="lvl-2" href="#三道防线如何撑起放心并行">三道防线如何撑起放心并行</a><a class="lvl-2" href="#下一步读什么">下一步读什么</a></aside>
   </div>

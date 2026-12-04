@@ -4,6 +4,7 @@
 
 - 全书单文件简体中文版：[llms-full-zh.txt](https://pstack.qiwihui.com/llms-full-zh.txt)
 - 英文索引与全文版：[llms.txt](https://pstack.qiwihui.com/llms.txt) | [llms-full.txt](https://pstack.qiwihui.com/llms-full.txt)
+- 作者与更多项目：[qiwihui.com](https://qiwihui.com) | [X (@qiwihuix)](https://x.com/qiwihuix) | [YouTube (@hackchris)](https://www.youtube.com/@hackchris)
 
 ## 各语言版本入口
 

@@ -40,10 +40,11 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="800" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@qiwihuix" />
   <meta name="twitter:title" content="接手陌生代码库、查清归属与历史取舍 | pstack 工程实战手册" />
   <meta name="twitter:description" content="在不理解代码的情况下直接修改，最容易把隐蔽回归带进主干。这件事对人和 Agent 都一样。AI 写错代码通常只有两种原因：误解了你的意图，或者缺少上下文就贸然下笔。澄清意图的方法见写清任务提示与中途纠偏；本文解决第二个问题，教你用 pstack 的五个只读理解技能摸清陌生代码、代码归属与历史取舍…" />
   <meta name="twitter:image" content="https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html#article","headline":"接手陌生代码库、查清归属与历史取舍","description":"在不理解代码的情况下直接修改，最容易把隐蔽回归带进主干。这件事对人和 Agent 都一样。AI 写错代码通常只有两种原因：误解了你的意图，或者缺少上下文就贸然下笔。澄清意图的方法见写清任务提示与中途纠偏；本文解决第二个问题，教你用 pstack 的五个只读理解技能摸清陌生代码、代码归属与历史取舍…","url":"https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html","inLanguage":"zh-Hans","image":"https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg","dateModified":"2026-12-04","author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com"},"isPartOf":{"@type":"Book","@id":"https://pstack.qiwihui.com/#book","name":"pstack 工程实战手册","url":"https://pstack.qiwihui.com/"},"articleSection":"第二部分 · 日常开发与验证闭环","position":5},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 工程实战手册","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":2,"name":"第二部分 · 日常开发与验证闭环","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":3,"name":"05. 接手陌生代码库、查清归属与历史取舍","item":"https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html#article","headline":"接手陌生代码库、查清归属与历史取舍","description":"在不理解代码的情况下直接修改，最容易把隐蔽回归带进主干。这件事对人和 Agent 都一样。AI 写错代码通常只有两种原因：误解了你的意图，或者缺少上下文就贸然下笔。澄清意图的方法见写清任务提示与中途纠偏；本文解决第二个问题，教你用 pstack 的五个只读理解技能摸清陌生代码、代码归属与历史取舍…","url":"https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html","inLanguage":"zh-Hans","image":"https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg","dateModified":"2026-12-04","author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com","sameAs":["https://qiwihui.com","https://x.com/qiwihuix","https://www.youtube.com/@hackchris"]},"isPartOf":{"@type":"Book","@id":"https://pstack.qiwihui.com/#book","name":"pstack 工程实战手册","url":"https://pstack.qiwihui.com/"},"articleSection":"第二部分 · 日常开发与验证闭环","position":5},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 工程实战手册","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":2,"name":"第二部分 · 日常开发与验证闭环","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":3,"name":"05. 接手陌生代码库、查清归属与历史取舍","item":"https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
   <script>
@@ -127,6 +128,17 @@
 <ol><li>如果你的描述可能对应多种问题，它会先列出候选问题和区分信号，再给出 8 到 12 个按工程杠杆排序的专业术语（上例中会指向事务性发件箱模式、至少一次投递与幂等消费等），每个术语都对应你原话里的具体片段，并附经过核实的项目或论文出处。</li><li>它还会从 2 到 3 个邻域借来成熟解法并指出类比失效的边界，点出你没提到但必须关心的盲区，最后用新术语重写你的描述，方便你直接喂给 <code>/architect</code> 或 <code>/poteto-mode</code>。</li></ol>
 <h2 id="下一步读什么"><a class="anchor" href="#下一步读什么">#</a>下一步读什么</h2>
 <ul><li>已经看懂代码、准备动笔写提示词时，继续看<a href="01-frame-prompts-and-steer.html">写清任务提示与中途纠偏</a>。</li><li>准备在陌生模块上新增接口或重构边界时，阅读<a href="03-design-contracts-and-prototypes.html">在写正式代码前锁定契约、架构与原型</a>。</li><li>排查出的线索指向真实缺陷时，转到<a href="04-investigate-and-fix-bugs.html">用 <code>/poteto-mode</code> 排查与修复 Bug</a>。</li><li>如果你是在评审同事的 PR 或历史线程，查看<a href="10-review-others-prs-and-threads.html">评审他人 PR、拆解评论与核验加速声明</a>。</li></ul><nav class="pager"><a class="pager-card" href="../explanation/01-why-verification-precedes-scale.html"><div class="pager-label">上一章 · 04</div><div class="pager-title">为什么先建立验证闭环，再放大并行规模</div></a><a class="pager-card" href="../how-to/03-design-contracts-and-prototypes.html"><div class="pager-label">下一章 · 06</div><div class="pager-title">在写正式代码前锁定契约、架构与原型</div></a></nav></article>
+      <footer class="site-footer">
+    <div class="site-footer-links">
+      <span class="site-footer-label">作者与维护：</span>
+      <a href="https://qiwihui.com" target="_blank" rel="noopener noreferrer">qiwihui.com</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://x.com/qiwihuix" target="_blank" rel="noopener noreferrer">X (@qiwihuix)</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://www.youtube.com/@hackchris" target="_blank" rel="noopener noreferrer">YouTube (@hackchris)</a>
+    </div>
+    <a class="support-btn" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>请作者喝杯咖啡</span></a>
+  </footer>
     </main>
     <aside class="toc"><div class="toc-title">本章小节</div><a class="lvl-2" href="#按问题选对入口">按问题选对入口</a><a class="lvl-2" href="#查清运行机制与代码归属how">查清运行机制与代码归属（/how）</a><a class="lvl-2" href="#追溯设计缘由事故复盘与历史阈值why">追溯设计缘由、事故复盘与历史阈值（/why）</a><a class="lvl-2" href="#用大白话与渐进图示真正搞懂teach">用大白话与渐进图示真正搞懂（/teach）</a><a class="lvl-2" href="#改代码前先拉回历史上下文recall">改代码前先拉回历史上下文（/recall）</a><a class="lvl-2" href="#遇到古怪遗留模式先正名再动手reframe">遇到古怪遗留模式，先正名再动手（/reframe）</a><a class="lvl-2" href="#下一步读什么">下一步读什么</a></aside>
   </div>

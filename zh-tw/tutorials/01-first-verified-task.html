@@ -40,10 +40,11 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="800" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@qiwihuix" />
   <meta name="twitter:title" content="快速上手：安裝、設定與首個帶驗證的任務 | pstack 工程實戰手冊" />
   <meta name="twitter:description" content="初次讓 AI 輔助寫程式碼時，最常見的問題是它改完檔案就宣布「完成」，或者只跑通了編譯就交差，結果介面在真實請求裡依然報錯。pstack 把「先定資料結構、寫最小改動、再在真實環境裡跑通驗證」固定成預設流程。這篇教學帶你完成三件事：安裝外掛、用 /setup-pstack 配好模型預算，以及用…" />
   <meta name="twitter:image" content="https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html#article","headline":"快速上手：安裝、設定與首個帶驗證的任務","description":"初次讓 AI 輔助寫程式碼時，最常見的問題是它改完檔案就宣布「完成」，或者只跑通了編譯就交差，結果介面在真實請求裡依然報錯。pstack 把「先定資料結構、寫最小改動、再在真實環境裡跑通驗證」固定成預設流程。這篇教學帶你完成三件事：安裝外掛、用 /setup-pstack 配好模型預算，以及用…","url":"https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html","inLanguage":"zh-Hant","image":"https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg","dateModified":"2026-12-04","author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com"},"isPartOf":{"@type":"Book","@id":"https://pstack.qiwihui.com/zh-tw/#book","name":"pstack 工程實戰手冊","url":"https://pstack.qiwihui.com/zh-tw/"},"articleSection":"第一部分 · 起步與核心方法","position":1},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 工程實戰手冊","item":"https://pstack.qiwihui.com/zh-tw/"},{"@type":"ListItem","position":2,"name":"第一部分 · 起步與核心方法","item":"https://pstack.qiwihui.com/zh-tw/"},{"@type":"ListItem","position":3,"name":"01. 快速上手：安裝、設定與首個帶驗證的任務","item":"https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html#article","headline":"快速上手：安裝、設定與首個帶驗證的任務","description":"初次讓 AI 輔助寫程式碼時，最常見的問題是它改完檔案就宣布「完成」，或者只跑通了編譯就交差，結果介面在真實請求裡依然報錯。pstack 把「先定資料結構、寫最小改動、再在真實環境裡跑通驗證」固定成預設流程。這篇教學帶你完成三件事：安裝外掛、用 /setup-pstack 配好模型預算，以及用…","url":"https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html","inLanguage":"zh-Hant","image":"https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg","dateModified":"2026-12-04","author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com","sameAs":["https://qiwihui.com","https://x.com/qiwihuix","https://www.youtube.com/@hackchris"]},"isPartOf":{"@type":"Book","@id":"https://pstack.qiwihui.com/zh-tw/#book","name":"pstack 工程實戰手冊","url":"https://pstack.qiwihui.com/zh-tw/"},"articleSection":"第一部分 · 起步與核心方法","position":1},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 工程實戰手冊","item":"https://pstack.qiwihui.com/zh-tw/"},{"@type":"ListItem","position":2,"name":"第一部分 · 起步與核心方法","item":"https://pstack.qiwihui.com/zh-tw/"},{"@type":"ListItem","position":3,"name":"01. 快速上手：安裝、設定與首個帶驗證的任務","item":"https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <link rel="stylesheet" href="../../assets/style.css" />
   <script>
@@ -121,6 +122,17 @@
 <p>如果在後續任務裡不確定該用哪條命令，直接輸入 <code>/poteto-help</code> 說明你想做的事，它會幫你挑出最合適的 Skill 並給出可直接複製的提示詞。</p>
 <h2 id="下一步讀什麼"><a class="anchor" href="#下一步讀什麼">#</a>下一步讀什麼</h2>
 <ul><li>想看一個跨模組功能怎樣從背景對齊、原型定型一路走到 PR 合併，繼續看 <a href="02-end-to-end-feature-walkthrough.html">從零走完一個完整功能：對齊背景、原型定型到合併 PR</a>。</li><li>想掌握怎麼寫高訊噪比提示詞、怎麼用 <code>/poteto-help</code> 和一句話中途糾偏，看 <a href="../how-to/01-frame-prompts-and-steer.html">啟動 <code>/poteto-mode</code>、打磨提示詞與中途糾偏</a>。</li><li>想理解 <code>pstack</code> 為什麼堅持先做實單代理驗證再放開平行處理，看 <a href="../explanation/01-why-verification-precedes-scale.html">為什麼先建立驗證閉環，再放大平行規模</a>。</li></ul><nav class="pager"><div></div><a class="pager-card" href="../../zh-tw/tutorials/02-end-to-end-feature-walkthrough.html"><div class="pager-label">下一章 · 02</div><div class="pager-title">從零走完一個完整功能：對齊背景、原型定型到合併 PR</div></a></nav></article>
+      <footer class="site-footer">
+    <div class="site-footer-links">
+      <span class="site-footer-label">作者與維護：</span>
+      <a href="https://qiwihui.com" target="_blank" rel="noopener noreferrer">qiwihui.com</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://x.com/qiwihuix" target="_blank" rel="noopener noreferrer">X (@qiwihuix)</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://www.youtube.com/@hackchris" target="_blank" rel="noopener noreferrer">YouTube (@hackchris)</a>
+    </div>
+    <a class="support-btn" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>請作者喝杯咖啡</span></a>
+  </footer>
     </main>
     <aside class="toc"><div class="toc-title">本章小節</div><a class="lvl-2" href="#第一步安裝-pstack-外掛">第一步：安裝 pstack 外掛</a><a class="lvl-2" href="#第二步執行-setup-pstack-設定模型與推理預算">第二步：執行 /setup-pstack 設定模型與推理預算</a><a class="lvl-2" href="#第三步用-poteto-mode-跑通首個帶驗證的任務">第三步：用 /poteto-mode 跑通首個帶驗證的任務</a><a class="lvl-2" href="#第四步驗收結果與使用邊界">第四步：驗收結果與使用邊界</a><a class="lvl-2" href="#下一步讀什麼">下一步讀什麼</a></aside>
   </div>

@@ -4,6 +4,7 @@
 
 - Full single-file English Markdown: [llms-full.txt](https://pstack.qiwihui.com/llms-full.txt)
 - Chinese index & full Markdown: [llms-zh.txt](https://pstack.qiwihui.com/llms-zh.txt) | [llms-full-zh.txt](https://pstack.qiwihui.com/llms-full-zh.txt)
+- Author: [qiwihui.com](https://qiwihui.com) | [X (@qiwihuix)](https://x.com/qiwihuix) | [YouTube (@hackchris)](https://www.youtube.com/@hackchris)
 
 ## Editions
 

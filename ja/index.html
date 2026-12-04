@@ -39,10 +39,11 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="800" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@qiwihuix" />
   <meta name="twitter:title" content="pstack エンジニアリング実践ハンドブック: 検証可能・並列化可能・リポジトリ定着型の AI 開発フローを構築する" />
   <meta name="twitter:description" content="ローカルの pstack v0.15.50 ソースに基づき、全 22 Playbook、35 Skill、2 Agent、24 原則を全 4 部・23 章へ体系化した実践ハンドブックです。" />
   <meta name="twitter:image" content="https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pstack.qiwihui.com/ja/#website","name":"pstack エンジニアリング実践ハンドブック","url":"https://pstack.qiwihui.com/ja/","inLanguage":"ja","description":"ローカルの pstack v0.15.50 ソースに基づき、全 22 Playbook、35 Skill、2 Agent、24 原則を全 4 部・23 章へ体系化した実践ハンドブックです。"},{"@type":"Book","@id":"https://pstack.qiwihui.com/ja/#book","name":"pstack エンジニアリング実践ハンドブック","headline":"検証可能・並列化可能・リポジトリ定着型の AI 開発フローを構築する","description":"ローカルの pstack v0.15.50 ソースに基づき、全 22 Playbook、35 Skill、2 Agent、24 原則を全 4 部・23 章へ体系化した実践ハンドブックです。","version":"v0.15.50","inLanguage":"ja","url":"https://pstack.qiwihui.com/ja/","image":"https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg","dateModified":"2026-12-04","numberOfPages":23,"author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com"},"about":["pstack","AI coding agent","/poteto-mode","TDD","statechart","Lean 4","code review"]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pstack.qiwihui.com/ja/#website","name":"pstack エンジニアリング実践ハンドブック","url":"https://pstack.qiwihui.com/ja/","inLanguage":"ja","description":"ローカルの pstack v0.15.50 ソースに基づき、全 22 Playbook、35 Skill、2 Agent、24 原則を全 4 部・23 章へ体系化した実践ハンドブックです。"},{"@type":"Book","@id":"https://pstack.qiwihui.com/ja/#book","name":"pstack エンジニアリング実践ハンドブック","headline":"検証可能・並列化可能・リポジトリ定着型の AI 開発フローを構築する","description":"ローカルの pstack v0.15.50 ソースに基づき、全 22 Playbook、35 Skill、2 Agent、24 原則を全 4 部・23 章へ体系化した実践ハンドブックです。","version":"v0.15.50","inLanguage":"ja","url":"https://pstack.qiwihui.com/ja/","image":"https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg","dateModified":"2026-12-04","numberOfPages":23,"author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com","sameAs":["https://qiwihui.com","https://x.com/qiwihuix","https://www.youtube.com/@hackchris"]},"about":["pstack","AI coding agent","/poteto-mode","TDD","statechart","Lean 4","code review"]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
   <script>
@@ -99,6 +100,14 @@
       <p class="book-cover-sub">検証可能・並列化可能・リポジトリ定着型の AI 開発フローを構築する</p>
       <p>ローカルの pstack v0.15.50 ソースに基づき、全 22 Playbook、35 Skill、2 Agent、24 原則を全 4 部・23 章へ体系化した実践ハンドブックです。</p>
       <a class="primary-btn" href="../ja/tutorials/01-first-verified-task.html">第 01 章から読む →</a>
+      <div class="cover-author">
+        <span>作成・メンテナンス: </span>
+        <a href="https://qiwihui.com" target="_blank" rel="noopener noreferrer">qiwihui.com</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="https://x.com/qiwihuix" target="_blank" rel="noopener noreferrer">X (@qiwihuix)</a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="https://www.youtube.com/@hackchris" target="_blank" rel="noopener noreferrer">YouTube (@hackchris)</a>
+      </div>
     </div>
     <figure class="illus-card"><img src="../assets/illustrations/01-book-cover.jpg" alt="pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。" loading="lazy" /><figcaption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</figcaption></figure>
     <figure class="diagram-card">
@@ -131,6 +140,17 @@
         <div class="deep-grid"><a class="deep-card" href="../articles/01-architecture.html"><img src="../covers/01-cover.jpg" alt="为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构" loading="lazy" /><div class="deep-card-body"><span class="deep-badge">深度第 1 篇</span><div class="deep-card-title">为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</div><div class="deep-card-desc">单一入口 /poteto-mode 与 22 个 Playbook 路由、主从上下文隔离及分角色模型预算。</div></div></a><a class="deep-card" href="../articles/02-dev-debug-loop.html"><img src="../covers/02-cover.jpg" alt="从编译通过到证明能跑：pstack 的单任务开发与排障流程" loading="lazy" /><div class="deep-card-body"><span class="deep-badge">深度第 2 篇</span><div class="deep-card-title">从编译通过到证明能跑：pstack 的单任务开发与排障流程</div><div class="deep-card-desc">把写代码和验收代码拆开，用 /architect、CLI 与 Feature Map 实证交付。</div></div></a><a class="deep-card" href="../articles/03-multi-agent.html"><img src="../covers/03-cover.jpg" alt="什么时候该上多代理：分清 /arena、/swarm 与 /interrogate" loading="lazy" /><div class="deep-card-body"><span class="deep-badge">深度第 3 篇</span><div class="deep-card-title">什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</div><div class="deep-card-desc">比方案、分片干活与找茬审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。</div></div></a><a class="deep-card" href="../articles/04-principles-correct.html"><img src="../covers/04-cover.jpg" alt="24 条原则与 /correct：把一次纠偏变成永久防线" loading="lazy" /><div class="deep-card-body"><span class="deep-badge">深度第 4 篇</span><div class="deep-card-title">24 条原则与 /correct：把一次纠偏变成永久防线</div><div class="deep-card-desc">用一句原则把跑偏代理拉回正轨，并用四级修复阶梯改仓库而非改提示词。</div></div></a><a class="deep-card" href="../articles/05-shipping-autonomous.html"><img src="../covers/05-cover.jpg" alt="无人值守、安全合入与跨平台适配：pstack 的工程化收官" loading="lazy" /><div class="deep-card-body"><span class="deep-badge">深度第 5 篇</span><div class="deep-card-title">无人值守、安全合入与跨平台适配：pstack 的工程化收官</div><div class="deep-card-desc">退出谓词与晨间审计、非作者 Verdict 与 git patch-id 防漂移，以及跨平台适配器。</div></div></a></div>
       </section>
   </article>
+      <footer class="site-footer">
+    <div class="site-footer-links">
+      <span class="site-footer-label">作成・メンテナンス: </span>
+      <a href="https://qiwihui.com" target="_blank" rel="noopener noreferrer">qiwihui.com</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://x.com/qiwihuix" target="_blank" rel="noopener noreferrer">X (@qiwihuix)</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="https://www.youtube.com/@hackchris" target="_blank" rel="noopener noreferrer">YouTube (@hackchris)</a>
+    </div>
+    <a class="support-btn" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>コーヒーで応援</span></a>
+  </footer>
     </main>
     
   </div>
