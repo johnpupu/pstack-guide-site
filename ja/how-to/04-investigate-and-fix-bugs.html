@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>07. /poteto-mode でバグを調査して修正する | pstack エンジニアリング実践ハンドブック</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目次"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目次</span></button>
+      <a class="brand" href="../../ja/index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack エンジニアリング実践ハンドブック</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="章・コマンド・原則を検索 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="検索"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>検索</span></button>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="言語を切り替え"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>日本語</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option" href="../../how-to/04-investigate-and-fix-bugs.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option" href="../../zh-tw/how-to/04-investigate-and-fix-bugs.html"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../../en/how-to/04-investigate-and-fix-bugs.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option active" href="../../ja/how-to/04-investigate-and-fix-bugs.html"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option" href="../../ko/how-to/04-investigate-and-fix-bugs.html"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../../de/how-to/04-investigate-and-fix-bugs.html"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../../fr/how-to/04-investigate-and-fix-bugs.html"><span class="lang-opt-code">FR</span><span>Français</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="テーマ"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>テーマ</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="章・コマンド・原則を検索 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../../ja/index.html">全章目次</a>
+        <div class="font-controls" aria-label="文字">
+          <span class="font-label">文字</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>1 · 導入と基本</span></div><a href="../../ja/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>クイックスタート：導入、設定、最初の検証済みタスクの実行</span></a><a href="../../ja/tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>コンテキスト整理から PR マージまでの機能開発ウォークスルー</span></a><a href="../../ja/how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>/poteto-mode の起動、プロンプトの具体化、実行中の軌道修正</span></a><a href="../../ja/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>なぜスケールより先に検証が必要なのか</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>2 · 日常開発と検証</span></div><a href="../../ja/how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>見慣れないコードベース、責務の所在、設計経緯を理解する</span></a><a href="../../ja/how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>コーディング前にコントラクト、アーキテクチャ、プロトタイプを固める</span></a><a class="active" href="../../ja/how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>/poteto-mode でバグを調査して修正する</span></a><a href="../../ja/how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>/poteto-mode で安全に機能開発とリファクタリングを行う</span></a><a href="../../ja/how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>/poteto-mode でボトルネックを計測しパフォーマンスを最適化する</span></a><a href="../../ja/how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>再現可能なランタイム検証スキルをプロジェクト向けに構築する</span></a><a href="../../ja/how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>形式検証とステートチャートで並行処理と状態機械のバグを捉える</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>3 · 並列と出荷</span></div><a href="../../ja/how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>並列開発と多角的なコードレビュー</span></a><a href="../../ja/how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>チームメイトの PR をレビューし、人間のレビュースレッドに対応する</span></a><a href="../../ja/how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>PR を出し、CI を監視し、安全にマージする</span></a><a href="../../ja/how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>夜間の自律実行、一時停止、引き継ぎ</span></a><a href="../../ja/how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>チーム標準とカスタムスキル</span></a><a href="../../ja/explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>アーキテクチャ、アダプター、安全な自動化</span></a><a href="../../ja/explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>pstack と主流 AI エンジニアリングワークフローの比較</span></a><a href="../../ja/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>コスト境界、アップグレード、トラブルシューティングFAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>4 · リファレンス</span></div><a href="../../ja/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>全 22 チェックリストの Playbook クイックリファレンス</span></a><a href="../../ja/reference/02-skills-reference.html"><span class="nav-num">21</span><span>全 35 スキルと 2 つの組み込みエージェント完全リファレンス</span></a><a href="../../ja/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24のエンジニアリング原則リファレンス</span></a><a href="../../ja/reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>専門リファレンス・クロスホスト設定・用語集</span></a></div><div class="nav-group"><div class="nav-group-title">深掘り記事 (ZH)</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 07 章 / 全 23 章</span><span>第2部 · 日常開発と検証ループ</span><span>·</span><span>約 9 分</span></div><h1>/poteto-mode でバグを調査して修正する</h1><details class="mobile-toc"><summary>このページの内容</summary><div class="mobile-toc-list"><a class="lvl-2" href="#シナリオ-1読み取り専用のコード調査investigation">シナリオ 1：読み取り専用のコード調査（investigation）</a><a class="lvl-2" href="#シナリオ-2稼働中プロセスの診断runtime-forensics">シナリオ 2：稼働中プロセスの診断（runtime-forensics）</a><a class="lvl-2" href="#シナリオ-3バグの再現と修正bug-fix">シナリオ 3：バグの再現と修正（bug-fix）</a><a class="lvl-2" href="#シナリオ-4tdd-で修正を駆動し不安定なテストを扱う">シナリオ 4：/tdd で修正を駆動し不安定なテストを扱う</a><a class="lvl-2" href="#ai-が手順を飛ばしたときの修正方法">AI が手順を飛ばしたときの修正方法</a><a class="lvl-2" href="#次に読むガイド">次に読むガイド</a></div></details><figure class="illus-card"><img src="../../assets/illustrations/04-bugfix-lab.jpg" alt="デバッグ実験室：まず実際の環境で不具合を再現し（REPRO FIRST）、実行時ログを根拠に原因特定と修正検証を行います。" loading="lazy" /><figcaption>デバッグ実験室：まず実際の環境で不具合を再現し（REPRO FIRST）、実行時ログを根拠に原因特定と修正検証を行います。</figcaption></figure><figure class="diagram-card">
+  <svg class="diagram-svg" viewBox="0 0 790 120" role="img" aria-label="Evidence-driven bug fix loop">
+    <defs>
+      <marker id="arrow-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--text-muted)"/>
+      </marker>
+    </defs>
+    <rect x="16" y="26" width="170" height="68" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="101" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">1. Reproduce First</text>
+  <text x="101" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">live API / UI / CLI</text><line x1="186" y1="60" x2="212" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="212" y="26" width="170" height="68" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="297" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">2. Binary Search</text>
+  <text x="297" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">logs & runtime proof</text><line x1="382" y1="60" x2="408" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="408" y="26" width="170" height="68" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="493" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">3. Failing Test + Fix</text>
+  <text x="493" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">/architect & /tdd</text><line x1="578" y1="60" x2="604" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="604" y="26" width="170" height="68" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="689" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">4. Same-Surface Pass</text>
+  <text x="689" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">paste real output</text>
+  </svg>
+  <figcaption>bug-fix の Playbook は修正前後の双方で実行証拠（再現と同一環境での再テスト）を要求し、推測による場当たりパッチを防ぎます。</figcaption>
+</figure><p>AI に直接バグ修正を頼むと、数行のコードを読んだだけで原因を推測し、null チェックのパッチを当てて済ませることがよくあります。こうしたパッチは表面上のエラーを止めますが、本当の問題を隠してしまいます。</p>
+<p><code>/poteto-mode</code> は <code>pstack</code> における主要なタスク入り口です。プロンプトから適切な Playbook を選び、根本原因を特定して修正を検証する前に、実際の実行時出力でバグを証明することをエージェントに求めます。このガイドでは、読み取り専用調査、稼働中プロセスの診断、バグの再現と修正、および <code>/tdd</code> と不安定なテスト（flaky test）の境界という 4 つのデバッグ段階を扱います。</p>
+<h2 id="シナリオ-1読み取り専用のコード調査investigation"><a class="anchor" href="#シナリオ-1読み取り専用のコード調査investigation">#</a>シナリオ 1：読み取り専用のコード調査（<code>investigation</code>）</h2>
+<p>コードを編集するかどうか決める前に、なぜロジックが失敗するのか、あるいは変更がどのモジュールに影響するかを確認したいときは、読み取り専用調査を使います。プロンプトに「読み取り専用の調査のみ行い、コードは編集しないでください」と書くと、<code>/poteto-mode</code> は <code>investigation</code> Playbook を選択します。調査結果だけを出力し、ファイルは一切変更しません。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/poteto-mode ユーザーログインエンドポイントがときどき 401 を返す原因を調査してください。読み取り専用の調査のみ行い、コードは変更しないでください。関連ファイルパス、トークン検証フロー、401 を返す分岐を一覧にしてください。</code></pre></div>
+<p><strong>次に起きること</strong>：</p>
+<ol><li>エージェントはエントリー関数から呼び出しチェーンを追跡します。なぜそのような実装になっているかを尋ねた場合は、<code>/why</code> を実行して過去の設計理由を確認します。</li><li>最終回答では、関連ファイルパスを添えた明確な結論、または選択肢とトレードオフを比較した表が提示されます。リポジトリの <code>git status</code> はクリーンなまま保たれ、新しいブランチや PR も作成されません。</li></ol>
+<p>本格的な調査を行わずにモジュールの仕組みだけを手早く知りたい場合は、直接 <code>/how</code> を実行してください（<a href="02-understand-unfamiliar-code.html">見慣れないコードベース、責務の所在、設計経緯を理解する</a> を参照）。</p>
+<p><strong>問題に名前を付けられないときは <code>/reframe</code> から始める</strong>：バグの中には、「2 人が同じ注文を編集すると、後から保存した方が相手の変更を上書きしてしまう」のように症状しか説明できず、問題の正式名称や調査場所が分からないものがあります。そのような症状はまず <code>/reframe</code> に渡してください。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/reframe 2 人が同時に同じ注文を編集すると、後から保存した方が相手が変更したフィールドを警告なしで上書きしてしまいます。</code></pre></div>
+<p>するとエージェントはこの種の問題に対する業界の名称（この場合は「lost update」であり、通常は楽観的ロックとバージョンチェックで修正する）を教え、それらの用語を使って説明文を書き直します。書き直された説明を <code>/poteto-mode</code> の調査に渡せば、フロントエンドに警告を出して終わりにするのではなく、保存エンドポイントがバージョンを確認しているかをまっすぐ調べにいきます。</p>
+<h2 id="シナリオ-2稼働中プロセスの診断runtime-forensics"><a class="anchor" href="#シナリオ-2稼働中プロセスの診断runtime-forensics">#</a>シナリオ 2：稼働中プロセスの診断（<code>runtime-forensics</code>）</h2>
+<p>アイドル状態なのに CPU 使用率が 100% に張り付く、メモリがじわじわ増え続ける、画面アニメーションがカクつくといった問題は、静的なソースコードには現れません。その場合は、ソースファイルから推測させるのではなく、稼働中のプロセスを調べるようエージェントに依頼してください。<code>runtime-forensics</code> Playbook は、エージェントにまず実行時データを収集させ、異常をソース行番号に紐づけることを求めます。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/poteto-mode ローカルのバックグラウンドワーカープロセスがアイドル中も CPU 100% のままです。runtime-forensics ワークフローに従って稼働中の CPU プロファイルを取得してください。最も負荷の高いコールスタックと該当ソース行番号を特定してください。先に診断の根拠を示し、コードはまだ編集しないでください。</code></pre></div>
+<p>ここで「CPU プロファイル」はサンプリングされた関数の実行時間の記録を指し、「ヒープスナップショット」は現在のメモリ使用状況の記録を指します。</p>
+<p><strong>次に起きること</strong>：</p>
+<ol><li>エージェントは対象プロセスを起動またはアタッチし、実際のプロファイルまたはスナップショットファイルを取得します。大きな出力で会話ウィンドウが埋まらないよう、生データをサブエージェントに渡して主要なコールスタックだけを抽出させます。</li><li>回答にはプロファイルファイルのパス、ホットスポット関数名、対応するソース行番号が一覧表示されます。あなたが確認するまで、エージェントはコードを編集しません。</li></ol>
+<h2 id="シナリオ-3バグの再現と修正bug-fix"><a class="anchor" href="#シナリオ-3バグの再現と修正bug-fix">#</a>シナリオ 3：バグの再現と修正（<code>bug-fix</code>）</h2>
+<p>バグを修正すべきだと確定したら、症状、再現手順、期待される結果を <code>/poteto-mode</code> に伝えてください。エージェントは <code>bug-fix</code> Playbook を選び、当てずっぽうの修正を禁止した状態で進めます。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/poteto-mode 商品一覧を価格昇順でソートしてページネーションすると、同じ価格の商品が複数ある場合に 2 ページ目で商品が欠落します。まずローカルエンドポイントに対して再現させ、根本原因を特定して修正し、修正前後の curl 出力を貼り付けてください。</code></pre></div>
+<p><strong>次に起きること</strong>：</p>
+<ol><li><strong>最初にローカルで再現する。</strong> エージェントはローカル API の呼び出し、CLI コマンドの実行、画面の操作などを通じて、実際の環境で自らバグを発生させます。再現の実行をあなたに丸投げすることはありません。</li><li><strong>二分探索で絞り込む。</strong> エージェントは原因候補を列挙し、具体的な実行時の根拠が得られるまでログやブレークポイントで 1 つずつ除外していきます。同じ仮説のもとで 2 回修正しても直らない場合は手を止め、その仮説を破棄して最初から調査をやり直します。</li><li><strong>修正前にインターフェースを固める。</strong> 修正が複数ファイルにまたがる関数インターフェースを変える場合、エージェントは編集前に <code>/architect</code> を実行して構造を確認します。軽量なローカルテスト経路が存在する場合は、先に失敗する回帰テストを書いてから、その上に修正を積み上げます。</li><li><strong>同じ環境で再テストする。</strong> 修正後、エージェントはバグを再現したのとまったく同じ環境で再度チェックを実行します。修正前の失敗と修正後の成功を示す生の出力が貼り付けられます。</li></ol>
+<h2 id="シナリオ-4tdd-で修正を駆動し不安定なテストを扱う"><a class="anchor" href="#シナリオ-4tdd-で修正を駆動し不安定なテストを扱う">#</a>シナリオ 4：<code>/tdd</code> で修正を駆動し不安定なテストを扱う</h2>
+<p>バグに対して明確かつ低コストなローカルテスト対象がある場合は、<code>/tdd</code> を呼び出して修正を Red、Green、Refactor のサイクルに固定します。コンテキスト上でバグが明確になっていれば、<code>/tdd implement</code> のような短いプロンプトでも機能します。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/tdd implement 同価格商品のページネーションでアイテムが欠落する不具合について、まず失敗する最小の回帰テストを書いて失敗理由を確認し、テストが通る最小限の修正を適用してから整理し、修正前後のテスト出力を貼り付けてください。</code></pre></div>
+<p><strong>次に起きること</strong>：</p>
+<ol><li><strong>Red、Green、そして整理。</strong> エージェントは最も近い既存テストファイルを選び、現在の実装をなぞるのではなく意図した振る舞いを表す絞られたテストを書き、想定どおりの理由で失敗することを確認してから最小限の本番修正を適用し、Green になるまで再実行したうえで、既存のアサーションを弱めずに軽くリファクタリングします。</li><li><strong>明確な境界：悪いテストを書くくらいなら新しいテストを書かない。</strong> ユニットテストの追加に重いテストハーネスの構築、壊れやすいモック、遅い E2E インフラ、あるいは無関係なフィクスチャの広範な書き換えが必要な場合、<code>/tdd</code> は無理にユニットテストを作らず、最も近い実際の実行可能チェック（目的を絞ったスクリプト、CLI 再現コマンド、ブラウザ自動化、またはログアサーション）を代わりに使います。</li><li><strong>不安定なテスト（flaky test）の扱い。</strong> 間欠的な失敗に対しては、修正を入れる前にまずテストを決定論的にし（時刻、シード、実行順のトリガーを制御）、固定した正確なシグナルを記録します。修正前の失敗再現を決定論的に作れない場合は、その理由と代わりに使った最も近い回帰チェックを明記します。</li></ol>
+<h2 id="ai-が手順を飛ばしたときの修正方法"><a class="anchor" href="#ai-が手順を飛ばしたときの修正方法">#</a>AI が手順を飛ばしたときの修正方法</h2>
+<p><code>/poteto-mode</code> を有効にしていても、エージェントが手順を飛ばすことがあります。次の兆候が見られたら、プロンプト全体を書かずに該当する返信をそのままコピーして送ってください。</p>
+<div class="table-wrap"><table data-cols="3"><thead><tr><th>観測される兆候</th><th>起きた問題</th><th>そのまま返す修正メッセージ</th></tr></thead><tbody><tr><td data-label="観測される兆候">調査のみと頼んだのに、エージェントがファイルを編集し始める</td><td data-label="起きた問題">確認前に読み取り専用の境界を越えてコードを変更してしまった</td><td data-label="そのまま返す修正メッセージ"><code>根本原因の調査のみを依頼しており、コード変更は求めていません。編集を元に戻して原因特定に戻ってください。</code></td></tr><tr><td data-label="観測される兆候">エージェントが実行時出力なしで「ビルド通過」や「修正済み」と報告する</td><td data-label="起きた問題">実際の機能検証の代わりにビルドチェックで済ませてしまった</td><td data-label="そのまま返す修正メッセージ"><code>prove-it-works 原則を適用してください。ビルドログだけでなく、実際のエンドポイントまたは画面の修正前後の出力を貼り付けてください。</code></td></tr><tr><td data-label="観測される兆候">エージェントがバグを再現せず <code>if</code> の null チェックを追加する</td><td data-label="起きた問題">根本原因を直すのではなく症状を覆い隠している</td><td data-label="そのまま返す修正メッセージ"><code>fix-root-causes 原則を適用してください。根本原因を編集する前に、問題を発生させる実行時根拠を示してください。</code></td></tr><tr><td data-label="観測される兆候">エージェントが壊れやすいモックだらけのテストを書く、または不安定なアサーションを削除する</td><td data-label="起きた問題">「悪いテストよりテストなしを選ぶ」方針と決定論性ガードレールに違反している</td><td data-label="そのまま返す修正メッセージ"><code>内部実装に結びついたモックだらけのテストは取り下げ、最も近い実行可能なチェックを使ってください。間欠的な失敗については、まずトリガーを決定論的にし、固定したシグナルを記録してください。</code></td></tr></tbody></table></div>
+<h2 id="次に読むガイド"><a class="anchor" href="#次に読むガイド">#</a>次に読むガイド</h2>
+<ul><li>最初のプロンプトから症状と受け入れチェックをより鋭く指定するには、<a href="01-frame-prompts-and-steer.html">プロンプトの構造化と作業の舵取り</a> に戻ってください。</li><li>デバッグ前に見慣れないサブシステムやその設計経緯を理解するには、<a href="02-understand-unfamiliar-code.html">見慣れないコードベース、責務の所在、設計経緯を理解する</a> を参照してください。</li><li>繰り返されるローカル再現と根拠確認をリポジトリの再利用可能なスキルにするには、<a href="07-build-runtime-verification.html">プロジェクト向けの再現可能なランタイム検証スキルを作る</a> を参照してください。</li><li>チーム向けの継続的なデバッグチェックやエンジニアリングルールを明文化するには、<a href="13-team-standards-and-custom-skills.html">チーム標準、TypeScript ルール、カスタムスキルの整備</a> を確認してください。</li></ul><nav class="pager"><a class="pager-card" href="../../ja/how-to/03-design-contracts-and-prototypes.html"><div class="pager-label">前の章 · 06</div><div class="pager-title">コーディング前にコントラクト、アーキテクチャ、プロトタイプを固める</div></a><a class="pager-card" href="../../ja/how-to/05-build-features-and-refactor.html"><div class="pager-label">次の章 · 08</div><div class="pager-title">/poteto-mode で安全に機能開発とリファクタリングを行う</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">このページの内容</div><a class="lvl-2" href="#シナリオ-1読み取り専用のコード調査investigation">シナリオ 1：読み取り専用のコード調査（investigation）</a><a class="lvl-2" href="#シナリオ-2稼働中プロセスの診断runtime-forensics">シナリオ 2：稼働中プロセスの診断（runtime-forensics）</a><a class="lvl-2" href="#シナリオ-3バグの再現と修正bug-fix">シナリオ 3：バグの再現と修正（bug-fix）</a><a class="lvl-2" href="#シナリオ-4tdd-で修正を駆動し不安定なテストを扱う">シナリオ 4：/tdd で修正を駆動し不安定なテストを扱う</a><a class="lvl-2" href="#ai-が手順を飛ばしたときの修正方法">AI が手順を飛ばしたときの修正方法</a><a class="lvl-2" href="#次に読むガイド">次に読むガイド</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="先頭へ"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>先頭へ</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../../ja/search-index.json";
+    window.__SEARCH_PREFIX__ = "../../ja/";
+    window.__ARTICLES_PREFIX__ = "../../";
+    window.__NO_RESULTS_TEXT__ = "一致する項目がありません";
+    window.__COPIED_TEXT__ = "コピー済み";
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

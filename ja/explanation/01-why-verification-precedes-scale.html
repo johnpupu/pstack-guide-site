@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>04. なぜスケールより先に検証が必要なのか | pstack エンジニアリング実践ハンドブック</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目次"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目次</span></button>
+      <a class="brand" href="../../ja/index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack エンジニアリング実践ハンドブック</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="章・コマンド・原則を検索 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="検索"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>検索</span></button>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="言語を切り替え"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>日本語</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option" href="../../explanation/01-why-verification-precedes-scale.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option" href="../../zh-tw/explanation/01-why-verification-precedes-scale.html"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../../en/explanation/01-why-verification-precedes-scale.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option active" href="../../ja/explanation/01-why-verification-precedes-scale.html"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option" href="../../ko/explanation/01-why-verification-precedes-scale.html"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../../de/explanation/01-why-verification-precedes-scale.html"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../../fr/explanation/01-why-verification-precedes-scale.html"><span class="lang-opt-code">FR</span><span>Français</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="テーマ"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>テーマ</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="章・コマンド・原則を検索 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../../ja/index.html">全章目次</a>
+        <div class="font-controls" aria-label="文字">
+          <span class="font-label">文字</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>1 · 導入と基本</span></div><a href="../../ja/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>クイックスタート：導入、設定、最初の検証済みタスクの実行</span></a><a href="../../ja/tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>コンテキスト整理から PR マージまでの機能開発ウォークスルー</span></a><a href="../../ja/how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>/poteto-mode の起動、プロンプトの具体化、実行中の軌道修正</span></a><a class="active" href="../../ja/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>なぜスケールより先に検証が必要なのか</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>2 · 日常開発と検証</span></div><a href="../../ja/how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>見慣れないコードベース、責務の所在、設計経緯を理解する</span></a><a href="../../ja/how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>コーディング前にコントラクト、アーキテクチャ、プロトタイプを固める</span></a><a href="../../ja/how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>/poteto-mode でバグを調査して修正する</span></a><a href="../../ja/how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>/poteto-mode で安全に機能開発とリファクタリングを行う</span></a><a href="../../ja/how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>/poteto-mode でボトルネックを計測しパフォーマンスを最適化する</span></a><a href="../../ja/how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>再現可能なランタイム検証スキルをプロジェクト向けに構築する</span></a><a href="../../ja/how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>形式検証とステートチャートで並行処理と状態機械のバグを捉える</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>3 · 並列と出荷</span></div><a href="../../ja/how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>並列開発と多角的なコードレビュー</span></a><a href="../../ja/how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>チームメイトの PR をレビューし、人間のレビュースレッドに対応する</span></a><a href="../../ja/how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>PR を出し、CI を監視し、安全にマージする</span></a><a href="../../ja/how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>夜間の自律実行、一時停止、引き継ぎ</span></a><a href="../../ja/how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>チーム標準とカスタムスキル</span></a><a href="../../ja/explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>アーキテクチャ、アダプター、安全な自動化</span></a><a href="../../ja/explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>pstack と主流 AI エンジニアリングワークフローの比較</span></a><a href="../../ja/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>コスト境界、アップグレード、トラブルシューティングFAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>4 · リファレンス</span></div><a href="../../ja/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>全 22 チェックリストの Playbook クイックリファレンス</span></a><a href="../../ja/reference/02-skills-reference.html"><span class="nav-num">21</span><span>全 35 スキルと 2 つの組み込みエージェント完全リファレンス</span></a><a href="../../ja/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24のエンジニアリング原則リファレンス</span></a><a href="../../ja/reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>専門リファレンス・クロスホスト設定・用語集</span></a></div><div class="nav-group"><div class="nav-group-title">深掘り記事 (ZH)</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 04 章 / 全 23 章</span><span>第1部 · 導入と基本アプローチ</span><span>·</span><span>約 9 分</span></div><h1>なぜスケールより先に検証が必要なのか</h1><details class="mobile-toc"><summary>このページの内容</summary><div class="mobile-toc-list"><a class="lvl-2" href="#並列化がスケールさせるのは開発速度かそれともレビュー負債か">並列化がスケールさせるのは開発速度か、それともレビュー負債か</a><a class="lvl-2" href="#モデルへの信頼を再現可能な証跡で置き換える">モデルへの信頼を、再現可能な証跡で置き換える</a><a class="lvl-2" href="#手作業の反復を再実行可能なレバーへ変える">手作業の反復を、再実行可能なレバーへ変える</a><a class="lvl-2" href="#繰り返した教訓を構造的ガードレールに埋め込む">繰り返した教訓を構造的ガードレールに埋め込む</a><a class="lvl-2" href="#3-つの防御線が確かな並列実行をどう支えるか">3 つの防御線が確かな並列実行をどう支えるか</a><a class="lvl-2" href="#次のステップ">次のステップ</a></div></details><figure class="diagram-card">
+  <svg class="diagram-svg" viewBox="0 0 790 120" role="img" aria-label="Verification before parallelism">
+    <defs>
+      <marker id="arrow-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--text-muted)"/>
+      </marker>
+    </defs>
+    <rect x="16" y="26" width="170" height="68" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="101" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">1. Real Evidence</text>
+  <text x="101" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">prove-it-works</text><line x1="186" y1="60" x2="212" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="212" y="26" width="170" height="68" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="297" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">2. Reusable Lever</text>
+  <text x="297" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">build-the-lever</text><line x1="382" y1="60" x2="408" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="408" y="26" width="170" height="68" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="493" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">3. Repo Guardrails</text>
+  <text x="493" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">types, lint, tests</text><line x1="578" y1="60" x2="604" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="604" y="26" width="170" height="68" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="689" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">4. Safe Parallelism</text>
+  <text x="689" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">/swarm & /arena</text>
+  </svg>
+  <figcaption>実際の実行証拠・決定論的スクリプト・リポジトリのガードレールが揃って初めて、並列化がレビュー負債ではなく成果を増幅します。</figcaption>
+</figure><p>AI コーディングツールを使い始めた人の多くは、1 つのエージェントが速くコードを書けるなら、5 つや 10 個を並列に動かせば開発速度が何倍にもなるだろうと直感的に考えます。しかし、検証ゲートがないまま並列エージェントの数を増やすと、まったく逆の結果を招きます。増えるのは変更行数だけであり、結果として 1 行ずつの目視レビュー、隠れたバグの追跡、失敗した書き直しの後始末といった手作業が何倍にも膨れ上がります。</p>
+<p>この積み上がった手動修正の滞留が <strong>レビュー負債（review debt）</strong> です。<code>pstack</code> は抑制の効いたアプローチをとります。すなわち、品質保証のないスループットは無駄でしかないという立場です。真に速く動くためには、まず単一エージェントの検証ループを盤石にする必要があります。1 つのエージェントが単独で検証可能な成果を確実に返せるようになって初めて、並列化が実際の開発速度を掛け算で引き上げるのです。</p>
+<h2 id="並列化がスケールさせるのは開発速度かそれともレビュー負債か"><a class="anchor" href="#並列化がスケールさせるのは開発速度かそれともレビュー負債か">#</a>並列化がスケールさせるのは開発速度か、それともレビュー負債か</h2>
+<p>たとえば、チームで 30 個のバックエンドエンドポイントを更新し、新しいパーサー関数で認証ヘッダーを検証するように統一する必要があるとします。通常のエージェントを 5 つ並列で起動すると、それぞれが数行のコンテキストだけをかいつまんで読み、独自の判断で編集を始め、「完了しました、ビルド通過です」と報告してきます。表面上は 5 分で 30 ファイルが書き換わったように見えます。しかし実際には、整合性のない 5 通りの当て推量を抱え込んだことになります。期限切れトークンの分岐を飛ばしたもの、エラーを握りつぶす冗長な null チェックを足したもの、一度も実際のリクエストを送っていないものなどが混在します。</p>
+<p>本来なら 30 分で終わるはずの作業が、たちまち 2 時間ものコードレビューと本番デバッグに変わってしまいます。<code>pstack</code> はこの失敗パターンを 2 つのルールで防ぎます。第 1 に、自明ではないすべてのタスクを <code>/poteto-mode</code> から開始し、プレイブックを当てはめて再現、検証、クリーンアップの手順を固定します。第 2 に、並列サブエージェントへ作業を分割する際は、汎用サブエージェントではなく組み込みの <code>poteto-agent</code> を使用します。<code>poteto-agent</code> は何かを編集する前に <code>/poteto-mode</code> と 24 のエンジニアリング原則のインデックスを全文読み込むため、<code>/swarm</code>（大量の作業をファイルやモジュール単位の並列スライスに分割）や <code>/arena</code>（1 つの課題に対して複数案を走らせ、最良の部分を統合。<a href="../how-to/09-parallel-work-and-code-review.html">並列開発と多角的なコードレビュー</a> を参照）の実行中でも、すべてのサブエージェントが同じ受け入れ基準を共有します。</p>
+<h2 id="モデルへの信頼を再現可能な証跡で置き換える"><a class="anchor" href="#モデルへの信頼を再現可能な証跡で置き換える">#</a>モデルへの信頼を、再現可能な証跡で置き換える</h2>
+<p>エージェントの手抜きを防ぐ第 1 の防御線は <code>prove-it-works</code>（実際の実行出力で動作を証明すること）です。ソフトウェア開発で陥りやすい罠の一つが、機能が動くことの証明ではなく「何かが変わったことを示唆する間接的なサイン」である <strong>代理シグナル（proxy signals）</strong> を信じてしまうことです。たとえば次のようなものです。</p>
+<ul><li>ファイルの更新タイムスタンプが変わったので編集されたように見える</li><li>ターミナルに「コンパイル成功」や「ビルド通過」と出力された</li><li>モック（偽のテストデータ）に依存する既存の単体テストだけが通った</li><li>エージェントが要約で「修正および検証済み」と主張している</li></ul>
+<p>これらはいずれも証明にはなりません。<code>prove-it-works</code> では、実際の成果物を直接確認することが求められます。API エンドポイントを変更したならサーバーを起動して実際のリクエストを送り、レスポンスボディを確認します。画面を変更したなら UI を開いて描画された表示を確かめます。編集内容の確認には <code>git diff</code> を使います。チェックが失敗したときは、システム本体を疑う前に、テスト手法や環境が実態と一致しているかを確認します。</p>
+<p>人間が目視で確認するようなチェックはすべてスクリプト化してください。<code>/create-verification-skill</code>（プロジェクト向けの再現可能なエンドツーエンド検証スキルを生成します。<a href="../how-to/07-build-runtime-verification.html">プロジェクト向けの再現可能なランタイム検証スキルの構築</a> を参照）を使えば、実エンドポイントや UI の確認を反復可能なスクリプトに落とし込めます。1 つのエージェントで動かす場合でも複数並列で動かす場合でも、レビュアーはそのスクリプトを再実行して変更前後を比較できます。</p>
+<h2 id="手作業の反復を再実行可能なレバーへ変える"><a class="anchor" href="#手作業の反復を再実行可能なレバーへ変える">#</a>手作業の反復を、再実行可能なレバーへ変える</h2>
+<p>明確な検証基準が揃ったら、第 2 の防御線は <code>build-the-lever</code>（作業そのものの前に道具を作ること）です。ここでいう「レバー（てこ）」とは、タスクを自動実行または自動検証できる最小限のスクリプト、ジェネレータ、あるいは <strong>codemod</strong>（構文木を一括で正確に書き換えるコード変換スクリプト）を指します。</p>
+<p>レバーを作るかどうかの判断は、同じ編集を何回繰り返すかでは決まりません。一見して直せるほど自明な作業かどうかで決まります。1〜2 行の明白な変更を超えるのであれば、手作業で編集したり十数個のエージェントに当て推量で書かせたりせず、小さなツールを書いてください。次の 3 ステップに従います。</p>
+<ol><li><strong>まず 1 つのサンプルを手作業で解く</strong>：代表的なファイルやエンドポイントを 1 つ選び、実際の経路に沿って更新してテストし、エッジケースを把握します。</li><li><strong>最小限の冪等なツールを書いて再テストする</strong>：その手順を最小限のスクリプトに落とし込みます（重いフレームワークは作りません）。何度実行してもまったく同じ結果になる <strong>冪等性（idempotent）</strong> を担保し、最初のサンプルに対して再実行して動作を証明します。</li><li><strong>ツールで覆えない部分だけを並列化する</strong>：それでも複数のサブエージェントでシャード処理を行う必要がある場合は、並列起動する前に正確な手順、受け入れ契約、および触れてはならない範囲（out-of-bounds）のルールを読み取り専用スキルとして書き出してから渡します。</li></ol>
+<p>この原則に従うと、差分には再実行可能なスクリプト、codemod、または検証ファイルという明確な痕跡が残ります。決定論的なツールは、並列エージェントを闇雲に増やすよりも常に高い信頼性をもたらします。</p>
+<h2 id="繰り返した教訓を構造的ガードレールに埋め込む"><a class="anchor" href="#繰り返した教訓を構造的ガードレールに埋め込む">#</a>繰り返した教訓を構造的ガードレールに埋め込む</h2>
+<p>タスク単位の検証を厳格にしても、長期的な協働では繰り返し同じ壁にぶつかります。先週 AI に注意したはずのミスが、新しいセッションや並列実行の中で再び現れるのです。多くのチームはこれに対してプロンプトをどんどん長くすることで対処しようとしますが、やがてコンテキストウィンドウが溢れ、結局エージェントはルールを見落とします。</p>
+<p><code>encode-lessons-in-structure</code> は異なる対処を求めます。同じルールをプロンプトに書くのが 2 回目になったとき、あるいは同種のミスを 2 回目に訂正したときは、文章を書き足すのをやめてください。そのルールを lint チェック、型制約、メタデータタグ、実行時アサーション、検証スクリプトといった <strong>構造的ガードレール（structural guardrail）</strong> に移します。いくつかの修正事例が溜まったら、<code>/correct</code>（繰り返された訂正をリポジトリのルールや自動チェックへ変換します。<a href="../how-to/13-team-standards-and-custom-skills.html">チーム標準とカスタムスキル</a> を参照）を使ってそれらの教訓を定着させることもできます。</p>
+<p>悪例とセットにしたテキストのルールは、文脈判断が必要で機械判定できない意思決定にだけ残します。ツールや型システムで制約を強制できる場面では、口頭の注意書きを構造へと置き換えてください。</p>
+<h2 id="3-つの防御線が確かな並列実行をどう支えるか"><a class="anchor" href="#3-つの防御線が確かな並列実行をどう支えるか">#</a>3 つの防御線が確かな並列実行をどう支えるか</h2>
+<div class="table-wrap"><table data-cols="4"><thead><tr><th>原則</th><th>防ぐ典型的な失敗</th><th>残る成果物</th><th>並列実行における価値</th></tr></thead><tbody><tr><td data-label="原則"><code>prove-it-works</code></td><td data-label="防ぐ典型的な失敗">「ビルド成功」や口頭の要約だけで動くコードとみなしてしまう</td><td data-label="残る成果物">実際の実行出力、または再実行可能な検証スクリプト</td><td data-label="並列実行における価値">各ブランチが独立して動作を証明でき、人間にデバッグを残さない</td></tr><tr><td data-label="原則"><code>build-the-lever</code></td><td data-label="防ぐ典型的な失敗">複数エージェントによる力任せの一括編集で実装が不揃いになる</td><td data-label="残る成果物">最小限の冪等スクリプト、codemod、または読み取り専用スキル</td><td data-label="並列実行における価値">並行の当て推量を決定論的なバッチ実行へと変える</td></tr><tr><td data-label="原則"><code>encode-lessons-in-structure</code></td><td data-label="防ぐ典型的な失敗">肥大化したプロンプトに頼り、忙しいセッションでルールを忘れられる</td><td data-label="残る成果物">lint ルール、型制約、および実行時チェック</td><td data-label="並列実行における価値">並列規模が拡大しても、機械が自動的にルールを強制する</td></tr></tbody></table></div>
+<p>これら 3 つの防御線が <code>/poteto-mode</code> に組み込まれていることで、並列実行は賭けではなくなります。大規模なリファクタリングを <code>/swarm</code> でシャード分割したり、<code>/interrogate</code>（異なるモデルが差分を敵対的にレビューし、再現したバグだけを抽出します。<a href="../how-to/09-parallel-work-and-code-review.html">並列開発と多角的なコードレビュー</a> を参照）でレビュー品質を担保したりできるようになります。まず単一エージェントのループを固めれば、並列化は確かな速度の掛け算になります。</p>
+<h2 id="次のステップ"><a class="anchor" href="#次のステップ">#</a>次のステップ</h2>
+<ul><li>この検証志向を日々の開発の最初のステップに適用するには、<a href="../how-to/02-understand-unfamiliar-code.html">未知のコードベース、責務範囲、設計経緯の理解</a> を参照してください。</li><li>プロジェクト単位で再現可能なランタイムチェックを構築するには、<a href="../how-to/07-build-runtime-verification.html">プロジェクト向けの再現可能なランタイム検証スキルの構築</a> へ進んでください。</li><li><code>pstack</code> がルーティング、遅延読み込み、モデル割り当て、安全な自動化をどう制御しているかを学ぶには、<a href="02-architecture-and-safe-automation.html">アーキテクチャ、アダプタ、安全な自動化</a> をお読みください。</li></ul><nav class="pager"><a class="pager-card" href="../../ja/how-to/01-frame-prompts-and-steer.html"><div class="pager-label">前の章 · 03</div><div class="pager-title">/poteto-mode の起動、プロンプトの具体化、実行中の軌道修正</div></a><a class="pager-card" href="../../ja/how-to/02-understand-unfamiliar-code.html"><div class="pager-label">次の章 · 05</div><div class="pager-title">見慣れないコードベース、責務の所在、設計経緯を理解する</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">このページの内容</div><a class="lvl-2" href="#並列化がスケールさせるのは開発速度かそれともレビュー負債か">並列化がスケールさせるのは開発速度か、それともレビュー負債か</a><a class="lvl-2" href="#モデルへの信頼を再現可能な証跡で置き換える">モデルへの信頼を、再現可能な証跡で置き換える</a><a class="lvl-2" href="#手作業の反復を再実行可能なレバーへ変える">手作業の反復を、再実行可能なレバーへ変える</a><a class="lvl-2" href="#繰り返した教訓を構造的ガードレールに埋め込む">繰り返した教訓を構造的ガードレールに埋め込む</a><a class="lvl-2" href="#3-つの防御線が確かな並列実行をどう支えるか">3 つの防御線が確かな並列実行をどう支えるか</a><a class="lvl-2" href="#次のステップ">次のステップ</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="先頭へ"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>先頭へ</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../../ja/search-index.json";
+    window.__SEARCH_PREFIX__ = "../../ja/";
+    window.__ARTICLES_PREFIX__ = "../../";
+    window.__NO_RESULTS_TEXT__ = "一致する項目がありません";
+    window.__COPIED_TEXT__ = "コピー済み";
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

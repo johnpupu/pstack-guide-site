@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>06. コーディング前にコントラクト、アーキテクチャ、プロトタイプを固める | pstack エンジニアリング実践ハンドブック</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目次"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目次</span></button>
+      <a class="brand" href="../../ja/index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack エンジニアリング実践ハンドブック</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="章・コマンド・原則を検索 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="検索"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>検索</span></button>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="言語を切り替え"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>日本語</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option" href="../../how-to/03-design-contracts-and-prototypes.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option" href="../../zh-tw/how-to/03-design-contracts-and-prototypes.html"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../../en/how-to/03-design-contracts-and-prototypes.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option active" href="../../ja/how-to/03-design-contracts-and-prototypes.html"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option" href="../../ko/how-to/03-design-contracts-and-prototypes.html"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../../de/how-to/03-design-contracts-and-prototypes.html"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../../fr/how-to/03-design-contracts-and-prototypes.html"><span class="lang-opt-code">FR</span><span>Français</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="テーマ"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>テーマ</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="章・コマンド・原則を検索 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../../ja/index.html">全章目次</a>
+        <div class="font-controls" aria-label="文字">
+          <span class="font-label">文字</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>1 · 導入と基本</span></div><a href="../../ja/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>クイックスタート：導入、設定、最初の検証済みタスクの実行</span></a><a href="../../ja/tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>コンテキスト整理から PR マージまでの機能開発ウォークスルー</span></a><a href="../../ja/how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>/poteto-mode の起動、プロンプトの具体化、実行中の軌道修正</span></a><a href="../../ja/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>なぜスケールより先に検証が必要なのか</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>2 · 日常開発と検証</span></div><a href="../../ja/how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>見慣れないコードベース、責務の所在、設計経緯を理解する</span></a><a class="active" href="../../ja/how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>コーディング前にコントラクト、アーキテクチャ、プロトタイプを固める</span></a><a href="../../ja/how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>/poteto-mode でバグを調査して修正する</span></a><a href="../../ja/how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>/poteto-mode で安全に機能開発とリファクタリングを行う</span></a><a href="../../ja/how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>/poteto-mode でボトルネックを計測しパフォーマンスを最適化する</span></a><a href="../../ja/how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>再現可能なランタイム検証スキルをプロジェクト向けに構築する</span></a><a href="../../ja/how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>形式検証とステートチャートで並行処理と状態機械のバグを捉える</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>3 · 並列と出荷</span></div><a href="../../ja/how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>並列開発と多角的なコードレビュー</span></a><a href="../../ja/how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>チームメイトの PR をレビューし、人間のレビュースレッドに対応する</span></a><a href="../../ja/how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>PR を出し、CI を監視し、安全にマージする</span></a><a href="../../ja/how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>夜間の自律実行、一時停止、引き継ぎ</span></a><a href="../../ja/how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>チーム標準とカスタムスキル</span></a><a href="../../ja/explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>アーキテクチャ、アダプター、安全な自動化</span></a><a href="../../ja/explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>pstack と主流 AI エンジニアリングワークフローの比較</span></a><a href="../../ja/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>コスト境界、アップグレード、トラブルシューティングFAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>4 · リファレンス</span></div><a href="../../ja/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>全 22 チェックリストの Playbook クイックリファレンス</span></a><a href="../../ja/reference/02-skills-reference.html"><span class="nav-num">21</span><span>全 35 スキルと 2 つの組み込みエージェント完全リファレンス</span></a><a href="../../ja/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24のエンジニアリング原則リファレンス</span></a><a href="../../ja/reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>専門リファレンス・クロスホスト設定・用語集</span></a></div><div class="nav-group"><div class="nav-group-title">深掘り記事 (ZH)</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 06 章 / 全 23 章</span><span>第2部 · 日常開発と検証ループ</span><span>·</span><span>約 8 分</span></div><h1>コーディング前にコントラクト、アーキテクチャ、プロトタイプを固める</h1><details class="mobile-toc"><summary>このページの内容</summary><div class="mobile-toc-list"><a class="lvl-2" href="#最初に呼び出し側-readme-を書いてコントラクトを固定する">最初に呼び出し側 README を書いてコントラクトを固定する</a><a class="lvl-2" href="#architect-でインターフェース形状と状態の所有権を定める">/architect でインターフェース形状と状態の所有権を定める</a><a class="lvl-2" href="#使い捨てプロトタイプで選択肢を探るprototype">使い捨てプロトタイプで選択肢を探る（prototype）</a><a class="lvl-2" href="#interrogate-で負荷テストし計画を固定する">/interrogate で負荷テストし計画を固定する</a><a class="lvl-2" href="#よくある逸脱と素早い軌道修正">よくある逸脱と素早い軌道修正</a><a class="lvl-2" href="#次に読むガイド">次に読むガイド</a></div></details><p>新しいモジュールやモジュール境界をまたぐ変更を設計するとき、チームはたいてい 2 つの罠のどちらかに陥ります。エージェントが最初に思いついた構造をそのまま受け入れてしまうか、実行可能なコードに触れないまま文章だけの設計書を磨き続けてしまうかです。</p>
+<p><code>pstack</code> は設計を明確な順序でコードに裏付けられた意思決定へと変えます。まず呼び出し側向けの README から始めてコントラクトを固定し、<code>/architect</code> でモジュール境界とデータ形状を定め、未解決の疑問はスクラッチディレクトリ内の使い捨て <code>prototype</code> バリアントで検証し、動くコードに対して <code>/interrogate</code> で負荷テストを行い、そのあとで初めて検証可能なロールアウト計画へ落とし込みます。初期要件がまだ曖昧な場合は、以下の手順に入る前に <a href="01-frame-prompts-and-steer.html">プロンプトの構造化と作業の舵取り</a> にある <code>/in-your-own-words</code> と <code>/sharpen</code> を使ってください。</p>
+<p>このガイドでは、Webhook の署名検証とべき等な重複排除を担う社内共通パッケージ <code>webhook-guard</code> を題材に、コーディング前の一連のループを通しで追います。</p>
+<h2 id="最初に呼び出し側-readme-を書いてコントラクトを固定する"><a class="anchor" href="#最初に呼び出し側-readme-を書いてコントラクトを固定する">#</a>最初に呼び出し側 README を書いてコントラクトを固定する</h2>
+<p>チームメイトや他サービス向けのライブラリを作るときは、まだソースディレクトリを作成しないでください。<code>experience-first</code> 原則（パッケージを呼び出す同僚をエンドユーザーとして扱い、粗削りな選択肢を多く並べるより洗練された少数のインターフェースを優先する）に従い、最初に呼び出し側向けの README またはチュートリアルを書きます。既存の独自実装を置き換えるパッケージであれば、<code>/teach</code> を組み合わせて新しい API の方が優れている理由を説明します。ドキュメント構成の整理が重要な場合は <code>/technical-writing</code> も併用し、チュートリアルが冗長な背景メモに流れないようにします。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/poteto-mode 社内サービス向けに、リクエスト署名の検証とリトライの重複排除を行う共通パッケージ webhook-guard を切り出したいです。まず、/technical-writing に従ってインストール手順、セットアップ、検証ミドルウェアの使い方、エラー規約を網羅した呼び出し側向け README チュートリアルをターゲットコントラクトとして作成してください。次に /teach を使って、各サービスで手書き検証するより優れている理由を説明してください。実装コードはまだ書かないでください。</code></pre></div>
+<p><strong>次に起きること</strong>：</p>
+<ol><li>エージェントは業務ロジックのソースディレクトリには一切触れず、呼び出し側向けの README のみを作成します。</li><li>ドキュメントには正確な import 文、設定オプション、エラーコード、最小限の使用スニペットが定義され、以降のすべてのアーキテクチャ設計、プロトタイプ検証、動作確認の単一基準となります。</li></ol>
+<p>コントラクトの下書きができたら、生ボディの変更（raw-body mutation）、リプレイウィンドウ、鍵ローテーションといったエッジケースの仕様がまだ甘く感じられる場合、次に進む前に <a href="01-frame-prompts-and-steer.html">プロンプトの構造化と作業の舵取り</a> の <code>/in-your-own-words</code> と <code>/sharpen</code> を軽く 1 回通してください。</p>
+<h2 id="architect-でインターフェース形状と状態の所有権を定める"><a class="anchor" href="#architect-でインターフェース形状と状態の所有権を定める">#</a><code>/architect</code> でインターフェース形状と状態の所有権を定める</h2>
+<p>ファイルやモジュールをまたぐ変更では、本番コードを書く前に必ず <code>/architect</code> を実行してください。ここでは 2 つの核となる設計原則が実践されます。<code>model-the-domain</code> は真偽値や <code>if/else</code> の連鎖を散在させる代わりに型付き構造体、ステートマシン、レジストリにルールを符号化して不正な状態を表現不能にします。<code>redesign-from-first-principles</code> は老朽化したインターフェースにフラグを継ぎ足すのではなく、ゼロから作るならどう設計するかを問い直したうえで段階的に移行し、新要件をきれいに統合します。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/architect 上記の webhook-guard README コントラクトに基づき、署名チェックとべき等性状態の内部モジュール境界とデータ形状を設計してください。これを導入する既存サービスを追跡し、トレードオフを添えて競合する 2 つのインターフェースおよび所有権の設計案を提案してください。本番コードはまだ書かないでください。</code></pre></div>
+<p><strong>次に起きること</strong>：</p>
+<ol><li>エージェントはパッケージを組み込むすべてのサービス、ミドルウェアチェーン、ストレージ依存関係を追跡します。</li><li>2 つの候補形状について型、関数シグネチャ、モジュール責務を整理し、各状態が単一の所有者をもち、各処理に明確な 1 本の経路があり、呼び出し側が知るべき事柄が最も少ない案を選びます。大規模または判断が割れる設計では、自動的に <code>/arena</code> へエスカレーションして複数案を比較し、相互レビューを通じて最も優れた要素を統合します。</li></ol>
+<h2 id="使い捨てプロトタイプで選択肢を探るprototype"><a class="anchor" href="#使い捨てプロトタイプで選択肢を探るprototype">#</a>使い捨てプロトタイプで選択肢を探る（<code>prototype</code>）</h2>
+<p>コードベースに前例のない新しい UI インタラクション、フレームワークのフック順序、アルゴリズムの選択に直面したときは、<code>exhaust-the-design-space</code> を適用します。文章での議論を止め、スクラッチディレクトリで <code>prototype</code> Playbook を実行し、切り替え可能な軽量バリアントを 2〜3 個並べて構築してください。コードの清潔さやテストゲートをスキップしてよいのはこの段階だけです。目的は最小コストで実測データに基づいて設計上の疑問に決着をつけ、プロトタイプを破棄し、そのあとで本番の機能をきれいに作り直すことです。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/poteto-mode 一時ディレクトリに webhook-guard 統合の使い捨てプロトタイプを構築し、Express の 2 つの選択肢（ルート単位の raw-body ミドルウェアとグローバルなカスタムボディパーサー）を比較してください。両方について署名検証の挙動とリプレイウィンドウのエッジケースを計測し、実測出力を示したうえで片方を推奨してください。プロジェクトのソースファイルには触れないでください。</code></pre></div>
+<p><strong>次に起きること</strong>：</p>
+<ol><li>エージェントは本番用の足場や抽象化レイヤーを作らず、別の一時フォルダ内に切り替え可能な軽量バリアントを構築します。</li><li>各バリアントを実際に動かし（UI 案ならスクリーンショットを取得し、バックエンド案なら実際のリクエストとエッジケースを実行）、実測データからトレードオフを比較し、一時パスを報告したうえで、プロトタイプは使い捨てであり出荷してはならないことを明記します。</li></ol>
+<h2 id="interrogate-で負荷テストし計画を固定する"><a class="anchor" href="#interrogate-で負荷テストし計画を固定する">#</a><code>/interrogate</code> で負荷テストし計画を固定する</h2>
+<p>文章だけの設計書に <code>/interrogate</code> を使ってはいけません。このスキルのルールは、実際のコードに対する失敗出力で証明された欠陥だけを残すというものです。動くコードがなければ、検証役は指摘を実証できず、架空のリスクを並べ立てる結果になります。動くプロトタイプまたはブランチの差分ができた段階で <code>/interrogate</code> を実行してください。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/interrogate 現在の webhook-guard プロトタイプとコントラクトに対して懐疑的なレビューを実行してください。README コントラクトを実際に破る再現可能なコマンド付きのエッジケース欠陥だけを残し、スタイルや命名の細かい指摘は無視してください。</code></pre></div>
+<p>コントラクト、アーキテクチャ、エッジケースが収束したら、確定した設計を実行可能なロールアウトチェックリストへ落とし込むよう <code>/poteto-mode</code> に依頼します。複数の PR にまたがる作業では、自動的に <code>multi-phase-plan</code> Playbook に振り分けられます。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/poteto-mode 設計は固まりました。webhook-guard のロールアウトを小さく独立して検証可能な PR 群に分割してください。各ステップは具体的な README の使用例に対応づけ、「ユニットテスト通過」だけでなく実行可能なランタイム受け入れコマンドを含めてください。まだコーディングは始めないでください。</code></pre></div>
+<p><strong>次に起きること</strong>：</p>
+<ol><li><code>/interrogate</code> は設定された複数のモデルに敵対的な検証役としてプロトタイプを攻撃させ、レポートを <code>Findings</code>（意図に反することがコマンドで確実に再現されたバグのみ）と <code>Dropped</code>（理由付きで除外された推測、後から確認して覆すことも可能）に分けて出力します。</li><li>ロールアウト計画には順序、依存関係、変更対象ファイル、ランタイム受け入れチェックが列挙され、本番コードが早まって編集されることはありません。実装はあなたが明示的に進行を指示したときにのみ始まります。</li></ol>
+<h2 id="よくある逸脱と素早い軌道修正"><a class="anchor" href="#よくある逸脱と素早い軌道修正">#</a>よくある逸脱と素早い軌道修正</h2>
+<div class="table-wrap"><table data-cols="3"><thead><tr><th>観測される兆候</th><th>起きた問題</th><th>そのまま返す修正メッセージ</th></tr></thead><tbody><tr><td data-label="観測される兆候">README と境界が固まる前にエージェントが本番ファイルを書き始める</td><td data-label="起きた問題">コントラクトとアーキテクチャの固定を飛ばし、内部構造を早まって固めてしまった</td><td data-label="そのまま返す修正メッセージ"><code>本番コードを書くのを止めてください。先に呼び出し側 README コントラクトを揃え、/architect の 2 案を比較してください。</code></td></tr><tr><td data-label="観測される兆候">プロトタイプ作成前にエージェントが文章だけの提案に <code>/interrogate</code> を実行する</td><td data-label="起きた問題">敵対的コマンド検証を行うための動くコードが存在しない</td><td data-label="そのまま返す修正メッセージ"><code>先に一時ディレクトリで最小限の動くプロトタイプを作り、実際の実行結果に対して /interrogate を実行してください。</code></td></tr><tr><td data-label="観測される兆候">エージェントが <code>prototype</code> の一時コードを本番フォルダへそのままコピーする</td><td data-label="起きた問題">意思決定用の使い捨てコードと本番基準のコードを混同している</td><td data-label="そのまま返す修正メッセージ"><code>そのプロトタイプは方針選定専用です。得られた知見だけを残し、feature Playbook に従って本番フォルダへきれいに再実装してください。</code></td></tr><tr><td data-label="観測される兆候">分割された計画タスクに「モジュールを実装しユニットテストを通す」としか書かれていない</td><td data-label="起きた問題">受け入れ基準が曖昧で README コントラクトから切り離されている</td><td data-label="そのまま返す修正メッセージ"><code>すべてのタスクを README の実際の呼び出しシナリオに対応づけ、実行可能なランタイム受け入れコマンドを追加してください。</code></td></tr></tbody></table></div>
+<h2 id="次に読むガイド"><a class="anchor" href="#次に読むガイド">#</a>次に読むガイド</h2>
+<ul><li>コントラクトを書く前に曖昧なアイデアを絞り込み、隠れた制約を洗い出すには、<a href="01-frame-prompts-and-steer.html">プロンプトの構造化と作業の舵取り</a> に戻ってください。</li><li>設計が固まり、きれいに実装やリファクタリングを進める準備が整ったら、<a href="05-build-features-and-refactor.html"><code>/poteto-mode</code> で安全に機能開発とリファクタリングを行う</a> へ進んでください。</li><li>より大規模に競合案の比較、並列スライス、敵対的レビューを展開するには、<a href="09-parallel-work-and-code-review.html">並列作業、解法レース、敵対的レビュー</a> を参照してください。</li></ul><nav class="pager"><a class="pager-card" href="../../ja/how-to/02-understand-unfamiliar-code.html"><div class="pager-label">前の章 · 05</div><div class="pager-title">見慣れないコードベース、責務の所在、設計経緯を理解する</div></a><a class="pager-card" href="../../ja/how-to/04-investigate-and-fix-bugs.html"><div class="pager-label">次の章 · 07</div><div class="pager-title">/poteto-mode でバグを調査して修正する</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">このページの内容</div><a class="lvl-2" href="#最初に呼び出し側-readme-を書いてコントラクトを固定する">最初に呼び出し側 README を書いてコントラクトを固定する</a><a class="lvl-2" href="#architect-でインターフェース形状と状態の所有権を定める">/architect でインターフェース形状と状態の所有権を定める</a><a class="lvl-2" href="#使い捨てプロトタイプで選択肢を探るprototype">使い捨てプロトタイプで選択肢を探る（prototype）</a><a class="lvl-2" href="#interrogate-で負荷テストし計画を固定する">/interrogate で負荷テストし計画を固定する</a><a class="lvl-2" href="#よくある逸脱と素早い軌道修正">よくある逸脱と素早い軌道修正</a><a class="lvl-2" href="#次に読むガイド">次に読むガイド</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="先頭へ"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>先頭へ</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../../ja/search-index.json";
+    window.__SEARCH_PREFIX__ = "../../ja/";
+    window.__ARTICLES_PREFIX__ = "../../";
+    window.__NO_RESULTS_TEXT__ = "一致する項目がありません";
+    window.__COPIED_TEXT__ = "コピー済み";
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

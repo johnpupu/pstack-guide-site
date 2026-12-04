@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>10. 為專案建立可重複執行的執行期驗證 Skill | pstack 工程實戰手冊</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目錄"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目錄</span></button>
+      <a class="brand" href="../../zh-tw/index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 工程實戰手冊</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="搜尋章節、指令或原則 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜尋"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>搜尋</span></button>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="切換語言"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>繁體</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option" href="../../how-to/07-build-runtime-verification.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option active" href="../../zh-tw/how-to/07-build-runtime-verification.html"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../../en/how-to/07-build-runtime-verification.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option" href="../../ja/how-to/07-build-runtime-verification.html"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option" href="../../ko/how-to/07-build-runtime-verification.html"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../../de/how-to/07-build-runtime-verification.html"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../../fr/how-to/07-build-runtime-verification.html"><span class="lang-opt-code">FR</span><span>Français</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="主題"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>主題</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜尋章節、指令或原則 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../../zh-tw/index.html">全書目錄</a>
+        <div class="font-controls" aria-label="字體">
+          <span class="font-label">字體</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>一 · 起步與方法</span></div><a href="../../zh-tw/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安裝、設定與首個帶驗證的任務</span></a><a href="../../zh-tw/tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>從零走完一個完整功能：對齊背景、原型定型到合併 PR</span></a><a href="../../zh-tw/how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>啟動 /poteto-mode、打磨提示詞與中途糾偏</span></a><a href="../../zh-tw/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>為什麼先建立驗證閉環，再放大平行規模</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>二 · 日常開發與驗證</span></div><a href="../../zh-tw/how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>接手陌生程式碼庫、查清歸屬與歷史取捨</span></a><a href="../../zh-tw/how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>在寫正式程式碼前鎖定契約、架構與原型</span></a><a href="../../zh-tw/how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>用 /poteto-mode 排查與修復 Bug</span></a><a href="../../zh-tw/how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 開發新功能與安全重構</span></a><a href="../../zh-tw/how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位效能瓶頸與持續調優</span></a><a class="active" href="../../zh-tw/how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>為專案建立可重複執行的執行期驗證 Skill</span></a><a href="../../zh-tw/how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化驗證與狀態圖兜底並發與狀態機</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>三 · 平行與交付</span></div><a href="../../zh-tw/how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>平行開發與多視角程式碼審查</span></a><a href="../../zh-tw/how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>審閱同事的 PR 與回覆人工 Review 意見</span></a><a href="../../zh-tw/how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>提交 PR、看護流水線與安全合併</span></a><a href="../../zh-tw/how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>無人值守長程執行、暫停與跨工作階段交接</span></a><a href="../../zh-tw/how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>團隊規範固化與自訂 Skill</span></a><a href="../../zh-tw/explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>核心架構、跨平台適配與安全自動化</span></a><a href="../../zh-tw/explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>pstack 與主流 AI 工程工作流對比</span></a><a href="../../zh-tw/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>成本邊界、升級與疑難排解 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>四 · 速查與參考</span></div><a href="../../zh-tw/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>Playbooks 全量速查（22 個工作清單）</span></a><a href="../../zh-tw/reference/02-skills-reference.html"><span class="nav-num">21</span><span>35 個 Skill 與 2 個內建 Agent 全量速查表</span></a><a href="../../zh-tw/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24 條工程原則速查表</span></a><a href="../../zh-tw/reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>專項速查、跨宿主安裝與全書術語表</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 10 章 · 共 23 章</span><span>第二部分 · 日常開發與驗證閉環</span><span>·</span><span>約 8 分鐘</span></div><h1>為專案建立可重複執行的執行期驗證 Skill</h1><details class="mobile-toc"><summary>本章小節</summary><div class="mobile-toc-list"><a class="lvl-2" href="#用-create-verification-skill-產生專案驗證手冊">用 /create-verification-skill 產生專案驗證手冊</a><a class="lvl-2" href="#日常開發中直接呼叫-verify-">日常開發中直接呼叫 /verify-*</a><a class="lvl-2" href="#設計對人和-ai-都友好的內部-cli-與維運腳本build-the-lever">設計對人和 AI 都友好的內部 CLI 與維運腳本（build-the-lever）</a><a class="lvl-2" href="#用-maintain-verification-skill-保持功能地圖同步">用 /maintain-verification-skill 保持功能地圖同步</a><a class="lvl-2" href="#常見跑偏情況與現場糾正">常見跑偏情況與現場糾正</a><a class="lvl-2" href="#下一步讀什麼">下一步讀什麼</a></div></details><p>每次開啟新的 AI 對話，Agent 都像第一次接手這個儲存庫：不知道怎麼啟動本機服務、不知道測試帳號從哪來、也不清楚怎樣模擬真實使用者點擊或執行命令。結果它往往只跑單元測試就交差，或者在本機留下一堆佔著連接埠的孤兒行程。</p>
+<p><code>pstack</code> 提供了兩個配套技能：<code>/create-verification-skill</code> 幫你在儲存庫裡建立一套專案專屬的驅動與取證手冊（產生以 <code>/verify-*</code> 命名的本機 Skill），<code>/maintain-verification-skill</code> 則在業務程式碼演進後定期核對原始碼並實機重跑，防止驗證文件與實際行為脫節。</p>
+<h2 id="用-create-verification-skill-產生專案驗證手冊"><a class="anchor" href="#用-create-verification-skill-產生專案驗證手冊">#</a>用 <code>/create-verification-skill</code> 產生專案驗證手冊</h2>
+<p>在需要讓 Agent 反覆驗證 Web 頁面、HTTP API 或命令列工具（CLI）的儲存庫中，直接呼叫 <code>/create-verification-skill</code>。這裡說的「驅動工具（harness）」，是指 Playwright、curl 或虛擬終端機（PTY）這類能替人自動操作應用程式的腳本工具。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/create-verification-skill 為當前儲存庫的工單管理後台產生本機驗證 Skill。主要介面是 Web 管理端（同時包含一組 CLI 匯入命令），需要能從空資料目錄啟動本機服務、驗證建立工單與狀態流轉，並儲存截圖與終端機日誌作為證明。</code></pre></div>
+<p><strong>送出後你會看到什麼</strong>：</p>
+<ol><li><strong>先讀儲存庫再追問</strong>：Agent 會先翻看啟動腳本、測試設定與文件，摸清五個問題：使用者實際操作什麼介面（Surface）、本機怎麼啟動（Run）、用什麼工具驅動（Drive）、能擷取哪些證據（Observe）、能否多執行個體平行隔離（Isolate）。能從程式碼裡找到的它不會問你，只有找不到本機帳號或外部金鑰時才開口。如果當前程式碼本來就起不來，它會先修通啟動問題或如實報錯，不會對著壞程式碼亂寫步驟。</li><li><strong>產生面向「下一位陌生 Agent」的 Skill</strong>：產生檔案位於 <code>.cursor/skills/verify-&lt;app&gt;/SKILL.md</code>（在 Antigravity 環境中對應 <code>.agents/skills/verify-&lt;app&gt;/SKILL.md</code>），包含六個固定章節：<ul><li><strong>Launch</strong>：從空資料目錄到完全可用狀態的啟動命令，含資料庫遷移、種子資料與真正的就緒訊號；短生命週期 CLI 工具則先建置一次，再為每次驅動開獨立終端機會話。</li><li><strong>Doctor</strong>：一條唯讀健康檢查命令，快速判斷執行個體行程、建置版本、連接埠歸屬與登入態是否正常。</li><li><strong>Drive</strong>：基於真實按鈕名稱、ARIA 角色、路由路徑或命令提示字元的操作步驟，不用脆弱的螢幕座標。</li><li><strong>Evidence</strong>：規定必須走真實使用者路徑、同時採集操作動作與結果狀態（含檔案寫入或寫入資料庫等副作用）以及證明存放目錄。</li><li><strong>Cleanup</strong>：只關閉自己啟動的行程並清理暫存資料，嚴禁依行程名稱誤殺，同時保證清理後證明檔案依然保留。</li><li><strong>Helpers</strong>：輔助腳本須賦予可執行權限，並在內文中寫明呼叫方法。</li></ul></li><li><strong>初始化功能地圖（Feature Map）</strong>：在 <code>features/</code> 下建立 <code>README.md</code> 索引與首批 3 到 5 個核心功能檔案，每個檔案固定含四節：<code>Sub-features</code>、<code>How to get to it (user POV)</code>、<code>Driving it with &lt;harness&gt;</code> 與 <code>Gotchas</code>。缺少種子資料導致流程走不通時，必須如實記為失敗並在 <code>Gotchas</code> 寫明原因，不能刪改校驗條件湊通過。</li><li><strong>交付前全流程實跑一次</strong>：Agent 親自跑完「啟動、Doctor 檢查、驅動至少一個功能、儲存證據、清理現場」，並確認清理後證明檔案仍在；如果實跑失敗，不要使用這份草稿。</li></ol>
+<h2 id="日常開發中直接呼叫-verify-"><a class="anchor" href="#日常開發中直接呼叫-verify-">#</a>日常開發中直接呼叫 <code>/verify-*</code></h2>
+<p>驗證手冊產生並試跑通過後，後續開發新功能或修 Bug 時，你可以在 <code>/poteto-mode</code> 任務裡引用它，也可以直接點名執行產生的命令（例如專案名為 <code>order-portal</code> 時，命令就是 <code>/verify-order-portal</code>）：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/verify-order-portal 依功能地圖驗證「工單分配」與「狀態流轉」，儲存操作前後截圖與資料庫變更記錄。</code></pre></div>
+<p><strong>送出後你會看到什麼</strong>：</p>
+<ol><li>Agent 自動依手冊執行 <code>Doctor</code> 自檢，再對照 <code>features/</code> 中記錄的使用者入口與驅動命令跑通對應情境。</li><li>如果頁面按鈕、介面欄位或 CLI 參數與功能地圖不一致，它會停下來給出具體偏差或失敗證據，而不是自己猜一個新路徑敷衍過去。</li></ol>
+<h2 id="設計對人和-ai-都友好的內部-cli-與維運腳本build-the-lever"><a class="anchor" href="#設計對人和-ai-都友好的內部-cli-與維運腳本build-the-lever">#</a>設計對人和 AI 都友好的內部 CLI 與維運腳本（<code>build-the-lever</code>）</h2>
+<p>把驗證 Skill 提交進儲存庫只是第一步，接下來要依 <code>build-the-lever</code> 原則造好槓桿。每當你發現不同會話裡的 Agent 反覆編寫一次性腳本去點介面、造測試資料或查資料庫狀態時，不要繼續放任它們浪費 Token，直接抽一個小型控制 CLI 提交到儲存庫，讓 <code>/verify-*</code> 呼叫它。</p>
+<p>一個對人和 AI 都好用的內部控制 CLI 具備六個特徵：</p>
+<ul><li><strong>少量可組合的子命令</strong>：每個命令做一件完整實事，而不是拆成幾十個薄包裝。</li><li><strong>破壞性動作帶 <code>--dry-run</code></strong>：清空資料、批次還原或發通知前，能先演練確認影響範圍。</li><li><strong>漸進揭露子命令能力</strong>：依高頻情境分層展開選項，而不是一口氣傾倒幾十個參數。</li><li><strong>可執行的錯誤提示</strong>：報錯直接告訴呼叫方下一步該改哪個參數或先執行哪條命令。</li><li><strong>詳盡的 <code>--help</code> 說明</strong>：包含參數含義、必填前置條件與最小呼叫範例。</li><li><strong>機器可讀 JSON 輸出</strong>：提供 <code>--json</code> 選項，讓 Agent 直接解析狀態欄位而不用寫脆弱正規表達式。</li></ul>
+<p>順手把本機開發環境也做成可重複啟動：內建種子資料、固定測試帳號與一條總啟動命令，讓每次重設都能回到一模一樣的乾淨現場。你可以這樣讓 Agent 建立這把槓桿：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/poteto-mode 多個會話都在重複寫腳本初始化工單測試資料並查詢流轉狀態。依 build-the-lever 原則在儲存庫裡抽一個小型控制 CLI（含 seed、reset、inspect 子命令），支援 --help、--json、對 reset 提供 --dry-run，並接入 /verify-order-portal 實跑驗證。</code></pre></div>
+<h2 id="用-maintain-verification-skill-保持功能地圖同步"><a class="anchor" href="#用-maintain-verification-skill-保持功能地圖同步">#</a>用 <code>/maintain-verification-skill</code> 保持功能地圖同步</h2>
+<p>業務程式碼一改，功能地圖與驅動腳本就容易過時（即「文件偏移」）。建議每天至少跑一次（最好掛進排程自動化）或在較大迭代後執行 <code>/maintain-verification-skill</code>，讓 Agent 做一次原始碼對齊與全量實機驗收。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/maintain-verification-skill 稽核當前儲存庫的驗證 Skill，核對最近新增的批次匯出介面與權限校驗提示，更新過時的功能地圖並全量實機跑通一次。</code></pre></div>
+<p><strong>送出後你會看到什麼</strong>：</p>
+<ol><li><strong>嚴守編輯邊界，不碰業務程式碼</strong>：只允許修改驗證 Skill 自己的目錄（<code>SKILL.md</code>、<code>features/</code> 與配套腳本）。文件錯修文件，腳本舊修腳本；若確認是應用程式本身回歸，只會記錄為產品缺陷向你回報，絕不順手改業務程式碼或改弱文件掩蓋 Bug。</li><li><strong>先平行查原始碼，再全量實跑</strong>：Agent 核對 <code>features/README.md</code> 索引後，為每個功能檔案平行派發唯讀子代理對照原始碼檢查，主控彙總後再對<strong>所有功能</strong>逐一實跑驗證，確保證據留存且不留殘餘行程。</li><li><strong>只給出三種明確結論</strong>：<code>clean</code>（全覆蓋且無需改動，不提 PR）、<code>changed</code>（僅含經實機複驗的文件或腳本修正，合在同一個 PR 提交）或 <code>blocked</code>（回報缺權限、環境變數或外部依賴等卡點，不提 PR）。</li></ol>
+<h2 id="常見跑偏情況與現場糾正"><a class="anchor" href="#常見跑偏情況與現場糾正">#</a>常見跑偏情況與現場糾正</h2>
+<div class="table-wrap"><table data-cols="3"><thead><tr><th>你看到的現象</th><th>說明哪裡出了問題</th><th>直接回覆這句話</th></tr></thead><tbody><tr><td data-label="你看到的現象">產生完文件就結束，沒貼實跑證明</td><td data-label="說明哪裡出了問題">交付成了未經驗證的草稿</td><td data-label="直接回覆這句話"><code>依 create-verification-skill 第 4 步，完整執行一次 Launch、Doctor、驅動、採集證據與 Cleanup，並確認清理後證明檔案仍在。</code></td></tr><tr><td data-label="你看到的現象">維護時順手去改應用程式原始碼，或刪掉失敗步驟</td><td data-label="說明哪裡出了問題">越過了只改驗證目錄的邊界</td><td data-label="直接回覆這句話"><code>維護階段禁止修改業務程式碼，也不得弱化驗收路徑。如屬產品回歸請單獨記錄為 product gap，僅在 verify 目錄內修正文件或腳本。</code></td></tr><tr><td data-label="你看到的現象">兩個執行個體不能共存卻強行並跑，打亂了本機狀態</td><td data-label="說明哪裡出了問題">未在隔離檢查中阻斷共享執行個體驅動</td><td data-label="直接回覆這句話"><code>應用程式不支援多執行個體平行運作，請在 SKILL.md 的 Doctor 與隔離說明中明確拒絕重複使用當前執行中的共享執行個體。</code></td></tr></tbody></table></div>
+<h2 id="下一步讀什麼"><a class="anchor" href="#下一步讀什麼">#</a>下一步讀什麼</h2>
+<ul><li>把剛建好的 <code>/verify-*</code> 直接接入日常排障重現，回到<a href="04-investigate-and-fix-bugs.html">用 <code>/poteto-mode</code> 排查與修復 Bug</a>。</li><li>面對單元測試與實機操作都很難碰到的並發競態與狀態機死角，繼續看<a href="08-formal-verification-and-statecharts.html">用形式化驗證與狀態圖兜底並發與狀態機</a>。</li><li>想把團隊規範與更多自訂 Skill 一併制度化，閱讀<a href="13-team-standards-and-custom-skills.html">沉澱團隊規範、TypeScript 約束與自訂 Skill</a>。</li><li>想從底層理解為什麼驗證基礎設施必須先於多 Agent 擴張，查看<a href="../explanation/01-why-verification-precedes-scale.html">為什麼驗證閉環必須先於規模擴張</a>。</li></ul><nav class="pager"><a class="pager-card" href="../../zh-tw/how-to/06-profile-and-optimize-perf.html"><div class="pager-label">上一章 · 09</div><div class="pager-title">用 /poteto-mode 定位效能瓶頸與持續調優</div></a><a class="pager-card" href="../../zh-tw/how-to/08-formal-verification-and-statecharts.html"><div class="pager-label">下一章 · 11</div><div class="pager-title">用形式化驗證與狀態圖兜底並發與狀態機</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本章小節</div><a class="lvl-2" href="#用-create-verification-skill-產生專案驗證手冊">用 /create-verification-skill 產生專案驗證手冊</a><a class="lvl-2" href="#日常開發中直接呼叫-verify-">日常開發中直接呼叫 /verify-*</a><a class="lvl-2" href="#設計對人和-ai-都友好的內部-cli-與維運腳本build-the-lever">設計對人和 AI 都友好的內部 CLI 與維運腳本（build-the-lever）</a><a class="lvl-2" href="#用-maintain-verification-skill-保持功能地圖同步">用 /maintain-verification-skill 保持功能地圖同步</a><a class="lvl-2" href="#常見跑偏情況與現場糾正">常見跑偏情況與現場糾正</a><a class="lvl-2" href="#下一步讀什麼">下一步讀什麼</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回頂部"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>返回頂部</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../../zh-tw/search-index.json";
+    window.__SEARCH_PREFIX__ = "../../zh-tw/";
+    window.__ARTICLES_PREFIX__ = "../../";
+    window.__NO_RESULTS_TEXT__ = "沒有相符結果";
+    window.__COPIED_TEXT__ = "已複製";
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

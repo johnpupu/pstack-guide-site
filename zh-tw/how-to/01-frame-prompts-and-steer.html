@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>03. 啟動 /poteto-mode、打磨提示詞與中途糾偏 | pstack 工程實戰手冊</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目錄"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目錄</span></button>
+      <a class="brand" href="../../zh-tw/index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 工程實戰手冊</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="搜尋章節、指令或原則 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜尋"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>搜尋</span></button>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="切換語言"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>繁體</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option" href="../../how-to/01-frame-prompts-and-steer.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option active" href="../../zh-tw/how-to/01-frame-prompts-and-steer.html"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../../en/how-to/01-frame-prompts-and-steer.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option" href="../../ja/how-to/01-frame-prompts-and-steer.html"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option" href="../../ko/how-to/01-frame-prompts-and-steer.html"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../../de/how-to/01-frame-prompts-and-steer.html"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../../fr/how-to/01-frame-prompts-and-steer.html"><span class="lang-opt-code">FR</span><span>Français</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="主題"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>主題</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜尋章節、指令或原則 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../../zh-tw/index.html">全書目錄</a>
+        <div class="font-controls" aria-label="字體">
+          <span class="font-label">字體</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>一 · 起步與方法</span></div><a href="../../zh-tw/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安裝、設定與首個帶驗證的任務</span></a><a href="../../zh-tw/tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>從零走完一個完整功能：對齊背景、原型定型到合併 PR</span></a><a class="active" href="../../zh-tw/how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>啟動 /poteto-mode、打磨提示詞與中途糾偏</span></a><a href="../../zh-tw/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>為什麼先建立驗證閉環，再放大平行規模</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>二 · 日常開發與驗證</span></div><a href="../../zh-tw/how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>接手陌生程式碼庫、查清歸屬與歷史取捨</span></a><a href="../../zh-tw/how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>在寫正式程式碼前鎖定契約、架構與原型</span></a><a href="../../zh-tw/how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>用 /poteto-mode 排查與修復 Bug</span></a><a href="../../zh-tw/how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 開發新功能與安全重構</span></a><a href="../../zh-tw/how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位效能瓶頸與持續調優</span></a><a href="../../zh-tw/how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>為專案建立可重複執行的執行期驗證 Skill</span></a><a href="../../zh-tw/how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化驗證與狀態圖兜底並發與狀態機</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>三 · 平行與交付</span></div><a href="../../zh-tw/how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>平行開發與多視角程式碼審查</span></a><a href="../../zh-tw/how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>審閱同事的 PR 與回覆人工 Review 意見</span></a><a href="../../zh-tw/how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>提交 PR、看護流水線與安全合併</span></a><a href="../../zh-tw/how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>無人值守長程執行、暫停與跨工作階段交接</span></a><a href="../../zh-tw/how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>團隊規範固化與自訂 Skill</span></a><a href="../../zh-tw/explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>核心架構、跨平台適配與安全自動化</span></a><a href="../../zh-tw/explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>pstack 與主流 AI 工程工作流對比</span></a><a href="../../zh-tw/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>成本邊界、升級與疑難排解 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>四 · 速查與參考</span></div><a href="../../zh-tw/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>Playbooks 全量速查（22 個工作清單）</span></a><a href="../../zh-tw/reference/02-skills-reference.html"><span class="nav-num">21</span><span>35 個 Skill 與 2 個內建 Agent 全量速查表</span></a><a href="../../zh-tw/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24 條工程原則速查表</span></a><a href="../../zh-tw/reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>專項速查、跨宿主安裝與全書術語表</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 03 章 · 共 23 章</span><span>第一部分 · 起步與核心方法</span><span>·</span><span>約 8 分鐘</span></div><h1>啟動 /poteto-mode、打磨提示詞與中途糾偏</h1><details class="mobile-toc"><summary>本章小節</summary><div class="mobile-toc-list"><a class="lvl-2" href="#啟動-poteto-mode切換任務與小改動邊界">啟動 /poteto-mode、切換任務與小改動邊界</a><a class="lvl-2" href="#不確定用什麼命令時先用-poteto-help-零消耗探路">不確定用什麼命令時，先用 /poteto-help 零消耗探路</a><a class="lvl-2" href="#寫清意圖與驗收標準不要手寫技能列表">寫清意圖與驗收標準，不要手寫技能列表</a><a class="lvl-2" href="#動手改程式碼前的四個打磨技巧">動手改程式碼前的四個打磨技巧</a><a class="lvl-3" href="#1-用-in-your-own-words-核對理解">1. 用 /in-your-own-words 核對理解</a><a class="lvl-3" href="#2-用-sharpen-把提示詞改深">2. 用 /sharpen 把提示詞改深</a><a class="lvl-3" href="#3-用-reframe-補齊專業術語">3. 用 /reframe 補齊專業術語</a><a class="lvl-3" href="#4-用-teach-在改動前看懂程式碼與取捨">4. 用 /teach 在改動前看懂程式碼與取捨</a><a class="lvl-2" href="#執行偏離軌道時用一句話中途糾偏">執行偏離軌道時，用一句話中途糾偏</a><a class="lvl-2" href="#下一步讀什麼">下一步讀什麼</a></div></details><figure class="illus-card"><img src="../../assets/illustrations/02-router-workshop.jpg" alt="/poteto-mode 調度大廳：說明目標與驗收標準後，請求被分流至對應的 Playbook 軌道並按需載入工具。" loading="lazy" /><figcaption>/poteto-mode 調度大廳：說明目標與驗收標準後，請求被分流至對應的 Playbook 軌道並按需載入工具。</figcaption></figure><p>向 AI 提需求時，最常見的兩個誤區是寫得太虛或管得太細。只說「幫我最佳化一下」會讓 Agent 猜驗收標準；反過來把操作步驟與 Skill 順序全寫死，又會打亂內建工作清單（Playbook）的關卡。本文講清何時啟用 <code>/poteto-mode</code>、如何用 <code>/poteto-help</code> 零消耗問路、怎樣在動手前打磨提示詞，以及偏離軌道時怎麼用一句話糾偏。</p>
+<h2 id="啟動-poteto-mode切換任務與小改動邊界"><a class="anchor" href="#啟動-poteto-mode切換任務與小改動邊界">#</a>啟動 <code>/poteto-mode</code>、切換任務與小改動邊界</h2>
+<p>觸發 <code>/poteto-mode</code> 有兩種方式：</p>
+<ul><li><strong>單輪觸發（按 <code>Enter</code>）</strong>：選取 <code>/poteto-mode</code> 後直接按 Enter，規則只附著在目前訊息上，對話拉長後會淡出上下文，適合獨立小任務。</li><li><strong>自訂模式（按 <code>Option+Enter</code> 或 <code>Alt+Enter</code>）</strong>：在技能選單裡按 <code>Option+Enter</code>（Mac）或 <code>Alt+Enter</code>（Windows），或點擊「Use as Mode」，規則會在每輪對話中持續生效直至退出（適用於 Cursor Agents 視窗與命令列；在 Antigravity 等用戶端中，開啟新任務時重新帶上 <code>/poteto-mode</code> 即可）。</li></ul>
+<p><strong>小改動不用 <code>/poteto-mode</code></strong>：改錯別字、調整單行文案或一眼能看清的局部修改，直接用一般對話即可。<code>/poteto-mode</code> 會調度子代理並跑完驗證關卡，應當留給真正需要嚴謹把關的工程任務（詳見 <a href="14-cost-boundaries-and-troubleshooting.html">成本控制、適用邊界與故障排除</a>）。</p>
+<p>在同一對話裡切換到完全無關的話題時，必須在句首加上 <code>new task</code>：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/poteto-mode new task. 查一下為什麼使用者登出後，本機快取裡的偏好設定還在。只做唯讀調查，不要修改任何程式碼。</code></pre></div>
+<p><strong>送出後你會看到什麼</strong>：<code>new task</code> 會讓 Agent 放下上一輪清單，為新問題重新匹配唯讀排查步驟；只要話題沒變，後續直接回覆 <code>繼續</code> 或 <code>一直做到完成</code> 即可順著目前清單推進。</p>
+<h2 id="不確定用什麼命令時先用-poteto-help-零消耗探路"><a class="anchor" href="#不確定用什麼命令時先用-poteto-help-零消耗探路">#</a>不確定用什麼命令時，先用 <code>/poteto-help</code> 零消耗探路</h2>
+<p>拿不準該用哪個 Skill、Playbook 或參數組合時，不要盲目開 <code>/poteto-mode</code> 試錯，先問 <code>/poteto-help</code>。<code>/poteto-help</code> 全程保持唯讀，不會改動程式碼，也不會啟動執行流程或消耗子代理 Token；它會直接告訴你該用哪個工具，並給出一句可複製執行的提示詞。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/poteto-help 我要給支付回呼介面補並發防重檢查，不知道該先用什麼 Skill 或工作清單，給我推薦做法和可直接複製的提示詞。</code></pre></div>
+<p><strong>送出後你會看到什麼</strong>：Agent 只回答「怎麼選、怎麼問」，不直接動手幹活；如偵測到尚未執行 <code>/setup-pstack</code> 或缺少專案驗證技能，也會順帶提醒，最後給出一句複製後即可發給 <code>/poteto-mode</code> 的提示詞。</p>
+<h2 id="寫清意圖與驗收標準不要手寫技能列表"><a class="anchor" href="#寫清意圖與驗收標準不要手寫技能列表">#</a>寫清意圖與驗收標準，不要手寫技能列表</h2>
+<p>提示詞用幾句平實的中文說清「解決什麼」和「怎樣算過關」就夠了，最多包含五個要素：</p>
+<ol><li><strong>目標</strong>：出了什麼錯，或要新增什麼能力。</li><li><strong>完成標準</strong>：可明確判定通過或失敗的條件（「改得更好」或「跑兩小時」不算）。</li><li><strong>驗證證據</strong>：指明要看真實命令輸出、頁面操作螢幕錄影、資料庫結果或前後對比數值。</li><li><strong>已知線索</strong>：現象描述、重現步驟、日誌片段或工單編號，省掉盲搜時間。</li><li><strong>真實約束</strong>：如「先重現再修」「唯讀不改程式碼」「對外行為零變化」「改動前先確認」。</li></ol>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/poteto-mode 訂單逾時關單任務在並發觸發時會重複發送通知，測試環境任務 3042 重現過該問題。先本機重現再定位根因並修復，不要直接猜原因加鎖。完成標準是並發跑 20 次只發出一條通知，貼出修復前後的壓力測試腳本輸出。</code></pre></div>
+<p>兩類內容建議留白：<strong>不要寫「怎麼做」和 Skill 呼叫順序</strong>（清單已按階段排好關卡，硬編排容易漏步驟，僅在想覆蓋預設環節時再點名 Skill）；<strong>先隱藏你的病因猜測</strong>，在 Agent 複述問題前別把假設塞進去，避免它順著猜測縮小排查面。</p>
+<h2 id="動手改程式碼前的四個打磨技巧"><a class="anchor" href="#動手改程式碼前的四個打磨技巧">#</a>動手改程式碼前的四個打磨技巧</h2>
+<p>需求粗糙或背景模糊時，先用下面四個唯讀 Skill 把問題框準，再讓 Agent 寫程式碼。四個 Skill 都不改程式碼，按卡點選用：</p>
+<div class="table-wrap"><table data-cols="3"><thead><tr><th>你現在的狀態</th><th>用哪個</th><th>你會拿到什麼</th></tr></thead><tbody><tr><td data-label="你現在的狀態">材料很亂（長工單、群聊紀錄），擔心 AI 理解偏了</td><td data-label="用哪個"><code>/in-your-own-words</code></td><td data-label="你會拿到什麼">一段對目標和邊界的複述，供你糾正</td></tr><tr><td data-label="你現在的狀態">知道要做什麼，但擔心要求提得太淺</td><td data-label="用哪個"><code>/sharpen</code></td><td data-label="你會拿到什麼">資深工程師會多考慮的點，加一版重寫後的提示詞</td></tr><tr><td data-label="你現在的狀態">能描述現象，但說不出業內叫法，也不知道該搜什麼</td><td data-label="用哪個"><code>/reframe</code></td><td data-label="你會拿到什麼">一組專業術語、相鄰領域的解法，加一版用術語重寫的描述</td></tr><tr><td data-label="你現在的狀態">要改的程式碼自己沒看懂</td><td data-label="用哪個"><code>/teach</code></td><td data-label="你會拿到什麼">現有程式碼怎麼運作、當初為什麼這樣設計</td></tr></tbody></table></div>
+<p>幾個 Skill 可以串用：材料亂先複述，說不清叫法再 <code>/reframe</code>，最後 <code>/sharpen</code> 改深，把定稿交給 <code>/poteto-mode</code>。需求已經清楚時直接進 <code>/poteto-mode</code>，不必每次都打磨。</p>
+<h3 id="1-用-in-your-own-words-核對理解"><a class="anchor" href="#1-用-in-your-own-words-核對理解">#</a>1. 用 <code>/in-your-own-words</code> 核對理解</h3>
+<p>面對冗長雜亂的報錯紀錄或群聊資訊，先讓 Agent 用白話複述目標和邊界：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/in-your-own-words 讀完上面這段工單紀錄，用白話複述你理解的真實目標和要解決的問題，先不要改程式碼。</code></pre></div>
+<p><strong>送出後你會看到什麼</strong>：Agent 不建立檔案、不改程式碼，只輸出一段複述。理解偏差用一句話就能糾正，成本遠低於寫錯後再返工。</p>
+<h3 id="2-用-sharpen-把提示詞改深"><a class="anchor" href="#2-用-sharpen-把提示詞改深">#</a>2. 用 <code>/sharpen</code> 把提示詞改深</h3>
+<p>擔心要求提得太淺時，用 <code>/sharpen</code> 把提示詞寫深，但不擴大需求範圍：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/sharpen 為我們的設定讀取模組加一套本機快取備援機制。</code></pre></div>
+<p><strong>送出後你會看到什麼</strong>：Agent 不動手實作，而是依序給出四項判斷（頂尖工程師會多關注什麼、該先看哪份原始材料、用什麼具體方法工具、靠什麼外部證據驗真），再輸出一版重寫後的提示詞，把能靠實驗定的項留給原型對比、把產品偏好留給你定奪。</p>
+<p>重寫前後的差別大致如下（示意，實際內容取決於你的程式碼）：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">重寫前：為我們的設定讀取模組加一套本機快取備援機制。
+
+重寫後：設定中心不可用時，設定讀取模組要能回退到本機快取繼續啟動。
+先讀現有的設定載入程式碼和最近的設定中心故障紀錄，確認失敗有哪幾種形式（逾時、回傳空值、回傳舊版本）。
+快取寫在哪、什麼時候算過期、快取損壞怎麼辦，這幾項能靠實驗定的，各做一個最小原型對比後給出建議。
+驗收：斷開設定中心後服務能用快取啟動，恢復後能拉到新設定，貼出這兩步的真實執行日誌。
+回退時要不要告警、允許用多舊的設定，這兩項是產品決定，列出來給我選。</code></pre></div>
+<p><strong>拿到重寫版之後</strong>：刪掉不需要的部分，替它拍板列出的產品選項，再貼給 <code>/poteto-mode</code>。若直接原樣轉發，懸而未決的產品問題仍會讓 Agent 在半路停下來問你。</p>
+<h3 id="3-用-reframe-補齊專業術語"><a class="anchor" href="#3-用-reframe-補齊專業術語">#</a>3. 用 <code>/reframe</code> 補齊專業術語</h3>
+<p>能描述現象卻叫不出專業名稱時，把現象連同相關檔案交給 <code>/reframe</code>：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/reframe 我們的資料同步頁面在弱網環境下，本機未儲存的表單輸入和伺服器端推送會互相覆蓋。</code></pre></div>
+<p><strong>送出後你會看到什麼</strong>：若描述有歧義，Agent 先給出候選歸類與區分訊號；隨後輸出 8 到 12 個按重要度排序的術語（附釋義、經核驗的開源專案或論文連結，以及怎麼用該術語提需求），借用 2 到 3 個相近領域的做法並點明類比邊界，指出遺漏點，最後用術語重寫描述。</p>
+<p>重寫前後的差別大致如下（示意）：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">重寫前：資料同步頁面在弱網環境下，本機未儲存的表單輸入和伺服器端推送會互相覆蓋。
+
+重寫後：同步頁面存在並發寫衝突：使用者的本機草稿（樂觀更新）和伺服器端推送的新版本沒有衝突偵測，後到的一方直接覆蓋先到的一方（last-write-wins）。
+需要給每筆紀錄加版本號，推送到達時與本機草稿比對；欄位級不衝突的自動合併，同一欄位衝突的保留雙方並提示使用者選擇。
+沒提到但要確認的：離線期間產生的多次修改是否需要按順序重放。</code></pre></div>
+<p><strong>拿到術語之後</strong>：直接把重寫版發給 <code>/poteto-mode</code>，或再過一輪 <code>/sharpen</code>。寫進「並發寫衝突」「版本號比對」後，Agent 會按成熟做法查程式碼和設計驗證，而不是隨手打臨時補丁。</p>
+<h3 id="4-用-teach-在改動前看懂程式碼與取捨"><a class="anchor" href="#4-用-teach-在改動前看懂程式碼與取捨">#</a>4. 用 <code>/teach</code> 在改動前看懂程式碼與取捨</h3>
+<p>準備改動陌生模組，或想確認某個修復方案確實治本時，使用 <code>/teach</code>。它平行呼叫 <code>/how</code>（現狀）和 <code>/why</code>（歷史原因），輸出一份帶漸進圖示的唯讀講解：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/teach 講清楚登入驗證中介層現在怎麼校驗工作階段，以及為什麼當初沒有把權限列表直接放進 Token。</code></pre></div>
+<p><strong>送出後你會看到什麼</strong>：Agent 保持唯讀，用平實語言講清執行機制與歷史取捨，幫你判斷新邏輯該落到哪一層。</p>
+<h2 id="執行偏離軌道時用一句話中途糾偏"><a class="anchor" href="#執行偏離軌道時用一句話中途糾偏">#</a>執行偏離軌道時，用一句話中途糾偏</h2>
+<p><code>/poteto-mode</code> 在對話一開始就載入了原則索引。中途發現 Agent 偷懶或越界，直接發一句短指令重申目標或點名原則即可，它會在回覆裡說明哪項決策隨之改變：</p>
+<div class="table-wrap"><table data-cols="2"><thead><tr><th>你看到的偏離現象</th><th>直接回覆這句話</th></tr></thead><tbody><tr><td data-label="你看到的偏離現象">還沒讓改程式碼，Agent 已經開始編輯檔案</td><td data-label="直接回覆這句話"><code>我的目標只是先重現問題，還沒讓你改程式碼。請撤回修改，回到重現步驟。</code></td></tr><tr><td data-label="你看到的偏離現象">只回報建置通過，沒有貼真實執行結果</td><td data-label="直接回覆這句話"><code>應用 prove-it-works 原則，貼出真實命令或介面的執行輸出，不要只貼建置日誌。</code></td></tr><tr><td data-label="你看到的偏離現象">沒查根因就在呼叫端加了一堆空值保護</td><td data-label="直接回覆這句話"><code>應用 fix-root-causes 原則，先用執行證據定位第一次出錯的位置，再從源頭修。</code></td></tr><tr><td data-label="你看到的偏離現象">遇到可逆的小修改卻停下來反覆向你確認</td><td data-label="直接回覆這句話"><code>應用 never-block-on-the-human 原則，對可逆操作先按合理方案推進並回報結果。</code></td></tr><tr><td data-label="你看到的偏離現象">在死碼或冗餘校驗之上繼續疊加新邏輯</td><td data-label="直接回覆這句話"><code>應用 subtract-before-you-add 原則，先刪掉死碼和多餘校驗，再在乾淨基準線上實作。</code></td></tr><tr><td data-label="你看到的偏離現象">寫了一堆單呼叫端包裝層或難追蹤的隱藏狀態</td><td data-label="直接回覆這句話"><code>應用 minimize-reader-load 原則，內聯只轉發的薄封裝並縮小可變狀態作用域。</code></td></tr><tr><td data-label="你看到的偏離現象">改內部介面時順手保留了一層舊介面相容墊片</td><td data-label="直接回覆這句話"><code>應用 migrate-callers-then-delete-legacy-apis 原則，把呼叫端一併遷移完並刪除舊介面。</code></td></tr></tbody></table></div>
+<h2 id="下一步讀什麼"><a class="anchor" href="#下一步讀什麼">#</a>下一步讀什麼</h2>
+<ul><li>動手改陌生模組前想系統查清原始碼邏輯與影響面，看 <a href="02-understand-unfamiliar-code.html">理解陌生程式碼與追蹤影響面</a>。</li><li>需求涉及介面設計或方案分歧時，看 <a href="03-design-contracts-and-prototypes.html">先寫契約與原型，再定設計</a>。</li><li>想按任務大小調整模型預算、控制 Token 消耗或排障，看 <a href="14-cost-boundaries-and-troubleshooting.html">成本控制、適用邊界與故障排除</a>。</li><li>想查全量 24 條工程原則的名稱與適用場景，看 <a href="../reference/03-principles-reference.html">24 條工程原則速查</a>。</li></ul><nav class="pager"><a class="pager-card" href="../../zh-tw/tutorials/02-end-to-end-feature-walkthrough.html"><div class="pager-label">上一章 · 02</div><div class="pager-title">從零走完一個完整功能：對齊背景、原型定型到合併 PR</div></a><a class="pager-card" href="../../zh-tw/explanation/01-why-verification-precedes-scale.html"><div class="pager-label">下一章 · 04</div><div class="pager-title">為什麼先建立驗證閉環，再放大平行規模</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本章小節</div><a class="lvl-2" href="#啟動-poteto-mode切換任務與小改動邊界">啟動 /poteto-mode、切換任務與小改動邊界</a><a class="lvl-2" href="#不確定用什麼命令時先用-poteto-help-零消耗探路">不確定用什麼命令時，先用 /poteto-help 零消耗探路</a><a class="lvl-2" href="#寫清意圖與驗收標準不要手寫技能列表">寫清意圖與驗收標準，不要手寫技能列表</a><a class="lvl-2" href="#動手改程式碼前的四個打磨技巧">動手改程式碼前的四個打磨技巧</a><a class="lvl-3" href="#1-用-in-your-own-words-核對理解">1. 用 /in-your-own-words 核對理解</a><a class="lvl-3" href="#2-用-sharpen-把提示詞改深">2. 用 /sharpen 把提示詞改深</a><a class="lvl-3" href="#3-用-reframe-補齊專業術語">3. 用 /reframe 補齊專業術語</a><a class="lvl-3" href="#4-用-teach-在改動前看懂程式碼與取捨">4. 用 /teach 在改動前看懂程式碼與取捨</a><a class="lvl-2" href="#執行偏離軌道時用一句話中途糾偏">執行偏離軌道時，用一句話中途糾偏</a><a class="lvl-2" href="#下一步讀什麼">下一步讀什麼</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回頂部"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>返回頂部</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../../zh-tw/search-index.json";
+    window.__SEARCH_PREFIX__ = "../../zh-tw/";
+    window.__ARTICLES_PREFIX__ = "../../";
+    window.__NO_RESULTS_TEXT__ = "沒有相符結果";
+    window.__COPIED_TEXT__ = "已複製";
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

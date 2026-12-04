@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>08. 用 /poteto-mode 開發新功能與安全重構 | pstack 工程實戰手冊</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目錄"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目錄</span></button>
+      <a class="brand" href="../../zh-tw/index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 工程實戰手冊</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="搜尋章節、指令或原則 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜尋"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>搜尋</span></button>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="切換語言"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>繁體</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option" href="../../how-to/05-build-features-and-refactor.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option active" href="../../zh-tw/how-to/05-build-features-and-refactor.html"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../../en/how-to/05-build-features-and-refactor.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option" href="../../ja/how-to/05-build-features-and-refactor.html"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option" href="../../ko/how-to/05-build-features-and-refactor.html"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../../de/how-to/05-build-features-and-refactor.html"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../../fr/how-to/05-build-features-and-refactor.html"><span class="lang-opt-code">FR</span><span>Français</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="主題"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>主題</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜尋章節、指令或原則 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../../zh-tw/index.html">全書目錄</a>
+        <div class="font-controls" aria-label="字體">
+          <span class="font-label">字體</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>一 · 起步與方法</span></div><a href="../../zh-tw/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安裝、設定與首個帶驗證的任務</span></a><a href="../../zh-tw/tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>從零走完一個完整功能：對齊背景、原型定型到合併 PR</span></a><a href="../../zh-tw/how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>啟動 /poteto-mode、打磨提示詞與中途糾偏</span></a><a href="../../zh-tw/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>為什麼先建立驗證閉環，再放大平行規模</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>二 · 日常開發與驗證</span></div><a href="../../zh-tw/how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>接手陌生程式碼庫、查清歸屬與歷史取捨</span></a><a href="../../zh-tw/how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>在寫正式程式碼前鎖定契約、架構與原型</span></a><a href="../../zh-tw/how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>用 /poteto-mode 排查與修復 Bug</span></a><a class="active" href="../../zh-tw/how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 開發新功能與安全重構</span></a><a href="../../zh-tw/how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位效能瓶頸與持續調優</span></a><a href="../../zh-tw/how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>為專案建立可重複執行的執行期驗證 Skill</span></a><a href="../../zh-tw/how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化驗證與狀態圖兜底並發與狀態機</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>三 · 平行與交付</span></div><a href="../../zh-tw/how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>平行開發與多視角程式碼審查</span></a><a href="../../zh-tw/how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>審閱同事的 PR 與回覆人工 Review 意見</span></a><a href="../../zh-tw/how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>提交 PR、看護流水線與安全合併</span></a><a href="../../zh-tw/how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>無人值守長程執行、暫停與跨工作階段交接</span></a><a href="../../zh-tw/how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>團隊規範固化與自訂 Skill</span></a><a href="../../zh-tw/explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>核心架構、跨平台適配與安全自動化</span></a><a href="../../zh-tw/explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>pstack 與主流 AI 工程工作流對比</span></a><a href="../../zh-tw/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>成本邊界、升級與疑難排解 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>四 · 速查與參考</span></div><a href="../../zh-tw/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>Playbooks 全量速查（22 個工作清單）</span></a><a href="../../zh-tw/reference/02-skills-reference.html"><span class="nav-num">21</span><span>35 個 Skill 與 2 個內建 Agent 全量速查表</span></a><a href="../../zh-tw/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24 條工程原則速查表</span></a><a href="../../zh-tw/reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>專項速查、跨宿主安裝與全書術語表</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 08 章 · 共 23 章</span><span>第二部分 · 日常開發與驗證閉環</span><span>·</span><span>約 5 分鐘</span></div><h1>用 /poteto-mode 開發新功能與安全重構</h1><details class="mobile-toc"><summary>本章小節</summary><div class="mobile-toc-list"><a class="lvl-2" href="#場景一開發新功能feature">場景一：開發新功能（feature）</a><a class="lvl-2" href="#場景二不改行為的結構重構refactoring">場景二：不改行為的結構重構（refactoring）</a><a class="lvl-2" href="#場景三像素級介面遷移對齊visual-parity">場景三：像素級介面遷移對齊（visual-parity）</a><a class="lvl-2" href="#常見跑偏與快速糾偏">常見跑偏與快速糾偏</a><a class="lvl-2" href="#下一步讀什麼">下一步讀什麼</a></div></details><p>直接讓 AI 加新功能或整理舊程式碼時，它常常在還沒理清資料結構和模組邊界前就動手寫邏輯：新功能靠一堆布林開關硬拼狀態，重構則順手改掉原有行為或留下一堆相容墊片。</p>
+<p>如果需求還停留在模糊階段、需要寫呼叫端 README、用 <code>/architect</code> 敲定跨模組契約或做一次性原型對比，先走完<a href="03-design-contracts-and-prototypes.html">在寫正式程式碼前鎖定契約、架構與原型</a>。設計收斂後，本文帶你用 <code>/poteto-mode</code> 穩定落地三類核心施工清單：<code>feature</code>、<code>refactoring</code> 與 <code>visual-parity</code>。</p>
+<h2 id="場景一開發新功能feature"><a class="anchor" href="#場景一開發新功能feature">#</a>場景一：開發新功能（<code>feature</code>）</h2>
+<p>做新功能時，主 Agent 負責設計與驗收，具體編碼交給子代理執行。這裡最關鍵的是「資料形狀（data shape）」，即用清晰的資料結構表達業務狀態：用明確的狀態機替代分散的布林旗標，用設定表或註冊表替代一長串 <code>if/else</code> 分支，用帶型別約束的模型替代各處重複猜測欄位格式。改動涉及 <code>.ts</code> 或 <code>.tsx</code> 檔案時，可以在提示詞裡順手帶上 <code>/typescript-best-practices</code> 顯式載入型別約束。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/poteto-mode 為電商結算 API 增加優惠券疊加規則：平台券與店鋪券可各選一張，部分特價商品不可用券，現有無券結算回傳保持位元組一致。先確認資料形狀與模組邊界，再實作並用本地 API 實測驗證。</code></pre></div>
+<p><strong>發送後你會看到什麼</strong>：</p>
+<ol><li><strong>先確認邊界並寫吞吐量檢查點</strong>：Agent 先追蹤受影響的子系統（跨模組時自動調 <code>/architect</code> 鎖定資料形狀），並列出四項平行檢查點：須先跑通的阻塞前置步驟、互不衝突可平行的檔案或層、共享可變狀態的拆分方式，以及最小安全拆解粒度。</li><li><strong>委派子代理隔離實作</strong>：主 Agent 把明確的檔案路徑、選定的資料形狀和驗收標準交給子代理編寫程式碼；若實作存在多種合理結構，會透過 <code>/arena</code> 對比候選實作後擇優合併。</li><li><strong>真實執行面驗證與清理提交</strong>：完成後它在真實介面或頁面上核對行為，並在提交前清理冗餘註解和死碼（可單獨配合 <code>/no-comments</code> 把註解交給獨立審查者刪改），把改動整理成逐個建置、驗證通過的小步提交。</li></ol>
+<h2 id="場景二不改行為的結構重構refactoring"><a class="anchor" href="#場景二不改行為的結構重構refactoring">#</a>場景二：不改行為的結構重構（<code>refactoring</code>）</h2>
+<p>重構只改變程式碼結構，不改變外部行為。清理過程中如果順帶發現了缺失功能或真實 Bug，應拆出去單獨處理，先把結構調整合併。跨整個程式碼庫的大規模結構重整交給 <code>/figure-it-out</code>，日常聚焦重構直接走 <code>refactoring</code> 清單。</p>
+<p>這裡有兩個核心標尺：<strong>行為基線錨定（characterization pin）</strong>是指在動任何結構前，先用特徵測試、輸出快照或等價性校驗腳本把目前真實行為「釘住」，單純的編譯通過或靜態 lint 不算基線；<strong>閱讀負擔（reader load）</strong>是指後來者讀這段程式碼時須同時記住多少分支、跳轉與隱含條件，重構成功的唯一標準就是降低了閱讀負擔。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/poteto-mode 通知發送模組把郵件、簡訊和站內信邏輯混在一個 400 行函式裡，很難維護。請在不改變任何發送行為的前提下拆分為獨立通道：先補齊行為基線測試，清理無用程式碼後再重排結構，一次性遷移所有呼叫端並刪掉舊介面，最後證明重構前後輸出一致。</code></pre></div>
+<p><strong>發送後你會看到什麼</strong>：</p>
+<ol><li><strong>先釘住基線，再按 <code>subtract-before-you-add</code> 做減法</strong>：Agent 先追蹤全部呼叫端並釘死行為基線，隨後先刪除死碼、內聯單次呼叫的薄包裝、去掉多餘的猜測性校驗，在更輕的底座上再建立新結構。</li><li><strong>按 <code>migrate-callers-then-delete-legacy-apis</code> 一步遷清</strong>：重塑內部介面時，在同一波改動裡把所有呼叫端切到新介面，同步更新斷言新契約的測試並直接刪除舊介面與只測舊內部細節的測試，不留相容墊片或新舊並存路徑，並逐檔案清查字串和註解裡的舊名稱。</li><li><strong>按 <code>outcome-oriented-execution</code> 向終態收斂並證明等價</strong>：對有明確階段邊界的計畫性重寫，Agent 優先確保可驗證終態的整潔，不在過渡步驟裡堆砌一次性相容膠水（在聲明好的範圍內允許短暫可逆的中間破損，但核心受影響路徑保持高訊號校驗，收尾時跑全量靜態與執行驗收）。最終回覆說明結構變化、基線守衛方式與閱讀負擔的下降幅度；若某步沒能降低閱讀負擔，會直接回退。</li></ol>
+<h2 id="場景三像素級介面遷移對齊visual-parity"><a class="anchor" href="#場景三像素級介面遷移對齊visual-parity">#</a>場景三：像素級介面遷移對齊（<code>visual-parity</code>）</h2>
+<p>把舊元件庫遷移到新樣式體系或重做前端頁面時，靠肉眼對比很容易漏掉 1 像素的邊距或互動狀態偏差。<code>visual-parity</code> 用影像 diff 作為唯一驗收標準，嚴禁為了圖省事去修改基準圖或測試鷹架。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/poteto-mode 把舊版彈窗和分頁器元件遷移到新的設計權杖體系。先建立包含所有互動狀態的視覺基準截圖並鎖定，再按「共享原語優先、單元件逐個清零」的順序遷移，用影像對比跑到像素差為零。</code></pre></div>
+<p><strong>發送後你會看到什麼</strong>：</p>
+<ol><li><strong>基準先行且鎖定不可改</strong>：Agent 先為舊元件的全部互動狀態截取基線圖作為阻塞前置條件，過程裡絕不修改基線圖或測試腳本；如果基線本身有問題，它會停下來向你確認。</li><li><strong>先共享原語、再單元件清零</strong>：底層共用原語先遷移，隨後每次只遷一個元件（可分 worktree 平行），並用 <code>/loop</code> 持續修正樣式直到影像 diff 降為零。</li></ol>
+<h2 id="常見跑偏與快速糾偏"><a class="anchor" href="#常見跑偏與快速糾偏">#</a>常見跑偏與快速糾偏</h2>
+<div class="table-wrap"><table data-cols="3"><thead><tr><th>你看到的現象</th><th>說明哪裡出了問題</th><th>直接回覆這句話</th></tr></thead><tbody><tr><td data-label="你看到的現象">沒定介面結構就開始跨檔案大改新功能</td><td data-label="說明哪裡出了問題">跳過了邊界設計，直接寫實作</td><td data-label="直接回覆這句話"><code>先停下寫實作，用 /architect 定好資料形狀和模組邊界後再動程式碼。</code></td></tr><tr><td data-label="你看到的現象">還沒寫行為測試就開始拆分重構</td><td data-label="說明哪裡出了問題">缺少行為基線錨定，只過了編譯或 lint</td><td data-label="直接回覆這句話"><code>先恢復結構，按 refactoring 清單補齊行為基線測試再拆分。</code></td></tr><tr><td data-label="你看到的現象">重構後保留了舊函式轉發和相容開關</td><td data-label="說明哪裡出了問題">違背了 <code>migrate-callers-then-delete-legacy-apis</code></td><td data-label="直接回覆這句話"><code>刪掉相容墊片和舊路徑，把所有呼叫端一次性遷到新介面並清理舊測試。</code></td></tr><tr><td data-label="你看到的現象">為了讓像素對比通過，私自改了基準截圖或放寬容許誤差</td><td data-label="說明哪裡出了問題">破壞了 <code>visual-parity</code> 的唯一驗收標尺</td><td data-label="直接回覆這句話"><code>恢復原始基準圖與測試腳本，定位真實樣式差異直到影像 diff 歸零。</code></td></tr></tbody></table></div>
+<h2 id="下一步讀什麼"><a class="anchor" href="#下一步讀什麼">#</a>下一步讀什麼</h2>
+<ul><li>如果改動跨模組或方案尚有分歧，先回到<a href="03-design-contracts-and-prototypes.html">在寫正式程式碼前鎖定契約、架構與原型</a>定清契約與原型。</li><li>想讓新功能和重構每次都能自動在真實應用裡跑通取證，繼續看<a href="07-build-runtime-verification.html">為專案建立可重複執行的執行階段驗證 Skill</a>。</li><li>想把獨立元件或模組拆成多路平行實作，並用對抗審查把關提交品質，閱讀<a href="09-parallel-work-and-code-review.html">平行推進、方案競速與對抗審查</a>。</li></ul><nav class="pager"><a class="pager-card" href="../../zh-tw/how-to/04-investigate-and-fix-bugs.html"><div class="pager-label">上一章 · 07</div><div class="pager-title">用 /poteto-mode 排查與修復 Bug</div></a><a class="pager-card" href="../../zh-tw/how-to/06-profile-and-optimize-perf.html"><div class="pager-label">下一章 · 09</div><div class="pager-title">用 /poteto-mode 定位效能瓶頸與持續調優</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本章小節</div><a class="lvl-2" href="#場景一開發新功能feature">場景一：開發新功能（feature）</a><a class="lvl-2" href="#場景二不改行為的結構重構refactoring">場景二：不改行為的結構重構（refactoring）</a><a class="lvl-2" href="#場景三像素級介面遷移對齊visual-parity">場景三：像素級介面遷移對齊（visual-parity）</a><a class="lvl-2" href="#常見跑偏與快速糾偏">常見跑偏與快速糾偏</a><a class="lvl-2" href="#下一步讀什麼">下一步讀什麼</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回頂部"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>返回頂部</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../../zh-tw/search-index.json";
+    window.__SEARCH_PREFIX__ = "../../zh-tw/";
+    window.__ARTICLES_PREFIX__ = "../../";
+    window.__NO_RESULTS_TEXT__ = "沒有相符結果";
+    window.__COPIED_TEXT__ = "已複製";
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

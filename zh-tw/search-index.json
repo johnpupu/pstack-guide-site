@@ -1,0 +1,226 @@
+[
+  {
+    "title": "01. 快速上手：安裝、設定與首個帶驗證的任務",
+    "section": "第一部分 · 起步與核心方法",
+    "url": "tutorials/01-first-verified-task.html",
+    "isArticle": false,
+    "headings": "第一步：安裝 pstack 外掛 第二步：執行 /setup-pstack 設定模型與推理預算 第三步：用 /poteto-mode 跑通首個帶驗證的任務 第四步：驗收結果與使用邊界 下一步讀什麼",
+    "excerpt": "快速上手：安裝、設定與首個帶驗證的任務 初次讓 AI 輔助寫程式碼時，最常見的問題是它改完檔案就宣布「完成」，或者只跑通了編譯就交差，結果介面在真實請求裡依然報錯。pstack 把「先定資料結構、寫最小改動、再在真實環境裡跑通驗證」固定成預設流程。這篇教學帶你完成三件事：安裝外掛、用 /setup-pstack 配好模型預算，以及用 /poteto-mode 跑通第一個帶實測驗收的日常 API 任務。 第一步：安裝 pstack 外掛 "
+  },
+  {
+    "title": "02. 從零走完一個完整功能：對齊背景、原型定型到合併 PR",
+    "section": "第一部分 · 起步與核心方法",
+    "url": "tutorials/02-end-to-end-feature-walkthrough.html",
+    "isArticle": false,
+    "headings": "第一步：對齊背景、原始碼與歷史決策 第二步：用一次性原型探路並確定介面 第三步：用 multi-phase-plan 拆出可驗證的 PR 階段 第四步：分階段實作、清理與對抗審查 第五步：開 PR、看護流水線並驗真合併 流程偏離軌道時怎麼拉回正軌 下一步讀什麼",
+    "excerpt": "從零走完一個完整功能：對齊背景、原型定型到合併 PR 跑通單個介面的小任務後，下一步是把 pstack 用到跨模組的真實功能上。這類需求最常見的失誤是一上來就寫程式碼：背景沒對齊、互動沒試過、大改動全塞進一個大 PR 裡，審查看不下去，修補也容易帶出回歸問題。 本篇教學以一個具體需求為例（為工單系統新增「逾時未回應自動升級轉派」規則），帶你按五個步驟從零走到 PR 合併，建立完整的階段體感。每個階段的深入選項與邊界規則都在對應的實踐指南"
+  },
+  {
+    "title": "03. 啟動 /poteto-mode、打磨提示詞與中途糾偏",
+    "section": "第一部分 · 起步與核心方法",
+    "url": "how-to/01-frame-prompts-and-steer.html",
+    "isArticle": false,
+    "headings": "啟動 /poteto-mode、切換任務與小改動邊界 不確定用什麼命令時，先用 /poteto-help 零消耗探路 寫清意圖與驗收標準，不要手寫技能列表 動手改程式碼前的四個打磨技巧 1. 用 /in-your-own-words 核對理解 2. 用 /sharpen 把提示詞改深 3. 用 /reframe 補齊專業術語 4. 用 /teach 在改動前看懂程式碼與取捨 執行偏離軌道時，用一句話中途糾偏 下一步讀什麼",
+    "excerpt": "啟動 /poteto-mode、打磨提示詞與中途糾偏 向 AI 提需求時，最常見的兩個誤區是寫得太虛或管得太細。只說「幫我最佳化一下」會讓 Agent 猜驗收標準；反過來把操作步驟與 Skill 順序全寫死，又會打亂內建工作清單（Playbook）的關卡。本文講清何時啟用 /poteto-mode、如何用 /poteto-help 零消耗問路、怎樣在動手前打磨提示詞，以及偏離軌道時怎麼用一句話糾偏。 啟動 /poteto-mode、切換"
+  },
+  {
+    "title": "04. 為什麼先建立驗證閉環，再放大平行規模",
+    "section": "第一部分 · 起步與核心方法",
+    "url": "explanation/01-why-verification-precedes-scale.html",
+    "isArticle": false,
+    "headings": "平行放大的是交付速度，還是審查債務 用可重現證據替代「相信模型」 把手工重複活做成可重跑的槓桿 把重複教訓寫進結構護欄 三道防線如何撐起放心平行 下一步讀什麼",
+    "excerpt": "為什麼先建立驗證閉環，再放大平行規模 剛接觸 AI 程式設計工具時，很多人會有一個直覺：既然一個 Agent 寫程式碼很快，那同時開五個、十個平行跑，交付速度就能翻倍。但在沒有驗證門檻的前提下直接堆平行數量，結果往往恰恰相反：改動量變大了，需要人工逐行核對、排查隱藏報錯、收拾返工爛攤子的工作也成倍增加。 這種必須由人來補救的積壓工作，就是工程裡的**審查債務**（review debt）。pstack 的思路很克制：沒有品質保底的吞吐量"
+  },
+  {
+    "title": "05. 接手陌生程式碼庫、查清歸屬與歷史取捨",
+    "section": "第二部分 · 日常開發與驗證閉環",
+    "url": "how-to/02-understand-unfamiliar-code.html",
+    "isArticle": false,
+    "headings": "按問題選對入口 查清執行機制與程式碼歸屬（/how） 追溯設計緣由、事故覆盤與歷史閾值（/why） 用大白話與漸進圖示真正搞懂（/teach） 改程式碼前先拉回歷史脈絡（/recall） 遇到古怪遺留模式，先正名再動手（/reframe） 下一步讀什麼",
+    "excerpt": "接手陌生程式碼庫、查清歸屬與歷史取捨 在不理解程式碼的情況下直接修改，最容易把隱蔽回歸帶進主幹。這件事對人和 Agent 都一樣。AI 寫錯程式碼通常只有兩種原因：誤解了你的意圖，或者缺少上下文脈絡就貿然下筆。釐清意圖的方法見寫清任務提示與中途糾偏；本文解決第二個問題，教你用 pstack 的五個唯讀理解技能摸清陌生程式碼、程式碼歸屬與歷史取捨。 按問題選對入口 動手改程式碼前，先按你手裡的問題挑對應的唯讀入口： 命令 適合什麼問題 主"
+  },
+  {
+    "title": "06. 在寫正式程式碼前鎖定契約、架構與原型",
+    "section": "第二部分 · 日常開發與驗證閉環",
+    "url": "how-to/03-design-contracts-and-prototypes.html",
+    "isArticle": false,
+    "headings": "先寫呼叫端 README，鎖定目標契約 用 /architect 定介面形狀與狀態歸屬 用一次性原型窮舉方案並實測（prototype） 對可執行原型發起 /interrogate 挑刺並鎖定任務 常見跑偏與快速糾偏 下一步讀什麼",
+    "excerpt": "在寫正式程式碼前鎖定契約、架構與原型 設計新模組或跨邊界改動時，最常見的兩個誤區正好相反：一種是照單全收 Agent 想到的第一個結構，另一種是脫離可執行程式碼、只在純文字方案裡空談風險。 pstack 的做法是用程式碼做設計決策，把順序拉直：先站在呼叫端視角寫 README 鎖定目標契約，再用 /architect 敲定模組邊界與資料形狀，用臨時目錄裡的 prototype 原型拿真實執行結果拍板，接著用 /interrogate 對"
+  },
+  {
+    "title": "07. 用 /poteto-mode 排查與修復 Bug",
+    "section": "第二部分 · 日常開發與驗證閉環",
+    "url": "how-to/04-investigate-and-fix-bugs.html",
+    "isArticle": false,
+    "headings": "場景一：唯讀程式碼排查（investigation） 場景二：執行中程序診斷（runtime-forensics） 場景三：重現並修復缺陷（bug-fix） 場景四：用 /tdd 先寫失敗測試，並管好不穩定測試 遇到 AI 偷懶或跑偏怎麼糾正 下一步讀什麼",
+    "excerpt": "用 /poteto-mode 排查與修復 Bug 直接讓 AI 修 Bug 時，它經常看幾行程式碼就猜一個原因，順手加幾層判空修補交差。修補表面上止住了報錯，實際上掩蓋了真正的問題。 /poteto-mode 是 pstack 的任務總入口。它會根據你的描述自動選出對應的工作清單（Playbook），要求 Agent 先用真實執行結果證明問題存在，再定位根因並驗證修復。本文涵蓋四個排查與修障環節：唯讀程式碼排查、執行中程序診斷、重現並修"
+  },
+  {
+    "title": "08. 用 /poteto-mode 開發新功能與安全重構",
+    "section": "第二部分 · 日常開發與驗證閉環",
+    "url": "how-to/05-build-features-and-refactor.html",
+    "isArticle": false,
+    "headings": "場景一：開發新功能（feature） 場景二：不改行為的結構重構（refactoring） 場景三：像素級介面遷移對齊（visual-parity） 常見跑偏與快速糾偏 下一步讀什麼",
+    "excerpt": "用 /poteto-mode 開發新功能與安全重構 直接讓 AI 加新功能或整理舊程式碼時，它常常在還沒理清資料結構和模組邊界前就動手寫邏輯：新功能靠一堆布林開關硬拼狀態，重構則順手改掉原有行為或留下一堆相容墊片。 如果需求還停留在模糊階段、需要寫呼叫端 README、用 /architect 敲定跨模組契約或做一次性原型對比，先走完在寫正式程式碼前鎖定契約、架構與原型。設計收斂後，本文帶你用 /poteto-mode 穩定落地三類核心"
+  },
+  {
+    "title": "09. 用 /poteto-mode 定位效能瓶頸與持續調優",
+    "section": "第二部分 · 日常開發與驗證閉環",
+    "url": "how-to/06-profile-and-optimize-perf.html",
+    "isArticle": false,
+    "headings": "場景一：修復慢介面或慢作業（perf-issue） 場景二：分析已擷取的取樣檔案（trace-forensics） 場景三：多輪持續最佳化指標（hillclimb） 用 /benchmark-checklist 核查每一組效能數字 下一步讀什麼",
+    "excerpt": "用 /poteto-mode 定位效能瓶頸與持續調優 讓 AI 直接最佳化慢程式碼時，它常順手加層快取或改迴圈交差，甚至沒實測就宣稱「提速明顯」。脫離測量的最佳化不僅可能無效，還會引入隱蔽缺陷。 在 pstack 中，效能最佳化遵循 explain-the-number 原則：在信任、彙報或基於任何效能數字行動前，必須先說清限制該數字的真實瓶頸，並排除測錯對象或靜默報錯。日常用 perf-issue 修單次慢介面或慢作業，用 trace"
+  },
+  {
+    "title": "10. 為專案建立可重複執行的執行期驗證 Skill",
+    "section": "第二部分 · 日常開發與驗證閉環",
+    "url": "how-to/07-build-runtime-verification.html",
+    "isArticle": false,
+    "headings": "用 /create-verification-skill 產生專案驗證手冊 日常開發中直接呼叫 /verify-* 設計對人和 AI 都友好的內部 CLI 與維運腳本（build-the-lever） 用 /maintain-verification-skill 保持功能地圖同步 常見跑偏情況與現場糾正 下一步讀什麼",
+    "excerpt": "為專案建立可重複執行的執行期驗證 Skill 每次開啟新的 AI 對話，Agent 都像第一次接手這個儲存庫：不知道怎麼啟動本機服務、不知道測試帳號從哪來、也不清楚怎樣模擬真實使用者點擊或執行命令。結果它往往只跑單元測試就交差，或者在本機留下一堆佔著連接埠的孤兒行程。 pstack 提供了兩個配套技能：/create-verification-skill 幫你在儲存庫裡建立一套專案專屬的驅動與取證手冊（產生以 /verify-* 命名的"
+  },
+  {
+    "title": "11. 用形式化驗證與狀態圖兜底並發與狀態機",
+    "section": "第二部分 · 日常開發與驗證閉環",
+    "url": "how-to/08-formal-verification-and-statecharts.html",
+    "isArticle": false,
+    "headings": "情境一：為關鍵不變量建立形式化驗證（/create-formal-verification-skill） 情境二：程式碼重構後同步維護模型（/maintain-formal-verification-skill） 情境三：把 TLA+ 模型畫成業務可讀狀態圖（/statechart） 情境四：原生視覺化 Lean 4 證明（v0.15.50） 常見誤區與快速糾偏 下一步讀什麼",
+    "excerpt": "用形式化驗證與狀態圖兜底並發與狀態機 單元測試與實機驗證覆蓋的是你主動跑過的路徑。像「兩個請求同時扣減同一件商品庫存導致超賣」「租約在寫入中途過期」這類並發死角，常規測試很難穩定重現。 動手建鎖或建模前，先問一個架構問題（separate-before-serializing-shared-state 原則）：多個並發執行方是不是必須寫同一個檔案、鍵或狀態物件？如果它們只是發布各自獨立的事實，優先拆成各自專屬的檔案、鍵或狀態目錄，只在讀"
+  },
+  {
+    "title": "12. 平行開發與多視角程式碼審查",
+    "section": "第三部分 · 平行協作、交付與團隊落地",
+    "url": "how-to/09-parallel-work-and-code-review.html",
+    "isArticle": false,
+    "headings": "情境一：多方案競爭與擇優融合（/arena） 情境二：分片覆蓋與平行跑批（/swarm） 情境三：對抗式找碴與影響面核查（/interrogate 與 /blast-radius） 情境四：清理雜訊註解與收緊 TypeScript 型別 使用時的常見誤區與糾正回覆範例 下一步讀什麼",
+    "excerpt": "平行開發與多視角程式碼審查 只讓一個 AI 順著單條思路寫程式碼，容易在第一步選錯結構，或修完眼前報錯卻漏掉下游副作用。把任務拆給多個獨立代理平行執行，能更早揭露設計盲區。 本文聚焦自己分支上的平行設計與上線前自審，涵蓋六個常用工具：用 /arena 讓多個方案競爭並擇優融合，用 /swarm 平行跑批檢查，用 /interrogate 做只認實證的對抗審查，用 /blast-radius 核實改動波及的邊界，用 /no-comment"
+  },
+  {
+    "title": "13. 審閱同事的 PR 與回覆人工 Review 意見",
+    "section": "第三部分 · 平行協作、交付與團隊落地",
+    "url": "how-to/10-review-others-prs-and-threads.html",
+    "isArticle": false,
+    "headings": "情境一：用 /teach 看懂改動並追問根因 情境二：用 /blast-radius 核實看不放心的小 diff 情境三：用 /benchmark-checklist 核驗效能提升數字 情境四：用 /interrogate 對待審分支做實證壓力測試 情境五：用 babysit 回覆人工與機器人評論並單次巡檢 審閱與回覆速查對照 下一步讀什麼",
+    "excerpt": "審閱同事的 PR 與回覆人工 Review 意見 審閱別人的 PR 最容易踩兩個坑：要嘛只掃一遍 diff 覺得「看起來合理」就點了通過，結果把隱藏回歸放進主幹；要嘛在回覆審閱評論時被表面意見牽著走，沒核實程式碼就盲目加補丁。 本文介紹五個直接可用的審閱與回覆套路：用 /teach 拆解同事 PR 是否治本，用 /blast-radius 查驗不放心的小 diff，用 /benchmark-checklist 核驗對方宣稱的提速數字，用"
+  },
+  {
+    "title": "14. 提交 PR、看護流水線與安全合併",
+    "section": "第三部分 · 平行協作、交付與團隊落地",
+    "url": "how-to/11-pr-shipping-and-babysit.html",
+    "isArticle": false,
+    "headings": "情境一：提交可直接審閱的 PR（opening-a-pr） 情境二：用 /technical-writing 與 /unslop 寫提交訊息、變更日誌與精煉 PR 說明 情境三：看護 PR 流水線（babysit 的 drive 模式） 情境四：獨立驗真與堆疊式合併（shipping） 情境五：大型改動的多階段 PR 計畫（multi-phase-plan） 情境六：清理陳舊 worktree 與磁碟空間（worktree-cleanup） 遇到越權或偷懶怎麼糾偏 下一步讀什麼",
+    "excerpt": "提交 PR、看護流水線與安全合併 本機跑通測試只是交付的一半。讓 AI 直接開 PR、盯 CI 並合併主幹時，它常會跳過真實驗證，或在遇到衝突時擅自強制推送覆蓋歷史。 /poteto-mode 將交付拆成五份清單：提交 PR（opening-a-pr）、看護流水線（babysit）、堆疊式驗真合併（shipping）、多階段計畫（multi-phase-plan）與工作區清理（worktree-cleanup），再配合 /technic"
+  },
+  {
+    "title": "15. 無人值守長程執行、暫停與跨工作階段交接",
+    "section": "第三部分 · 平行協作、交付與團隊落地",
+    "url": "how-to/12-overnight-and-handover.html",
+    "isArticle": false,
+    "headings": "單任務安全過夜：autonomous-run 與 /loop 批次平行交付：autopilot-full 與 autopilot-stack 沒有現成清單時：用 /figure-it-out 自訂閉環 中途叫停與跨工作階段交接：pause-safely 與 session-pickup 用 pause-safely 安全暫停 用 session-pickup 接管前任分支 回來後快速對齊進度與審計決策軌跡 下一步讀什麼",
+    "excerpt": "無人值守長程執行、暫停與跨工作階段交接 讓 AI 獨自執行幾小時時，最容易出現兩種問題：沒有客觀完成條件導致半路草率交差，或留下一堆未提交半成品導致新工作階段只能重做。 pstack 把長程任務拆成可核對、可中斷、可接管的閉環。本文說明如何安全跑通單任務與批次 PR 無人值守流程、如何為複雜任務自訂工作流、如何在中途乾淨暫停或跨工作階段接管分支，以及回來後怎樣用四個指令快速對齊進度與審計決策。 單任務安全過夜：autonomous-ru"
+  },
+  {
+    "title": "16. 團隊規範固化與自訂 Skill",
+    "section": "第三部分 · 平行協作、交付與團隊落地",
+    "url": "how-to/13-team-standards-and-custom-skills.html",
+    "isArticle": false,
+    "headings": "用 /correct 把反覆踩的雷鎖進儲存庫結構 用 /reflect 把單次對話教訓沉澱到已有 Skill 製作個人工作流 Skill 並做盲測（eval） 生成個人習慣 Skill 與日常編寫 用 eval 做盲測驗證 用 /technical-writing、/unslop 和 /bro 保持文件清晰 下一步讀什麼",
+    "excerpt": "團隊規範固化與自訂 Skill 口頭糾正 AI 只能管住目前對話，新開工作階段後還是會重複踩雷。新啟動的 Agent 只看眼前打開的檔案，會照著附近最像的程式碼抄，所以長篇提示詞規則往往失效。 本文說明怎樣用 /correct 把重複錯誤攔在程式碼結構裡，用 /reflect 把對話教訓沉澱到現有 Skill，用 /automate-me、authoring-a-skill 與 eval 製作並盲測自訂 Skill，以及用 /techn"
+  },
+  {
+    "title": "17. 核心架構、跨平台適配與安全自動化",
+    "section": "第三部分 · 平行協作、交付與團隊落地",
+    "url": "explanation/02-architecture-and-safe-automation.html",
+    "isArticle": false,
+    "headings": "/poteto-mode 輕量路由器與子代理隔離 角色化模型路由與多宿主平台適配 程式碼庫作為持久記憶與安全自動化的四個階段 下一步讀什麼",
+    "excerpt": "核心架構、跨平台適配與安全自動化 理解 pstack 的底層設計，只需要抓住三條主線：路由器如何保護有限的上下文視窗、模型與宿主適配層如何在不同工具間保持一致行為，以及為什麼工程經驗必須放進程式碼庫才能支撐安全的無人值守自動化。 /poteto-mode 輕量路由器與子代理隔離 本機 pstack v0.15.50 包含 59 個技能目錄（35 個功能型 Skill 與 24 條 principle-* 判斷原則）、22 份 Playb"
+  },
+  {
+    "title": "18. pstack 與主流 AI 工程工作流對比",
+    "section": "第三部分 · 平行協作、交付與團隊落地",
+    "url": "explanation/03-comparing-ai-engineering-workflows.html",
+    "isArticle": false,
+    "headings": "六套主流工作流定位總覽 逐項拆解：與 pstack 的核心差異 1. 對比 Matt Pocock 的 /grill-me（mattpocock/skills） 2. 對比 obra/superpowers 3. 對比 garrytan/gstack 4. 對比 EveryInc/compound-engineering-plugin 5. 對比 github/spec-kit 與 BMAD-METHOD 如何選型與混搭 下一步讀什麼",
+    "excerpt": "pstack 與主流 AI 工程工作流對比 很多團隊跨過「對話式寫程式碼」的階段後，都會開始尋找更穩定的工程流程。除了 pstack，社區目前使用較多的還有 Matt Pocock 的 mattpocock/skills（代表指令 /grill-me）、obra/superpowers、garrytan/gstack、EveryInc/compound-engineering-plugin 以及規範驅動的 github/spec-kit"
+  },
+  {
+    "title": "19. 成本邊界、升級與疑難排解 FAQ",
+    "section": "第三部分 · 平行協作、交付與團隊落地",
+    "url": "how-to/14-cost-boundaries-and-troubleshooting.html",
+    "isArticle": false,
+    "headings": "何時不用 /poteto-mode 與退出準則 控制 Token 與模型成本 用 /poteto-help 零消耗選型與排錯 升級與遷移注意點 下一步讀什麼",
+    "excerpt": "成本邊界、升級與疑難排解 FAQ pstack 用子代理、獨立驗證和多模型面板換取確定性，代價是更高的 Token 消耗和等待時間。把每處單行修改都套進全套工作流，既浪費額度又拖慢節奏。 本文給出四項直接可落地的操作邊界：何時不用 /poteto-mode 以及怎樣退出、如何按預算和面板長度壓低 Token 成本、如何用 /poteto-help 零消耗選型並對照 FAQ 排錯，以及升級到 v0.15.50 時的規則遷移注意點。 何時不"
+  },
+  {
+    "title": "20. Playbooks 全量速查（22 個工作清單）",
+    "section": "第四部分 · 全量速查與技術參考",
+    "url": "reference/01-playbooks-reference.html",
+    "isArticle": false,
+    "headings": "常見工程術語速解 Research & Triage（調研與取證） Implementation（實作與修復） Verification & Optimization（驗證與最佳化） PR & Delivery（PR 與交付） Automation & Meta（自動化與元能力） 無匹配清單時的備援方式 下一步讀什麼",
+    "excerpt": "Playbooks 全量速查（22 個工作清單） /poteto-mode 是 pstack 的任務總入口。收到需求後，Agent 不會憑感覺自由發揮，而是從內建的 22 份標準化工作清單（Playbook）中匹配最貼合的一份，把清單步驟放進待辦清單並按順序推進。本文件按 5 個工程階段彙整全部 22 個 Playbook，方便你核對觸發條件、核心流程、驗證門檻、最終產出與對應實戰章節。 常見工程術語速解 如果你剛開始接觸工程化 AI "
+  },
+  {
+    "title": "21. 35 個 Skill 與 2 個內建 Agent 全量速查表",
+    "section": "第四部分 · 全量速查與技術參考",
+    "url": "reference/02-skills-reference.html",
+    "isArticle": false,
+    "headings": "呼叫模式與通用邊界 35 個非原則類 Skill 速查表 入口、設定與協助（3 個） 需求打磨與溝通表達（6 個） 程式碼理解與上下文檢索（4 個） 架構設計、編碼與程式碼審查（7 個） 平行協作、長程託管與工具搭建（5 個） 工作階段進度同步（2 個） 執行時驗證與形式化驗證（5 個） 經驗沉澱與團隊規範固化（3 個） 2 個內建 Agent 速查表 易混能力對照與宿主命令邊界 功能相近的 Skill 怎麼選 常見但並非 pstack 自帶的斜線命令 Cursor 專屬能力與 Antigravity 適配跳過行為 下一步讀什麼",
+    "excerpt": "35 個 Skill 與 2 個內建 Agent 全量速查表 本速查表基於本地 pstack 外掛原始碼（v0.15.50）整理，涵蓋全部 35 個非原則類 Skill（可按需呼叫的任務指令包）與 2 個內建 Agent（由主工作階段派發執行的子代理）。文中 24 條 principle-* 編碼原則屬於單條約束規則，由 /poteto-mode 在執行中按需引用，不計入這 35 個工具型 Skill。 呼叫模式與通用邊界 在使用下表前"
+  },
+  {
+    "title": "22. 24 條工程原則速查表",
+    "section": "第四部分 · 全量速查與技術參考",
+    "url": "reference/03-principles-reference.html",
+    "isArticle": false,
+    "headings": "如何使用本速查表 核心設計原則（Core，10 條） 架構與資料邊界原則（Architecture，6 條） 驗證與除錯原則（Verification，5 條） 委派與協作原則（Delegation，2 條） 元原則（Meta，1 條） 高頻跑偏現象速查 下一步讀什麼",
+    "excerpt": "24 條工程原則速查表 在 pstack（v0.15.50）中，工程原則（Principle）不是從頭走到尾的操作清單（那是 Playbook），也不是具體工具或腳本（那是 Skill），而是 /poteto-mode 在任務推進到特定轉折點時按需載入（lazy loading）的決策準繩。觸發對應條件時，Agent 必須先完整讀取該原則的 SKILL.md 檔案，再依約束做出工程取捨，並在回覆中點名哪條原則改變了哪項具體決策。 全部 "
+  },
+  {
+    "title": "23. 專項速查、跨宿主安裝與全書術語表",
+    "section": "第四部分 · 全量速查與技術參考",
+    "url": "reference/04-specialized-reference-and-glossary.html",
+    "isArticle": false,
+    "headings": "TypeScript 16 條工程實踐規則對照 /statechart 工具參數、Pele 與 Lean 4 速查 TLA+ 檢視 API、預算上限與 Pele 渲染參數 Lean 4（v4.34.1）編譯產出、檢視可靠性與退出碼 /make-bot-ui 控制頁接線速查 全書術語表（Glossary） 跨宿主安裝與升級速查表 下一步讀什麼",
+    "excerpt": "專項速查、跨宿主安裝與全書術語表 本頁彙總五個在實戰中高頻翻查的參考模組：/typescript-best-practices 的 16 條 TypeScript 工程規則對照、/statechart 的 TLA+ / Pele / Lean 4 參數與退出碼速查、/make-bot-ui 的 Webhook 與 Tailscale 接線速查、全書核心術語表，以及 Cursor、Claude Code、Antigravity 三大宿主的"
+  },
+  {
+    "title": "为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构",
+    "section": "深度系列文章",
+    "url": "articles/01-architecture.html",
+    "isArticle": true,
+    "headings": "深度第 1 篇",
+    "excerpt": "单一入口 /poteto-mode 与 22 个 Playbook 路由、主从上下文隔离及分角色模型预算。"
+  },
+  {
+    "title": "从编译通过到证明能跑：pstack 的单任务开发与排障流程",
+    "section": "深度系列文章",
+    "url": "articles/02-dev-debug-loop.html",
+    "isArticle": true,
+    "headings": "深度第 2 篇",
+    "excerpt": "把写代码和验收代码拆开，用 /architect、CLI 与 Feature Map 实证交付。"
+  },
+  {
+    "title": "什么时候该上多代理：分清 /arena、/swarm 与 /interrogate",
+    "section": "深度系列文章",
+    "url": "articles/03-multi-agent.html",
+    "isArticle": true,
+    "headings": "深度第 3 篇",
+    "excerpt": "比方案、分片干活与找茬审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。"
+  },
+  {
+    "title": "24 条原则与 /correct：把一次纠偏变成永久防线",
+    "section": "深度系列文章",
+    "url": "articles/04-principles-correct.html",
+    "isArticle": true,
+    "headings": "深度第 4 篇",
+    "excerpt": "用一句原则把跑偏代理拉回正轨，并用四级修复阶梯改仓库而非改提示词。"
+  },
+  {
+    "title": "无人值守、安全合入与跨平台适配：pstack 的工程化收官",
+    "section": "深度系列文章",
+    "url": "articles/05-shipping-autonomous.html",
+    "isArticle": true,
+    "headings": "深度第 5 篇",
+    "excerpt": "退出谓词与晨间审计、非作者 Verdict 与 git patch-id 防漂移，以及跨平台适配器。"
+  }
+]

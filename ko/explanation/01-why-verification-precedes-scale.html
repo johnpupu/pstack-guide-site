@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>04. 검증이 확장보다 먼저인 이유 | pstack 엔지니어링 실전 핸드북</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="목차"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>목차</span></button>
+      <a class="brand" href="../../ko/index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 엔지니어링 실전 핸드북</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="챕터, 명령어, 원칙 검색 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="검색"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>검색</span></button>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="언어 전환"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>한국어</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option" href="../../explanation/01-why-verification-precedes-scale.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option" href="../../zh-tw/explanation/01-why-verification-precedes-scale.html"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../../en/explanation/01-why-verification-precedes-scale.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option" href="../../ja/explanation/01-why-verification-precedes-scale.html"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option active" href="../../ko/explanation/01-why-verification-precedes-scale.html"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../../de/explanation/01-why-verification-precedes-scale.html"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../../fr/explanation/01-why-verification-precedes-scale.html"><span class="lang-opt-code">FR</span><span>Français</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="테마"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>테마</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="챕터, 명령어, 원칙 검색 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../../ko/index.html">전체 목차</a>
+        <div class="font-controls" aria-label="글자">
+          <span class="font-label">글자</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>1 · 시작과 기본</span></div><a href="../../ko/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>빠른 시작: 설치, 설정 및 첫 검증 작업 실행하기</span></a><a href="../../ko/tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>엔드투엔드 기능 구현 워크스루: 컨텍스트 정렬부터 PR 머지까지</span></a><a href="../../ko/how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>/poteto-mode 시작, 프롬프트 구체화 및 실행 중 방향 수정하기</span></a><a class="active" href="../../ko/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>검증이 확장보다 먼저인 이유</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>2 · 일상 개발과 검증</span></div><a href="../../ko/how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>낯선 코드베이스, 오너십, 설계 이력 이해하기</span></a><a href="../../ko/how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>코딩 전 계약, 아키텍처, 프로토타입 확정하기</span></a><a href="../../ko/how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>/poteto-mode로 버그 조사 및 수정하기</span></a><a href="../../ko/how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>/poteto-mode로 기능 구현 및 안전한 리팩토링하기</span></a><a href="../../ko/how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>/poteto-mode로 병목 프로파일링 및 성능 최적화하기</span></a><a href="../../ko/how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>프로젝트용 반복 실행 가능한 런타임 검증 스킬 구축</span></a><a href="../../ko/how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>정형 검증과 상태 차트로 동시성 및 상태 머신 버그 포착</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>3 · 병렬과 배포</span></div><a href="../../ko/how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>병렬 개발과 다각도 코드 리뷰</span></a><a href="../../ko/how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>동료의 PR 리뷰와 사람 리뷰 스레드 대응</span></a><a href="../../ko/how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>PR 배포, CI 베이비시팅, 안전한 병합</span></a><a href="../../ko/how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>야간 자율 실행, 일시 중지 및 작업 인수인계</span></a><a href="../../ko/how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>팀 표준과 맞춤 스킬</span></a><a href="../../ko/explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>아키텍처, 어댑터 및 안전한 자동화</span></a><a href="../../ko/explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>주류 AI 엔지니어링 워크플로와 pstack 비교</span></a><a href="../../ko/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>비용 경계, 업그레이드 및 문제 해결 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>4 · 레퍼런스</span></div><a href="../../ko/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>전체 22개 체크리스트 Playbook 빠른 참조</span></a><a href="../../ko/reference/02-skills-reference.html"><span class="nav-num">21</span><span>35개 Skill 및 2개 내장 Agent 전체 참조</span></a><a href="../../ko/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24개 엔지니어링 원칙 레퍼런스</span></a><a href="../../ko/reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>전문 레퍼런스, 크로스 호스트 설정 및 용어집</span></a></div><div class="nav-group"><div class="nav-group-title">심층 아티클 (ZH)</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">04장 / 전체 23장</span><span>1부 · 시작하기와 핵심 원칙</span><span>·</span><span>약 8분</span></div><h1>검증이 확장보다 먼저인 이유</h1><details class="mobile-toc"><summary>이 페이지 목차</summary><div class="mobile-toc-list"><a class="lvl-2" href="#병렬-실행은-전달-속도를-높일까-리뷰-부채를-키울까">병렬 실행은 전달 속도를 높일까, 리뷰 부채를 키울까</a><a class="lvl-2" href="#모델에-대한-신뢰를-재현-가능한-증거로-대체하기">모델에 대한 신뢰를 재현 가능한 증거로 대체하기</a><a class="lvl-2" href="#수작업-반복을-재실행-가능한-도구로-전환하기">수작업 반복을 재실행 가능한 도구로 전환하기</a><a class="lvl-2" href="#반복되는-교훈을-구조적-가드레일로-코드화하기">반복되는 교훈을 구조적 가드레일로 코드화하기</a><a class="lvl-2" href="#세-가지-방어선이-안정적인-병렬-실행을-뒷받침하는-방식">세 가지 방어선이 안정적인 병렬 실행을 뒷받침하는 방식</a><a class="lvl-2" href="#다음-단계">다음 단계</a></div></details><figure class="diagram-card">
+  <svg class="diagram-svg" viewBox="0 0 790 120" role="img" aria-label="Verification before parallelism">
+    <defs>
+      <marker id="arrow-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--text-muted)"/>
+      </marker>
+    </defs>
+    <rect x="16" y="26" width="170" height="68" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="101" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">1. Real Evidence</text>
+  <text x="101" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">prove-it-works</text><line x1="186" y1="60" x2="212" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="212" y="26" width="170" height="68" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="297" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">2. Reusable Lever</text>
+  <text x="297" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">build-the-lever</text><line x1="382" y1="60" x2="408" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="408" y="26" width="170" height="68" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="493" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">3. Repo Guardrails</text>
+  <text x="493" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">types, lint, tests</text><line x1="578" y1="60" x2="604" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="604" y="26" width="170" height="68" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="689" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">4. Safe Parallelism</text>
+  <text x="689" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">/swarm & /arena</text>
+  </svg>
+  <figcaption>실행 증거, 결정적 스크립트, 저장소 가드레일이 갖춰진 뒤에야 병렬 실행이 리뷰 부채가 아닌 산출물을 늘립니다.</figcaption>
+</figure><p>AI 코딩 도구를 처음 접할 때 많은 사람이 비슷한 직관을 떠올립니다. 에이전트 하나가 코드를 빠르게 작성한다면, 다섯 개나 열 개를 병렬로 돌리면 전달 속도가 몇 배로 빨라질 것이라는 생각입니다. 하지만 검증 게이트 없이 병렬 에이전트를 늘리면 정반대의 결과가 나옵니다. 변경된 줄 수만 늘어나서 모든 줄을 직접 리뷰하고, 숨겨진 버그를 추적하고, 실패한 재작성을 정리하는 수작업이 몇 배로 불어납니다.</p>
+<p>이렇게 쌓이는 수작업 수정 대기열이 바로 <strong>리뷰 부채(review debt)</strong>입니다. <code>pstack</code>은 절제된 접근을 취합니다. 품질 보증 없는 처리량은 낭비일 뿐입니다. 빠르게 움직이려면 먼저 단일 에이전트의 검증 루프를 단단히 고정해야 합니다. 에이전트 하나가 혼자서도 검증 가능한 결과를 안정적으로 내놓을 수 있게 된 뒤에야, 병렬 확장이 실제 전달 속도를 배가시킵니다.</p>
+<h2 id="병렬-실행은-전달-속도를-높일까-리뷰-부채를-키울까"><a class="anchor" href="#병렬-실행은-전달-속도를-높일까-리뷰-부채를-키울까">#</a>병렬 실행은 전달 속도를 높일까, 리뷰 부채를 키울까</h2>
+<p>팀에서 백엔드 엔드포인트 30개를 업데이트해 모두 새 파서 함수로 인증 헤더를 검증하도록 바꿔야 한다고 가정해 봅시다. 일반 에이전트 다섯 개를 병렬로 띄우면, 각자 컨텍스트 몇 줄만 훑어본 뒤 제각각 수정을 시작하고 &quot;완료, 빌드 통과&quot;라고 보고합니다. 겉보기에는 5분 만에 파일 30개를 바꾼 셈입니다. 하지만 실제로는 서로 일관성이 없는 다섯 가지 추측을 떠안게 됩니다. 어떤 것은 만료된 토큰 분기를 건너뛰고, 어떤 것은 오류를 감추는 중복 null 검사를 넣으며, 어떤 것은 실제 요청을 단 한 번도 보내 보지 않았습니다.</p>
+<p>30분이면 끝날 작업이 금세 두 시간짜리 코드 리뷰와 프로덕션 디버깅으로 번집니다. <code>pstack</code>은 두 가지 규칙으로 이 실패 모드를 막습니다. 첫째, 사소하지 않은 모든 작업은 <code>/poteto-mode</code>에서 시작해 Playbook을 매칭함으로써 재현, 검증, 정리 단계를 고정합니다. 둘째, 작업을 병렬 서브에이전트로 나눌 때는 일반 서브에이전트 대신 내장된 <code>poteto-agent</code>를 사용합니다. <code>poteto-agent</code>는 무언가를 수정하기 전에 <code>/poteto-mode</code>와 24가지 엔지니어링 원칙 인덱스를 빠짐없이 읽으므로, <code>/swarm</code>(대량 작업을 파일이나 모듈 단위 병렬 조각으로 분할)이나 <code>/arena</code>(하나의 지시서로 여러 시도를 실행한 뒤 최선의 결과를 통합, <a href="../how-to/09-parallel-work-and-code-review.html">병렬 작업과 적대적 코드 리뷰</a> 참고) 중에도 모든 서브에이전트가 동일한 인수 기준을 유지합니다.</p>
+<h2 id="모델에-대한-신뢰를-재현-가능한-증거로-대체하기"><a class="anchor" href="#모델에-대한-신뢰를-재현-가능한-증거로-대체하기">#</a>모델에 대한 신뢰를 재현 가능한 증거로 대체하기</h2>
+<p>에이전트가 절차를 생략하는 것을 막는 첫 번째 방어선은 <code>prove-it-works</code>(실제 실행 출력으로 코드 동작 입증하기)입니다. 소프트웨어 개발에서 흔히 빠지는 함정은 기능이 실제로 동작함을 증명하는 대신 <strong>대리 신호(proxy signal)</strong>(무언가 바뀌었을 거라고 짐작하게 만드는 간접 징후)를 믿는 것입니다. 예를 들면 다음과 같습니다.</p>
+<ul><li>파일 수정 타임스탬프가 갱신되어 편집된 것처럼 보임</li><li>터미널에 &quot;compile succeeded&quot; 또는 &quot;build passed&quot;가 출력됨</li><li>목(mock, 가짜 테스트 데이터)에 의존하는 기존 단위 테스트만 통과함</li><li>에이전트가 요약에서 &quot;수정 및 검증 완료&quot;라고 주장함</li></ul>
+<p>이 중 어느 것도 증거로 인정되지 않습니다. <code>prove-it-works</code>는 실제 산출물을 직접 확인할 것을 요구합니다. API 엔드포인트를 바꿨다면 서버를 띄우고 실제 요청을 보내 응답 본문을 확인해야 합니다. 페이지를 바꿨다면 UI를 열어 렌더링된 화면을 확인해야 합니다. 수정 내역을 확인할 때는 <code>git diff</code>를 봅니다. 점검이 실패하면 시스템 자체를 탓하기 전에 테스트 방법이나 환경이 실제 조건과 일치하는지부터 확인합니다.</p>
+<p>사람이 눈으로 직접 확인하던 점검은 모두 스크립트로 만드세요. <code>/create-verification-skill</code>(프로젝트에 맞춰 반복 실행 가능한 엔드투엔드 검증 스킬을 생성, <a href="../how-to/07-build-runtime-verification.html">런타임 검증 스킬 만들기</a> 참고)을 사용해 실제 엔드포인트나 UI 점검을 재실행 가능한 스크립트로 바꿀 수 있습니다. 에이전트를 하나만 돌리든 여러 개를 병렬로 돌리든, 리뷰어는 해당 스크립트를 다시 실행해 전후 상태를 비교할 수 있습니다.</p>
+<h2 id="수작업-반복을-재실행-가능한-도구로-전환하기"><a class="anchor" href="#수작업-반복을-재실행-가능한-도구로-전환하기">#</a>수작업 반복을 재실행 가능한 도구로 전환하기</h2>
+<p>검증 기준이 명확해졌다면, 두 번째 방어선은 <code>build-the-lever</code>(작업을 수행하기 전에 도구를 먼저 만들기)입니다. 여기서 &quot;지렛대(lever)&quot;란 작업을 자동으로 실행하거나 검증할 수 있는 가장 작은 스크립트, 생성기, 또는 <strong>codemod</strong>(구문 트리를 대량으로 정확하게 재작성하는 코드 변환 스크립트)를 뜻합니다.</p>
+<p>도구를 만들지 결정하는 기준은 같은 수정을 몇 번 반복하느냐가 아닙니다. 눈으로 한 번 훑어보고 고칠 수 있을 만큼 사소한 작업인지 여부가 기준입니다. 변경 범위가 눈에 보이는 한두 줄을 넘어선다면, 손으로 일일이 고치거나 에이전트 열두 개를 띄워 추측하게 두지 말고 작은 도구를 작성하세요. 다음 세 단계를 따르면 됩니다.</p>
+<ol><li><strong>먼저 샘플 하나를 수작업으로 해결하기</strong>: 대표적인 파일이나 엔드포인트 하나를 골라 실제 경로를 따라 수정하고 테스트하면서 엣지 케이스를 파악합니다.</li><li><strong>가장 작은 멱등성 도구를 작성해 재테스트하기</strong>: 그 절차를 무거운 프레임워크 없이 최소한의 스크립트로 옮기고, <strong>멱등성(idempotent)</strong>(여러 번 실행해도 정확히 같은 결과가 나옴)을 보장한 뒤 첫 번째 샘플에 다시 실행해 동작을 입증합니다.</li><li><strong>도구로 다루지 못하는 부분만 병렬화하기</strong>: 여전히 여러 서브에이전트가 조각을 나눠 처리해야 한다면, 병렬로 띄우기 전에 정확한 절차, 인수 계약, 금지 범위를 읽기 전용 스킬로 적어 그 서브에이전트들에게 전달합니다.</li></ol>
+<p>이 원칙을 따르면 diff에 재실행 가능한 스크립트, codemod, 검증 파일이라는 분명한 흔적이 남습니다. 결정론적인 도구는 문제에 병렬 에이전트를 더 많이 투입하는 것보다 언제나 더 신뢰할 수 있습니다.</p>
+<h2 id="반복되는-교훈을-구조적-가드레일로-코드화하기"><a class="anchor" href="#반복되는-교훈을-구조적-가드레일로-코드화하기">#</a>반복되는 교훈을 구조적 가드레일로 코드화하기</h2>
+<p>작업별 검증을 엄격하게 적용하더라도 장기 협업에서는 반복되는 문제가 나타납니다. 지난주에 AI에게 주의를 주었던 실수가 새 세션이나 병렬 실행에서 다시 튀어나오는 것입니다. 많은 팀이 여기에 대응해 프롬프트를 점점 더 길게 늘리지만, 결국 컨텍스트 창이 가득 차고 에이전트는 여전히 규칙을 놓칩니다.</p>
+<p><code>encode-lessons-in-structure</code>는 다른 해법을 요구합니다. 프롬프트에 같은 규칙을 두 번째 반복하거나 같은 유형의 실수를 두 번째 교정할 때는, 설명 문장을 더 붙이지 마세요. 대신 그 규칙을 린트(lint) 검사, 타입 제약, 메타데이터 태그, 런타임 어설션, 검증 스크립트 같은 <strong>구조적 가드레일(structural guardrail)</strong>로 옮기세요. 교정 사항이 몇 개 모였다면 <code>/correct</code>(반복된 교정 내용을 저장소 규칙이나 자동 검사로 전환, <a href="../how-to/13-team-standards-and-custom-skills.html">팀 표준과 커스텀 스킬</a> 참고)를 사용해 그 교훈을 고정할 수도 있습니다.</p>
+<p>기계가 판정할 수 없고 맥락 판단이 필요한 경우에만(나쁜 예시와 함께) 텍스트 규칙을 남기세요. 도구나 타입 시스템으로 제약을 강제할 수 있는 영역이라면 언제든 구두 당부를 구조로 대체하는 편이 낫습니다.</p>
+<h2 id="세-가지-방어선이-안정적인-병렬-실행을-뒷받침하는-방식"><a class="anchor" href="#세-가지-방어선이-안정적인-병렬-실행을-뒷받침하는-방식">#</a>세 가지 방어선이 안정적인 병렬 실행을 뒷받침하는 방식</h2>
+<div class="table-wrap"><table data-cols="4"><thead><tr><th>원칙</th><th>차단하는 흔한 실패</th><th>남는 산출물</th><th>병렬 실행에서의 가치</th></tr></thead><tbody><tr><td data-label="원칙"><code>prove-it-works</code></td><td data-label="차단하는 흔한 실패">&quot;빌드 성공&quot;과 말로 된 요약만으로 코드가 동작한다고 넘기는 일</td><td data-label="남는 산출물">실제 실행 출력 또는 재실행 가능한 검증 스크립트</td><td data-label="병렬 실행에서의 가치">각 브랜치가 사람에게 디버깅을 넘기지 않고 스스로 동작을 입증함</td></tr><tr><td data-label="원칙"><code>build-the-lever</code></td><td data-label="차단하는 흔한 실패">여러 에이전트가 대량 수정을 제각각 추측해 일관성 없는 구현을 만드는 일</td><td data-label="남는 산출물">최소한의 멱등성 스크립트, codemod 또는 읽기 전용 스킬</td><td data-label="병렬 실행에서의 가치">동시 추측 작업을 결정론적인 배치 실행으로 바꿈</td></tr><tr><td data-label="원칙"><code>encode-lessons-in-structure</code></td><td data-label="차단하는 흔한 실패">바쁜 세션에서 에이전트가 금세 잊어버리는 장문의 프롬프트에 의존하는 일</td><td data-label="남는 산출물">린트 규칙, 타입 제약, 런타임 검사</td><td data-label="병렬 실행에서의 가치">병렬 규모가 커질수록 기계가 규칙을 자동으로 강제함</td></tr></tbody></table></div>
+<p>이 세 가지 방어선이 <code>/poteto-mode</code> 안에 자리 잡으면 병렬 실행은 더 이상 도박이 아닙니다. <code>/swarm</code>으로 대규모 리팩토링을 여러 조각으로 나누어 실행하거나, <code>/interrogate</code>(서로 다른 모델이 diff를 적대적으로 리뷰해 실제 재현된 버그만 보고, <a href="../how-to/09-parallel-work-and-code-review.html">병렬 작업과 적대적 코드 리뷰</a> 참고)로 리뷰 품질을 지킬 수 있습니다. 먼저 단일 에이전트 루프를 단단히 다지면, 병렬 확장은 진정한 속도 배가 장치가 됩니다.</p>
+<h2 id="다음-단계"><a class="anchor" href="#다음-단계">#</a>다음 단계</h2>
+<ul><li>이 검증 사고방식을 일상 엔지니어링 작업의 첫 단계에 적용하려면 <a href="../how-to/02-understand-unfamiliar-code.html">낯선 코드 이해하기 및 영향 범위 추적</a>을 확인하세요.</li><li>프로젝트 단위로 반복 가능한 런타임 점검을 구축하려면 <a href="../how-to/07-build-runtime-verification.html">런타임 검증 스킬 만들기</a>를 읽어 보세요.</li><li><code>pstack</code>이 라우팅, 지연 로딩, 모델 할당 및 안전한 자동화를 처리하는 방식은 <a href="02-architecture-and-safe-automation.html">아키텍처: 라우팅, 모델 역할 및 안전한 자동화</a>에서 다룹니다.</li></ul><nav class="pager"><a class="pager-card" href="../../ko/how-to/01-frame-prompts-and-steer.html"><div class="pager-label">이전 장 · 03</div><div class="pager-title">/poteto-mode 시작, 프롬프트 구체화 및 실행 중 방향 수정하기</div></a><a class="pager-card" href="../../ko/how-to/02-understand-unfamiliar-code.html"><div class="pager-label">다음 장 · 05</div><div class="pager-title">낯선 코드베이스, 오너십, 설계 이력 이해하기</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">이 페이지 목차</div><a class="lvl-2" href="#병렬-실행은-전달-속도를-높일까-리뷰-부채를-키울까">병렬 실행은 전달 속도를 높일까, 리뷰 부채를 키울까</a><a class="lvl-2" href="#모델에-대한-신뢰를-재현-가능한-증거로-대체하기">모델에 대한 신뢰를 재현 가능한 증거로 대체하기</a><a class="lvl-2" href="#수작업-반복을-재실행-가능한-도구로-전환하기">수작업 반복을 재실행 가능한 도구로 전환하기</a><a class="lvl-2" href="#반복되는-교훈을-구조적-가드레일로-코드화하기">반복되는 교훈을 구조적 가드레일로 코드화하기</a><a class="lvl-2" href="#세-가지-방어선이-안정적인-병렬-실행을-뒷받침하는-방식">세 가지 방어선이 안정적인 병렬 실행을 뒷받침하는 방식</a><a class="lvl-2" href="#다음-단계">다음 단계</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="맨 위로"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>맨 위로</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../../ko/search-index.json";
+    window.__SEARCH_PREFIX__ = "../../ko/";
+    window.__ARTICLES_PREFIX__ = "../../";
+    window.__NO_RESULTS_TEXT__ = "일치하는 결과가 없습니다";
+    window.__COPIED_TEXT__ = "복사됨";
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -10,6 +10,21 @@
     });
   }
 
+  var langBtn = document.getElementById('lang-toggle');
+  var langMenu = document.getElementById('lang-menu');
+  function closeLangMenu() {
+    if (langMenu) langMenu.hidden = true;
+    if (langBtn) langBtn.setAttribute('aria-expanded', 'false');
+  }
+  if (langBtn && langMenu) {
+    langBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var willShow = langMenu.hidden;
+      langMenu.hidden = !willShow;
+      langBtn.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+    });
+  }
+
   var menuBtn = document.getElementById('menu-toggle');
   var sidebar = document.getElementById('sidebar');
   var backdrop = document.getElementById('sidebar-backdrop');
@@ -150,6 +165,7 @@
     } else if (e.key === 'Escape') {
       if (resultsEl) resultsEl.hidden = true;
       if (mobBar) mobBar.hidden = true;
+      closeLangMenu();
       closeMenu();
     }
   });
@@ -158,6 +174,9 @@
     if (resultsEl && !e.target.closest('.search-box')) resultsEl.hidden = true;
     if (mobBar && !mobBar.hidden && !e.target.closest('#mobile-search-bar') && !e.target.closest('#mobile-search-toggle')) {
       mobBar.hidden = true;
+    }
+    if (langMenu && !langMenu.hidden && !e.target.closest('.lang-switcher')) {
+      closeLangMenu();
     }
   });
 

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>09. 用 /poteto-mode 定位效能瓶頸與持續調優 | pstack 工程實戰手冊</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目錄"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目錄</span></button>
+      <a class="brand" href="../../zh-tw/index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 工程實戰手冊</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="搜尋章節、指令或原則 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜尋"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>搜尋</span></button>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="切換語言"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>繁體</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option" href="../../how-to/06-profile-and-optimize-perf.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option active" href="../../zh-tw/how-to/06-profile-and-optimize-perf.html"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../../en/how-to/06-profile-and-optimize-perf.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option" href="../../ja/how-to/06-profile-and-optimize-perf.html"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option" href="../../ko/how-to/06-profile-and-optimize-perf.html"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../../de/how-to/06-profile-and-optimize-perf.html"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../../fr/how-to/06-profile-and-optimize-perf.html"><span class="lang-opt-code">FR</span><span>Français</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="主題"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>主題</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜尋章節、指令或原則 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../../zh-tw/index.html">全書目錄</a>
+        <div class="font-controls" aria-label="字體">
+          <span class="font-label">字體</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>一 · 起步與方法</span></div><a href="../../zh-tw/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安裝、設定與首個帶驗證的任務</span></a><a href="../../zh-tw/tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>從零走完一個完整功能：對齊背景、原型定型到合併 PR</span></a><a href="../../zh-tw/how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>啟動 /poteto-mode、打磨提示詞與中途糾偏</span></a><a href="../../zh-tw/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>為什麼先建立驗證閉環，再放大平行規模</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>二 · 日常開發與驗證</span></div><a href="../../zh-tw/how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>接手陌生程式碼庫、查清歸屬與歷史取捨</span></a><a href="../../zh-tw/how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>在寫正式程式碼前鎖定契約、架構與原型</span></a><a href="../../zh-tw/how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>用 /poteto-mode 排查與修復 Bug</span></a><a href="../../zh-tw/how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 開發新功能與安全重構</span></a><a class="active" href="../../zh-tw/how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位效能瓶頸與持續調優</span></a><a href="../../zh-tw/how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>為專案建立可重複執行的執行期驗證 Skill</span></a><a href="../../zh-tw/how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化驗證與狀態圖兜底並發與狀態機</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>三 · 平行與交付</span></div><a href="../../zh-tw/how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>平行開發與多視角程式碼審查</span></a><a href="../../zh-tw/how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>審閱同事的 PR 與回覆人工 Review 意見</span></a><a href="../../zh-tw/how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>提交 PR、看護流水線與安全合併</span></a><a href="../../zh-tw/how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>無人值守長程執行、暫停與跨工作階段交接</span></a><a href="../../zh-tw/how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>團隊規範固化與自訂 Skill</span></a><a href="../../zh-tw/explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>核心架構、跨平台適配與安全自動化</span></a><a href="../../zh-tw/explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>pstack 與主流 AI 工程工作流對比</span></a><a href="../../zh-tw/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>成本邊界、升級與疑難排解 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>四 · 速查與參考</span></div><a href="../../zh-tw/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>Playbooks 全量速查（22 個工作清單）</span></a><a href="../../zh-tw/reference/02-skills-reference.html"><span class="nav-num">21</span><span>35 個 Skill 與 2 個內建 Agent 全量速查表</span></a><a href="../../zh-tw/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24 條工程原則速查表</span></a><a href="../../zh-tw/reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>專項速查、跨宿主安裝與全書術語表</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 09 章 · 共 23 章</span><span>第二部分 · 日常開發與驗證閉環</span><span>·</span><span>約 7 分鐘</span></div><h1>用 /poteto-mode 定位效能瓶頸與持續調優</h1><details class="mobile-toc"><summary>本章小節</summary><div class="mobile-toc-list"><a class="lvl-2" href="#場景一修復慢介面或慢作業perf-issue">場景一：修復慢介面或慢作業（perf-issue）</a><a class="lvl-2" href="#場景二分析已擷取的取樣檔案trace-forensics">場景二：分析已擷取的取樣檔案（trace-forensics）</a><a class="lvl-2" href="#場景三多輪持續最佳化指標hillclimb">場景三：多輪持續最佳化指標（hillclimb）</a><a class="lvl-2" href="#用-benchmark-checklist-核查每一組效能數字">用 /benchmark-checklist 核查每一組效能數字</a><a class="lvl-2" href="#下一步讀什麼">下一步讀什麼</a></div></details><p>讓 AI 直接最佳化慢程式碼時，它常順手加層快取或改迴圈交差，甚至沒實測就宣稱「提速明顯」。脫離測量的最佳化不僅可能無效，還會引入隱蔽缺陷。</p>
+<p>在 <code>pstack</code> 中，效能最佳化遵循 <code>explain-the-number</code> 原則：在信任、彙報或基於任何效能數字行動前，必須先說清限制該數字的真實瓶頸，並排除測錯對象或靜默報錯。日常用 <code>perf-issue</code> 修單次慢介面或慢作業，用 <code>trace-forensics</code> 查已儲存的取樣檔案，用 <code>hillclimb</code> 推進多輪調優，並用 <code>/benchmark-checklist</code> 核查每組資料。</p>
+<h2 id="場景一修復慢介面或慢作業perf-issue"><a class="anchor" href="#場景一修復慢介面或慢作業perf-issue">#</a>場景一：修復慢介面或慢作業（<code>perf-issue</code>）</h2>
+<p>面對明確變慢的介面或作業時，直接給出現象與目標。Agent 會先擷取基線取樣（baseline trace，即最佳化前在真實負載下紀錄的耗時與呼叫分佈，作為改動前後的對比標尺），再定位修改。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/poteto-mode 訂單彙總 API GET /api/orders/summary 的 P95 耗時達到 900 ms，目標是降到 250 ms 以內。先擷取基線取樣並用 benchmark-checklist 核查，再按效能最佳化流程定位並修復，最後對比前後取樣產物。</code></pre></div>
+<p><strong>發送後你會看到什麼</strong>：</p>
+<ol><li><strong>先採基線再核查</strong>：Agent 呼叫對應控制技能抓取基線取樣，並用 <code>/benchmark-checklist</code> 確認取樣可信後，再結合取樣定位瓶頸。</li><li><strong>按 7 條效能最佳化口訣逐級嘗試</strong>：嚴格按改動成本從低到高排查，只要前面更輕量的做法已達標就立刻停止，不盲目大改演算法：<ul><li><strong>不做</strong>：刪掉結果無人使用的計算，而不是把它變快。</li><li><strong>做一次但不重複做</strong>：複用或快取已經算出的結果。</li><li><strong>少做一點</strong>：縮減處理範圍、欄位或批次大小。</li><li><strong>晚點再做</strong>：延遲載入，等真正需要時再執行。</li><li><strong>趁人不注意時做</strong>：移到背景非同步或提前預計算。</li><li><strong>併發做</strong>：將互不依賴的耗時步驟平行執行。</li><li><strong>更便宜地做</strong>：前六條試完仍未達標，再換演算法或資料結構。</li></ul></li><li><strong>驗證單元與對比產物</strong>：跨函式邊界的改動會先用 <code>/architect</code> 定結構，再交給子代理實作並逐個單元驗證，最後採一份修復後取樣，把前後檔案匯入 SQLite 對比。結論模糊（Inconclusive）或測錯路徑均不算通過；最終彙報基線值、修復後數值、變化幅度與取樣路徑。</li></ol>
+<p><strong>只知道「慢」、說不清慢在哪時</strong>：比如「列表頁資料一多就卡，捲動時更明顯」，這類描述很難直接寫出驗收標準。先用 <code>/reframe</code> 把現象換成可測量的說法：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/reframe 列表頁資料一多就卡，捲動的時候尤其明顯，資料少的時候沒問題。</code></pre></div>
+<p>它會幫你區分幾種可能（渲染節點太多、每次捲動都在重新計算、主執行緒被長任務佔住），說明分別該測什麼指標，並給出對應的術語，比如「虛擬清單」「長任務」。選定最可能的一種後，再按上面的格式寫出帶基線和目標值的 <code>/poteto-mode</code> 提示詞。</p>
+<h2 id="場景二分析已擷取的取樣檔案trace-forensics"><a class="anchor" href="#場景二分析已擷取的取樣檔案trace-forensics">#</a>場景二：分析已擷取的取樣檔案（<code>trace-forensics</code>）</h2>
+<p>不同於連接活體程序的 <code>runtime-forensics</code>，<code>trace-forensics</code> 處理<strong>已儲存到本地的取樣產物</strong>（如 <code>.cpuprofile</code>、<code>.json.gz</code>、<code>.heapsnapshot</code> 或卡頓傾印檔案）。它只讀現有資料，不重跑程式。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/poteto-mode 請按 trace-forensics 流程分析 artifacts/worker.cpuprofile，找出耗時最長的呼叫路徑和對應的原始碼檔案與行號，只給診斷結論，不要修改程式碼。</code></pre></div>
+<p><strong>發送後你會看到什麼</strong>：</p>
+<ol><li><strong>子代理隔離解析</strong>：面對大體積取樣檔案，Agent 派子代理先把樣本、堆疊訊框或節點匯入 SQLite 查詢，只把精簡結論帶回主對話，避免撐爆上下文脈絡。</li><li><strong>定位熱點與引用鏈</strong>：針對耗時梳理熱點呼叫樹（call tree）；針對記憶體洩漏順著 GC 根引用鏈（retainer chain，即阻止垃圾回收的引用路徑）找源頭；針對卡頓傾印定位阻塞執行緒與等待原因。</li><li><strong>映射原始碼與確定度</strong>：熱點堆疊訊框會對照符號資訊映射到檔案與行號（缺符號會如實說明）。有前後成對檔案則對比確認，只有單份時標明為「目前取樣支援的最強假設」，只交回唯讀診斷，不改程式碼。</li></ol>
+<h2 id="場景三多輪持續最佳化指標hillclimb"><a class="anchor" href="#場景三多輪持續最佳化指標hillclimb">#</a>場景三：多輪持續最佳化指標（<code>hillclimb</code>）</h2>
+<p>當目標不是修一處就收工，而是把核心指標持續壓到目標線時，用 <code>hillclimb</code> 迴圈。它堅持嚴格單步實驗紀律：<strong>每輪只改一個假設、測一次，指標越過雜訊且回歸全綠才保留並單提交，否則完整回退</strong>，絕不堆疊未驗證的改動。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/poteto-mode 夜間帳單結算作業目前中位耗時 48 秒，目標是連續調優到降低 50% 以上，且至少迭代 10 輪。請按 hillclimb 流程先建立並凍結測量腳本，用 decision.tsv 紀錄每輪嘗試。</code></pre></div>
+<p><strong>發送後你會看到什麼</strong>：</p>
+<ol><li><strong>校準並凍結測量腳本</strong>：先選定能重現慢現象的真實負載，定死唯一指標、方向和「達標幅度配最少輪次」的停止條件（防早期波動誤停）。測量腳本（harness）須通過高低檔位靈敏度驗證和 <code>/benchmark-checklist</code> 核查，確保印出錯誤數與實際工作量後正式凍結，後續取多輪中位數並配全綠回歸門禁。</li><li><strong>維護決策台帳</strong>：透過 <code>/show-me-your-work</code> 維護不入庫的 <code>decision.tsv</code>，逐輪紀錄假設、改動、前後指標、回歸結果與保留或回退結論。</li><li><strong>迭代與突破平台期</strong>：每輪從架構原理提具體假設（參考 7 條口訣的順序，但不早停，直到滿足停止條件）；互不衝突的假設派給各自 worktree 的子代理平行試探。遇到平台期時切換類別、合併接近門檻的改動或精簡程式碼，始終保證正確性與簡潔性優先於數字。</li></ol>
+<h2 id="用-benchmark-checklist-核查每一組效能數字"><a class="anchor" href="#用-benchmark-checklist-核查每一組效能數字">#</a>用 <code>/benchmark-checklist</code> 核查每一組效能數字</h2>
+<p><code>/benchmark-checklist</code> 是 <code>explain-the-number</code> 原則的可執行落點。<code>perf-issue</code> 和 <code>hillclimb</code> 會自動觸發它；當你自己在流程外跑了基準測試、準備把提速資料寫進 PR，或懷疑別人的加速數字「好得不太真實」時，直接單獨呼叫（評審他人 PR 的提速聲明也可結合<a href="10-review-others-prs-and-threads.html">評審他人 PR、拆解評論與核驗加速聲明</a>）：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/benchmark-checklist 核查這次訂單匯出提速 40% 的基準資料：確認真實瓶頸限制器、兩邊設定一致性和交替 5 輪中位數波動，再決定要不要寫進 PR 說明。</code></pre></div>
+<p>臨時摸底只跑一次時，也必須核對第 4、7 項並註明僅跑一輪。開測前先寫明預期結論、讀懂腳本計時口徑，並用 <code>uptime</code> 和 <code>nproc</code> 看清機器負載與核數，再憑實跑證據回答 7 個問題：</p>
+<ol><li><strong>為什麼沒快一倍</strong>：找出卡住上限的瓶頸限制器（單核 CPU、I/O、系統呼叫或壓測端先打滿）；開剖析器的跑分不計入正式成績。</li><li><strong>兩邊都按生產設定執行了嗎</strong>：發布建置、批次交易、連線池和快取冷熱狀態須一致，不能拿預設設定充程式碼差距。</li><li><strong>有沒有突破物理極限</strong>：核對頻寬、算力及局部佔比上限（刪掉佔 10% 的步驟最多整體快約 11%），超限說明測漏了真實工作。</li><li><strong>有沒有靜默報錯</strong>：統計失敗率並校驗輸出正確性；報錯攔截往往極快，極易製造假提速。</li><li><strong>能否穩定重現</strong>：至少交替跑 5 輪 A/B，看中位數與波動區間；差異小於波動即無可測差異。</li><li><strong>對端到端路徑重要嗎</strong>：微基準旁附上真實資料量與併發下的端到端耗時，確認局部收益能傳導給終端等待時間。</li><li><strong>工作真在計時區間跑了嗎</strong>：確認請求到服務端、資料讀寫完成且結果被消費，排除未遍歷產生器、未 <code>await</code> 非同步或被最佳化掉的空跑。</li></ol>
+<p>最終彙報把判定放最前（更快、更慢、無可測差異或結論待定），附帶單位的數字、輪次、波動區間及限制器；若說不出限制器或有一邊未按生產調優，必須判為結論待定（inconclusive）。</p>
+<h2 id="下一步讀什麼"><a class="anchor" href="#下一步讀什麼">#</a>下一步讀什麼</h2>
+<ul><li>如果效能問題伴隨偶發報錯或活體程序空轉，先回到<a href="04-investigate-and-fix-bugs.html">用 <code>/poteto-mode</code> 排查與修復 Bug</a>做 <code>runtime-forensics</code> 取證。</li><li>需要核驗同事 PR 裡的提速聲明或處理基準評審爭議時，閱讀<a href="10-review-others-prs-and-threads.html">評審他人 PR、拆解評論與核驗加速聲明</a>。</li><li>想了解多輪 <code>hillclimb</code> 調優的成本控制與適用邊界，查看<a href="14-cost-boundaries-and-troubleshooting.html">成本控制、適用邊界與常見問題排查</a>。</li></ul><nav class="pager"><a class="pager-card" href="../../zh-tw/how-to/05-build-features-and-refactor.html"><div class="pager-label">上一章 · 08</div><div class="pager-title">用 /poteto-mode 開發新功能與安全重構</div></a><a class="pager-card" href="../../zh-tw/how-to/07-build-runtime-verification.html"><div class="pager-label">下一章 · 10</div><div class="pager-title">為專案建立可重複執行的執行期驗證 Skill</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本章小節</div><a class="lvl-2" href="#場景一修復慢介面或慢作業perf-issue">場景一：修復慢介面或慢作業（perf-issue）</a><a class="lvl-2" href="#場景二分析已擷取的取樣檔案trace-forensics">場景二：分析已擷取的取樣檔案（trace-forensics）</a><a class="lvl-2" href="#場景三多輪持續最佳化指標hillclimb">場景三：多輪持續最佳化指標（hillclimb）</a><a class="lvl-2" href="#用-benchmark-checklist-核查每一組效能數字">用 /benchmark-checklist 核查每一組效能數字</a><a class="lvl-2" href="#下一步讀什麼">下一步讀什麼</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回頂部"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>返回頂部</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../../zh-tw/search-index.json";
+    window.__SEARCH_PREFIX__ = "../../zh-tw/";
+    window.__ARTICLES_PREFIX__ = "../../";
+    window.__NO_RESULTS_TEXT__ = "沒有相符結果";
+    window.__COPIED_TEXT__ = "已複製";
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

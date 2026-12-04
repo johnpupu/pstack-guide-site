@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>05. 見慣れないコードベース、責務の所在、設計経緯を理解する | pstack エンジニアリング実践ハンドブック</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目次"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目次</span></button>
+      <a class="brand" href="../../ja/index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack エンジニアリング実践ハンドブック</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="章・コマンド・原則を検索 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="検索"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>検索</span></button>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="言語を切り替え"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>日本語</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option" href="../../how-to/02-understand-unfamiliar-code.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option" href="../../zh-tw/how-to/02-understand-unfamiliar-code.html"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../../en/how-to/02-understand-unfamiliar-code.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option active" href="../../ja/how-to/02-understand-unfamiliar-code.html"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option" href="../../ko/how-to/02-understand-unfamiliar-code.html"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../../de/how-to/02-understand-unfamiliar-code.html"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../../fr/how-to/02-understand-unfamiliar-code.html"><span class="lang-opt-code">FR</span><span>Français</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="テーマ"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>テーマ</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="章・コマンド・原則を検索 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../../ja/index.html">全章目次</a>
+        <div class="font-controls" aria-label="文字">
+          <span class="font-label">文字</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>1 · 導入と基本</span></div><a href="../../ja/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>クイックスタート：導入、設定、最初の検証済みタスクの実行</span></a><a href="../../ja/tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>コンテキスト整理から PR マージまでの機能開発ウォークスルー</span></a><a href="../../ja/how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>/poteto-mode の起動、プロンプトの具体化、実行中の軌道修正</span></a><a href="../../ja/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>なぜスケールより先に検証が必要なのか</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>2 · 日常開発と検証</span></div><a class="active" href="../../ja/how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>見慣れないコードベース、責務の所在、設計経緯を理解する</span></a><a href="../../ja/how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>コーディング前にコントラクト、アーキテクチャ、プロトタイプを固める</span></a><a href="../../ja/how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>/poteto-mode でバグを調査して修正する</span></a><a href="../../ja/how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>/poteto-mode で安全に機能開発とリファクタリングを行う</span></a><a href="../../ja/how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>/poteto-mode でボトルネックを計測しパフォーマンスを最適化する</span></a><a href="../../ja/how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>再現可能なランタイム検証スキルをプロジェクト向けに構築する</span></a><a href="../../ja/how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>形式検証とステートチャートで並行処理と状態機械のバグを捉える</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>3 · 並列と出荷</span></div><a href="../../ja/how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>並列開発と多角的なコードレビュー</span></a><a href="../../ja/how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>チームメイトの PR をレビューし、人間のレビュースレッドに対応する</span></a><a href="../../ja/how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>PR を出し、CI を監視し、安全にマージする</span></a><a href="../../ja/how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>夜間の自律実行、一時停止、引き継ぎ</span></a><a href="../../ja/how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>チーム標準とカスタムスキル</span></a><a href="../../ja/explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>アーキテクチャ、アダプター、安全な自動化</span></a><a href="../../ja/explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>pstack と主流 AI エンジニアリングワークフローの比較</span></a><a href="../../ja/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>コスト境界、アップグレード、トラブルシューティングFAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>4 · リファレンス</span></div><a href="../../ja/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>全 22 チェックリストの Playbook クイックリファレンス</span></a><a href="../../ja/reference/02-skills-reference.html"><span class="nav-num">21</span><span>全 35 スキルと 2 つの組み込みエージェント完全リファレンス</span></a><a href="../../ja/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24のエンジニアリング原則リファレンス</span></a><a href="../../ja/reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>専門リファレンス・クロスホスト設定・用語集</span></a></div><div class="nav-group"><div class="nav-group-title">深掘り記事 (ZH)</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 05 章 / 全 23 章</span><span>第2部 · 日常開発と検証ループ</span><span>·</span><span>約 8 分</span></div><h1>見慣れないコードベース、責務の所在、設計経緯を理解する</h1><details class="mobile-toc"><summary>このページの内容</summary><div class="mobile-toc-list"><a class="lvl-2" href="#疑問に合ったスキルを選ぶ">疑問に合ったスキルを選ぶ</a><a class="lvl-2" href="#実行時の挙動と責務の所在を追うhow">実行時の挙動と責務の所在を追う（/how）</a><a class="lvl-2" href="#設計理由障害ポストモーテム既存のしきい値を追うwhy">設計理由、障害ポストモーテム、既存のしきい値を追う（/why）</a><a class="lvl-2" href="#平易なウォークスルーで本質を理解するteach">平易なウォークスルーで本質を理解する（/teach）</a><a class="lvl-2" href="#編集前に直近の文脈を再構築するrecall">編集前に直近の文脈を再構築する（/recall）</a><a class="lvl-2" href="#変更前に見慣れない既存パターンを言語化するreframe">変更前に見慣れない既存パターンを言語化する（/reframe）</a><a class="lvl-2" href="#次に読むガイド">次に読むガイド</a></div></details><figure class="illus-card"><img src="../../assets/illustrations/03-codebase-library.jpg" alt="未知のコードベースに入ったら、まず /how・/why・/teach・/recall で実行経路と設計履歴を把握してから手を動かします。" loading="lazy" /><figcaption>未知のコードベースに入ったら、まず /how・/why・/teach・/recall で実行経路と設計履歴を把握してから手を動かします。</figcaption></figure><p>理解していないコードを編集することは、気づきにくいリグレッションを埋め込む最短経路であり、これは人間にもエージェントにも当てはまります。AI による編集が失敗する原因はたいてい 2 つのいずれかです。エージェントが目的を読み違えたか、十分なコンテキストがないまま動いたかです。前者の問題は <a href="01-frame-prompts-and-steer.html">プロンプトの構造化と作業の舵取り</a> で扱います。このガイドでは、後者の問題を <code>pstack</code> の 5 つの読み取り専用理解スキルで解決する方法を解説します。</p>
+<h2 id="疑問に合ったスキルを選ぶ"><a class="anchor" href="#疑問に合ったスキルを選ぶ">#</a>疑問に合ったスキルを選ぶ</h2>
+<p>見慣れないコードを編集する前に、疑問に合った読み取り専用の入り口を選びます。</p>
+<div class="table-wrap"><table data-cols="4"><thead><tr><th>コマンド</th><th>使いどころ</th><th>参照する根拠</th><th>返される結果</th></tr></thead><tbody><tr><td data-label="コマンド"><code>/how</code></td><td data-label="使いどころ">サブシステムの動作、新しいロジックを置くレイヤーやパッケージ</td><td data-label="参照する根拠">最新のソースコードと呼び出しチェーン</td><td data-label="返される結果">シニアエンジニア水準のアーキテクチャ解説、実行フロー、配置指針</td></tr><tr><td data-label="コマンド"><code>/why</code></td><td data-label="使いどころ">設計理由、障害ポストモーテム、既存のしきい値</td><td data-label="参照する根拠">Git コミット、PR の議論、変更履歴</td><td data-label="返される結果">事実、推測、情報不足を分けた根拠付きの意思決定の経緯</td></tr><tr><td data-label="コマンド"><code>/teach</code></td><td data-label="使いどころ">サブシステム、PR、またはエージェントの判断の深い理解</td><td data-label="参照する根拠"><code>/how</code> と <code>/why</code> を並列実行して両者を統合</td><td data-label="返される結果">段階的な図解を伴う平易なウォークスルー</td></tr><tr><td data-label="コマンド"><code>/recall</code></td><td data-label="使いどころ">直近の作業、過去の決定、発生中のバグのキャッチアップ</td><td data-label="参照する根拠">直近のローカルチャット、共有チケット、現在のリポジトリ状態</td><td data-label="返される結果">簡潔な状況サマリー、タグ付きスレッド、具体的な次の一手 1 つ</td></tr><tr><td data-label="コマンド"><code>/reframe</code></td><td data-label="使いどころ">AI に編集を頼む前の奇妙な既存パターンの解読</td><td data-label="参照する根拠">あなたの説明と関連するリポジトリファイル</td><td data-label="返される結果">8〜12 個の専門用語、隣接分野のパターン、書き直した指示文</td></tr></tbody></table></div>
+<h2 id="実行時の挙動と責務の所在を追うhow"><a class="anchor" href="#実行時の挙動と責務の所在を追うhow">#</a>実行時の挙動と責務の所在を追う（<code>/how</code>）</h2>
+<p>見慣れないモジュールを引き継いだり既存リポジトリに新しいロジックを追加したりするとき、最も起きやすいミスは誤ったレイヤーにコードを置くこと、既存のヘルパーを重複実装すること、呼び出しチェーンに隠れた不変条件を見落とすことです。実行フローについて知りたい場合でも、配置先や責務の所在について知りたい場合でも、そのままの疑問を <code>/how</code> に投げてください。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/how 送信通知の重複排除はどのように行われていますか？サブスクライバーの読み込み時に N+1 クエリは発生しますか？ユーザーごとの通知停止時間帯（quiet hours）フィルタを追加する場合、どのパッケージとレイヤーが担当すべきですか？</code></pre></div>
+<p><strong>次に起きること</strong>：</p>
+<ol><li>エージェントはファイルを一切変更せず、コードベースを探索する読み取り専用のサブエージェントを 1 つ起動します。</li><li>回答では、シニアエンジニアがオンボーディングするときのような水準で、実行時の呼び出しフロー、主要なデータ構造、直感的でない挙動が説明され、新しいロジックをどのパッケージとレイヤーに置くべきかとその理由が明確に示されます。</li></ol>
+<h2 id="設計理由障害ポストモーテム既存のしきい値を追うwhy"><a class="anchor" href="#設計理由障害ポストモーテム既存のしきい値を追うwhy">#</a>設計理由、障害ポストモーテム、既存のしきい値を追う（<code>/why</code>）</h2>
+<p>ソースコードが教えてくれるのは、システムが「今どう動いているか」だけです。リトライ上限がなぜ 5 回に設定されたのか、奇妙なフォールバック分岐が過去の本番障害に由来するのかは分かりません。現在のコードからエージェントに推測させるのではなく、<code>/why</code> を使って過去の記録を読み取らせてください。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/why 決済 Webhook のリトライ上限はなぜ 5 回に設定されているのですか？障害ポストモーテムに由来するものですか、それとも概算の仮置きですか？その制約は現在も有効ですか？</code></pre></div>
+<p><strong>次に起きること</strong>：</p>
+<ol><li>エージェントはコードだけで推測するのではなく、そのコードを導入したコミット、PR の議論、後続の修正、関連記録を読み込みます。</li><li>回答では作成者が実際に書いた内容が引用され、エージェント自身の推測は「推測」として明示され、記録から答えられない点もそのまま示されます。誰も理由を書き残していなかったと分かること自体が重要な発見です。</li></ol>
+<p><code>/why</code> と <code>/how</code> はきれいに組み合わせて使えます。雑然としたコードに歴史的な制約が隠れていると疑われる場合は、まず <code>/why</code> を実行してから <code>/how</code> を実行するようエージェントに指示すると、経緯と現在の実行フローの両方を把握できます。</p>
+<h2 id="平易なウォークスルーで本質を理解するteach"><a class="anchor" href="#平易なウォークスルーで本質を理解するteach">#</a>平易なウォークスルーで本質を理解する（<code>/teach</code>）</h2>
+<p>短い要約だけでは不十分な場面もあります。リスクの高い変更を行う前に確かなメンタルモデルを築きたいときや、ある PR が表面的な症状ではなく根本原因を直しているか確認したいときです。<code>/teach</code> を実行し、「納得させてほしい（convince me）」という問いかけ方をすると、検証可能な論理として説明が組み立てられます。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/teach この PR がジョブのリトライ処理をどう変更するか順を追って説明してください。症状を隠すのではなく根本原因を直していることが納得できるように示してください。</code></pre></div>
+<p><strong>次に起きること</strong>：</p>
+<ol><li>エージェントは変更対象のコードで全体像を把握し、<code>/how</code> と <code>/why</code> を並列で（小さな変更なら片方のみ）実行し、<code>/why</code> の確信度に関する留保を保ったまま、平易な言葉に統合して説明します。</li><li>3 つ以上の動く要素が相互作用する場面では、最後に巨大な図を 1 枚出すのではなく、要素を 1 つずつ足していく短い段階的な図解を作成します。</li></ol>
+<p><code>/teach</code> はエージェント自身の判断に対しても有効です。たとえば、なぜキューではなく別の構造を選んだのか、どのようなトレードオフがあったのかを説明させることができます。自身の選択を解説させることで、エージェントは再びコードに戻り、すべての主張を根拠で裏付けることになります。</p>
+<h2 id="編集前に直近の文脈を再構築するrecall"><a class="anchor" href="#編集前に直近の文脈を再構築するrecall">#</a>編集前に直近の文脈を再構築する（<code>/recall</code>）</h2>
+<p>自分やチームが先週ある領域を作業し、今日になって新しいバグや追加対応が来た場合、新しいチャットをそのまま始めると、エージェントは過去の判断、失敗した試み、リバートされた修正を知らない状態になります。コードを変える前に <code>/recall</code> を実行してください。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/recall 先週のエクスポート作業の状況、何が壊れて何がリバートされたか、本番環境でまだ出ているエラーがないかをキャッチアップし、そのうえでこの新しいチケットを読んでください。</code></pre></div>
+<p><strong>次に起きること</strong>：</p>
+<ol><li>エージェントは調査範囲を固定し（デフォルトはアクティブなワークスペースの直近 7 日間）、直近のローカルチャット履歴を横断探索しながら、並行して共有記録（Issue、過去の修正、エラートラッカー）を走査し、<code>git</code> と <code>gh</code> でブランチや PR の実状態を検証します。</li><li>4 部構成のブリーフが返されます。最大 5 項目の要点サマリー、固定ステータスタグ（<code>[merged #N]</code>、<code>[open PR #N]</code>、<code>[in flight &lt;branch&gt;]</code>、<code>[reverted #N]</code> など）付きのスレッド別 1 行リスト、再発している問題とリバートされた試み、そして具体的な次の一手 1 つです。</li></ol>
+<p>スレッド横断の文脈ではなく、特定の未完了チャットやブランチ 1 本を再開したい場合は、<code>/recall</code> ではなく <code>/poteto-mode</code> 内の <code>session-pickup</code> Playbook を使ってください。</p>
+<h2 id="変更前に見慣れない既存パターンを言語化するreframe"><a class="anchor" href="#変更前に見慣れない既存パターンを言語化するreframe">#</a>変更前に見慣れない既存パターンを言語化する（<code>/reframe</code>）</h2>
+<p>古いコードを読んでいると、業務トランザクション内でステータステーブルに行を書き込み、バックグラウンドワーカーでそれをポーリングするといった、仕組みでしか説明できない見慣れないパターンに出会うことがあります。くだけた言葉のまま AI にそのパターンの変更を頼むと、壊れやすい独自パッチを生みやすくなります。まず <code>/reframe</code> を実行して、業界で定着した語彙を手に入れてください。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/reframe 注文サービスが注文テーブルを更新するたびに、同じトランザクション内で pending_events に行を挿入し、cron ワーカーがそのテーブルをポーリングして下流の更新をプッシュしています。このパターンは何と呼ばれており、変更時に注意すべき落とし穴は何ですか？</code></pre></div>
+<p><strong>次に起きること</strong>：</p>
+<ol><li>あなたの説明が複数の問題に当てはまり得る場合は、まず候補と見分ける手がかりが挙げられ、続いてあなたのコードに紐づいた 8〜12 個の重要用語（この例では transactional outbox パターン、at-least-once 配信、べき等コンシューマーなど）が検証済みの参照情報付きで解説されます。</li><li>隣接する 2〜3 分野の解決策を借りつつ、それぞれの比喩が成り立たなくなる境界を示し、言及されていなかった盲点を指摘したうえで、次の <code>/architect</code> や <code>/poteto-mode</code> のプロンプトが本質的な仕組みを的確に狙えるよう、専門用語を使って説明文を書き直します。</li></ol>
+<h2 id="次に読むガイド"><a class="anchor" href="#次に読むガイド">#</a>次に読むガイド</h2>
+<ul><li>コードを理解し、的確なタスクプロンプトを書く準備が整ったら、<a href="01-frame-prompts-and-steer.html">プロンプトの構造化と作業の舵取り</a> へ進んでください。</li><li>そのモジュールの上に新しいインターフェースや境界を設計する段階になったら、<a href="03-design-contracts-and-prototypes.html">コーディング前にコントラクト、アーキテクチャ、プロトタイプを固める</a> を参照してください。</li><li>コード読解の過程で発生中の不具合が見つかった場合は、<a href="04-investigate-and-fix-bugs.html"><code>/poteto-mode</code> でバグを調査して修正する</a> へ進んでください。</li><li>チームメイトの PR や長い議論スレッドをレビューしている場合は、<a href="10-review-others-prs-and-threads.html">他者の PR レビュー、スレッドのトリアージ、高速化主張の検証</a> を参照してください。</li></ul><nav class="pager"><a class="pager-card" href="../../ja/explanation/01-why-verification-precedes-scale.html"><div class="pager-label">前の章 · 04</div><div class="pager-title">なぜスケールより先に検証が必要なのか</div></a><a class="pager-card" href="../../ja/how-to/03-design-contracts-and-prototypes.html"><div class="pager-label">次の章 · 06</div><div class="pager-title">コーディング前にコントラクト、アーキテクチャ、プロトタイプを固める</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">このページの内容</div><a class="lvl-2" href="#疑問に合ったスキルを選ぶ">疑問に合ったスキルを選ぶ</a><a class="lvl-2" href="#実行時の挙動と責務の所在を追うhow">実行時の挙動と責務の所在を追う（/how）</a><a class="lvl-2" href="#設計理由障害ポストモーテム既存のしきい値を追うwhy">設計理由、障害ポストモーテム、既存のしきい値を追う（/why）</a><a class="lvl-2" href="#平易なウォークスルーで本質を理解するteach">平易なウォークスルーで本質を理解する（/teach）</a><a class="lvl-2" href="#編集前に直近の文脈を再構築するrecall">編集前に直近の文脈を再構築する（/recall）</a><a class="lvl-2" href="#変更前に見慣れない既存パターンを言語化するreframe">変更前に見慣れない既存パターンを言語化する（/reframe）</a><a class="lvl-2" href="#次に読むガイド">次に読むガイド</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="先頭へ"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>先頭へ</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../../ja/search-index.json";
+    window.__SEARCH_PREFIX__ = "../../ja/";
+    window.__ARTICLES_PREFIX__ = "../../";
+    window.__NO_RESULTS_TEXT__ = "一致する項目がありません";
+    window.__COPIED_TEXT__ = "コピー済み";
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

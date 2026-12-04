@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>19. コスト境界、アップグレード、トラブルシューティングFAQ | pstack エンジニアリング実践ハンドブック</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目次"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目次</span></button>
+      <a class="brand" href="../../ja/index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack エンジニアリング実践ハンドブック</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="章・コマンド・原則を検索 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="検索"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>検索</span></button>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="言語を切り替え"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>日本語</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option" href="../../how-to/14-cost-boundaries-and-troubleshooting.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option" href="../../zh-tw/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../../en/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option active" href="../../ja/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option" href="../../ko/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../../de/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../../fr/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="lang-opt-code">FR</span><span>Français</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="テーマ"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>テーマ</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="章・コマンド・原則を検索 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../../ja/index.html">全章目次</a>
+        <div class="font-controls" aria-label="文字">
+          <span class="font-label">文字</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>1 · 導入と基本</span></div><a href="../../ja/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>クイックスタート：導入、設定、最初の検証済みタスクの実行</span></a><a href="../../ja/tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>コンテキスト整理から PR マージまでの機能開発ウォークスルー</span></a><a href="../../ja/how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>/poteto-mode の起動、プロンプトの具体化、実行中の軌道修正</span></a><a href="../../ja/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>なぜスケールより先に検証が必要なのか</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>2 · 日常開発と検証</span></div><a href="../../ja/how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>見慣れないコードベース、責務の所在、設計経緯を理解する</span></a><a href="../../ja/how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>コーディング前にコントラクト、アーキテクチャ、プロトタイプを固める</span></a><a href="../../ja/how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>/poteto-mode でバグを調査して修正する</span></a><a href="../../ja/how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>/poteto-mode で安全に機能開発とリファクタリングを行う</span></a><a href="../../ja/how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>/poteto-mode でボトルネックを計測しパフォーマンスを最適化する</span></a><a href="../../ja/how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>再現可能なランタイム検証スキルをプロジェクト向けに構築する</span></a><a href="../../ja/how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>形式検証とステートチャートで並行処理と状態機械のバグを捉える</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>3 · 並列と出荷</span></div><a href="../../ja/how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>並列開発と多角的なコードレビュー</span></a><a href="../../ja/how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>チームメイトの PR をレビューし、人間のレビュースレッドに対応する</span></a><a href="../../ja/how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>PR を出し、CI を監視し、安全にマージする</span></a><a href="../../ja/how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>夜間の自律実行、一時停止、引き継ぎ</span></a><a href="../../ja/how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>チーム標準とカスタムスキル</span></a><a href="../../ja/explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>アーキテクチャ、アダプター、安全な自動化</span></a><a href="../../ja/explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>pstack と主流 AI エンジニアリングワークフローの比較</span></a><a class="active" href="../../ja/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>コスト境界、アップグレード、トラブルシューティングFAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>4 · リファレンス</span></div><a href="../../ja/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>全 22 チェックリストの Playbook クイックリファレンス</span></a><a href="../../ja/reference/02-skills-reference.html"><span class="nav-num">21</span><span>全 35 スキルと 2 つの組み込みエージェント完全リファレンス</span></a><a href="../../ja/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24のエンジニアリング原則リファレンス</span></a><a href="../../ja/reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>専門リファレンス・クロスホスト設定・用語集</span></a></div><div class="nav-group"><div class="nav-group-title">深掘り記事 (ZH)</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 19 章 / 全 23 章</span><span>第3部 · 並列協働・出荷とチーム定着</span><span>·</span><span>約 10 分</span></div><h1>コスト境界、アップグレード、トラブルシューティングFAQ</h1><details class="mobile-toc"><summary>このページの内容</summary><div class="mobile-toc-list"><a class="lvl-2" href="#poteto-mode-を使わない場面と終了方法">/poteto-mode を使わない場面と終了方法</a><a class="lvl-2" href="#トークンとモデルコストを抑える">トークンとモデルコストを抑える</a><a class="lvl-2" href="#poteto-help-によるゼロコストのルーティングとトラブルシューティング">/poteto-help によるゼロコストのルーティングとトラブルシューティング</a><a class="lvl-2" href="#アップグレードと移行時の確認事項">アップグレードと移行時の確認事項</a><a class="lvl-2" href="#次のステップ">次のステップ</a></div></details><figure class="diagram-card">
+  <svg class="diagram-svg" viewBox="0 0 790 188" role="img" aria-label="Model routing and harness adapters">
+    <defs>
+      <marker id="arrow-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--text-muted)"/>
+      </marker>
+    </defs>
+    <rect x="16" y="62" width="150" height="64" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="91" y="89" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">/setup-pstack</text>
+  <text x="91" y="107" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">budget & role rule</text><line x1="166" y1="94" x2="210" y2="38" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <line x1="166" y1="94" x2="210" y2="94" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <line x1="166" y1="94" x2="210" y2="150" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="210" y="12" width="230" height="48" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="325" y="31" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">Core Coding & Prose</text>
+  <text x="325" y="49" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">feature, bug-fix, perf</text><rect x="210" y="70" width="230" height="48" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="325" y="89" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">Multi-Model Panels</text>
+  <text x="325" y="107" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">arena & interrogate</text><rect x="210" y="128" width="230" height="48" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="325" y="147" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">Mechanical Workers</text>
+  <text x="325" y="165" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">swarm & verification</text><line x1="440" y1="36" x2="488" y2="94" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <line x1="440" y1="94" x2="488" y2="94" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <line x1="440" y1="152" x2="488" y2="94" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="488" y="42" width="286" height="104" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="631" y="89" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">Host Harness Adapters</text>
+  <text x="631" y="107" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">Cursor · Claude Code · Antigravity</text>
+  </svg>
+  <figcaption>役割ごとのモデル階層でコストと推論品質のバランスを取り、Cursor・Claude Code・Antigravity の各ホストへマッピングします。</figcaption>
+</figure><p><code>pstack</code> は追加のトークンと実行時間を引き換えに、サブエージェント、独立検証、マルチモデルレビューパネルを得ます。1行の修正に対してフルワークフローを回すと、得るものがないままクォータを消費し作業を遅くしてしまいます。</p>
+<p>このガイドでは4つの運用ガードレールを示します。<code>/poteto-mode</code> をスキップまたは終了するタイミング、トークンとモデルコストを抑える方法、実行ゼロのルーティングとFAQ解決に <code>/poteto-help</code> を使う方法、そして <code>v0.15.50</code> へのアップグレード時に確認すべき項目です。</p>
+<h2 id="poteto-mode-を使わない場面と終了方法"><a class="anchor" href="#poteto-mode-を使わない場面と終了方法">#</a><code>/poteto-mode</code> を使わない場面と終了方法</h2>
+<p><code>/poteto-mode</code> は、厳格な検証、多段階の計画、または取り消しのコストが高い変更が本当に必要なタスクにとっておきます。次のような場合は通常のチャットにとどめてください。</p>
+<ul><li><strong>小さく明白な編集</strong>: タイポの修正、設定1行の微調整、明確な1箇所のリネーム、単純なフォーマット整形。</li><li><strong>純粋な探索的Q&amp;A</strong>: コード編集やエンジニアリング上の判定を出さずに行う、簡単な構文確認、概念の調査、数行の閲覧。</li></ul>
+<p><code>/poteto-mode</code> を永続的な Custom Mode（Mac では Option+Enter、Windows では Alt+Enter、または Use as Mode）として開始した場合、次の3つのいずれかの方法で抜けられます。</p>
+<ol><li>UI上で Custom Mode を終了し、通常チャットに戻ります。</li><li>目標を切り替える際に同じチャットにとどまる場合は、<code>new task</code> と伝えて新しいプレイブックにマッチさせるか、このターンではモードが不要である旨をエージェントに伝えます。</li><li>単発の厳格さが欲しいだけなら、代わりに通常の Enter で <code>/poteto-mode</code> を開始します。そうすれば1メッセージだけにアタッチされ、後のターンでは自然にフェードアウトします。</li></ol>
+<h2 id="トークンとモデルコストを抑える"><a class="anchor" href="#トークンとモデルコストを抑える">#</a>トークンとモデルコストを抑える</h2>
+<p><code>pstack</code> で追加されるトークン消費は、サブエージェントとレビューパネルから発生します。次の4つの直接的なレバーでコストを引き締められます。</p>
+<ol><li><strong>推論バジェットを下げるか、チャットとワーカーでモデルを分ける</strong>: <code>/setup-pstack</code> を再実行し、デフォルトの <code>large</code>（<code>xhigh</code>）バジェットから <code>medium</code>（<code>high</code>）または <code>small</code>（<code>medium</code>）に切り替えます。メインチャットに高性能モデルを残し、コーディングやワーカーロールに安価で高速なモデルを使う分担は現実的です。</li><li><strong>レビューパネルのリストを短くする</strong>: <code>arena runners</code> や <code>interrogate reviewers</code> に記載された各エントリは、<code>auto</code> や <code>inherit-parent</code> のエイリアスを含めて1つにつき1つのサブエージェントを起動します。3モデル構成のパネルを2モデルに減らすだけで、パネル消費を即座に3分の1削減できます。</li><li><strong><code>auto</code> または <code>inherit-parent</code> を使ってチャットモデルに追従させる</strong>: 重要度の低いロールを <code>auto</code> または <code>inherit-parent</code> に設定すると専用のモデル上書きが省略されるため、より重いスラッグを引く代わりに親チャットのモデルでサブエージェントが動作します。</li><li><strong>定型チェックと <code>/swarm</code> を高速ティアに委譲する</strong>: <code>swarm workers</code> には高速ティア（Antigravity で機械的スキャンやバッチチェックを行う場合は <code>flash</code> または <code>flash_lite</code>）を割り当て、深い推論は根本原因のデバッグやアーキテクチャ判断に温存します。</li></ol>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/setup-pstack デフォルトのバジェットを medium に下げ、カスタムのコードロール上書きは維持したまま interrogate reviewers を2モデルに減らしてください。</code></pre></div>
+<h2 id="poteto-help-によるゼロコストのルーティングとトラブルシューティング"><a class="anchor" href="#poteto-help-によるゼロコストのルーティングとトラブルシューティング">#</a><code>/poteto-help</code> によるゼロコストのルーティングとトラブルシューティング</h2>
+<p>どのスキルが適しているか、ワークフローをどう設定すべきか迷ったら、まず <code>/poteto-help</code> に尋ねてください。<strong>作業を開始せずに</strong>回答、コピー＆ペースト用プロンプト1件、参照リンクを返すため、計画を確認する前にワークフロー用トークンを消費せずに済みます。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/poteto-help チームメイトの小さなPRをレビューし、主張されている高速化を検証したいです。どの2つのコマンドを使うべきですか？推奨とプロンプトだけを返し、作業は開始しないでください。</code></pre></div>
+<p>実行がうまくいかない場合やホスト設定がおかしい場合は、このFAQで症状を照合してください。</p>
+<div class="table-wrap"><table data-cols="3"><thead><tr><th>症状</th><th>原因</th><th>対処法</th></tr></thead><tbody><tr><td data-label="症状">数ターン後に <code>/poteto-mode</code> が効かなくなった</td><td data-label="原因">1メッセージのみにアタッチされる通常の Enter で開始した</td><td data-label="対処法">Custom Mode（Mac は Option+Enter、Windows は Alt+Enter）として開始するか、新しいタスクごとに先頭へ <code>/poteto-mode</code> を付けます。</td></tr><tr><td data-label="症状">脇道の質問が直前タスクの次ステップとして処理された</td><td data-label="原因">アクティブなプレイブックのコンテキスト内にまだ留まっている</td><td data-label="対処法"><code>new task</code> と伝えるか、このターンではモード不要であることを明示します。</td></tr><tr><td data-label="症状"><code>/setup-pstack</code> での新しいモデル選択が反映されない</td><td data-label="原因">モデルルールは新しいセッションでのみ読み込まれる</td><td data-label="対処法">新しいチャットを開いてタスクを再実行します。</td></tr><tr><td data-label="症状">トークン消費が想定よりはるかに多い</td><td data-label="原因">高い推論バジェットまたは広いレビューパネル設定</td><td data-label="対処法"><code>medium</code> または <code>small</code> で <code>/setup-pstack</code> を再実行し、パネルリストを短縮し、些細な編集では <code>/poteto-mode</code> を使わないようにします。</td></tr><tr><td data-label="症状">スキルが自動で読み込まれなかった</td><td data-label="原因"><code>/setup-pstack</code> 以外のすべてのスキルは <code>disable-model-invocation: true</code> が設定されている</td><td data-label="対処法"><code>/&lt;skill&gt;</code> を明示的に入力するか、<code>/poteto-mode</code> からプレイブックのステップ経由で呼び出させます。</td></tr><tr><td data-label="症状">Claude Code で <code>/poteto-mode</code> が見つからない</td><td data-label="原因">Claude Code はプラグインコマンドにプレフィックスの名前空間を付ける</td><td data-label="対処法"><code>/pstack:poteto-mode</code> や <code>/pstack:setup-pstack</code> のように <code>pstack:</code> プレフィックスを付けて使います。</td></tr><tr><td data-label="症状">Antigravity でモデルルールが無視される</td><td data-label="原因">Antigravity は <code>.mdc</code> を読まず、<code>trigger: always_on</code> がないルールを除外する</td><td data-label="対処法"><code>~/.gemini/config/rules/pstack-models.md</code> が存在し、YAML フロントマターに <code>trigger: always_on</code> があることを確認します。</td></tr><tr><td data-label="症状">並列サブエージェントが互いのファイルを上書きした</td><td data-label="原因">複数のライターが1つの作業ディレクトリを共有していた</td><td data-label="対処法">各ライターに独自の Git worktree を与えるか、隔離されたブランチまたはクラウドワークスペースで実行します。</td></tr><tr><td data-label="症状">worktree のロックファイルやディレクトリ競合エラーが出る</td><td data-label="原因">中断した実行から古いロックや残存 worktree が残っている</td><td data-label="対処法"><code>git worktree list</code> で稼働中のセッションが所有していないことを確認し、<code>worktree-cleanup</code> と <code>git worktree prune</code> で清掃します。</td></tr><tr><td data-label="症状">夜間実行が動き続けたのに何も完了しなかった</td><td data-label="原因"><code>/loop</code> に合否チェックではなく時間長を指定していた</td><td data-label="対処法">タイマー目標を、コマンドで検証可能な完了述語（テスト全通過かつレガシー呼び出し元ゼロなど）に置き換えます。</td></tr><tr><td data-label="症状">ビルドが通っただけで成功を主張した</td><td data-label="原因"><code>prove-it-works</code> 原則に違反している</td><td data-label="対処法"><code>prove-it-works を適用し、実際のコマンド出力、ライブフロー、または保存された状態を見せてください。</code> と返信します。</td></tr><tr><td data-label="症状">サブエージェントのタイムアウトやクォータ枯渇</td><td data-label="原因">大きすぎるシャード分割、または最上位モデル枠の枯渇</td><td data-label="対処法"><code>/swarm</code> をより小さなシャードに分割するか、下位ティアで <code>/setup-pstack</code> を再実行するか、単一ステップを再試行する前に残クォータを確認します。</td></tr></tbody></table></div>
+<h2 id="アップグレードと移行時の確認事項"><a class="anchor" href="#アップグレードと移行時の確認事項">#</a>アップグレードと移行時の確認事項</h2>
+<p>プラグインを更新した後は、次の4つの簡易チェックを実行してローカル設定が最新リリースと一致していることを確認してください。</p>
+<ol><li><strong>インストール済みバージョンの確認</strong>: <code>plugin.json</code>（Antigravity では <code>.antigravity-plugin/plugin.json</code>）を確認し、<code>v0.15.50</code> であることを確かめます。Claude Code ではサードパーティマーケットプレイスの自動更新がデフォルトで無効になっているため、自動更新を有効にするか <code>/plugin</code> マーケットプレイスタブから更新を実行します。</li><li><strong>レガシールール移行のため <code>/setup-pstack</code> を再実行する</strong>: 旧来の <code># budget: unlimited</code> 行は自動的に <code>large</code> へ移行されます（どのロールも <code>xhigh</code> を超えて実行されません）。<code># defaults: 3</code> 以前のデフォルト記述や廃止されたロール行は整理され、意図的な上書き設定はそのまま保持されます。</li><li><strong>ホストアダプターのルールパスを確認する</strong>: Cursor は <code>~/.cursor/rules/pstack-models.mdc</code>（<code>alwaysApply: true</code>）、Claude Code は <code>~/.claude/rules/pstack-models.md</code>、Antigravity は <code>~/.gemini/config/rules/pstack-models.md</code>（<code>trigger: always_on</code> と、Cursor スラッグではない4つのティア列挙値 <code>inherit</code>、<code>pro</code>、<code>flash</code>、<code>flash_lite</code> のみを使用）を読み込みます。</li><li><strong>新しいセッションを開いて検証する</strong>: ルールを書き換えた後に新しいチャットを開始し、実作業を始める前に <code>/poteto-help</code> で1回動作確認を行います。</li></ol>
+<h2 id="次のステップ"><a class="anchor" href="#次のステップ">#</a>次のステップ</h2>
+<ul><li>事前のプロンプトフレーミングと1行ステアリングを振り返る：<a href="01-frame-prompts-and-steer.html">プロンプトのフレーミングと実行の誘導</a></li><li>遅延ロード、モデルルーティング、クロスホストアダプターを詳しく理解する：<a href="../explanation/02-architecture-and-safe-automation.html">アーキテクチャ、アダプター、安全な自動化</a></li><li>pstack を <code>/grill-me</code>、Superpowers、gstack、仕様駆動ワークフローと比較する：<a href="../explanation/03-comparing-ai-engineering-workflows.html">pstack と主流 AI エンジニアリングワークフローの比較</a></li><li>専門的な設定や用語を調べる：<a href="../reference/04-specialized-reference-and-glossary.html">専門リファレンスと用語集</a></li></ul><nav class="pager"><a class="pager-card" href="../../ja/explanation/03-comparing-ai-engineering-workflows.html"><div class="pager-label">前の章 · 18</div><div class="pager-title">pstack と主流 AI エンジニアリングワークフローの比較</div></a><a class="pager-card" href="../../ja/reference/01-playbooks-reference.html"><div class="pager-label">次の章 · 20</div><div class="pager-title">全 22 チェックリストの Playbook クイックリファレンス</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">このページの内容</div><a class="lvl-2" href="#poteto-mode-を使わない場面と終了方法">/poteto-mode を使わない場面と終了方法</a><a class="lvl-2" href="#トークンとモデルコストを抑える">トークンとモデルコストを抑える</a><a class="lvl-2" href="#poteto-help-によるゼロコストのルーティングとトラブルシューティング">/poteto-help によるゼロコストのルーティングとトラブルシューティング</a><a class="lvl-2" href="#アップグレードと移行時の確認事項">アップグレードと移行時の確認事項</a><a class="lvl-2" href="#次のステップ">次のステップ</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="先頭へ"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>先頭へ</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../../ja/search-index.json";
+    window.__SEARCH_PREFIX__ = "../../ja/";
+    window.__ARTICLES_PREFIX__ = "../../";
+    window.__NO_RESULTS_TEXT__ = "一致する項目がありません";
+    window.__COPIED_TEXT__ = "コピー済み";
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

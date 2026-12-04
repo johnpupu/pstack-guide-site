@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>12. 並列開発と多角的なコードレビュー | pstack エンジニアリング実践ハンドブック</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目次"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目次</span></button>
+      <a class="brand" href="../../ja/index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack エンジニアリング実践ハンドブック</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="章・コマンド・原則を検索 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="検索"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>検索</span></button>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="言語を切り替え"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>日本語</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option" href="../../how-to/09-parallel-work-and-code-review.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option" href="../../zh-tw/how-to/09-parallel-work-and-code-review.html"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../../en/how-to/09-parallel-work-and-code-review.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option active" href="../../ja/how-to/09-parallel-work-and-code-review.html"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option" href="../../ko/how-to/09-parallel-work-and-code-review.html"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../../de/how-to/09-parallel-work-and-code-review.html"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../../fr/how-to/09-parallel-work-and-code-review.html"><span class="lang-opt-code">FR</span><span>Français</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="テーマ"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>テーマ</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="章・コマンド・原則を検索 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../../ja/index.html">全章目次</a>
+        <div class="font-controls" aria-label="文字">
+          <span class="font-label">文字</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>1 · 導入と基本</span></div><a href="../../ja/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>クイックスタート：導入、設定、最初の検証済みタスクの実行</span></a><a href="../../ja/tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>コンテキスト整理から PR マージまでの機能開発ウォークスルー</span></a><a href="../../ja/how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>/poteto-mode の起動、プロンプトの具体化、実行中の軌道修正</span></a><a href="../../ja/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>なぜスケールより先に検証が必要なのか</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>2 · 日常開発と検証</span></div><a href="../../ja/how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>見慣れないコードベース、責務の所在、設計経緯を理解する</span></a><a href="../../ja/how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>コーディング前にコントラクト、アーキテクチャ、プロトタイプを固める</span></a><a href="../../ja/how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>/poteto-mode でバグを調査して修正する</span></a><a href="../../ja/how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>/poteto-mode で安全に機能開発とリファクタリングを行う</span></a><a href="../../ja/how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>/poteto-mode でボトルネックを計測しパフォーマンスを最適化する</span></a><a href="../../ja/how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>再現可能なランタイム検証スキルをプロジェクト向けに構築する</span></a><a href="../../ja/how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>形式検証とステートチャートで並行処理と状態機械のバグを捉える</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>3 · 並列と出荷</span></div><a class="active" href="../../ja/how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>並列開発と多角的なコードレビュー</span></a><a href="../../ja/how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>チームメイトの PR をレビューし、人間のレビュースレッドに対応する</span></a><a href="../../ja/how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>PR を出し、CI を監視し、安全にマージする</span></a><a href="../../ja/how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>夜間の自律実行、一時停止、引き継ぎ</span></a><a href="../../ja/how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>チーム標準とカスタムスキル</span></a><a href="../../ja/explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>アーキテクチャ、アダプター、安全な自動化</span></a><a href="../../ja/explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>pstack と主流 AI エンジニアリングワークフローの比較</span></a><a href="../../ja/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>コスト境界、アップグレード、トラブルシューティングFAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>4 · リファレンス</span></div><a href="../../ja/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>全 22 チェックリストの Playbook クイックリファレンス</span></a><a href="../../ja/reference/02-skills-reference.html"><span class="nav-num">21</span><span>全 35 スキルと 2 つの組み込みエージェント完全リファレンス</span></a><a href="../../ja/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24のエンジニアリング原則リファレンス</span></a><a href="../../ja/reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>専門リファレンス・クロスホスト設定・用語集</span></a></div><div class="nav-group"><div class="nav-group-title">深掘り記事 (ZH)</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 12 章 / 全 23 章</span><span>第3部 · 並列協働・出荷とチーム定着</span><span>·</span><span>約 11 分</span></div><h1>並列開発と多角的なコードレビュー</h1><details class="mobile-toc"><summary>このページの内容</summary><div class="mobile-toc-list"><a class="lvl-2" href="#シナリオ-1-競合実装を競わせて優れた部分を統合するarena">シナリオ 1: 競合実装を競わせて優れた部分を統合する（/arena）</a><a class="lvl-2" href="#シナリオ-2-カバレッジを分割しバッチタスクを並列実行するswarm">シナリオ 2: カバレッジを分割し、バッチタスクを並列実行する（/swarm）</a><a class="lvl-2" href="#シナリオ-3-敵対的なバグ探索と影響範囲の分析interrogate-と-blast-radius">シナリオ 3: 敵対的なバグ探索と影響範囲の分析（/interrogate と /blast-radius）</a><a class="lvl-2" href="#シナリオ-4-ノイズコメントの削除と-typescript-の型引き締め">シナリオ 4: ノイズコメントの削除と TypeScript の型引き締め</a><a class="lvl-2" href="#よくある落とし穴と軌道修正のフレーズ">よくある落とし穴と軌道修正のフレーズ</a><a class="lvl-2" href="#次に進む先">次に進む先</a></div></details><figure class="illus-card"><img src="../../assets/illustrations/06-parallel-arena.jpg" alt="隔離された並列ワークステーションと批判的レビュー：/architect、/arena、/interrogate が役割分担して連携します。" loading="lazy" /><figcaption>隔離された並列ワークステーションと批判的レビュー：/architect、/arena、/interrogate が役割分担して連携します。</figcaption></figure><figure class="diagram-card">
+  <svg class="diagram-svg" viewBox="0 0 790 124" role="img" aria-label="Multi-agent patterns">
+    <defs>
+      <marker id="arrow-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--text-muted)"/>
+      </marker>
+    </defs>
+    <rect x="16" y="24" width="236" height="76" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="134" y="57" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">/arena · Compete & Merge</text>
+  <text x="134" y="75" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">same brief -> judge -> graft</text><rect x="277" y="24" width="236" height="76" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="395" y="57" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">/swarm · Slice Fan-Out</text>
+  <text x="395" y="75" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">disjoint slices -> 1 report</text><rect x="538" y="24" width="236" height="76" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="656" y="57" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">/interrogate · Break It</text>
+  <text x="656" y="75" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">multi-model -> proven bugs</text>
+  </svg>
+  <figcaption>目的に応じて並列パターンを選択します：設計比較は /arena、独立スライスの並列処理は /swarm、マージ前の徹底検証は /interrogate。</figcaption>
+</figure><p>単一の AI が一つの思考ラインに沿ってコードを書くと、最初の段階で構造を誤ったり、目先のエラーを直しながら後続の副作用を見落としたりすることがよくあります。作業を分割し、独立したエージェントに並列実行させることで、設計の盲点を早い段階で洗い出せます。</p>
+<p>このガイドでは、自分のブランチ上で行う並列設計とリリース前レビューに焦点を当て、6 つの <code>pstack</code> ツールを取り上げます。<code>/arena</code> で競合実装を競わせて優れた要素を統合し、<code>/swarm</code> でバッチチェックを並列実行し、<code>/interrogate</code> で証拠ベースの敵対的レビューを行います。さらに <code>/blast-radius</code> で隠れた影響境界を検証し、<code>/no-comments</code> と <code>comment-sicko</code> で悪いコードを隠すコメントを削除し、<code>/typescript-best-practices</code> で型制約を引き締めます。チームメイトの PR レビューや外部レビュースレッドへの対応については、<a href="10-review-others-prs-and-threads.html">Review teammates' PRs and handle human review threads</a> を参照してください。</p>
+<h2 id="シナリオ-1-競合実装を競わせて優れた部分を統合するarena"><a class="anchor" href="#シナリオ-1-競合実装を競わせて優れた部分を統合するarena">#</a>シナリオ 1: 競合実装を競わせて優れた部分を統合する（<code>/arena</code>）</h2>
+<p>認証ミドルウェアのリファクタリングやジョブのリトライキュー設計のように単一の標準解がないモジュールでは、1 回の生成で決めるよりも <code>/arena</code> の方が安全です。まず客観的に採点できる少数の受け入れ基準である <strong>ルーブリック（rubric）</strong> を定義します。次に複数のモデルが隔離されたワークスペースで独立して変更を実装し、クロスモデルジャッジが各候補をルーブリックに沿って採点します。最後にリードエージェントが最も明快なベースブランチを選び、他の候補の優れたアイデアを手作業で移植します。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/arena 注文返金フロー向けの冪等性検証レイヤーを設計してください。同時実行時の重複排除と順序逆転した決済コールバックに対応し、単体テストを含める必要があります。各候補は最初に設計上のトレードオフを明記した上で、拡張性と境界の明確さを基準に採点・統合してください。</code></pre></div>
+<p><strong>この後に起きること</strong>:</p>
+<ol><li><strong>ルーブリックを設定し、ワークスペースを隔離する</strong>: エージェントは採点可能な 3〜6 個の基準をリストアップし、<code>separate-before-serializing-shared-state</code> に従って各候補に専用の Git worktree または出力ディレクトリを割り当て、編集が共有状態を上書きしないようにします。</li><li><strong>並列実装と相互採点</strong>: 候補エージェントが同時に起動し、採用を見送った代替案も記録します。完了後、読み取り専用のジャッジエージェントがルーブリックの各項目を採点し、ベースブランチを推薦します。</li><li><strong>優れた要素を移植して検証する</strong>: リードエージェントはすべてのブランチを読み、最も保守しやすいブランチを選んだ上で、他の候補から 1〜2 個の優れたアイデアを手作業で取り込みます。候補同士の方針が概ね一致していればそのまま合意案を採用し、乖離が大きすぎる場合は要件を引き締めて再実行します。最後に最終コードに対してテストを実行して完了します。</li></ol>
+<h2 id="シナリオ-2-カバレッジを分割しバッチタスクを並列実行するswarm"><a class="anchor" href="#シナリオ-2-カバレッジを分割しバッチタスクを並列実行するswarm">#</a>シナリオ 2: カバレッジを分割し、バッチタスクを並列実行する（<code>/swarm</code>）</h2>
+<p><code>/arena</code> は 1 つのタスクを誰が最もよく書けるかに答えるツールです。一方 <code>/swarm</code> は、多数の類似チェックや独立したサブタスクがシングルスレッドでは長すぎる場合に対応します。ディレクトリやエンドポイント単位など重複しないシャードへ作業を分割することも、<code>first pass</code>、<code>rank all</code>、<code>best-of</code> といった事前の選択ルールのもとで複数エージェントを競わせることもできます。</p>
+<p>並行実行でも <code>separate-before-serializing-shared-state</code> に従います。各ワーカーに専用のファイル、ブランチ、または結果ディレクトリを与え、出力を読み取る段階でだけマージしてください。プロンプトの指示に頼るのではなく、単一の共有書き込み先が本質的な不変条件である場合にのみ、ロックファイル、単一ライター、または逐次フェーズで構造的に直列化します。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/swarm コミット 8f3a21c 時点の src/api/ 配下にある全 12 個の管理エンドポイントが、管理者ロール検証とページネーション上限を強制しているか確認してください。作業を 4 つのモジュールシャードに分割して並列実行し、見つかったすべての欠陥に再現コマンドとレスポンスを添付してください。</code></pre></div>
+<p><strong>この後に起きること</strong>:</p>
+<ol><li><strong>スコープとコミットアンカーを固定する</strong>: エージェントは完了条件とグルーピングルールを設定します。検証やパフォーマンス計測を含むタスクでは、プロンプトに正確な Git コミット SHA とサンプリングルールを記録します。</li><li><strong>独立して報告する</strong>: 各サブエージェントは <code>PASS</code>、<code>ISSUES</code>、<code>BLOCKED</code> のいずれかのステータスとランタイム証跡のみを返します。問題が見つかった場合は、証明可能な欠陥をすべて列挙します。</li><li><strong>サマリーテーブルへ集約する</strong>: コミット SHA や計測スコープが欠けている結果は 1 回だけ再実行に差し戻します。それでも不足している場合、リードエージェントはパス扱いにはせずチェック漏れとして記録し、サマリーテーブルと 1 行形式の課題リストを出力します。</li></ol>
+<h2 id="シナリオ-3-敵対的なバグ探索と影響範囲の分析interrogate-と-blast-radius"><a class="anchor" href="#シナリオ-3-敵対的なバグ探索と影響範囲の分析interrogate-と-blast-radius">#</a>シナリオ 3: 敵対的なバグ探索と影響範囲の分析（<code>/interrogate</code> と <code>/blast-radius</code>）</h2>
+<p>PR をマージする前、「見た目は問題なさそう」なコードほど微妙な欠陥を隠していることがあります。<code>pstack</code> はリリース前の深いセルフレビューを 2 ステップに分けています。</p>
+<ul><li><strong><code>/interrogate</code>（敵対的レビュー）</strong>: エージェントはまず <code>/in-your-own-words</code> で変更の意図を言い換え、ブランチの差分と未コミット変更を別々の worktree にコピーします。レビューエージェントは実際のテストや再現スクリプトを実行し、欠陥が意図された挙動を壊すことを証明しなければなりません。スタイルの好みや裏付けのない推測は破棄されます。</li><li><strong><code>/blast-radius</code>（影響分析）</strong>: 固定バージョン下の内部依存の挙動、非同期マイクロタスクやコンポーネントのアンマウントタイミング、データベースフィールド、JSON ワイヤフォーマット、言語をまたぐ読み書きなど、<code>grep</code> では見つからない破壊を探し出します。変更の安全性を支える単一の決定的な事実を特定し、実コードに対するスクリプトを実行してそれを検証します。</li></ul>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/interrogate 現在のブランチにおける決済コールバック変更を main と比較してレビューし、実際のコマンドで再現された欠陥だけを残してください。その後 /blast-radius を実行し、シリアライズ形式と非同期リトライが後段の照合ジョブに影響しないか検証してください。</code></pre></div>
+<p><strong>この後に起きること</strong>:</p>
+<ol><li><strong>再現された証拠だけを残す</strong>: <code>/interrogate</code> はすべての再現コマンドを再実行し、意図に反する再現可能な指摘だけを残し、同一の根本原因を共有する指摘を統合して、推測を何件破棄したかを報告します。何も壊れていなければ検証済み指摘なしと報告し、コードは変更しません。</li><li><strong>口頭の保証を実機チェックへ置き換える</strong>: <code>/blast-radius</code> はその決定的な安全事実をどこまで証明できたか（口頭主張やファイル行番号から、実コード呼び出しスクリプトや実アプリ再現まで）を明示し、確定したリスクと安全確認済みの項目を分け、マージ前に実行できる最も低コストな回帰スクリプトを添付します。変更範囲が広い場合は、複数モデルで <code>/arena</code> を実行します。</li></ol>
+<h2 id="シナリオ-4-ノイズコメントの削除と-typescript-の型引き締め"><a class="anchor" href="#シナリオ-4-ノイズコメントの削除と-typescript-の型引き締め">#</a>シナリオ 4: ノイズコメントの削除と TypeScript の型引き締め</h2>
+<p>AI が生成したコードには、処理の経過説明やコメントアウトされた死んだコード、あるいは実際のエラーを覆い隠す <code>eslint-disable</code> や <code>@ts-ignore</code> ディレクティブが残りやすいです。<code>/no-comments</code> を実行すると、<code>comment-sicko</code> サブエージェントが変更ファイルまたは <code>main</code> との差分をスキャンし、5 つのコメントカテゴリ（ライセンスヘッダ、<code>/why</code> や周辺コンテキストで確認された外部依存の癖、<code>// prettier-ignore</code> や純粋なフォーマットディレクティブ、公開 API のドキュメントコメント、Issue や RFC へのリンク）だけを許可します。それ以外はすべて削除し、悪い回避策コードを <code>MUST KILL</code> としてフラグ立てします。</p>
+<p>リードエージェントはレポートを監査し、スコープ外の編集をブロックします。構造的なリファクタリングが必要な場合は、先に <code>/architect</code> を呼び出して根本原因を修正します。「削除禁止」の制約コメントに遭遇した場合は、まず型・テスト・CI にそのルールを埋め込む提案を行い、コードが入ったことをユーザーが確認した後にだけコメントを削除します。</p>
+<p><code>.ts</code> や <code>.tsx</code> ファイルでは、これに <code>/typescript-best-practices</code> を組み合わせてコンパイル時に誤りを防ぎます。</p>
+<ul><li><strong>判別可能なユニオン（Discriminated unions）</strong>: <code>kind</code> タグで状態を区別し、<code>switch</code> の <code>default</code> 分岐に <code>const _exhaustive: never = x;</code> を置いて、分岐漏れがコンパイルエラーになるようにします。</li><li><strong>エッジでの境界バリデーション</strong>: 外部入力は <code>unknown</code> として扱い、入口でスキーマライブラリ（<code>z.infer</code> など）によりドメイン型やブランド型へパースし、内部モジュールに <code>any</code>、<code>Record&lt;string, unknown&gt;</code>、<code>as</code> キャストを持ち込まないようにします。</li><li><strong>妥当な形状表現と実テスト</strong>: 空でない配列には <code>[T, ...T[]]</code> を使い、ホットパス以外ではオブジェクト引数を優先し、過剰なモックや <code>console.log</code> を実テストと構造化ログに置き換えます。全 16 個の TypeScript ルールについては、<a href="../reference/04-specialized-reference-and-glossary.html">Specialized reference and glossary</a> を参照してください。</li></ul>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>コピー</button></div><pre><code class="language-text">/no-comments このブランチで新しく追加されたコメントと lint 抑制を確認してください。整理が終わったら、/typescript-best-practices で src/billing/ の型定義を監査し、any と不要な as キャストを取り除いてください。</code></pre></div>
+<p><strong>この後に起きること</strong>:</p>
+<ol><li><strong>根本原因を直す前にノイズを取り除く</strong>: <code>comment-sicko</code> はビジネスロジックを編集せず、ノイズコメントの削除と <code>MUST KILL</code> 回避策のマーキングだけを行います。リードエージェントはレポートをレビューし、最小限の根本修正を適用した上で、削除行数、復元項目、コード化すべき制約を要約します。</li><li><strong>挙動を変えずに型を引き締める</strong>: 入口で外部入力がきれいにパースされ、誤解を招く型ガードが消え、実テストによって挙動が変わっていないことが確認されます。</li></ol>
+<h2 id="よくある落とし穴と軌道修正のフレーズ"><a class="anchor" href="#よくある落とし穴と軌道修正のフレーズ">#</a>よくある落とし穴と軌道修正のフレーズ</h2>
+<div class="table-wrap"><table data-cols="3"><thead><tr><th>見られる状況</th><th>実際の意味</th><th>返信する文面</th></tr></thead><tbody><tr><td data-label="見られる状況"><code>/interrogate</code> が命名への細かい指摘や仮定上のリスクを報告する</td><td data-label="実際の意味">コマンドを実行せずに主観レビューへ流れている</td><td data-label="返信する文面"><code>interrogate のルールに従い、実際のコマンドと失敗出力がない項目はすべて破棄してください。</code></td></tr><tr><td data-label="見られる状況"><code>/blast-radius</code> が呼び出し元一覧と口頭の安心材料だけを並べる</td><td data-label="実際の意味">grep だけを実行して隠れた安全事実をテストしていない</td><td data-label="返信する文面"><code>この変更が依存している単一の安全事実を明示し、実コードに対するスクリプトを実行して証明してください。</code></td></tr><tr><td data-label="見られる状況"><code>/no-comments</code> がコメントを消した上で余計な <code>if</code> の null チェックを追加する</td><td data-label="実際の意味">局所的なパッチで <code>MUST KILL</code> と判定された根本原因を覆い隠している</td><td data-label="返信する文面"><code>防御的な null チェックや回避策を追加しないでください。comment-sicko が指摘した根本原因を修正またはリファクタリングしてください。</code></td></tr></tbody></table></div>
+<h2 id="次に進む先"><a class="anchor" href="#次に進む先">#</a>次に進む先</h2>
+<ul><li>受信した PR のレビュー、パフォーマンス主張の精査、レビュースレッドへの返信を行う: <a href="10-review-others-prs-and-threads.html">Review teammates' PRs and handle human review threads</a></li><li>セルフレビュー後に PR を出し、CI を監視し、安全にマージする: <a href="11-pr-shipping-and-babysit.html">Ship PRs, babysit CI, and merge safely</a></li><li>全 16 個の TypeScript ルールの完全版を確認する: <a href="../reference/04-specialized-reference-and-glossary.html">Specialized reference and glossary</a></li></ul><nav class="pager"><a class="pager-card" href="../../ja/how-to/08-formal-verification-and-statecharts.html"><div class="pager-label">前の章 · 11</div><div class="pager-title">形式検証とステートチャートで並行処理と状態機械のバグを捉える</div></a><a class="pager-card" href="../../ja/how-to/10-review-others-prs-and-threads.html"><div class="pager-label">次の章 · 13</div><div class="pager-title">チームメイトの PR をレビューし、人間のレビュースレッドに対応する</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">このページの内容</div><a class="lvl-2" href="#シナリオ-1-競合実装を競わせて優れた部分を統合するarena">シナリオ 1: 競合実装を競わせて優れた部分を統合する（/arena）</a><a class="lvl-2" href="#シナリオ-2-カバレッジを分割しバッチタスクを並列実行するswarm">シナリオ 2: カバレッジを分割し、バッチタスクを並列実行する（/swarm）</a><a class="lvl-2" href="#シナリオ-3-敵対的なバグ探索と影響範囲の分析interrogate-と-blast-radius">シナリオ 3: 敵対的なバグ探索と影響範囲の分析（/interrogate と /blast-radius）</a><a class="lvl-2" href="#シナリオ-4-ノイズコメントの削除と-typescript-の型引き締め">シナリオ 4: ノイズコメントの削除と TypeScript の型引き締め</a><a class="lvl-2" href="#よくある落とし穴と軌道修正のフレーズ">よくある落とし穴と軌道修正のフレーズ</a><a class="lvl-2" href="#次に進む先">次に進む先</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="先頭へ"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>先頭へ</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../../ja/search-index.json";
+    window.__SEARCH_PREFIX__ = "../../ja/";
+    window.__ARTICLES_PREFIX__ = "../../";
+    window.__NO_RESULTS_TEXT__ = "一致する項目がありません";
+    window.__COPIED_TEXT__ = "コピー済み";
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

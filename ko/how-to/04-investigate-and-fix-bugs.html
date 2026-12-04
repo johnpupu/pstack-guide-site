@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>07. /poteto-mode로 버그 조사 및 수정하기 | pstack 엔지니어링 실전 핸드북</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="목차"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>목차</span></button>
+      <a class="brand" href="../../ko/index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 엔지니어링 실전 핸드북</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="챕터, 명령어, 원칙 검색 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="검색"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>검색</span></button>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="언어 전환"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>한국어</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option" href="../../how-to/04-investigate-and-fix-bugs.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option" href="../../zh-tw/how-to/04-investigate-and-fix-bugs.html"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../../en/how-to/04-investigate-and-fix-bugs.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option" href="../../ja/how-to/04-investigate-and-fix-bugs.html"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option active" href="../../ko/how-to/04-investigate-and-fix-bugs.html"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../../de/how-to/04-investigate-and-fix-bugs.html"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../../fr/how-to/04-investigate-and-fix-bugs.html"><span class="lang-opt-code">FR</span><span>Français</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="테마"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>테마</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="챕터, 명령어, 원칙 검색 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../../ko/index.html">전체 목차</a>
+        <div class="font-controls" aria-label="글자">
+          <span class="font-label">글자</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>1 · 시작과 기본</span></div><a href="../../ko/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>빠른 시작: 설치, 설정 및 첫 검증 작업 실행하기</span></a><a href="../../ko/tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>엔드투엔드 기능 구현 워크스루: 컨텍스트 정렬부터 PR 머지까지</span></a><a href="../../ko/how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>/poteto-mode 시작, 프롬프트 구체화 및 실행 중 방향 수정하기</span></a><a href="../../ko/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>검증이 확장보다 먼저인 이유</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>2 · 일상 개발과 검증</span></div><a href="../../ko/how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>낯선 코드베이스, 오너십, 설계 이력 이해하기</span></a><a href="../../ko/how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>코딩 전 계약, 아키텍처, 프로토타입 확정하기</span></a><a class="active" href="../../ko/how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>/poteto-mode로 버그 조사 및 수정하기</span></a><a href="../../ko/how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>/poteto-mode로 기능 구현 및 안전한 리팩토링하기</span></a><a href="../../ko/how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>/poteto-mode로 병목 프로파일링 및 성능 최적화하기</span></a><a href="../../ko/how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>프로젝트용 반복 실행 가능한 런타임 검증 스킬 구축</span></a><a href="../../ko/how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>정형 검증과 상태 차트로 동시성 및 상태 머신 버그 포착</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>3 · 병렬과 배포</span></div><a href="../../ko/how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>병렬 개발과 다각도 코드 리뷰</span></a><a href="../../ko/how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>동료의 PR 리뷰와 사람 리뷰 스레드 대응</span></a><a href="../../ko/how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>PR 배포, CI 베이비시팅, 안전한 병합</span></a><a href="../../ko/how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>야간 자율 실행, 일시 중지 및 작업 인수인계</span></a><a href="../../ko/how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>팀 표준과 맞춤 스킬</span></a><a href="../../ko/explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>아키텍처, 어댑터 및 안전한 자동화</span></a><a href="../../ko/explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>주류 AI 엔지니어링 워크플로와 pstack 비교</span></a><a href="../../ko/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>비용 경계, 업그레이드 및 문제 해결 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>4 · 레퍼런스</span></div><a href="../../ko/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>전체 22개 체크리스트 Playbook 빠른 참조</span></a><a href="../../ko/reference/02-skills-reference.html"><span class="nav-num">21</span><span>35개 Skill 및 2개 내장 Agent 전체 참조</span></a><a href="../../ko/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24개 엔지니어링 원칙 레퍼런스</span></a><a href="../../ko/reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>전문 레퍼런스, 크로스 호스트 설정 및 용어집</span></a></div><div class="nav-group"><div class="nav-group-title">심층 아티클 (ZH)</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">07장 / 전체 23장</span><span>2부 · 일상 개발과 검증 루프</span><span>·</span><span>약 8분</span></div><h1>/poteto-mode로 버그 조사 및 수정하기</h1><details class="mobile-toc"><summary>이 페이지 목차</summary><div class="mobile-toc-list"><a class="lvl-2" href="#시나리오-1-읽기-전용-코드-조사-investigation">시나리오 1: 읽기 전용 코드 조사 (investigation)</a><a class="lvl-2" href="#시나리오-2-실행-중인-프로세스-진단-runtime-forensics">시나리오 2: 실행 중인 프로세스 진단 (runtime-forensics)</a><a class="lvl-2" href="#시나리오-3-버그-재현-및-수정-bug-fix">시나리오 3: 버그 재현 및 수정 (bug-fix)</a><a class="lvl-2" href="#시나리오-4-tdd로-수정-진행-및-불안정한-테스트flaky-test-경계-다루기">시나리오 4: /tdd로 수정 진행 및 불안정한 테스트(Flaky Test) 경계 다루기</a><a class="lvl-2" href="#ai가-단계를-건너뛸-때-교정하는-방법">AI가 단계를 건너뛸 때 교정하는 방법</a><a class="lvl-2" href="#다음-단계">다음 단계</a></div></details><figure class="illus-card"><img src="../../assets/illustrations/04-bugfix-lab.jpg" alt="디버깅 실험실: 먼저 실제 환경에서 버그를 재현(REPRO FIRST)한 뒤 런타임 증거로 원인을 찾아 수정 검증합니다." loading="lazy" /><figcaption>디버깅 실험실: 먼저 실제 환경에서 버그를 재현(REPRO FIRST)한 뒤 런타임 증거로 원인을 찾아 수정 검증합니다.</figcaption></figure><figure class="diagram-card">
+  <svg class="diagram-svg" viewBox="0 0 790 120" role="img" aria-label="Evidence-driven bug fix loop">
+    <defs>
+      <marker id="arrow-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--text-muted)"/>
+      </marker>
+    </defs>
+    <rect x="16" y="26" width="170" height="68" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="101" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">1. Reproduce First</text>
+  <text x="101" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">live API / UI / CLI</text><line x1="186" y1="60" x2="212" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="212" y="26" width="170" height="68" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="297" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">2. Binary Search</text>
+  <text x="297" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">logs & runtime proof</text><line x1="382" y1="60" x2="408" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="408" y="26" width="170" height="68" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="493" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">3. Failing Test + Fix</text>
+  <text x="493" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">/architect & /tdd</text><line x1="578" y1="60" x2="604" y2="60" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arrow-head)"/>
+  <rect x="604" y="26" width="170" height="68" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="689" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent)">4. Same-Surface Pass</text>
+  <text x="689" y="73" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">paste real output</text>
+  </svg>
+  <figcaption>bug-fix 플레이북은 수정 전후 모두 실제 실행 증거(수정 전 재현과 동일 환경 재검증)를 요구해 추측성 패치를 막습니다.</figcaption>
+</figure><p>AI에게 버그를 바로 고쳐 달라고 요청하면, 코드 몇 줄만 읽고 원인을 추측한 뒤 null 체크 패치를 추가하는 경우가 많습니다. 이런 패치는 표면적인 오류만 멈출 뿐 실제 문제를 가려 버립니다.</p>
+<p><code>/poteto-mode</code>는 <code>pstack</code>의 핵심 작업 진입점입니다. 프롬프트에 맞는 플레이북을 선택하고, 에이전트가 실제 런타임 출력으로 버그를 입증한 뒤에야 근본 원인을 찾고 수정 사항을 검증하도록 강제합니다. 이 가이드에서는 디버깅의 네 단계인 읽기 전용 조사, 실행 중인 프로세스 진단, 버그 재현 및 수정, 그리고 <code>/tdd</code>와 불안정한 테스트(flaky test) 경계 활용을 다룹니다.</p>
+<h2 id="시나리오-1-읽기-전용-코드-조사-investigation"><a class="anchor" href="#시나리오-1-읽기-전용-코드-조사-investigation">#</a>시나리오 1: 읽기 전용 코드 조사 (<code>investigation</code>)</h2>
+<p>코드를 수정하기로 결정하기 전에 특정 로직이 왜 실패하는지, 또는 변경이 어떤 모듈에 영향을 미치는지 파악하고 싶다면 읽기 전용 조사를 사용하세요. 프롬프트에 &quot;읽기 전용 조사만 수행하고 코드는 수정하지 말 것&quot;이라고 명시하면 <code>/poteto-mode</code>가 <code>investigation</code> 플레이북을 연결합니다. 조사 결과만 출력하고 파일은 일절 변경하지 않습니다.</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>복사</button></div><pre><code class="language-text">/poteto-mode 사용자 로그인 엔드포인트가 간헐적으로 401을 반환하는 원인을 조사해 주세요. 읽기 전용 조사만 수행하고 코드는 수정하지 마세요. 관련된 파일 경로, 토큰 검증 흐름, 그리고 어떤 분기에서 401이 발생하는지 정리해 주세요.</code></pre></div>
+<p><strong>실행 후 확인하게 될 결과</strong>:</p>
+<ol><li>에이전트가 진입 함수부터 호출 체인을 추적합니다. 코드가 왜 그렇게 작성되었는지 물으면 <code>/why</code>를 실행해 과거 설계 이유까지 확인합니다.</li><li>최종 답변에서는 관련 파일 경로가 포함된 명확한 결론이나, 옵션과 트레이드오프를 비교한 표를 제공합니다. 저장소의 <code>git status</code>는 깨끗하게 유지되며 새 브랜치나 PR도 생성되지 않습니다.</li></ol>
+<p>전체 조사까지는 필요 없고 특정 모듈의 동작 방식만 빠르게 확인하려면 <code>/how</code>를 직접 실행하세요(<a href="02-understand-unfamiliar-code.html">낯선 코드베이스, 오너십, 설계 이력 이해하기</a> 참고).</p>
+<p><strong>문제의 이름을 모를 때는 <code>/reframe</code>부터 시작하세요</strong>: &quot;두 사람이 같은 주문을 동시에 수정하면 나중에 저장한 사람이 상대방의 변경 내용을 덮어써 버린다&quot;처럼 증상만 설명할 수 있고 문제의 명칭이나 어디를 봐야 할지 모를 때가 있습니다. 먼저 그 증상을 <code>/reframe</code>에 넘겨 보세요.</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>복사</button></div><pre><code class="language-text">/reframe 두 사람이 같은 주문을 동시에 수정할 때, 경고 없이 나중에 저장한 사람이 다른 사람이 바꾼 필드를 덮어써 버립니다.</code></pre></div>
+<p>그러면 <code>/reframe</code>이 이런 문제의 업계 표준 명칭(여기서는 &quot;갱신 손실(lost update)&quot;이며, 보통 낙관적 락과 버전 체크로 해결함)을 알려주고 그 용어로 설명을 다시 써 줍니다. 다시 쓴 설명을 <code>/poteto-mode</code>에 넘겨 조사를 요청하면, 프론트엔드 경고창만 추가하고 끝내는 대신 저장 엔드포인트가 버전을 확인하는지 곧바로 추적합니다.</p>
+<h2 id="시나리오-2-실행-중인-프로세스-진단-runtime-forensics"><a class="anchor" href="#시나리오-2-실행-중인-프로세스-진단-runtime-forensics">#</a>시나리오 2: 실행 중인 프로세스 진단 (<code>runtime-forensics</code>)</h2>
+<p>유휴 상태에서 CPU 사용량이 100%로 치솟거나, 메모리가 꾸준히 증가하거나, 페이지 애니메이션이 끊기는 현상처럼 정적 소스 코드만 봐서는 드러나지 않는 문제도 있습니다. 이럴 때는 에이전트가 소스 파일만 보고 추측하게 두지 말고 실행 중인 프로세스를 직접 검사하도록 요청하세요. <code>runtime-forensics</code> 플레이북은 에이전트가 먼저 실시간 런타임 데이터를 수집한 뒤 이상 징후를 소스 코드 줄 번호와 연결하도록 요구합니다.</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>복사</button></div><pre><code class="language-text">/poteto-mode 로컬 백그라운드 워커 프로세스가 유휴 상태에서도 CPU 100%를 유지합니다. 런타임 포렌식 워크플로우를 따라 실시간 CPU 프로파일을 수집해 주세요. 가장 바쁜 호출 스택과 해당 소스 줄 번호를 찾아 주세요. 진단 근거를 먼저 보여주고 코드는 수정하지 마세요.</code></pre></div>
+<p>여기서 &quot;CPU 프로파일&quot;은 샘플링된 함수 실행 시간을 기록한 것이며, &quot;힙 스냅샷(heap snapshot)&quot;은 현재 메모리 사용 상태를 기록한 것입니다.</p>
+<p><strong>실행 후 확인하게 될 결과</strong>:</p>
+<ol><li>에이전트가 대상 프로세스를 실행하거나 연결해 실제 프로파일 또는 스냅샷 파일을 수집합니다. 방대한 원시 데이터가 대화창을 채우지 않도록 서브에이전트에게 데이터를 넘겨 핵심 호출 스택만 추출하게 합니다.</li><li>답변에 프로파일 파일 경로, 핫스팟 함수 이름, 해당 소스 줄 번호가 정리됩니다. 사용자가 확인하기 전까지는 코드를 수정하지 않습니다.</li></ol>
+<h2 id="시나리오-3-버그-재현-및-수정-bug-fix"><a class="anchor" href="#시나리오-3-버그-재현-및-수정-bug-fix">#</a>시나리오 3: 버그 재현 및 수정 (<code>bug-fix</code>)</h2>
+<p>버그를 수정해야 한다고 판단되면 증상, 재현 절차, 기대 결과를 <code>/poteto-mode</code>에 전달하세요. 에이전트는 <code>bug-fix</code> 플레이북을 선택하며 추측으로 수정하는 것이 금지됩니다.</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>복사</button></div><pre><code class="language-text">/poteto-mode 상품 목록을 가격 오름차순으로 정렬해 페이지네이션할 때, 가격이 같은 상품이 여러 개 있으면 2페이지에서 항목이 누락됩니다. 먼저 로컬 엔드포인트에서 이 현상을 재현하고, 근본 원인을 찾아 수정한 뒤, 수정 전후 curl 출력을 붙여 넣어 주세요.</code></pre></div>
+<p><strong>실행 후 확인하게 될 결과</strong>:</p>
+<ol><li><strong>로컬에서 먼저 재현합니다.</strong> 로컬 API 호출, CLI 명령 실행, 페이지 열기 등 실제 환경에서 에이전트가 직접 버그를 재현합니다. 사용자에게 대신 재현해 달라고 떠넘기지 않습니다.</li><li><strong>이분 탐색으로 범위를 좁힙니다.</strong> 후보 원인을 나열한 뒤 로그나 브레이크포인트로 하나씩 배제하며 구체적인 런타임 근거를 확보합니다. 같은 가설 아래에서 두 번 수정했는데도 버그가 고쳐지지 않으면 즉시 멈추고 그 가설을 폐기한 뒤 조사를 처음부터 다시 시작합니다.</li><li><strong>수정 전 인터페이스를 잠급니다.</strong> 수정이 여러 파일의 함수 인터페이스에 영향을 준다면 편집 전에 <code>/architect</code>를 실행해 구조를 확정합니다. 가벼운 로컬 테스트 경로가 존재한다면 실패하는 회귀 테스트를 먼저 작성한 뒤 그 위에 수정 사항을 커밋합니다.</li><li><strong>같은 환경에서 다시 테스트합니다.</strong> 수정 후 버그를 재현했던 바로 그 환경에서 검증을 다시 실행합니다. 수정 전 실패와 수정 후 성공을 보여주는 원시 출력을 그대로 붙여 넣어 보고합니다.</li></ol>
+<h2 id="시나리오-4-tdd로-수정-진행-및-불안정한-테스트flaky-test-경계-다루기"><a class="anchor" href="#시나리오-4-tdd로-수정-진행-및-불안정한-테스트flaky-test-경계-다루기">#</a>시나리오 4: <code>/tdd</code>로 수정 진행 및 불안정한 테스트(Flaky Test) 경계 다루기</h2>
+<p>버그에 명확하고 비용이 적은 로컬 테스트 대상이 있다면 <code>/tdd</code>를 호출해 수정 과정을 Red, Green, Refactor 주기로 고정할 수 있습니다. 대화 맥락에 버그가 이미 명확히 잡혀 있다면 <code>/tdd implement</code>처럼 짧게 지시해도 동작합니다.</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>복사</button></div><pre><code class="language-text">/tdd implement 동일 가격 상품 페이지네이션 시 항목이 누락되는 버그에 대해, 가장 작은 실패 회귀 테스트를 먼저 작성하고 실패 원인을 확인한 뒤, 테스트가 통과할 때까지 최소한의 수정을 적용하고 정리한 다음 수정 전후 테스트 출력을 붙여 넣어 주세요.</code></pre></div>
+<p><strong>실행 후 확인하게 될 결과</strong>:</p>
+<ol><li><strong>Red, Green, 그리고 정리.</strong> 에이전트가 가장 가까운 기존 테스트 파일을 골라 (현재 구현을 그대로 따라 적는 것이 아니라) 의도된 동작을 검증하는 집중 테스트를 작성하고, 예상한 이유로 실패하는지 확인한 뒤, 최소한의 프로덕션 수정을 적용해 통과시킨 다음 기존 단언문(assertion)을 약화하지 않고 가볍게 리팩토링합니다.</li><li><strong>명확한 경계: 나쁜 테스트보다 새 테스트를 만들지 않는 편이 낫습니다.</strong> 단위 테스트를 추가하기 위해 무거운 테스트 하네스 구축, 깨지기 쉬운 모의 객체(mock), 느린 E2E 인프라, 또는 무관한 픽스처의 광범위한 변경이 필요하다면 <code>/tdd</code>는 단위 테스트를 억지로 만들지 않고 가장 가까운 실제 실행 가능한 검증(대상 스크립트, CLI 재현 명령, 브라우저 자동화, 로그 단언)을 대신 사용합니다.</li><li><strong>불안정한 테스트(Flaky Test) 처리.</strong> 간헐적으로 실패하는 문제의 경우, 에이전트는 수정 사항을 반영하기 전에 먼저 테스트가 결정론적으로 동작하도록 만들고(시간, 시드, 순서 트리거 제어) 고정하려는 정확한 신호를 문서화합니다. 수정 전 실패 근거를 결정론적으로 재현할 수 없다면 그 이유를 밝히고 대신 사용한 가장 가까운 회귀 검증 방법을 명시합니다.</li></ol>
+<h2 id="ai가-단계를-건너뛸-때-교정하는-방법"><a class="anchor" href="#ai가-단계를-건너뛸-때-교정하는-방법">#</a>AI가 단계를 건너뛸 때 교정하는 방법</h2>
+<p><code>/poteto-mode</code>가 켜져 있어도 에이전트가 간혹 단계를 건너뛸 수 있습니다. 아래 징후 중 하나가 보이면 전체 프롬프트를 다시 쓸 필요 없이 해당하는 답장을 복사해 그대로 보내세요.</p>
+<div class="table-wrap"><table data-cols="3"><thead><tr><th>관찰되는 증상</th><th>잘못된 부분</th><th>이 메시지로 답장하세요</th></tr></thead><tbody><tr><td data-label="관찰되는 증상">조사만 요청했는데 에이전트가 파일을 수정하기 시작함</td><td data-label="잘못된 부분">읽기 전용 경계를 넘어 확인 전에 코드를 변경함</td><td data-label="이 메시지로 답장하세요"><code>코드 변경이 아니라 근본 원인 조사만 요청했습니다. 수정 사항을 되돌리고 원인 파악 단계로 돌아가세요.</code></td></tr><tr><td data-label="관찰되는 증상">에이전트가 런타임 출력 없이 &quot;빌드 통과&quot; 또는 &quot;수정 완료&quot;라고 말함</td><td data-label="잘못된 부분">실제 기능 검증을 빌드 확인으로 대체함</td><td data-label="이 메시지로 답장하세요"><code>prove-it-works 원칙을 적용하세요. 빌드 로그만 말고 실제 엔드포인트나 페이지의 수정 전후 출력을 붙여 넣으세요.</code></td></tr><tr><td data-label="관찰되는 증상">에이전트가 버그를 재현하지 않은 채 <code>if</code> null 체크만 추가함</td><td data-label="잘못된 부분">근본 원인을 고치지 않고 증상만 가리고 있음</td><td data-label="이 메시지로 답장하세요"><code>fix-root-causes 원칙을 적용하세요. 근본 원인을 수정하기 전에 문제를 유발하는 런타임 근거부터 보여주세요.</code></td></tr><tr><td data-label="관찰되는 증상">에이전트가 깨지기 쉬운 모의 객체 테스트를 작성하거나 불안정한 단언문을 삭제함</td><td data-label="잘못된 부분">&quot;나쁜 테스트보다 새 테스트 없음&quot; 및 결정론 가드레일을 위반함</td><td data-label="이 메시지로 답장하세요"><code>내부 구현에 묶인 과도한 mock 테스트는 버리고 가장 가까운 실행 가능한 검증을 사용하세요. 간헐적 실패라면 먼저 트리거를 결정론적으로 만들고 고정한 신호를 기록하세요.</code></td></tr></tbody></table></div>
+<h2 id="다음-단계"><a class="anchor" href="#다음-단계">#</a>다음 단계</h2>
+<ul><li>첫 프롬프트부터 증상과 인수 검증 기준을 더 날카롭게 정의하려면 <a href="01-frame-prompts-and-steer.html">프롬프트 구조화 및 작업 방향 조율하기</a>로 돌아가세요.</li><li>디버깅 전에 낯선 서브시스템이나 설계 이력을 파악해야 한다면 <a href="02-understand-unfamiliar-code.html">낯선 코드베이스, 오너십, 설계 이력 이해하기</a>를 읽어 보세요.</li><li>반복되는 로컬 재현 및 근거 확인 과정을 재사용 가능한 저장소 스킬로 만들려면 <a href="07-build-runtime-verification.html">프로젝트용 반복 가능한 런타임 검증 스킬 구축하기</a>를 참고하세요.</li><li>반복되는 디버깅 검증 항목과 엔지니어링 규칙을 팀 표준으로 정착시키려면 <a href="13-team-standards-and-custom-skills.html">팀 표준, TypeScript 규칙, 커스텀 스킬 정착시키기</a>를 확인하세요.</li></ul><nav class="pager"><a class="pager-card" href="../../ko/how-to/03-design-contracts-and-prototypes.html"><div class="pager-label">이전 장 · 06</div><div class="pager-title">코딩 전 계약, 아키텍처, 프로토타입 확정하기</div></a><a class="pager-card" href="../../ko/how-to/05-build-features-and-refactor.html"><div class="pager-label">다음 장 · 08</div><div class="pager-title">/poteto-mode로 기능 구현 및 안전한 리팩토링하기</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">이 페이지 목차</div><a class="lvl-2" href="#시나리오-1-읽기-전용-코드-조사-investigation">시나리오 1: 읽기 전용 코드 조사 (investigation)</a><a class="lvl-2" href="#시나리오-2-실행-중인-프로세스-진단-runtime-forensics">시나리오 2: 실행 중인 프로세스 진단 (runtime-forensics)</a><a class="lvl-2" href="#시나리오-3-버그-재현-및-수정-bug-fix">시나리오 3: 버그 재현 및 수정 (bug-fix)</a><a class="lvl-2" href="#시나리오-4-tdd로-수정-진행-및-불안정한-테스트flaky-test-경계-다루기">시나리오 4: /tdd로 수정 진행 및 불안정한 테스트(Flaky Test) 경계 다루기</a><a class="lvl-2" href="#ai가-단계를-건너뛸-때-교정하는-방법">AI가 단계를 건너뛸 때 교정하는 방법</a><a class="lvl-2" href="#다음-단계">다음 단계</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="맨 위로"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>맨 위로</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../../ko/search-index.json";
+    window.__SEARCH_PREFIX__ = "../../ko/";
+    window.__ARTICLES_PREFIX__ = "../../";
+    window.__NO_RESULTS_TEXT__ = "일치하는 결과가 없습니다";
+    window.__COPIED_TEXT__ = "복사됨";
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

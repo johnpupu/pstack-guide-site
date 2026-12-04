@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP3S25R2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>05. 接手陌生程式碼庫、查清歸屬與歷史取捨 | pstack 工程實戰手冊</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('pstack-guide-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      var fs = localStorage.getItem('pstack-guide-fontsize');
+      if (fs) document.documentElement.style.setProperty('--content-fs', fs + 'px');
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="目錄"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span>目錄</span></button>
+      <a class="brand" href="../../zh-tw/index.html"><svg class="ui-icon brand-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l6-3 6 3-6 3-6-3z"/><path d="M2 8.5l6 3 6-3"/><path d="M2 12l6 3 6-3"/></svg><span class="brand-text">pstack 工程實戰手冊</span> <span class="badge">v0.15.50</span></a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box desktop-search">
+        <input id="search-input" type="search" placeholder="搜尋章節、指令或原則 (Ctrl+K)" autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <button id="mobile-search-toggle" class="icon-btn mobile-only" type="button" aria-label="搜尋"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span>搜尋</span></button>
+      <div class="lang-switcher">
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-expanded="false" aria-label="切換語言"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.5 3.6 2.5 5.8S9.8 12.2 8 13.8M8 2.2C6.2 3.8 5.5 5.8 5.5 8s.7 4.2 2.5 5.8"/></svg><span>繁體</span><span class="lang-caret" aria-hidden="true">▾</span></button>
+        <div id="lang-menu" class="lang-menu" hidden><a class="lang-option" href="../../how-to/02-understand-unfamiliar-code.html"><span class="lang-opt-code">简中</span><span>简体中文</span></a><a class="lang-option active" href="../../zh-tw/how-to/02-understand-unfamiliar-code.html"><span class="lang-opt-code">繁體</span><span>繁體中文</span></a><a class="lang-option" href="../../en/how-to/02-understand-unfamiliar-code.html"><span class="lang-opt-code">EN</span><span>English</span></a><a class="lang-option" href="../../ja/how-to/02-understand-unfamiliar-code.html"><span class="lang-opt-code">日本語</span><span>日本語</span></a><a class="lang-option" href="../../ko/how-to/02-understand-unfamiliar-code.html"><span class="lang-opt-code">한국어</span><span>한국어</span></a><a class="lang-option" href="../../de/how-to/02-understand-unfamiliar-code.html"><span class="lang-opt-code">DE</span><span>Deutsch</span></a><a class="lang-option" href="../../fr/how-to/02-understand-unfamiliar-code.html"><span class="lang-opt-code">FR</span><span>Français</span></a></div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="主題"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg><span>主題</span></button>
+    </div>
+  </header>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+    <input id="mobile-search-input" type="search" placeholder="搜尋章節、指令或原則 (Ctrl+K)" autocomplete="off" />
+    <div id="mobile-search-results" class="mobile-search-results" hidden></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <a class="home-link" href="../../zh-tw/index.html">全書目錄</a>
+        <div class="font-controls" aria-label="字體">
+          <span class="font-label">字體</span>
+          <button id="font-dec" class="icon-btn font-btn" type="button">A-</button>
+          <button id="font-inc" class="icon-btn font-btn" type="button">A+</button>
+        </div>
+      </div>
+      <div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l5 2.5v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6v-4L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg><span>一 · 起步與方法</span></div><a href="../../zh-tw/tutorials/01-first-verified-task.html"><span class="nav-num">01</span><span>快速上手：安裝、設定與首個帶驗證的任務</span></a><a href="../../zh-tw/tutorials/02-end-to-end-feature-walkthrough.html"><span class="nav-num">02</span><span>從零走完一個完整功能：對齊背景、原型定型到合併 PR</span></a><a href="../../zh-tw/how-to/01-frame-prompts-and-steer.html"><span class="nav-num">03</span><span>啟動 /poteto-mode、打磨提示詞與中途糾偏</span></a><a href="../../zh-tw/explanation/01-why-verification-precedes-scale.html"><span class="nav-num">04</span><span>為什麼先建立驗證閉環，再放大平行規模</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 3.2a3.3 3.3 0 00-4.4 4.4L2.5 11l2.5 2.5 3.3-3.3a3.3 3.3 0 004.4-4.4l-2 2-1.8-1.8 2-2z"/></svg><span>二 · 日常開發與驗證</span></div><a class="active" href="../../zh-tw/how-to/02-understand-unfamiliar-code.html"><span class="nav-num">05</span><span>接手陌生程式碼庫、查清歸屬與歷史取捨</span></a><a href="../../zh-tw/how-to/03-design-contracts-and-prototypes.html"><span class="nav-num">06</span><span>在寫正式程式碼前鎖定契約、架構與原型</span></a><a href="../../zh-tw/how-to/04-investigate-and-fix-bugs.html"><span class="nav-num">07</span><span>用 /poteto-mode 排查與修復 Bug</span></a><a href="../../zh-tw/how-to/05-build-features-and-refactor.html"><span class="nav-num">08</span><span>用 /poteto-mode 開發新功能與安全重構</span></a><a href="../../zh-tw/how-to/06-profile-and-optimize-perf.html"><span class="nav-num">09</span><span>用 /poteto-mode 定位效能瓶頸與持續調優</span></a><a href="../../zh-tw/how-to/07-build-runtime-verification.html"><span class="nav-num">10</span><span>為專案建立可重複執行的執行期驗證 Skill</span></a><a href="../../zh-tw/how-to/08-formal-verification-and-statecharts.html"><span class="nav-num">11</span><span>用形式化驗證與狀態圖兜底並發與狀態機</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5" r="2"/><circle cx="11" cy="5.5" r="1.7"/><path d="M2 13c0-2 1.6-3.3 3.5-3.3S9 11 9 13M9.5 13c0-1.5 1.1-2.6 2.5-2.6s2.5 1.1 2.5 2.6"/></svg><span>三 · 平行與交付</span></div><a href="../../zh-tw/how-to/09-parallel-work-and-code-review.html"><span class="nav-num">12</span><span>平行開發與多視角程式碼審查</span></a><a href="../../zh-tw/how-to/10-review-others-prs-and-threads.html"><span class="nav-num">13</span><span>審閱同事的 PR 與回覆人工 Review 意見</span></a><a href="../../zh-tw/how-to/11-pr-shipping-and-babysit.html"><span class="nav-num">14</span><span>提交 PR、看護流水線與安全合併</span></a><a href="../../zh-tw/how-to/12-overnight-and-handover.html"><span class="nav-num">15</span><span>無人值守長程執行、暫停與跨工作階段交接</span></a><a href="../../zh-tw/how-to/13-team-standards-and-custom-skills.html"><span class="nav-num">16</span><span>團隊規範固化與自訂 Skill</span></a><a href="../../zh-tw/explanation/02-architecture-and-safe-automation.html"><span class="nav-num">17</span><span>核心架構、跨平台適配與安全自動化</span></a><a href="../../zh-tw/explanation/03-comparing-ai-engineering-workflows.html"><span class="nav-num">18</span><span>pstack 與主流 AI 工程工作流對比</span></a><a href="../../zh-tw/how-to/14-cost-boundaries-and-troubleshooting.html"><span class="nav-num">19</span><span>成本邊界、升級與疑難排解 FAQ</span></a></div><div class="nav-group"><div class="nav-group-title"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg><span>四 · 速查與參考</span></div><a href="../../zh-tw/reference/01-playbooks-reference.html"><span class="nav-num">20</span><span>Playbooks 全量速查（22 個工作清單）</span></a><a href="../../zh-tw/reference/02-skills-reference.html"><span class="nav-num">21</span><span>35 個 Skill 與 2 個內建 Agent 全量速查表</span></a><a href="../../zh-tw/reference/03-principles-reference.html"><span class="nav-num">22</span><span>24 條工程原則速查表</span></a><a href="../../zh-tw/reference/04-specialized-reference-and-glossary.html"><span class="nav-num">23</span><span>專項速查、跨宿主安裝與全書術語表</span></a></div><div class="nav-group"><div class="nav-group-title">深度系列文章</div><a href="../../articles/01-architecture.html"><span class="nav-num">S1</span><span>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</span></a><a href="../../articles/02-dev-debug-loop.html"><span class="nav-num">S2</span><span>从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a><a href="../../articles/03-multi-agent.html"><span class="nav-num">S3</span><span>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</span></a><a href="../../articles/04-principles-correct.html"><span class="nav-num">S4</span><span>24 条原则与 /correct：把一次纠偏变成永久防线</span></a><a href="../../articles/05-shipping-autonomous.html"><span class="nav-num">S5</span><span>无人值守、安全合入与跨平台适配：pstack 的工程化收官</span></a></div>
+    </aside>
+    <div id="sidebar-backdrop" class="backdrop" hidden></div>
+    <main class="content">
+      <article><div class="chapter-meta"><span class="chapter-pill">第 05 章 · 共 23 章</span><span>第二部分 · 日常開發與驗證閉環</span><span>·</span><span>約 6 分鐘</span></div><h1>接手陌生程式碼庫、查清歸屬與歷史取捨</h1><details class="mobile-toc"><summary>本章小節</summary><div class="mobile-toc-list"><a class="lvl-2" href="#按問題選對入口">按問題選對入口</a><a class="lvl-2" href="#查清執行機制與程式碼歸屬how">查清執行機制與程式碼歸屬（/how）</a><a class="lvl-2" href="#追溯設計緣由事故覆盤與歷史閾值why">追溯設計緣由、事故覆盤與歷史閾值（/why）</a><a class="lvl-2" href="#用大白話與漸進圖示真正搞懂teach">用大白話與漸進圖示真正搞懂（/teach）</a><a class="lvl-2" href="#改程式碼前先拉回歷史脈絡recall">改程式碼前先拉回歷史脈絡（/recall）</a><a class="lvl-2" href="#遇到古怪遺留模式先正名再動手reframe">遇到古怪遺留模式，先正名再動手（/reframe）</a><a class="lvl-2" href="#下一步讀什麼">下一步讀什麼</a></div></details><figure class="illus-card"><img src="../../assets/illustrations/03-codebase-library.jpg" alt="接手陌生程式碼庫時，先用 /how、/why、/teach 與 /recall 摸清執行路徑與歷史取捨，再動手改程式碼。" loading="lazy" /><figcaption>接手陌生程式碼庫時，先用 /how、/why、/teach 與 /recall 摸清執行路徑與歷史取捨，再動手改程式碼。</figcaption></figure><p>在不理解程式碼的情況下直接修改，最容易把隱蔽回歸帶進主幹。這件事對人和 Agent 都一樣。AI 寫錯程式碼通常只有兩種原因：誤解了你的意圖，或者缺少上下文脈絡就貿然下筆。釐清意圖的方法見<a href="01-frame-prompts-and-steer.html">寫清任務提示與中途糾偏</a>；本文解決第二個問題，教你用 <code>pstack</code> 的五個唯讀理解技能摸清陌生程式碼、程式碼歸屬與歷史取捨。</p>
+<h2 id="按問題選對入口"><a class="anchor" href="#按問題選對入口">#</a>按問題選對入口</h2>
+<p>動手改程式碼前，先按你手裡的問題挑對應的唯讀入口：</p>
+<div class="table-wrap"><table data-cols="4"><thead><tr><th>命令</th><th>適合什麼問題</th><th>主要查什麼證據</th><th>會給你什麼結果</th></tr></thead><tbody><tr><td data-label="命令"><code>/how</code></td><td data-label="適合什麼問題">模組怎麼運轉、新程式碼該放哪一層、哪個套件負責</td><td data-label="主要查什麼證據">即時閱讀原始碼與呼叫鏈</td><td data-label="會給你什麼結果">面向資深工程師的架構、執行流與分層歸屬說明</td></tr><tr><td data-label="命令"><code>/why</code></td><td data-label="適合什麼問題">當初為何這樣設計、事故覆盤、歷史閾值來由</td><td data-label="主要查什麼證據">Git 提交、PR 討論與變更紀錄</td><td data-label="會給你什麼結果">帶引用的歷史決策脈絡，區分事實、推論與紀錄空白</td></tr><tr><td data-label="命令"><code>/teach</code></td><td data-label="適合什麼問題">需要真正理解一個子系統、PR 或 Agent 的選型</td><td data-label="主要查什麼證據">平行呼叫 <code>/how</code> 與 <code>/why</code> 並融合</td><td data-label="會給你什麼結果">白話拆解與漸進式圖示，按你的節奏逐層展開</td></tr><tr><td data-label="命令"><code>/recall</code></td><td data-label="適合什麼問題">接續近期同類工作、找回決策和線上遺留問題</td><td data-label="主要查什麼證據">本人近期工作階段、共享工單與現網狀態</td><td data-label="會給你什麼結果">精簡現狀簡報、各執行緒狀態標籤與下一步行動</td></tr><tr><td data-label="命令"><code>/reframe</code></td><td data-label="適合什麼問題">看到古怪的遺留模式或現象，想先查清業界術語</td><td data-label="主要查什麼證據">你的描述與程式碼庫裡的相關程式碼</td><td data-label="會給你什麼結果">8 到 12 個專業術語、鄰域解法與重寫後的描述</td></tr></tbody></table></div>
+<h2 id="查清執行機制與程式碼歸屬how"><a class="anchor" href="#查清執行機制與程式碼歸屬how">#</a>查清執行機制與程式碼歸屬（<code>/how</code>）</h2>
+<p>接手陌生模組或準備往程式碼庫裡加新邏輯時，最常踩的坑是把程式碼放錯層、重複造輪子，或者漏掉呼叫鏈裡的隱式約束。直接把你的真實疑問發給 <code>/how</code>，無論是「怎麼跑」還是「新程式碼該放哪一層、哪個套件負責」，它都會給出基於目前原始碼的準確拆解。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/how 通知推播是怎麼做去重的？查詢訂閱者清單時有沒有 N+1 查詢？如果我要新增按使用者靜默時段過濾，這段邏輯應該放在哪個套件、哪一層最合適？</code></pre></div>
+<p><strong>發送後你會看到什麼</strong>：</p>
+<ol><li>Agent 派發一個唯讀子代理探索程式碼庫，全程不改動任何檔案。</li><li>回覆按資深工程師帶新人的口吻講清執行階段呼叫鏈、核心資料結構、容易踩坑的隱藏邏輯，並明確指出新程式碼應該落到哪個套件和層次，以及背後的職責邊界。</li></ol>
+<h2 id="追溯設計緣由事故覆盤與歷史閾值why"><a class="anchor" href="#追溯設計緣由事故覆盤與歷史閾值why">#</a>追溯設計緣由、事故覆盤與歷史閾值（<code>/why</code>）</h2>
+<p>原始碼只能告訴你「現在長這樣」，回答不了「為什麼當初把重試上限設成 5」「那段看似多餘的保底分支是不是為了防某次線上事故」。不要讓 Agent 對著程式碼猜理由，直接用 <code>/why</code> 查歷史紀錄。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/why 支付回呼的重試上限為什麼設成了 5 次？是某次線上事故覆盤定下來的，還是憑感覺寫的？現在這個前提還成立嗎？</code></pre></div>
+<p><strong>發送後你會看到什麼</strong>：</p>
+<ol><li>Agent 從 Git 提交、引入該程式碼的 PR 討論、後續修改紀錄和關聯文件裡取證，而不是只憑現有原始碼推測。</li><li>回覆會引用原作者寫下的理由，把 Agent 自己的推測明確標為推論，並坦白指出紀錄裡沒有答案的部分。因為「歷史上沒人寫過為什麼」本身就是重要結論。</li></ol>
+<p><code>/why</code> 和 <code>/how</code> 經常連著用。當你懷疑一段混亂程式碼背後有歷史包袱時，可以先跑 <code>/why</code> 摸清來由，再用 <code>/how</code> 梳理目前的執行路徑。</p>
+<h2 id="用大白話與漸進圖示真正搞懂teach"><a class="anchor" href="#用大白話與漸進圖示真正搞懂teach">#</a>用大白話與漸進圖示真正搞懂（<code>/teach</code>）</h2>
+<p>有時幾行摘要不夠用，你需要把機制真正裝進腦子裡，或者在評審一個關鍵 PR 時確認改動確實治本而不是治標。這時呼叫 <code>/teach</code>，用「說服我」的問法把被動講解變成可驗證的論證。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/teach 講清楚這個 PR 是怎麼改任務重試機制的，說服我它修的是根因而不是表面症狀。</code></pre></div>
+<p><strong>發送後你會看到什麼</strong>：</p>
+<ol><li>Agent 先快速定位涉及的程式碼範圍，再平行執行 <code>/how</code> 與 <code>/why</code>（小改動時只跑其中一個），把執行機制和歷史取捨融合成一份白話講解，同時保留 <code>/why</code> 的確定度表述，不把推測說成鐵證。</li><li>遇到三個以上連動部件時，它不會在末尾丟一張巨型總圖，而是畫一組漸進式圖示，每次只新增一個部件，讓你看著系統一步步拼起來。</li></ol>
+<p><code>/teach</code> 同樣適合反向盤問 Agent 自己的方案，例如直接問它「用 <code>/teach</code> 講清你為什麼這樣實作而不用訊息佇列，做了哪些取捨」。讓 Agent 解釋選擇會倒逼它回查原始碼並給出證據，而不是自信地敷衍過去。</p>
+<h2 id="改程式碼前先拉回歷史脈絡recall"><a class="anchor" href="#改程式碼前先拉回歷史脈絡recall">#</a>改程式碼前先拉回歷史脈絡（<code>/recall</code>）</h2>
+<p>如果你或團隊上週剛折騰過同一個模組，今天又收到新 Bug 或續做需求，直接開新對話會讓 Agent 遺失此前的嘗試、踩坑和回滾紀錄。動手前先跑一次 <code>/recall</code>。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/recall 幫我拉回上週匯出功能的全部進展、踩過的坑和線上未解決報錯，再看這份新的工單回饋。</code></pre></div>
+<p><strong>發送後你會看到什麼</strong>：</p>
+<ol><li>Agent 先向你確認檢索範圍（預設近 7 天與目前工作區），再一邊平行掃描你本人的近期工作階段紀錄，一邊清查共享紀錄（Issue、歷史提交與回滾、錯誤追蹤），最後用 <code>git</code> 和 <code>gh</code> 核對分支與 PR 的真實狀態。</li><li>回覆嚴格按四段交付：不超過 5 條的總體簡報、帶統一狀態標籤的執行緒清單（如 <code>[merged #N]</code>、<code>[open PR #N]</code>、<code>[in flight &lt;branch&gt;]</code>、<code>[reverted #N]</code>）、反覆出現的問題與曾被回滾的方案，以及目前最具體的一步行動建議。</li></ol>
+<p>如果你只是想接著恢復某一條中斷的對話或未完成的分支，而不是跨工作階段彙總專題背景，應直接在 <code>/poteto-mode</code> 裡走接手工作階段（<code>session-pickup</code>）清單，而不是 <code>/recall</code>。</p>
+<h2 id="遇到古怪遺留模式先正名再動手reframe"><a class="anchor" href="#遇到古怪遺留模式先正名再動手reframe">#</a>遇到古怪遺留模式，先正名再動手（<code>/reframe</code>）</h2>
+<p>翻老程式碼時，經常會撞見說不出名字的怪寫法，比如「業務寫庫後順手往另一張狀態表插一筆紀錄，再由定時輪詢掃表發訊息」。如果直接按字面描述讓 AI 改造，它很容易寫出脆弱的客製化修補程式。先交給 <code>/reframe</code> 查清業界標準叫法與成熟解法。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy>複製</button></div><pre><code class="language-text">/reframe 訂單模組每次寫業務表時都在同一個交易裡往 pending_events 表插一筆紀錄，再由背景定時輪詢推播給下游並改狀態。這種做法在業界叫什麼？改造時該注意哪些坑？</code></pre></div>
+<p><strong>發送後你會看到什麼</strong>：</p>
+<ol><li>如果你的描述可能對應多種問題，它會先列出候選問題和區分訊號，再給出 8 到 12 個按工程槓桿排序的專業術語（上例中會指向交易性發件箱模式、至少一次投遞與冪等消費等），每個術語都對應你原話裡的具體片段，並附經過核實的專案或論文出處。</li><li>它還會從 2 到 3 個鄰域借來成熟解法並指出類比失效的邊界，點出你沒提到但必須關心的盲區，最後用新術語重寫你的描述，方便你直接餵給 <code>/architect</code> 或 <code>/poteto-mode</code>。</li></ol>
+<h2 id="下一步讀什麼"><a class="anchor" href="#下一步讀什麼">#</a>下一步讀什麼</h2>
+<ul><li>已經看懂程式碼、準備動筆寫提示詞時，繼續看<a href="01-frame-prompts-and-steer.html">寫清任務提示與中途糾偏</a>。</li><li>準備在陌生模組上新增介面或重構邊界時，閱讀<a href="03-design-contracts-and-prototypes.html">在寫正式程式碼前鎖定契約、架構與原型</a>。</li><li>排查出的線索指向真實缺陷時，轉到<a href="04-investigate-and-fix-bugs.html">用 <code>/poteto-mode</code> 排查與修復 Bug</a>。</li><li>如果你是在評審同事的 PR 或歷史執行緒，查看<a href="10-review-others-prs-and-threads.html">評審他人 PR、拆解評論與核驗加速聲明</a>。</li></ul><nav class="pager"><a class="pager-card" href="../../zh-tw/explanation/01-why-verification-precedes-scale.html"><div class="pager-label">上一章 · 04</div><div class="pager-title">為什麼先建立驗證閉環，再放大平行規模</div></a><a class="pager-card" href="../../zh-tw/how-to/03-design-contracts-and-prototypes.html"><div class="pager-label">下一章 · 06</div><div class="pager-title">在寫正式程式碼前鎖定契約、架構與原型</div></a></nav></article>
+    </main>
+    <aside class="toc"><div class="toc-title">本章小節</div><a class="lvl-2" href="#按問題選對入口">按問題選對入口</a><a class="lvl-2" href="#查清執行機制與程式碼歸屬how">查清執行機制與程式碼歸屬（/how）</a><a class="lvl-2" href="#追溯設計緣由事故覆盤與歷史閾值why">追溯設計緣由、事故覆盤與歷史閾值（/why）</a><a class="lvl-2" href="#用大白話與漸進圖示真正搞懂teach">用大白話與漸進圖示真正搞懂（/teach）</a><a class="lvl-2" href="#改程式碼前先拉回歷史脈絡recall">改程式碼前先拉回歷史脈絡（/recall）</a><a class="lvl-2" href="#遇到古怪遺留模式先正名再動手reframe">遇到古怪遺留模式，先正名再動手（/reframe）</a><a class="lvl-2" href="#下一步讀什麼">下一步讀什麼</a></aside>
+  </div>
+  <button id="back-to-top" class="back-to-top" type="button" hidden aria-label="返回頂部"><svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg><span>返回頂部</span></button>
+  <script>
+    window.__SEARCH_INDEX_URL__ = "../../zh-tw/search-index.json";
+    window.__SEARCH_PREFIX__ = "../../zh-tw/";
+    window.__ARTICLES_PREFIX__ = "../../";
+    window.__NO_RESULTS_TEXT__ = "沒有相符結果";
+    window.__COPIED_TEXT__ = "已複製";
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+[
+  {
+    "title": "01. Démarrage rapide : installer, configurer et exécuter votre première tâche vérifiée",
+    "section": "Partie I · Prise en main et principes",
+    "url": "tutorials/01-first-verified-task.html",
+    "isArticle": false,
+    "headings": "Étape 1 : installer le plugin pstack Étape 2 : exécuter /setup-pstack pour configurer les modèles et budgets de raisonnement Étape 3 : exécuter votre première tâche vérifiée avec /poteto-mode Étape 4 : vérifier le résultat et les limites d'usage Pour aller plus loin",
+    "excerpt": "Démarrage rapide : installer, configurer et exécuter votre première tâche vérifiée Lorsque l'on débute avec l'IA pour écrire du code, celle-ci modifie souvent un fichier et déclare le travail terminé. Parfois, elle vérif"
+  },
+  {
+    "title": "02. Parcours complet d'une fonctionnalité de bout en bout, du contexte à la PR fusionnée",
+    "section": "Partie I · Prise en main et principes",
+    "url": "tutorials/02-end-to-end-feature-walkthrough.html",
+    "isArticle": false,
+    "headings": "Étape 1 : Aligner le contexte, le code source et les décisions passées Étape 2 : Explorer avec un prototype jetable et figer les interfaces Étape 3 : Découper en étapes de PR vérifiables avec multi-phase-plan Étape 4 : Implémenter par phases, nettoyer et lancer une revue adversariale Étape 5 : Ouvrir la PR, surveiller la CI et vérifier avant de fusionner Comment corriger le tir quand le flux dévie Pour aller plus loin",
+    "excerpt": "Parcours complet d'une fonctionnalité de bout en bout, du contexte à la PR fusionnée Après avoir réussi votre première tâche sur un point de terminaison unique, l'étape suivante consiste à appliquer pstack à une véritabl"
+  },
+  {
+    "title": "03. Démarrer /poteto-mode, affiner les prompts et recadrer en cours d'exécution",
+    "section": "Partie I · Prise en main et principes",
+    "url": "how-to/01-frame-prompts-and-steer.html",
+    "isArticle": false,
+    "headings": "Démarrer /poteto-mode, changer de tâche et éviter les retouches triviales Interroger d'abord /poteto-help sans dépenser de jetons d'exécution Énoncer l'objectif et les critères d'acceptation plutôt que lister des compétences Quatre façons d'affiner votre prompt avant d'éditer le code 1. Vérifier la compréhension avec /in-your-own-words 2. Approfondir votre prompt avec /sharpen 3. Ajouter les termes techniques avec /reframe 4. Apprendre le code et les arbitrages avec /teach Recadrer en une phrase lorsque l'exécution dévie Pour aller plus loin",
+    "excerpt": "Démarrer /poteto-mode, affiner les prompts et recadrer en cours d'exécution Deux erreurs reviennent fréquemment lorsqu'on donne des instructions à une IA : rester trop vague ou tout microgérer étape par étape. Dire simpl"
+  },
+  {
+    "title": "04. Pourquoi la vérification précède la mise à l'échelle",
+    "section": "Partie I · Prise en main et principes",
+    "url": "explanation/01-why-verification-precedes-scale.html",
+    "isArticle": false,
+    "headings": "Le parallélisme met-il à l'échelle la vitesse de livraison ou la dette de revue ? Remplacer la confiance aveugle dans le modèle par des preuves reproductibles Transformer la répétition manuelle en levier réexécutable Encoder les leçons répétées dans des garde-fous structurels Comment trois défenses soutiennent un parallélisme fiable Pour aller plus loin",
+    "excerpt": "Pourquoi la vérification précède la mise à l'échelle Lorsqu'on découvre les outils de codage IA, une intuition revient souvent : si un agent écrit du code rapidement, en lancer cinq ou dix en parallèle devrait multiplier"
+  },
+  {
+    "title": "05. Comprendre une base de code inconnue, les responsabilités et l'historique de conception",
+    "section": "Partie II · Développement quotidien et vérification",
+    "url": "how-to/02-understand-unfamiliar-code.html",
+    "isArticle": false,
+    "headings": "Choisir la bonne compétence selon votre question Retracer le comportement à l'exécution et les responsabilités (/how) Retracer les choix de conception, les post-mortems et les seuils historiques (/why) Construire une réelle compréhension avec des explications claires (/teach) Reconstruire le contexte préalable avant de modifier (/recall) Nommer les patterns anciens inhabituels avant de les modifier (/reframe) Pour aller plus loin",
+    "excerpt": "Comprendre une base de code inconnue, les responsabilités et l'historique de conception Modifier du code que vous ne comprenez pas est le moyen le plus rapide d'introduire des régressions subtiles, et cela vaut autant po"
+  },
+  {
+    "title": "06. Verrouiller les contrats, l'architecture et les prototypes avant de coder",
+    "section": "Partie II · Développement quotidien et vérification",
+    "url": "how-to/03-design-contracts-and-prototypes.html",
+    "isArticle": false,
+    "headings": "Rédiger d'abord le README côté appelant pour verrouiller le contrat Définir la forme des interfaces et la propriété de l'état avec /architect Explorer les options avec des prototypes jetables (prototype) Tester la robustesse avec /interrogate et figer le plan Dérives fréquentes et corrections rapides Pour aller plus loin",
+    "excerpt": "Verrouiller les contrats, l'architecture et les prototypes avant de coder Lorsqu'elles conçoivent un nouveau module ou une modification transversale, les équipes tombent généralement dans l'un des deux pièges suivants : "
+  },
+  {
+    "title": "07. Diagnostiquer et corriger les bugs avec /poteto-mode",
+    "section": "Partie II · Développement quotidien et vérification",
+    "url": "how-to/04-investigate-and-fix-bugs.html",
+    "isArticle": false,
+    "headings": "Scénario 1 : Enquête de code en lecture seule (investigation) Scénario 2 : Diagnostic sur processus actif (runtime-forensics) Scénario 3 : Reproduire et corriger les bugs (bug-fix) Scénario 4 : Piloter les corrections avec /tdd et gérer les tests instables Comment corriger l'IA lorsqu'elle saute des étapes Pour aller plus loin",
+    "excerpt": "Diagnostiquer et corriger les bugs avec /poteto-mode Lorsque vous demandez directement à une IA de corriger un bug, elle lit souvent quelques lignes de code, devine une cause et ajoute des vérifications de valeur nulle. "
+  },
+  {
+    "title": "08. Développer des fonctionnalités et refactoriser en toute sécurité avec /poteto-mode",
+    "section": "Partie II · Développement quotidien et vérification",
+    "url": "how-to/05-build-features-and-refactor.html",
+    "isArticle": false,
+    "headings": "Scénario 1 : Développer une nouvelle fonctionnalité (feature) Scénario 2 : Refactorisation structurelle sans changer le comportement (refactoring) Scénario 3 : Migration d'interface au pixel près (visual-parity) Dérives fréquentes et corrections rapides Pour aller plus loin",
+    "excerpt": "Développer des fonctionnalités et refactoriser en toute sécurité avec /poteto-mode Lorsque vous demandez directement à une IA d'ajouter une fonctionnalité ou de nettoyer du code ancien, elle écrit souvent de la logique a"
+  },
+  {
+    "title": "09. Profiler les goulots d'étranglement et optimiser les performances avec /poteto-mode",
+    "section": "Partie II · Développement quotidien et vérification",
+    "url": "how-to/06-profile-and-optimize-perf.html",
+    "isArticle": false,
+    "headings": "Scénario 1 : Corriger un point de terminaison ou une tâche lente (perf-issue) Scénario 2 : Analyser des fichiers de trace enregistrés (trace-forensics) Scénario 3 : Mener une optimisation de métrique en plusieurs tours (hillclimb) Vérifier chaque série de chiffres avec /benchmark-checklist Pour aller plus loin",
+    "excerpt": "Profiler les goulots d'étranglement et optimiser les performances avec /poteto-mode Lorsque vous demandez directement à une IA d'optimiser du code lent, elle ajoute souvent une couche de cache rapide ou ajuste une boucle"
+  },
+  {
+    "title": "10. Créer des skills de vérification à l'exécution reproductibles pour votre projet",
+    "section": "Partie II · Développement quotidien et vérification",
+    "url": "how-to/07-build-runtime-verification.html",
+    "isArticle": false,
+    "headings": "Générer un manuel de vérification projet avec /create-verification-skill Appeler /verify-* au quotidien Concevoir des CLI internes et scripts d'exploitation pour humains et agents (build-the-lever) Maintenir la carte des fonctionnalités à jour avec /maintain-verification-skill Erreurs courantes et comment les corriger Pour aller plus loin",
+    "excerpt": "Créer des skills de vérification à l'exécution reproductibles pour votre projet À chaque nouvelle conversation avec une IA, l'agent agit comme s'il découvrait votre dépôt pour la première fois. Il ignore comment démarrer"
+  },
+  {
+    "title": "11. Détecter les bugs de concurrence et de machines à états grâce à la vérification formelle et aux diagrammes d'états",
+    "section": "Partie II · Développement quotidien et vérification",
+    "url": "how-to/08-formal-verification-and-statecharts.html",
+    "isArticle": false,
+    "headings": "Scénario 1 : Créer une vérification formelle pour les invariants critiques (/create-formal-verification-skill) Scénario 2 : Garder les modèles synchronisés après refactorisation (/maintain-formal-verification-skill) Scénario 3 : Transformer les modèles TLA+ en diagrammes d'états lisibles par le métier (/statechart) Scénario 4 : Visualiser nativement les preuves Lean 4 (v0.15.50) Erreurs courantes et corrections rapides Pour aller plus loin",
+    "excerpt": "Détecter les bugs de concurrence et de machines à états grâce à la vérification formelle et aux diagrammes d'états Les tests unitaires et la vérification à l'exécution couvrent les chemins que vous pilotez activement. Le"
+  },
+  {
+    "title": "12. Développement parallèle et revue de code multi-angles",
+    "section": "Partie III · Collaboration parallèle, livraison et équipe",
+    "url": "how-to/09-parallel-work-and-code-review.html",
+    "isArticle": false,
+    "headings": "Scénario 1 : Mettre en concurrence des implémentations et fusionner le meilleur (/arena) Scénario 2 : Découper la couverture et exécuter des tâches par lots en parallèle (/swarm) Scénario 3 : Chasse aux bugs contradictoire et analyse d'impact (/interrogate et /blast-radius) Scénario 4 : Supprimer les commentaires parasites et resserrer les types TypeScript Pièges courants et phrases de recadrage Pour aller plus loin",
+    "excerpt": "Développement parallèle et revue de code multi-angles Lorsqu'une seule IA écrit du code selon un unique axe de réflexion, elle choisit souvent la mauvaise structure dès la première étape ou corrige une erreur immédiate t"
+  },
+  {
+    "title": "13. Relire les PR des coéquipiers et gérer les fils de revue humains",
+    "section": "Partie III · Collaboration parallèle, livraison et équipe",
+    "url": "how-to/10-review-others-prs-and-threads.html",
+    "isArticle": false,
+    "headings": "Scénario 1 : Comprendre une PR et tester sa cause racine avec /teach Scénario 2 : Vérifier un petit diff douteux avec /blast-radius Scénario 3 : Évaluer un gain de vitesse annoncé avec /benchmark-checklist Scénario 4 : Mettre à l'épreuve une branche entrante avec /interrogate Scénario 5 : Répondre aux fils humains et bots ou lancer des contrôles ponctuels avec babysit Référence rapide pour la revue de PR et le traitement des fils Pour aller plus loin",
+    "excerpt": "Relire les PR des coéquipiers et gérer les fils de revue humains La revue de la PR d'un coéquipier échoue généralement de deux manières. Soit vous parcourez le diff en diagonale, approuvez parce qu'il paraît plausible et"
+  },
+  {
+    "title": "14. Livrer des PR, surveiller la CI et fusionner en toute sécurité",
+    "section": "Partie III · Collaboration parallèle, livraison et équipe",
+    "url": "how-to/11-pr-shipping-and-babysit.html",
+    "isArticle": false,
+    "headings": "Scénario 1 : Ouvrir une PR prête pour la revue (opening-a-pr) Scénario 2 : Rédiger des messages de commit, journaux de changements et corps de PR nets avec /technical-writing et /unslop Scénario 3 : Surveiller les contrôles de PR (babysit en mode drive) Scénario 4 : Vérification indépendante et fusion empilée (shipping) Scénario 5 : Découper un gros chantier en plan de PR multi-phases (multi-phase-plan) Scénario 6 : Nettoyer les worktrees obsolètes et l'espace disque (worktree-cleanup) Dérives fréquentes et phrases de recadrage Pour aller plus loin",
+    "excerpt": "Livrer des PR, surveiller la CI et fusionner en toute sécurité Faire passer les tests localement ne représente que la moitié de la livraison. Lorsque vous laissez une IA ouvrir des PR, surveiller la CI et fusionner vers "
+  },
+  {
+    "title": "15. Exécutions autonomes nocturnes, mise en pause et passation",
+    "section": "Partie III · Collaboration parallèle, livraison et équipe",
+    "url": "how-to/12-overnight-and-handover.html",
+    "isArticle": false,
+    "headings": "Exécutions nocturnes sur une tâche unique : autonomous-run et /loop Livraison parallèle par lots : autopilot-full et autopilot-stack Workflows sur mesure quand aucun playbook ne convient : /figure-it-out Mettre en pause proprement et reprendre des branches : pause-safely et session-pickup Mettre en pause en sécurité avec pause-safely Reprendre une branche précédente avec session-pickup Se remettre à niveau vite et auditer les décisions au retour Aller plus loin",
+    "excerpt": "Exécutions autonomes nocturnes, mise en pause et passation Lorsque vous laissez une IA fonctionner seule pendant des heures, deux modes d'échec apparaissent rapidement. Sans condition de fin objective, elle s'arrête trop"
+  },
+  {
+    "title": "16. Standards d'équipe et skills personnalisés",
+    "section": "Partie III · Collaboration parallèle, livraison et équipe",
+    "url": "how-to/13-team-standards-and-custom-skills.html",
+    "isArticle": false,
+    "headings": "Verrouiller les erreurs récurrentes hors du dépôt avec /correct Transformer les leçons de session en modifications de skills avec /reflect Créer des skills de workflow personnalisés et les tester à l'aveugle (eval) Générer un skill de mode personnel et rédiger des skills de tâche Tester à l'aveugle les modifications de skills avec eval Garder une documentation nette avec /technical-writing, /unslop et /bro Aller plus loin",
+    "excerpt": "Standards d'équipe et skills personnalisés Corriger une IA dans le chat ne protège que la conversation en cours ; une nouvelle session reproduira exactement la même erreur. Un nouvel agent examine les fichiers qu'il ouvr"
+  },
+  {
+    "title": "17. Architecture, adaptateurs et automatisation sûre",
+    "section": "Partie III · Collaboration parallèle, livraison et équipe",
+    "url": "explanation/02-architecture-and-safe-automation.html",
+    "isArticle": false,
+    "headings": "Le routeur à chargement paresseux /poteto-mode et l'isolation par sous-agents Routage de modèles par rôle et adaptateurs multi-hôtes Le code comme mémoire durable et les quatre étapes vers une automatisation sûre Aller plus loin",
+    "excerpt": "Architecture, adaptateurs et automatisation sûre Comprendre le fonctionnement interne de pstack tient en trois idées : comment le routeur protège une fenêtre de contexte finie, comment le routage de modèles et les adapta"
+  },
+  {
+    "title": "18. Comparer pstack aux principaux workflows d'ingénierie IA",
+    "section": "Partie III · Collaboration parallèle, livraison et équipe",
+    "url": "explanation/03-comparing-ai-engineering-workflows.html",
+    "isArticle": false,
+    "headings": "Panorama de six workflows majeurs Analyse détaillée : comment chacun se distingue de pstack 1. Face à /grill-me de Matt Pocock (mattpocock/skills) 2. Face à obra/superpowers 3. Face à garrytan/gstack 4. Face à EveryInc/compound-engineering-plugin 5. Face à github/spec-kit et BMAD-METHOD Comment choisir et les combiner Aller plus loin",
+    "excerpt": "Comparer pstack aux principaux workflows d'ingénierie IA Une fois qu'une équipe dépasse le prompting ponctuel dans le chat, la question suivante est de savoir quel harnais d'ingénierie donne les résultats les plus fiable"
+  },
+  {
+    "title": "19. Limites de coût, mises à niveau et FAQ de dépannage",
+    "section": "Partie III · Collaboration parallèle, livraison et équipe",
+    "url": "how-to/14-cost-boundaries-and-troubleshooting.html",
+    "isArticle": false,
+    "headings": "Quand ne pas utiliser /poteto-mode et comment en sortir Maîtriser les coûts en jetons et en modèles Routage à coût nul et dépannage avec /poteto-help Notes de mise à niveau et de migration Aller plus loin",
+    "excerpt": "Limites de coût, mises à niveau et FAQ de dépannage pstack échange davantage de jetons et de temps d'horloge contre des sous-agents, une vérification indépendante et des panels de revue multi-modèles. Lancer tout le work"
+  },
+  {
+    "title": "20. Aide-mémoire des playbooks pour les 22 listes de contrôle",
+    "section": "Partie IV · Références complètes et glossaire",
+    "url": "reference/01-playbooks-reference.html",
+    "isArticle": false,
+    "headings": "Glossaire technique rapide Recherche et triage Implémentation Vérification et optimisation PR et livraison Automatisation et méta Solution de repli lorsqu'aucun playbook ne correspond Pour aller plus loin",
+    "excerpt": "Aide-mémoire des playbooks pour les 22 listes de contrôle /poteto-mode est le point d'entrée principal des tâches dans pstack. Lorsque vous envoyez une demande, l'agent l'associe à l'une des 22 listes de contrôle intégré"
+  },
+  {
+    "title": "21. Référence complète des 35 skills et 2 agents intégrés",
+    "section": "Partie IV · Références complètes et glossaire",
+    "url": "reference/02-skills-reference.html",
+    "isArticle": false,
+    "headings": "Modes d'invocation et limites communes Référence rapide des 35 skills fonctionnels Entrée, configuration et aide (3 skills) Formulation des besoins et communication (6 skills) Compréhension du code et récupération de contexte (4 skills) Architecture, programmation et revue de code (7 skills) Collaboration parallèle, tâches longues et configuration d'outils (5 skills) Synchronisation de l'avancement de session (2 skills) Vérification à l'exécution et vérification formelle (5 skills) Capitalisation des apprentissages et normes d'équipe (3 skills) Référence rapide des 2 agents intégrés Capacités proches et limites des commandes hôtes Comment choisir entre des skills similaires Commandes slash courantes non intégrées à pstack Fonctionnalités propres à Cursor et comportement d'omission dans Antigravity Pour aller plus loin",
+    "excerpt": "Référence complète des 35 skills et 2 agents intégrés Cette référence s'appuie sur le code source local du plugin pstack (v0.15.50). Elle couvre les 35 Skills fonctionnels (ensembles d'instructions de tâche chargés à la "
+  },
+  {
+    "title": "22. Référence des 24 principes d'ingénierie",
+    "section": "Partie IV · Références complètes et glossaire",
+    "url": "reference/03-principles-reference.html",
+    "isArticle": false,
+    "headings": "Comment utiliser cette référence Principes de conception fondamentaux (10) Principes d'architecture et de frontières de données (6) Principes de vérification et de débogage (5) Principes de délégation et de collaboration (2) Métaprincipe (1) Prompts de correction fréquents Pour aller plus loin",
+    "excerpt": "Référence des 24 principes d'ingénierie Dans pstack (v0.15.50), un principe d'ingénierie est une règle de décision, pas une liste de contrôle étape par étape de Playbook ni un outil Skill autonome. /poteto-mode charge ch"
+  },
+  {
+    "title": "23. Référence spécialisée, configuration multi-hôte et glossaire",
+    "section": "Partie IV · Références complètes et glossaire",
+    "url": "reference/04-specialized-reference-and-glossary.html",
+    "isArticle": false,
+    "headings": "Les 16 règles d'ingénierie TypeScript Référence rapide des paramètres /statechart, de Pele et de Lean 4 API de vue TLA+, budgets et rendu Pele Sorties Lean 4 (v4.34.1), intégrité des vues et codes de sortie Référence rapide du câblage de la page de contrôle /make-bot-ui Glossaire du manuel Référence d'installation et de mise à niveau multi-hôte Pour aller plus loin",
+    "excerpt": "Référence spécialisée, configuration multi-hôte et glossaire Cette page rassemble cinq références fréquemment consultées : les 16 règles d'ingénierie TypeScript de /typescript-best-practices, les drapeaux et codes de sor"
+  },
+  {
+    "title": "为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构",
+    "section": "Essais approfondis (ZH)",
+    "url": "articles/01-architecture.html",
+    "isArticle": true,
+    "headings": "深度第 1 篇",
+    "excerpt": "单一入口 /poteto-mode 与 22 个 Playbook 路由、主从上下文隔离及分角色模型预算。"
+  },
+  {
+    "title": "从编译通过到证明能跑：pstack 的单任务开发与排障流程",
+    "section": "Essais approfondis (ZH)",
+    "url": "articles/02-dev-debug-loop.html",
+    "isArticle": true,
+    "headings": "深度第 2 篇",
+    "excerpt": "把写代码和验收代码拆开，用 /architect、CLI 与 Feature Map 实证交付。"
+  },
+  {
+    "title": "什么时候该上多代理：分清 /arena、/swarm 与 /interrogate",
+    "section": "Essais approfondis (ZH)",
+    "url": "articles/03-multi-agent.html",
+    "isArticle": true,
+    "headings": "深度第 3 篇",
+    "excerpt": "比方案、分片干活与找茬审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。"
+  },
+  {
+    "title": "24 条原则与 /correct：把一次纠偏变成永久防线",
+    "section": "Essais approfondis (ZH)",
+    "url": "articles/04-principles-correct.html",
+    "isArticle": true,
+    "headings": "深度第 4 篇",
+    "excerpt": "用一句原则把跑偏代理拉回正轨，并用四级修复阶梯改仓库而非改提示词。"
+  },
+  {
+    "title": "无人值守、安全合入与跨平台适配：pstack 的工程化收官",
+    "section": "Essais approfondis (ZH)",
+    "url": "articles/05-shipping-autonomous.html",
+    "isArticle": true,
+    "headings": "深度第 5 篇",
+    "excerpt": "退出谓词与晨间审计、非作者 Verdict 与 git patch-id 防漂移，以及跨平台适配器。"
+  }
+]
