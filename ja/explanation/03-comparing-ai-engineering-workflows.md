@@ -8,7 +8,7 @@
 
 | フレームワーク | エントリーポイントと代表コマンド | 最も強い工程 | 教訓の永続化方法 | 最適な適用場面 |
 | --- | --- | --- | --- | --- |
-| `pstack` (Lauren Tan) | 22個の Playbook、35個の Skill、24個の Principle をロードする単一 `/poteto-mode` ルーター | ランタイム証明、ブラウンフィールドのデバッグとプロファイリング、マルチモデルレビュー（`/interrogate`、`/arena`）、TLA+/Lean 4 | `/correct` の4層ラダー：コード構造・型・テストを最優先し、文章ルールは最後 | 複雑な既存コードベース、高信頼性デリバリー、バグ修正・性能改善・リファクタリング・夜間実行を1体系で網羅したいチーム |
+| `pstack` (Lauren Tan) | 22個の Playbook、36個の Skill、24個の Principle をロードする単一 `/poteto-mode` ルーター | ランタイム証明、ブラウンフィールドのデバッグとプロファイリング、マルチモデルレビュー（`/interrogate`、`/arena`）、TLA+/Lean 4 | `/correct` の4層ラダー：コード構造・型・テストを最優先し、文章ルールは最後 | 複雑な既存コードベース、高信頼性デリバリー、バグ修正・性能改善・リファクタリング・夜間実行を1体系で網羅したいチーム |
 | `mattpocock/skills` (Matt Pocock) | `/grill-me` -> `/to-spec` -> `/to-tickets` -> `/tdd` -> `/code-review` | 曖昧さがなくなるまで推奨回答付きで決定木を辿るコーディング前インタビュー | `/grill-with-docs` によるリポジトリへの ADR と用語集の書き出し | コーディング前に認識合わせが必要な曖昧な仕様や未確定の API 境界 |
 | `obra/superpowers` (Jesse Vincent) | `brainstorming` -> `writing-plans` -> `subagent-driven-development` -> TDD | 厳格なプロセスゲート：2〜5分のアトミックタスク、タスクごとの新規サブエージェント、厳格な Red-Green TDD | モジュール化された Markdown スキルと2段階レビュー（仕様準拠、次にコード品質） | 厳格な TDD 規律によってエージェントのテスト省略を防ぎたいテスト基盤付きリポジトリ |
 | `garrytan/gstack` (Garry Tan / YC) | `/office-hours`, `/plan-ceo-review` -> `/review` -> `/browse`, `/qa` -> `/ship` | プロダクト/CEO 視点のフレーミングとライブ E2E UI QA 用の常駐 Chromium デーモン（`/browse`） | ロールベースの `SKILL.md` コマンドと証拠付きの PR/CHANGELOG 出荷 | ブラウザレベルの検証と高速リリースを重視する Web/SaaS スタートアップ |

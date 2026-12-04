@@ -69,7 +69,7 @@
 | --- | --- |
 | `Playbook` | `/poteto-mode`에 내장된 22개의 단계별 체크리스트 중 하나로, 특정 유형의 엔지니어링 작업에 대한 발동 조건, 단계, 검증 게이트, 산출물을 정의합니다. |
 | `Principle` | 주요 분기점에서 `/poteto-mode`가 지연 로드하는 24개의 엔지니어링 의사결정 규칙 중 하나로, 설계 트레이드오프, 검증 기준, 작업 중 궤도 수정을 관장합니다. |
-| `Skill` | 직접 호출되거나 Playbook에 의해 라우팅되는 온디맨드 지침 패키지입니다(`pstack`은 35개의 비원칙 Skill을 제공하며 프로젝트 로컬 Skill도 생성할 수 있습니다). |
+| `Skill` | 직접 호출되거나 Playbook에 의해 라우팅되는 온디맨드 지침 패키지입니다(`pstack`은 36개의 비원칙 Skill을 제공하며 프로젝트 로컬 Skill도 생성할 수 있습니다). |
 | `Harness` | Cursor 도구 이름, 모델 등급, 파일 경로를 다른 호스트 플랫폼에 매핑하는 호스트 어댑터 계층(예: `docs/harness/antigravity.md` 또는 `claude-code.md`)입니다. |
 | `worktree` | 각 브랜치에 별도 폴더를 부여해 동시 실행 중인 서브에이전트들이 커밋되지 않은 파일로 충돌하지 않고 브랜치를 편집하고 검증할 수 있게 해 주는 Git의 다중 작업 트리 기능입니다. |
 | `Verdict` | 독립 검증자(verifier) 에이전트가 실제 테스트와 diff 감사를 마친 뒤 발행하는 구조화된 승인 판정(`PASS`, `PASS+NOTES`, 또는 차단됨)입니다. `shipping` 또는 `autopilot-full`이 main에 병합하기 전에 필수입니다. |
@@ -84,13 +84,13 @@
 
 ## 크로스 호스트 설치 및 업그레이드 레퍼런스
 
-`pstack`(`v0.15.50`)은 Cursor, Claude Code, Antigravity를 지원합니다. 아래 표에서 설치 명령, 슬래시 접두사, 모델 규칙 경로, 업그레이드 절차를 확인하세요.
+`pstack`(`v0.15.51`)은 Cursor, Claude Code, Antigravity를 지원합니다. 아래 표에서 설치 명령, 슬래시 접두사, 모델 규칙 경로, 업그레이드 절차를 확인하세요.
 
-| 호스트 플랫폼 | 설치 방법 | 슬래시 명령 형식 | 모델 규칙 파일 경로 | 프로젝트 및 개인 스킬 디렉터리 | 업그레이드 및 갱신 안내 (`v0.15.50`) |
+| 호스트 플랫폼 | 설치 방법 | 슬래시 명령 형식 | 모델 규칙 파일 경로 | 프로젝트 및 개인 스킬 디렉터리 | 업그레이드 및 갱신 안내 (`v0.15.51`) |
 | --- | --- | --- | --- | --- | --- |
 | Cursor | 채팅에서 `/add-plugin pstack` 실행 | `/poteto-mode` (`Option+Enter` 또는 `Alt+Enter`로 영구 Custom Mode 활성화) | `~/.cursor/rules/pstack-models.mdc` | `.cursor/skills/`, `~/.cursor/skills/` | 플러그인 관리자를 통해 업데이트합니다. 기본 모델 할당이 바뀔 때마다 `/setup-pstack`을 다시 실행하면 사용자 지정 오버라이드는 유지하면서 구식 기본값만 새로 고칩니다. |
 | Claude Code | `/plugin marketplace add cursor/plugins` 실행 후 `/plugin install pstack@cursor-plugins` 실행 | 네임스페이스 형식 `/pstack:<name>` (예: `/pstack:poteto-mode`, `/pstack:setup-pstack`) | `~/.claude/rules/pstack-models.md` | Claude Code 플러그인 및 규칙 경로를 따름 (`docs/harness/claude-code.md` 참조) | 서드파티 마켓플레이스는 기본적으로 자동 업데이트가 꺼져 있습니다. `/plugin`을 열어 **Marketplaces** 아래에서 `cursor-plugins`를 선택한 뒤 **enable auto-update**를 선택하거나, `claude plugin update pstack@cursor-plugins`를 실행하세요. |
-| Antigravity | `~/.gemini/config/plugins/pstack`(전역) 또는 `<workspace>/.agents/plugins/pstack`(작업공간)에 플러그인 배치 | `/poteto-mode` (플러그인 접두사 없음) | `~/.gemini/config/rules/pstack-models.md` (`trigger: always_on` YAML 프론트매터가 반드시 있어야 하며, 없으면 조용히 무시됨) | `.agents/skills/` (작업공간), `~/.gemini/config/skills/` (전역) | `v0.15.50`을 동기화한 뒤 `/setup-pstack`을 다시 실행해 역할을 `inherit`, `pro`, `flash`, 또는 `flash_lite`에 매핑하고 새 세션을 시작하세요. Cursor 전용 단계는 `docs/harness/antigravity.md`에 따라 매핑되거나 한 줄 건너뜀 메시지를 출력합니다. |
+| Antigravity | `~/.gemini/config/plugins/pstack`(전역) 또는 `<workspace>/.agents/plugins/pstack`(작업공간)에 플러그인 배치 | `/poteto-mode` (플러그인 접두사 없음) | `~/.gemini/config/rules/pstack-models.md` (`trigger: always_on` YAML 프론트매터가 반드시 있어야 하며, 없으면 조용히 무시됨) | `.agents/skills/` (작업공간), `~/.gemini/config/skills/` (전역) | `v0.15.51`을 동기화한 뒤 `/setup-pstack`을 다시 실행해 역할을 `inherit`, `pro`, `flash`, 또는 `flash_lite`에 매핑하고 새 세션을 시작하세요. Cursor 전용 단계는 `docs/harness/antigravity.md`에 따라 매핑되거나 한 줄 건너뜀 메시지를 출력합니다. |
 
 ## 다음 단계
 

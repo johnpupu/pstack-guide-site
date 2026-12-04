@@ -1,6 +1,6 @@
 # 24 条工程原则速查表
 
-在 `pstack`（`v0.15.50`）中，工程原则（Principle）不是从头走到尾的操作清单（那是 Playbook），也不是具体工具或脚本（那是 Skill），而是 `/poteto-mode` 在任务推进到特定拐点时按需加载（lazy loading）的决策准绳。触发对应条件时，Agent 必须先完整读取该原则的 `SKILL.md` 文件，再按约束做出工程取舍，并在回复中点名哪条原则改变了哪项具体决策。
+在 `pstack`（`v0.15.51`）中，工程原则（Principle）不是从头走到尾的操作清单（那是 Playbook），也不是具体工具或脚本（那是 Skill），而是 `/poteto-mode` 在任务推进到特定拐点时按需加载（lazy loading）的决策准绳。触发对应条件时，Agent 必须先完整读取该原则的 `SKILL.md` 文件，再按约束做出工程取舍，并在回复中点名哪条原则改变了哪项具体决策。
 
 全部 24 条原则按工程职责分为 5 组：Core（10 条）、Architecture（6 条）、Verification（5 条）、Delegation（2 条）、Meta（1 条）。下表为每一条原则都配好了可直接复制发送的一句话纠偏指令和关联实战章节。
 
@@ -74,5 +74,5 @@
 ## 下一步读什么
 
 - 学习在对话中途用原则短句纠偏的完整操作方法：[写好提示词与中途纠偏](../how-to/01-frame-prompts-and-steer.md)。
-- 查阅 22 个 Playbook 与 35 个 Skill 的触发与分工：[Playbooks 全量速查表](01-playbooks-reference.md)、[Skills 与 Agent 全量速查表](02-skills-reference.md)。
+- 查阅 22 个 Playbook 与 36 个 Skill 的触发与分工：[Playbooks 全量速查表](01-playbooks-reference.md)、[Skills 与 Agent 全量速查表](02-skills-reference.md)。
 - 查看 TypeScript 16 条实践规则与全书术语定义：[专项速查、跨宿主安装与全书术语表](04-specialized-reference-and-glossary.md)。

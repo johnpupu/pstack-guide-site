@@ -1,18 +1,18 @@
-# 35개 Skill 및 2개 내장 Agent 전체 참조
+# 36개 Skill 및 2개 내장 Agent 전체 참조
 
-이 참조 문서는 로컬 `pstack` 플러그인 소스 코드(`v0.15.50`)를 기반으로 작성되었습니다. 전체 35개 기능성 Skill(온디맨드 작업 지침 패키지)과 2개 내장 Agent(메인 세션이 파견하는 서브에이전트)를 다룹니다. 24개 `principle-*` 코딩 원칙은 실행 중 `/poteto-mode`가 필요에 따라 불러오는 개별 규칙 제약이므로 이 35개 기능성 Skill 목록에서는 제외됩니다.
+이 참조 문서는 로컬 `pstack` 플러그인 소스 코드(`v0.15.51`)를 기반으로 작성되었습니다. 전체 36개 기능성 Skill(온디맨드 작업 지침 패키지)과 2개 내장 Agent(메인 세션이 파견하는 서브에이전트)를 다룹니다. 24개 `principle-*` 코딩 원칙은 실행 중 `/poteto-mode`가 필요에 따라 불러오는 개별 규칙 제약이므로 이 36개 기능성 Skill 목록에서는 제외됩니다.
 
 ## 호출 방식과 공통 경계
 
 아래 표를 사용하기 전에 `pstack`이 기능을 불러오는 세 가지 방식을 먼저 구분해야 합니다.
 
-- **자동 자연어 트리거.** 35개 Skill 중 오직 `/setup-pstack`만 `disable-model-invocation: true`가 생략되어 있습니다. 대화 중에 모델 설정이나 추론 예산을 언급하면 시스템이 이를 자동으로 불러옵니다. 나머지 34개 Skill은 모델이 임의로 불러오지 못하도록 막혀 있습니다.
+- **자동 자연어 트리거.** 36개 Skill 중 오직 `/setup-pstack`만 `disable-model-invocation: true`가 생략되어 있습니다. 대화 중에 모델 설정이나 추론 예산을 언급하면 시스템이 이를 자동으로 불러옵니다. 나머지 35개 Skill은 모델이 임의로 불러오지 못하도록 막혀 있습니다.
 - **명시적 사용자 트리거.** 채팅 입력창에 `/<name>`을 입력하면 Skill을 직접 실행할 수 있습니다. Claude Code에서 플러그인을 사용하는 경우 `/pstack:poteto-mode`처럼 명령 앞에 플러그인 접두사 `/pstack:<name>`이 붙습니다.
 - **내부 워크플로 라우팅.** `pstack`의 기본 작업 진입점인 `/poteto-mode`를 시작하면 요청을 Playbook(단계별 체크리스트)에 매칭하고 필요에 따라 다른 Skill을 호출합니다. 예를 들어 모듈 간 인터페이스를 변경하기 전에 `/architect`를 호출하거나 문서를 전달하기 전에 `/unslop`을 호출합니다. Cursor에서는 `/poteto-mode`에서 Enter를 누르면 몇 턴 동안만 적용됩니다. `Option+Enter`(Mac) 또는 `Alt+Enter`(Windows)를 누르면 Custom Mode(영구 모드)로 설정되어 종료하거나 `new task`를 입력해 작업을 전환할 때까지 세션 전체에서 활성 상태로 유지됩니다.
 
 일부 Skill은 모델 역할이나 파일 경로 범위도 지정합니다. 예를 들어 `/typescript-best-practices`는 `paths: ["**/*.ts", "**/*.tsx"]`를 사용해 적용 범위를 제한합니다. `arena`, `swarm`, `interrogate` 같은 멀티 에이전트 워크플로는 `/setup-pstack`으로 생성한 모델 설정 파일(Cursor에서는 `~/.cursor/rules/pstack-models.mdc`, Antigravity에서는 `~/.gemini/config/rules/pstack-models.md`)을 읽습니다.
 
-## 35개 기능성 Skill 빠른 참조
+## 36개 기능성 Skill 빠른 참조
 
 ### 진입, 설정 및 도움말 (3개 Skill)
 
@@ -81,11 +81,12 @@
 | `/maintain-formal-verification-skill` | 수동 `/maintain-formal-verification-skill` | 보호 대상 제품 코드가 머지되거나 리팩토링된 후 마지막 동기화 커밋 이후의 변경 사항을 검토해 형식 모델이나 제약 조건을 업데이트하고 검사를 재실행하며, 모델 드리프트와 실제 코드 버그를 구분합니다. | 형식 모델, 테스트 픽스처 및 검증 Skill만 수정합니다. 검사를 통과시키기 위해 제품 코드를 고치거나 불변식을 약화시키면 안 됩니다. | [형식 검증 및 상태 차트](../how-to/08-formal-verification-and-statecharts.md) |
 | `/statechart` | 수동 `/statechart`, 또는 TLA+ 및 Lean 4용 형식 검증 Skill에서 호출 | 두 가지 모드를 지원합니다: `TLA+` 명세에서 TLC를 실행해 색상으로 그룹화된 Mermaid 상태 차트를 그리거나(500상태 및 20화살표 예산, 초과 시 최단 버그 경로 표시), `Lean 4`(`v4.34.1`) 정리를 보조정리 의존성 그래프(`lemmas.mmd`, 60노드 상한), 증명 트리(`proof.mmd`, 40블록 상한) 및 감사 `report.md`로 정교화합니다. | `--view` 모듈은 `sorry`, 실패 단계, 커스텀 공리 또는 네이티브 코드를 숨길 수 없으며 신뢰 등급을 바꿀 수 없습니다. Lean 모드에서 종료 코드 `0`은 닫힌 증명, `1`은 감사 발견 사항, `2`는 잘못된 인자 또는 건전성 실패를 뜻합니다. 플래그는 [특수 참조 및 용어집](04-specialized-reference-and-glossary.md)을 참고하세요. | [형식 검증 및 상태 차트](../how-to/08-formal-verification-and-statecharts.md) |
 
-### 학습 축적 및 팀 표준 (3개 Skill)
+### 학습 축적 및 팀 표준 (4개 Skill)
 
 | Skill | 호출 방법 | 핵심 목적 | 적용 범위 및 비권장 사례 | 시나리오 가이드 |
 | --- | --- | --- | --- | --- |
 | `/correct` | 수동 `/correct` | 최근 커밋, 되돌리기(revert), 리뷰 코멘트를 검토해 반복된 에이전트 실수를 묶은 뒤(2회 이상 발생 시 카테고리로 분류), 아키텍처 제거, 타입 제약, 수정을 가리키는 린트 또는 CI 검사, 동작 테스트, 마지막으로 규칙 문서 순의 우선순위로 수정 사항을 반영합니다. | 새로 추가하는 모든 가드는 과거의 실제 실패를 잡아낼 수 있음을 증명해야 합니다. 자동화된 검사 없는 자연어 규칙은 최후의 폴백입니다. | [팀 표준 및 커스텀 Skill](../how-to/13-team-standards-and-custom-skills.md) |
+| `/no-prose` | 수동 `/no-prose` (`disable-model-invocation: true`) | 범위 내 에이전트 대상 비구조화 마크다운(`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**` 및 아키텍처 문서)을 목록화하고, `principle-encode-lessons-in-structure`에 따라 검증 가능한 규칙을 코드, 타입, 린트, 테스트로 변환해 불필요한 문서를 삭제한 뒤, 남은 텍스트에 대해 `eval` 기반 3개 대조군 블라인드 절제 평가를 돌려 임계값 미달 내용을 제거합니다. | 남는 문구가 없거나 짧은 운영 및 정책 가드레일만 남은 경우 불필요한 절제 실험 없이 바로 종료합니다. 추측만으로 운영이나 보안 가드레일을 삭제하면 안 됩니다. 반복되는 실패 패턴은 산문을 보태지 말고 검사로 코드화합니다. | [팀 표준 및 커스텀 Skill](../how-to/13-team-standards-and-custom-skills.md) |
 | `/reflect` | 수동 `/reflect` | 현재 세션의 전체 트랜스크립트를 읽고 6개월 뒤에도 유효한 교훈(사용자 교정, 숨겨진 명령 습관, 누락된 실기기 검증 등)을 추출해 채택, 기각 또는 할 일 리뷰 목록으로 분류한 뒤 사용자 승인 후 대상 Skill을 업데이트합니다. | `plugins/cache/`의 읽기 전용 파일을 직접 수정하지 않습니다. 먼저 프로젝트나 개인 Skill 디렉터리로 복사하세요. 허가 없이 PR을 열지 않습니다. | [팀 표준 및 커스텀 Skill](../how-to/13-team-standards-and-custom-skills.md) |
 | `/automate-me` | 수동 `/automate-me` | 최근 워크스페이스 세션을 스캔하고 구조화된 객관식 질문으로 개인 협업 선호도를 추출한 뒤, 호스트 내장 `/create-skill`과 `/unslop`을 통해 개인 `-mode` Skill을 생성하거나 업데이트합니다. | 현재 워크스페이스 히스토리만 스캔하며 다른 프로젝트의 비공개 채팅은 절대 읽지 않습니다. 여러 작업에 걸친 협업 스타일에 적합합니다. 커밋 포맷팅 같은 단일 좁은 워크플로는 일반 Skill을 사용하세요. | [팀 표준 및 커스텀 Skill](../how-to/13-team-standards-and-custom-skills.md) |
 
@@ -109,10 +110,11 @@
 | `/interrogate` vs `/blast-radius` | `/interrogate`는 여러 모델을 써서 현재 변경 내부의 논리 결함을 찾습니다. `/blast-radius`는 호출 체인과 런타임 의존성을 추적해 그 외에 무엇이 깨질지 파악하고 스크립트로 안전 전제를 증명합니다. | PR의 구현을 검증하고 싶을 때는 `/interrogate`를, 작은 수정이 숨겨진 호출자나 서드파티 라이브러리 동작에 영향을 줄 수 있을 때는 `/blast-radius`를 사용하세요. |
 | `/recall` vs `/ketchup` vs `session-pickup` | `/recall`은 최근 세션과 티켓 전반에서 폭넓은 프로젝트 컨텍스트를 재구축합니다. `/ketchup`은 현재 채팅에서 마지막 메시지 이후의 진행 상황과 미결정 사항만 요약합니다. `session-pickup`은 특정 브랜치나 예전 세션 하나를 이어받기 위한 Playbook입니다. | 며칠 자리를 비운 뒤에는 `/recall`, 세션 도중 상태 확인과 대기 중인 결정 파악에는 `/ketchup`, 특정 브랜치를 재개하려면 `session-pickup`과 함께 `/poteto-mode`를 사용하세요. |
 | `/figure-it-out` vs `autonomous-run` | `/figure-it-out`은 정해진 템플릿이 없는 크고 열린 프로젝트용으로 감사 가능한 단계별 워크플로를 먼저 설계합니다. `autonomous-run`은 알려진 종료 조건을 향해 단일 작업을 무인으로 밀고 나가는 내부 `/poteto-mode` Playbook입니다. | 작업 형태가 불명확하고 감사 가능한 절차가 필요하면 `/figure-it-out`을, 목표와 검사 명령이 이미 명확하면 `autonomous-run`을 사용하세요. |
+| `/correct` vs `/no-prose` | `/correct`는 최근 커밋과 리뷰에서 반복되는 에이전트 실수로부터 상향식으로 저장소 방어선을 코드화합니다. `/no-prose`는 기존 문서, 규칙, 스킬을 하향식으로 감사해 검증 가능한 규칙을 먼저 코드화하고 3개 대조군 블라인드 절제 평가로 불필요한 산문을 제거합니다. | 에이전트가 같은 업무 실수를 반복하면 `/correct`를, `AGENTS.md`나 규칙 및 스킬이 비대해져 실제로 효과가 있는지 불확실하면 `/no-prose`를 사용하세요. |
 
 ### `pstack`에 내장되지 않은 주요 슬래시 명령
 
-플러그인 문서나 워크플로 단계에서 아래 명령들을 볼 수 있습니다. 이들은 35개 `pstack` Skill이 아니라 호스트 환경이나 다른 플러그인에 속한 명령입니다.
+플러그인 문서나 워크플로 단계에서 아래 명령들을 볼 수 있습니다. 이들은 36개 `pstack` Skill이 아니라 호스트 환경이나 다른 플러그인에 속한 명령입니다.
 
 - `/add-plugin`, `/plugin`: `pstack` 설치를 포함해 플러그인을 설치하고 마켓플레이스를 관리하는 호스트(Cursor 또는 Claude Code) 명령입니다.
 - `/loop`, `/create-skill`: 반복 검사 루프를 실행하고 Skill 파일을 생성하는 호스트 내장 명령입니다. `/automate-me`는 디스크에 파일을 쓸 때 `/create-skill`을 호출합니다.

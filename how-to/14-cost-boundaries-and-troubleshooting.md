@@ -2,7 +2,7 @@
 
 `pstack` 用子代理、独立验证和多模型面板换取确定性，代价是更高的 Token 消耗和等待时间。把每处单行修改都套进全套工作流，既浪费额度又拖慢节奏。
 
-本文给出四项直接可落地的操作边界：何时不用 `/poteto-mode` 以及怎样退出、如何按预算和面板长度压低 Token 成本、如何用 `/poteto-help` 零消耗选型并对照 FAQ 排障，以及升级到 `v0.15.50` 时的规则迁移注意点。
+本文给出四项直接可落地的操作边界：何时不用 `/poteto-mode` 以及怎样退出、如何按预算和面板长度压低 Token 成本、如何用 `/poteto-help` 零消耗选型并对照 FAQ 排障，以及升级到 `v0.15.51` 时的规则迁移注意点。
 
 ## 何时不用 `/poteto-mode` 与退出准则
 
@@ -59,7 +59,7 @@
 
 升级插件后，按下面四步确认环境与规则文件同步到最新规范：
 
-1. **核对当前版本**：查看插件目录下的 `plugin.json`（Antigravity 为 `.antigravity-plugin/plugin.json`），确认已更新到 `v0.15.50`。Claude Code 中第三方市场默认关闭自动更新，可在 `/plugin` 的市场页开启或手动更新。
+1. **核对当前版本**：查看插件目录下的 `plugin.json`（Antigravity 为 `.antigravity-plugin/plugin.json`），确认已更新到 `v0.15.51`。Claude Code 中第三方市场默认关闭自动更新，可在 `/plugin` 的市场页开启或手动更新。
 2. **重跑 `/setup-pstack` 完成旧规则迁移**：旧配置中的 `# budget: unlimited` 会在重跑时自动迁为 `large`（当前所有角色均以 `xhigh` 为上限）；早于 `# defaults: 3` 的旧默认项与已退役角色行也会被自动清理，同时保留你手工改动过的角色选择。
 3. **核对各宿主规则路径**：Cursor 写入 `~/.cursor/rules/pstack-models.mdc`（含 `alwaysApply: true`），Claude Code 写入 `~/.claude/rules/pstack-models.md`，Antigravity 写入 `~/.gemini/config/rules/pstack-models.md`（含 `trigger: always_on` 且只用 `inherit`/`pro`/`flash`/`flash_lite` 四档枚举，不写 Cursor slug）。
 4. **新开会话验证生效**：规则重写完成后新开会话，先发一条 `/poteto-help` 检查模型配置状态再启动正式任务。

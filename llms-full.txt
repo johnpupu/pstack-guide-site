@@ -1,4 +1,4 @@
-# pstack Engineering Handbook (v0.15.50) - Complete English Edition
+# pstack Engineering Handbook (v0.15.51) - Complete English Edition
 
 Canonical: https://pstack.qiwihui.com/en/
 Index: https://pstack.qiwihui.com/llms.txt
@@ -1421,7 +1421,7 @@ After an overnight run or when returning to an older thread, copy and run these 
 
 Correcting an AI in chat only protects the current conversation; a fresh session will make the same mistake again. A new agent looks at the files it opens and copies nearby patterns, so long prompt rules fade quickly.
 
-This guide shows how to lock repeated mistakes out of your repository with `/correct`, turn session lessons into skill updates with `/reflect`, build and blind-test custom skills with `/automate-me`, `authoring-a-skill`, and `eval`, and keep documentation crisp with `/technical-writing`, `/unslop`, and `/bro`. For setting up a webhook button page over Tailscale with `/make-bot-ui`, see [Specialized reference and glossary](../reference/04-specialized-reference-and-glossary.md).
+This guide shows how to lock repeated mistakes out of your repository with `/correct`, audit and prune bloated agent-facing docs top-down with `/no-prose`, turn session lessons into skill updates with `/reflect`, build and blind-test custom skills with `/automate-me`, `authoring-a-skill`, and `eval`, and keep documentation crisp with `/technical-writing`, `/unslop`, and `/bro`. For setting up a webhook button page over Tailscale with `/make-bot-ui`, see [Specialized reference and glossary](../reference/04-specialized-reference-and-glossary.md).
 
 ## Lock repeated mistakes out of the repo with `/correct`
 
@@ -1440,6 +1440,19 @@ Once the same mistake happens twice in a repository, run `/correct` to fix the r
 
 1. The agent presents evidence per error category, explains the chosen layer and why higher layers were skipped, commits fixes per category, and proves the same local and CI command catches historical failures.
 2. Any necessary exemption is annotated inline with a reason, expiration date, and approver.
+
+## Audit and prune bloated agent-facing docs with `/no-prose`
+
+`/correct` and `/no-prose` work from opposite ends: `/correct` encodes repository guardrails bottom-up from recurring agent mistakes, while `/no-prose` (with `disable-model-invocation: true` by default) audits unstructured agent-facing Markdown in scope (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture docs) top-down across four steps:
+
+1. **Inventory and classify**: For multi-file audits, record each file's byte size and total bytes, then classify each individual claim as "restates code or types", "mechanically enforceable", or "irreducible judgment call".
+2. **Enforce first and delete dead prose**: Apply `principle-encode-lessons-in-structure` to delete prose already covered by code, types, or linters. Turn enforceable rules into types, lints whose errors name the replacement, or tests, verify each new check catches real violations, and delete the replaced prose completely (never keep duplicate prose beside checks, and never delete runtime or security guardrails speculatively). Shrink always-on root files. If zero prose remains or only concise unencodable operational and policy guardrails remain, stop without running redundant ablation.
+3. **Run a three-arm blinded ablation**: When surviving prose still needs justification, follow `eval` to pick 1 or 2 real tasks with objective rubrics and automated probe tests, preregister the prune threshold, and run 3 isolated replicates per arm on clean commits (A: full instructions and skills, B: domain-only instructions, C: minimal root instructions with zero skills or extra docs). Check raw transcripts for real file opens and cross-run leaks, and run probe tests plus cross-vendor blind judging on sanitized diffs and artifacts only.
+4. **Prune by rule and encode failure modes**: Summarize medians, spreads, probe pass rates, and byte deltas across A/B/C, delete text that misses the threshold, and turn recurring failure modes across replicates into tests, types, or lints instead of writing more prose.
+
+```text
+/no-prose Audit root AGENTS.md and .cursor/rules/ in this repo, convert checkable conventions into lints or tests and delete duplicate prose, then run a three-arm blinded ablation on surviving text.
+```
 
 ## Turn session lessons into skill edits with `/reflect`
 
@@ -1474,11 +1487,12 @@ To author or update a single-purpose task skill, route it through `/poteto-mode`
 
 ### Blind-test skill changes with `eval`
 
-Asking a model directly whether a new skill is better produces biased answers because it mirrors the rule names. Run the `eval` playbook under `/poteto-mode` instead:
+Asking a model directly whether a new skill is better produces biased answers because it mirrors the rule names. Have `/poteto-mode` run the change-scaled `eval` playbook (skip full evals for mechanical fixes and use only controls that can change the merge decision):
 
-1. **Write a private rubric**: Define 3 to 6 criteria visible only to the judge.
-2. **Strip all identifiers**: Prepare isolated directories and realistic user prompts. Never include words like `eval`, `test`, `judge`, `rubric`, `score`, `compare`, `benchmark`, `candidate`, or `arena` in paths, filenames, or prompts, and never ask workers to report which skills they loaded.
-3. **Run parallel blind review and check transcripts**: Run multiple models in parallel like `/arena`, have a judge from another model family score anonymized IDs, then inspect the local transcripts yourself to verify which files were opened and read the outputs before shipping.
+1. **Preregister and design controls**: Freeze variants, tasks, grading checks, exclusion rules, and promote thresholds before running. Pair each variant against an unmodified control arm on identical `(task, model)` cells, add a negative-control task when edits risk over-triggering or bloat, and run minimal-subset or leave-one-out ablations for multi-part edits. Define deterministic behavioral checks first and keep a 3 to 6 criterion private rubric for subjective dimensions only.
+2. **Sanitize environments and pilot baseline**: Prepare isolated working directories and organic user prompts (never mention `eval`, `test`, `judge`, `experiment`, `rubric`, `score`, `compare`, `benchmark`, `candidate`, or `arena`, and never ask workers to self-report skills). Run a single baseline pilot before scaling up to rule out ceiling or floor effects.
+3. **Run parallel replicates with bias-checked blind judging**: Run multiple models in parallel via `/arena`, using `k >= 2` independent trials when stochastic variance could flip the verdict (report spread or `pass^k`, and mark gaps inside noise inconclusive). Run deterministic checks first (skip the judge if they decide the outcome); otherwise use a blinded cross-vendor judge, swap A/B order across two passes for pairwise comparisons (count order flips as ties), and check for verbosity bias.
+4. **Audit transcripts and review blinded pairs**: Read the active workspace's `agent-transcripts/` directly (never glob across `~/.cursor/projects/*/`) to confirm the treatment opened the variant and controls had zero contamination. When dropouts or non-adherence occur, report intention-to-treat totals before per-protocol slices. For human-read prose or judgment quality, output blinded baseline-vs-variant pairs and read through them manually to promote, trim, or reject.
 
 ## Keep docs crisp with `/technical-writing`, `/unslop`, and `/bro`
 
@@ -1514,7 +1528,7 @@ Understanding how `pstack` works under the hood comes down to three ideas: how t
 
 ## The `/poteto-mode` lazy-loading router and subagent isolation
 
-Local `pstack` v0.15.50 ships 59 skill directories (35 task skills and 24 `principle-*` rules), 22 playbooks, and 2 built-in agents. Preloading all of them into every chat degrades reasoning in two ways: unrelated rules compete for attention, and real source files and error logs get compressed out too early. That is the exact failure `guard-the-context-window` prevents.
+Local `pstack` v0.15.51 ships 60 skill directories (36 task skills and 24 `principle-*` rules), 22 playbooks, and 2 built-in agents. Preloading all of them into every chat degrades reasoning in two ways: unrelated rules compete for attention, and real source files and error logs get compressed out too early. That is the exact failure `guard-the-context-window` prevents.
 
 To avoid that bloat, `/poteto-mode` acts as a lightweight router of roughly a hundred lines:
 
@@ -1526,7 +1540,7 @@ To avoid that bloat, `/poteto-mode` acts as a lightweight router of roughly a hu
 | --- | --- | --- | --- |
 | Playbook | 22 files in `poteto-mode/playbooks/` | Defines step order and verification gates | Only 1 matched file loads into the checklist |
 | Principle | 24 dirs under `principle-*` | Constrains engineering tradeoffs and proof | One-line index in router; full text on trigger |
-| Skill | 35 standalone skill dirs | Encapsulates specialized actions like review or design | Loaded on explicit call or playbook step |
+| Skill | 36 standalone skill dirs | Encapsulates specialized actions like review or design | Loaded on explicit call or playbook step |
 | `poteto-agent` | Built-in subagent in `agents/` | Handles heavy work in an isolated thread | Spawned when delegating research, edits, or review |
 
 The main thread and `poteto-agent` form a two-layer boundary. Generic subagents do not see slash-command standards and drift easily. `poteto-agent` starts with a first-line instruction to read `worker.md`, loads `poteto-mode`'s `SKILL.md` and host adapter rules, and reads leaf principles on demand. For large logs, multi-file scans, or parallel reviews, the parent passes file paths rather than pasting raw dumps, and the subagent returns only compact findings and proof. Fresh tasks spawn fresh subagents by default, reusing an existing worker only when preserving uncommitted edits, an isolated workspace, or a live process.
@@ -1582,7 +1596,7 @@ All of them reject unconstrained vibe coding, yet each optimizes a different bot
 
 | Framework | Entry point & signature commands | Strongest stage | How lessons persist | Best fit |
 | --- | --- | --- | --- | --- |
-| `pstack` (Lauren Tan) | Single `/poteto-mode` router loading 22 Playbooks, 35 Skills, and 24 Principles | Runtime proof, brownfield debugging/profiling, multi-model review (`/interrogate`, `/arena`), TLA+/Lean 4 | `/correct` 4-tier ladder: code structure, types, and tests first; prose rules last | Complex existing codebases, high-reliability shipping, teams needing bug/perf/refactor/overnight coverage in one system |
+| `pstack` (Lauren Tan) | Single `/poteto-mode` router loading 22 Playbooks, 36 Skills, and 24 Principles | Runtime proof, brownfield debugging/profiling, multi-model review (`/interrogate`, `/arena`), TLA+/Lean 4 | `/correct` 4-tier ladder: code structure, types, and tests first; prose rules last | Complex existing codebases, high-reliability shipping, teams needing bug/perf/refactor/overnight coverage in one system |
 | `mattpocock/skills` (Matt Pocock) | `/grill-me` -> `/to-spec` -> `/to-tickets` -> `/tdd` -> `/code-review` | Pre-code interview along a decision tree with recommended answers until no ambiguity remains | `/grill-with-docs` writing ADRs and glossary entries to the repo | Ambiguous specs and unsettled API boundaries where alignment must happen before coding |
 | `obra/superpowers` (Jesse Vincent) | `brainstorming` -> `writing-plans` -> `subagent-driven-development` -> TDD | Hard process gates: 2 to 5 minute atomic tasks, fresh subagent per task, strict red-green TDD | Modular Markdown skills and two-stage review (spec compliance, then code quality) | Test-backed repositories where strict TDD discipline stops agents from skipping tests |
 | `garrytan/gstack` (Garry Tan / YC) | `/office-hours`, `/plan-ceo-review` -> `/review` -> `/browse`, `/qa` -> `/ship` | Product/CEO framing plus a persistent Chromium daemon (`/browse`) for live end-to-end UI QA | Role-based `SKILL.md` commands and evidence-backed PR/CHANGELOG shipping | Web/SaaS startups prioritizing browser-level verification and fast releases |
@@ -1662,7 +1676,7 @@ In practice, teams often combine the strongest stage from each without maintaini
 
 `pstack` trades extra tokens and wall-clock time for subagents, independent verification, and multi-model review panels. Running the full workflow on a one-line fix burns quota and slows you down for no gain.
 
-This guide gives you four operational guardrails: when to skip or exit `/poteto-mode`, how to keep token and model costs in check, how to use `/poteto-help` for zero-execution routing and FAQ troubleshooting, and what to verify when upgrading to `v0.15.50`.
+This guide gives you four operational guardrails: when to skip or exit `/poteto-mode`, how to keep token and model costs in check, how to use `/poteto-help` for zero-execution routing and FAQ troubleshooting, and what to verify when upgrading to `v0.15.51`.
 
 ## When not to use `/poteto-mode` and how to exit
 
@@ -1719,7 +1733,7 @@ When a run goes wrong or a host setup misbehaves, match the symptom in this FAQ:
 
 After updating the plugin, run four quick checks to confirm your local configuration matches the current release:
 
-1. **Check the installed version**: Inspect `plugin.json` (`.antigravity-plugin/plugin.json` in Antigravity) to confirm `v0.15.50`. In Claude Code, third-party marketplaces disable auto-update by default; enable auto-update or trigger an update from the `/plugin` marketplace tab.
+1. **Check the installed version**: Inspect `plugin.json` (`.antigravity-plugin/plugin.json` in Antigravity) to confirm `v0.15.51`. In Claude Code, third-party marketplaces disable auto-update by default; enable auto-update or trigger an update from the `/plugin` marketplace tab.
 2. **Rerun `/setup-pstack` to migrate legacy rules**: Legacy `# budget: unlimited` lines migrate automatically to `large` (no role runs above `xhigh`). Pre-`# defaults: 3` default entries and retired role lines are cleaned up while your intentional overrides stay intact.
 3. **Verify host adapter rule paths**: Cursor reads `~/.cursor/rules/pstack-models.mdc` (`alwaysApply: true`), Claude Code reads `~/.claude/rules/pstack-models.md`, and Antigravity reads `~/.gemini/config/rules/pstack-models.md` (with `trigger: always_on` and only the four tier enums `inherit`, `pro`, `flash`, `flash_lite`, never Cursor slugs).
 4. **Open a fresh session to verify**: Start a new chat after rewriting the rule and send one `/poteto-help` check before launching real work.
@@ -1783,7 +1797,7 @@ Playbooks in this group focus on performance measurement, pixel-level visual che
 | `perf-issue` | Locate and speed up a single noticeable slow spot. Example: "The large list still stutters for over 1 second with virtual scrolling enabled. Capture a trace and speed it up". | 1. Capture a baseline trace in the target runtime and validate it with `/benchmark-checklist`.<br>2. Inspect source code against the seven performance principles from cheapest to costliest (skip work, avoid repeat work, do less work, defer work, run when idle, run in parallel, do cheaper work), and stop once the target is met.<br>3. Run `/architect` when crossing boundaries, then let a `perf-issue` model subagent edit code and recapture the trace.<br>4. Load traces into SQLite or a similar tool to compare before and after numbers, and cite measurements in `opening-a-pr`. | Never optimize before measuring, and never guess bottlenecks from source code alone. Every number must pass `/benchmark-checklist` to rule out throttlers, errors, and noise. | Baseline metrics, post-fix metrics, delta, trace artifact paths, and a PR citing measured data. | [Profile and optimize performance](../how-to/06-profile-and-optimize-perf.md) |
 | `hillclimb` | Run multi-round scientific experiments to improve one quantitative metric. Example: "Cut parser latency by at least 50% across at least 10 iterations". | 1. Pick a representative workload that reproduces the complaint, and lock one metric, direction, and a "target value plus minimum rounds" stop rule.<br>2. Freeze the benchmark script, verify sensitivity with `/benchmark-checklist`, record the baseline, and confirm regression gates pass.<br>3. Create a gitignored `decision.tsv` log with `/show-me-your-work`.<br>4. Propose one mechanism hypothesis per round, run a `hillclimb` model subagent (using separate worktrees for independent hypotheses), commit only if the metric improves and regressions pass, or revert everything.<br>5. Switch direction or simplify boldly on plateaus. Stack accepted commits in order and run `opening-a-pr` after meeting the stop rule. | Strict single-variable experiments (never stack unverified edits). Correctness and simplicity outrank raw metric numbers. Never relax the stop rule to finish early. | Metric and target, baseline-to-final percentage change, round counts (kept and reverted), summary of each change, `decision.tsv` path, next direction, and a PR. | [Profile and optimize performance](../how-to/06-profile-and-optimize-perf.md) |
 | `visual-parity` | Match two UI implementations down to every pixel. Example: "Modal line height grew after migration. Align it pixel-for-pixel with the reference screenshot". | 1. Build a visual regression baseline script and capture reference screenshots across states for the original and target implementations.<br>2. Migrate shared base components first as a blocking prerequisite, then assign one component per owner across parallel worktrees.<br>3. Run pixel diffs in the target live environment. When any non-zero pixel diff appears, investigate item by item with `/loop` until the diff reaches zero.<br>4. Ship per component or safe batch via `opening-a-pr`. | Never alter baseline screenshots, tamper with diff scripts, or distort component structure just to pass the diff. Visual inspection by eye is not accepted; only a zero pixel diff passes. | List of migrated components, pixel diff results per component, baseline tool path, and remaining backlog. | [Build features and refactor](../how-to/05-build-features-and-refactor.md) |
-| `eval` | Run blind A/B experiments on skills, prompts, or rule edits to verify real agent gains. Example: "Blind-test the new prompt against the old prompt on real coding tasks". | 1. Define the variants under test and 3 to 6 rubric items visible only to judges.<br>2. Build a sanitized workspace that strips leaking terms such as `eval`, `test`, `judge`, `rubric`, `arena`, and `benchmark`.<br>3. Send the exact same natural user prompt and run candidates in parallel across models with `/arena` (blind to each other, with no self-reporting of rules).<br>4. Send blind cross-family judges to score anonymized labels.<br>5. Read `agent-transcripts` directly to verify opened files and code structure, review manually, and synthesize findings. | Strict anti-leakage. Never trust candidate self-reports; verify actual file-read traces and code shape. Investigate bias or rubric ambiguity whenever human and judge conclusions disagree. | Variants tested, rubric items, per-candidate observation notes, judge rulings, synthesis, and a rollout recommendation. | [Team standards and custom skills](../how-to/13-team-standards-and-custom-skills.md) |
+| `eval` | Run change-scaled blind controlled experiments on skills, prompts, or rule edits to verify real agent gains. Example: "Blind-test the new prompt against the old prompt on real coding tasks". | 1. Preregister and design controls: freeze variants, tasks, deterministic checks, exclusion rules, and promote threshold; pair control arms, negative controls (for bloat), and leave-one-out ablations; write 3 to 6 private rubric criteria for subjective dimensions.<br>2. Sanitize and pilot: isolate workspaces, strip `eval`, `test`, `judge`, `experiment`, `rubric`, `score`, `compare`, `benchmark`, `candidate`, and `arena` leaks, and pilot the baseline once against ceiling/floor effects.<br>3. Replicate and blind-judge: run models in parallel via `/arena` with `k >= 2` trials when variance matters (report spread or `pass^k`); run deterministic checks before cross-vendor judges, swap A/B order across two passes, and check verbosity bias.<br>4. Audit transcripts and deliver: read workspace `agent-transcripts/` to confirm adherence and zero contamination, report intention-to-treat totals first, and attach blinded pairs for prose/judgment tasks before manual synthesis. | Skip full eval for mechanical fixes and use only controls that affect the merge decision; never glob across `~/.cursor/projects/*/`; check deterministically before judging; never trust candidate self-reports. | Variant under test, checks and rubric, per-candidate notes, judge verdict (if run), blinded pairs, synthesis, and promote/trim/reject recommendation. | [Team standards and custom skills](../how-to/13-team-standards-and-custom-skills.md) |
 
 ## PR and delivery
 
@@ -1819,7 +1833,7 @@ If a task spans multiple stages, has a broad goal, or does not fit any single pl
 
 ## Where to go next
 
-- Look up invocation rules and boundaries for all 35 Skills and 2 built-in Agents: [Complete reference for 35 skills and 2 built-in agents](02-skills-reference.md).
+- Look up invocation rules and boundaries for all 36 Skills and 2 built-in Agents: [Complete reference for 36 skills and 2 built-in agents](02-skills-reference.md).
 - Copy course-correction prompts keyed by principle name: [24 engineering principles reference](03-principles-reference.md).
 - Understand how `/poteto-mode` routes Playbooks and loads principles on demand: [Architecture, lazy routing, and safe automation](../explanation/02-architecture-and-safe-automation.md).
 
@@ -1827,21 +1841,21 @@ If a task spans multiple stages, has a broad goal, or does not fit any single pl
 
 <!-- Chapter 21 | Part: Part IV · Reference Appendices & Glossary | HTML: https://pstack.qiwihui.com/en/reference/02-skills-reference.html | MD: https://pstack.qiwihui.com/en/reference/02-skills-reference.md -->
 
-# Complete reference for 35 skills and 2 built-in agents
+# Complete reference for 36 skills and 2 built-in agents
 
-This reference is based on the local `pstack` plugin source code (`v0.15.50`). It covers all 35 functional Skills (on-demand task instruction packages) and 2 built-in Agents (subagents dispatched by the main session). The 24 `principle-*` coding principles are individual rule constraints that `/poteto-mode` loads on demand during execution, so they are excluded from these 35 functional Skills.
+This reference is based on the local `pstack` plugin source code (`v0.15.51`). It covers all 36 functional Skills (on-demand task instruction packages) and 2 built-in Agents (subagents dispatched by the main session). The 24 `principle-*` coding principles are individual rule constraints that `/poteto-mode` loads on demand during execution, so they are excluded from these 36 functional Skills.
 
 ## Invocation modes and common boundaries
 
 Before using the tables below, distinguish the three ways `pstack` loads capabilities:
 
-- **Automatic natural-language trigger.** Out of all 35 Skills, only `/setup-pstack` omits `disable-model-invocation: true`. When you mention model configuration or reasoning budgets in a conversation, the system loads it automatically. The remaining 34 Skills block the model from loading them on their own.
+- **Automatic natural-language trigger.** Out of all 36 Skills, only `/setup-pstack` omits `disable-model-invocation: true`. When you mention model configuration or reasoning budgets in a conversation, the system loads it automatically. The remaining 35 Skills block the model from loading them on their own.
 - **Explicit user trigger.** Type `/<name>` in the chat box to run a Skill directly. If you use the plugin in Claude Code, commands carry the plugin prefix `/pstack:<name>`, such as `/pstack:poteto-mode`.
 - **Internal workflow routing.** After you start `/poteto-mode` (the main task entry point of `pstack`), it matches your request to a Playbook (a step-by-step checklist) and calls other Skills as needed. For example, it calls `/architect` before changing cross-module interfaces or `/unslop` before delivering docs. In Cursor, pressing Enter on `/poteto-mode` applies it for only a few turns. Pressing `Option+Enter` (Mac) or `Alt+Enter` (Windows) sets it as a Custom Mode (persistent mode), which stays active for the whole session until you exit or type `new task` to switch tasks.
 
 Some Skills also specify model roles or file-path scopes. For example, `/typescript-best-practices` uses `paths: ["**/*.ts", "**/*.tsx"]` to restrict its scope. Multi-agent workflows such as `arena`, `swarm`, and `interrogate` read the model configuration file generated by `/setup-pstack` (stored at `~/.cursor/rules/pstack-models.mdc` in Cursor and `~/.gemini/config/rules/pstack-models.md` in Antigravity).
 
-## Quick reference for the 35 functional skills
+## Quick reference for the 36 functional skills
 
 ### Entry, setup, and help (3 skills)
 
@@ -1910,11 +1924,12 @@ Some Skills also specify model roles or file-path scopes. For example, `/typescr
 | `/maintain-formal-verification-skill` | Manual `/maintain-formal-verification-skill` | Reviews changes since the last synced commit after protected product code merges or refactors, updates the formal model or constraints, reruns checks, and distinguishes model drift from a real code bug. | Edits only the formal model, test fixtures, and verification Skill. Never edits product code or weakens invariants just to make checks pass. | [Formal verification and statecharts](../how-to/08-formal-verification-and-statecharts.md) |
 | `/statechart` | Manual `/statechart`, or called by formal verification Skills for TLA+ or Lean 4 | Supports two modes: run TLC on a `TLA+` spec to draw color-grouped Mermaid statecharts (500-state and 20-arrow budget, drawing shortest bug paths when exceeded), or elaborate a `Lean 4` (`v4.34.1`) theorem into a lemma dependency graph (`lemmas.mmd`, 60-node cap), proof tree (`proof.mmd`, 40-block cap), and audit `report.md`. | A `--view` module can never hide `sorry`, failing steps, custom axioms, or native code, and cannot change trust classes. In Lean mode, exit `0` means a closed proof, `1` means an audit finding, and `2` means invalid arguments or a soundness failure. See flags in [Specialized reference and glossary](04-specialized-reference-and-glossary.md). | [Formal verification and statecharts](../how-to/08-formal-verification-and-statecharts.md) |
 
-### Learning capture and team standards (3 skills)
+### Learning capture and team standards (4 skills)
 
 | Skill | How to invoke | Core purpose | Scope and when not to use | Scenario guide |
 | --- | --- | --- | --- | --- |
 | `/correct` | Manual `/correct` | Reviews recent commits, reverts, and review comments to group repeated agent mistakes (2 or more occurrences form a category), then lands fixes in priority order: architecture elimination, type constraints, lint or CI checks pointing to the fix, behavioral tests, and rule docs last. | Every new guard must prove it catches a real past failure. Natural-language rules without automated checks are the last fallback. | [Team standards and custom skills](../how-to/13-team-standards-and-custom-skills.md) |
+| `/no-prose` | Manual `/no-prose` (`disable-model-invocation: true`) | Inventories unstructured agent-facing Markdown in scope (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture docs), applies `principle-encode-lessons-in-structure` to turn enforceable rules into code, types, lints, or tests and delete dead prose, then runs a three-arm blinded ablation per `eval` to prune remaining text that misses the bar. | Stops without redundant ablation if zero prose survives or only concise operational/policy guardrails remain. Never deletes runtime or security guardrails speculatively. Encodes recurring failures as checks rather than new prose. | [Team standards and custom skills](../how-to/13-team-standards-and-custom-skills.md) |
 | `/reflect` | Manual `/reflect` | Reads the full current session transcript, extracts lessons that still hold six months later (user corrections, hidden command habits, missed real-device checks), routes them into accept, reject, or to-do review lists, and updates target Skills after your approval. | Never edits read-only files in `plugins/cache/` directly. Copies them to a project or personal Skill directory first. Never opens a PR without permission. | [Team standards and custom skills](../how-to/13-team-standards-and-custom-skills.md) |
 | `/automate-me` | Manual `/automate-me` | Scans recent workspace sessions and uses structured multiple-choice questions to distill your personal collaboration preferences, then creates or updates a personal `-mode` Skill via the host's built-in `/create-skill` and `/unslop`. | Scans only the current workspace history and never reads private chats across other projects. Best for cross-task working styles. Use a regular Skill for a single narrow workflow such as commit formatting. | [Team standards and custom skills](../how-to/13-team-standards-and-custom-skills.md) |
 
@@ -1938,10 +1953,11 @@ Some Skills also specify model roles or file-path scopes. For example, `/typescr
 | `/interrogate` vs `/blast-radius` | `/interrogate` uses multiple models to find logic flaws inside your current change. `/blast-radius` traces call chains and runtime dependencies to see what else might break and proves the safety premise with a script. | Use `/interrogate` to challenge a PR's implementation. Use `/blast-radius` when a small edit could affect hidden callers or third-party library behavior. |
 | `/recall` vs `/ketchup` vs `session-pickup` | `/recall` rebuilds broad project context across recent sessions and tickets. `/ketchup` summarizes only progress and open decisions since your last message in the current chat. `session-pickup` is the Playbook for taking over one specific branch or old session. | Use `/recall` after stepping away for days, `/ketchup` mid-session for a status check and pending decisions, and `/poteto-mode` with `session-pickup` to resume a specific branch. |
 | `/figure-it-out` vs `autonomous-run` | `/figure-it-out` is for large open-ended projects with no preset template and designs an auditable staged workflow first. `autonomous-run` is an internal `/poteto-mode` Playbook that drives a single task unattended toward known stop conditions. | Use `/figure-it-out` when the shape of the work is unknown and needs an auditable process. Use `autonomous-run` when the goal and check commands are already clear. |
+| `/correct` vs `/no-prose` | `/correct` works bottom-up from recurring agent mistakes in commits and reviews to encode repo guardrails. `/no-prose` audits existing docs, rules, and skills top-down, enforces checkable claims first, and prunes ineffective prose by three-arm blinded ablation. | Use `/correct` when agents keep repeating a specific codebase mistake. Use `/no-prose` when `AGENTS.md`, rules, or skills keep growing and you want to cut what does not pull its weight. |
 
 ### Common slash commands not built into `pstack`
 
-You may occasionally see these commands in plugin docs or workflow steps. They belong to the host environment or other plugins, not the 35 `pstack` Skills:
+You may occasionally see these commands in plugin docs or workflow steps. They belong to the host environment or other plugins, not the 36 `pstack` Skills:
 
 - `/add-plugin`, `/plugin`: Host (Cursor or Claude Code) commands to install plugins and manage marketplaces, including installing `pstack`.
 - `/loop`, `/create-skill`: Host built-in commands to run recurring check loops and create Skill files. `/automate-me` calls `/create-skill` to write files to disk.
@@ -1972,7 +1988,7 @@ The three features below appear in the official plugin docs, but belong to the C
 
 # 24 engineering principles reference
 
-In `pstack` (`v0.15.50`), an engineering principle is a decision rule, not a step-by-step Playbook checklist and not a standalone Skill tool. `/poteto-mode` loads each principle on demand when a task hits a matching decision point. Before acting, the agent reads the full `SKILL.md` file for that principle, follows its constraints, and states in its reply which principle changed which decision.
+In `pstack` (`v0.15.51`), an engineering principle is a decision rule, not a step-by-step Playbook checklist and not a standalone Skill tool. `/poteto-mode` loads each principle on demand when a task hits a matching decision point. Before acting, the agent reads the full `SKILL.md` file for that principle, follows its constraints, and states in its reply which principle changed which decision.
 
 The 24 principles are organized into five groups by role: Core (10), Architecture (6), Verification (5), Delegation (2), and Meta (1). Every row below includes a ready-to-copy one-line correction prompt and links back to the matching scenario guides.
 
@@ -2124,7 +2140,7 @@ This page brings together five frequently consulted references: all 16 TypeScrip
 | --- | --- |
 | `Playbook` | One of the 22 step-by-step checklists built into `/poteto-mode`, defining triggers, stages, verification gates, and deliverables for a class of engineering task. |
 | `Principle` | One of the 24 engineering decision rules loaded lazily by `/poteto-mode` at key forks to govern design tradeoffs, verification bars, and mid-run course correction. |
-| `Skill` | An on-demand instruction package invoked directly or routed by a Playbook (`pstack` ships 35 non-principle Skills and can generate project-local Skills). |
+| `Skill` | An on-demand instruction package invoked directly or routed by a Playbook (`pstack` ships 36 non-principle Skills and can generate project-local Skills). |
 | `Harness` | The host adapter layer (such as `docs/harness/antigravity.md` or `claude-code.md`) that maps Cursor tool names, model tiers, and file paths to another host platform. |
 | `worktree` | Git's multi-working-tree feature giving each branch its own folder so concurrent subagents can edit and verify branches without colliding on uncommitted files. |
 | `Verdict` | The structured acceptance ruling (`PASS`, `PASS+NOTES`, or blocked) issued by an independent verifier agent after live testing and diff auditing; required before `shipping` or `autopilot-full` merges to main. |
@@ -2139,13 +2155,13 @@ This page brings together five frequently consulted references: all 16 TypeScrip
 
 ## Cross-host installation and upgrade reference
 
-`pstack` (`v0.15.50`) supports Cursor, Claude Code, and Antigravity. Use this table to check install commands, slash prefixes, model rule paths, and upgrade steps.
+`pstack` (`v0.15.51`) supports Cursor, Claude Code, and Antigravity. Use this table to check install commands, slash prefixes, model rule paths, and upgrade steps.
 
-| Host platform | Installation | Slash command format | Model rule file path | Project and personal skill directories | Upgrade and refresh notes (`v0.15.50`) |
+| Host platform | Installation | Slash command format | Model rule file path | Project and personal skill directories | Upgrade and refresh notes (`v0.15.51`) |
 | --- | --- | --- | --- | --- | --- |
 | Cursor | Run `/add-plugin pstack` in chat | `/poteto-mode` (`Option+Enter` or `Alt+Enter` enables persistent Custom Mode) | `~/.cursor/rules/pstack-models.mdc` | `.cursor/skills/`, `~/.cursor/skills/` | Update through the plugin manager; rerun `/setup-pstack` whenever default model assignments change to refresh old defaults while keeping custom overrides. |
 | Claude Code | Run `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins` | Namespaced `/pstack:<name>` (such as `/pstack:poteto-mode`, `/pstack:setup-pstack`) | `~/.claude/rules/pstack-models.md` | Follows Claude Code plugin and rule paths (see `docs/harness/claude-code.md`) | Third-party marketplaces leave auto-update off by default. Open `/plugin`, select `cursor-plugins` under **Marketplaces**, and choose **enable auto-update**, or run `claude plugin update pstack@cursor-plugins`. |
-| Antigravity | Place the plugin at `~/.gemini/config/plugins/pstack` (global) or `<workspace>/.agents/plugins/pstack` (workspace) | `/poteto-mode` (no plugin prefix) | `~/.gemini/config/rules/pstack-models.md` (must include `trigger: always_on` YAML frontmatter or it is silently ignored) | `.agents/skills/` (workspace), `~/.gemini/config/skills/` (global) | After syncing `v0.15.50`, rerun `/setup-pstack` to map roles to `inherit`, `pro`, `flash`, or `flash_lite` and start a new session. Cursor-only steps map or emit one-line skips per `docs/harness/antigravity.md`. |
+| Antigravity | Place the plugin at `~/.gemini/config/plugins/pstack` (global) or `<workspace>/.agents/plugins/pstack` (workspace) | `/poteto-mode` (no plugin prefix) | `~/.gemini/config/rules/pstack-models.md` (must include `trigger: always_on` YAML frontmatter or it is silently ignored) | `.agents/skills/` (workspace), `~/.gemini/config/skills/` (global) | After syncing `v0.15.51`, rerun `/setup-pstack` to map roles to `inherit`, `pro`, `flash`, or `flash_lite` and start a new session. Cursor-only steps map or emit one-line skips per `docs/harness/antigravity.md`. |
 
 ## Where to go next
 

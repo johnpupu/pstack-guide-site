@@ -4,7 +4,7 @@ Understanding how `pstack` works under the hood comes down to three ideas: how t
 
 ## The `/poteto-mode` lazy-loading router and subagent isolation
 
-Local `pstack` v0.15.50 ships 59 skill directories (35 task skills and 24 `principle-*` rules), 22 playbooks, and 2 built-in agents. Preloading all of them into every chat degrades reasoning in two ways: unrelated rules compete for attention, and real source files and error logs get compressed out too early. That is the exact failure `guard-the-context-window` prevents.
+Local `pstack` v0.15.51 ships 60 skill directories (36 task skills and 24 `principle-*` rules), 22 playbooks, and 2 built-in agents. Preloading all of them into every chat degrades reasoning in two ways: unrelated rules compete for attention, and real source files and error logs get compressed out too early. That is the exact failure `guard-the-context-window` prevents.
 
 To avoid that bloat, `/poteto-mode` acts as a lightweight router of roughly a hundred lines:
 
@@ -16,7 +16,7 @@ To avoid that bloat, `/poteto-mode` acts as a lightweight router of roughly a hu
 | --- | --- | --- | --- |
 | Playbook | 22 files in `poteto-mode/playbooks/` | Defines step order and verification gates | Only 1 matched file loads into the checklist |
 | Principle | 24 dirs under `principle-*` | Constrains engineering tradeoffs and proof | One-line index in router; full text on trigger |
-| Skill | 35 standalone skill dirs | Encapsulates specialized actions like review or design | Loaded on explicit call or playbook step |
+| Skill | 36 standalone skill dirs | Encapsulates specialized actions like review or design | Loaded on explicit call or playbook step |
 | `poteto-agent` | Built-in subagent in `agents/` | Handles heavy work in an isolated thread | Spawned when delegating research, edits, or review |
 
 The main thread and `poteto-agent` form a two-layer boundary. Generic subagents do not see slash-command standards and drift easily. `poteto-agent` starts with a first-line instruction to read `worker.md`, loads `poteto-mode`'s `SKILL.md` and host adapter rules, and reads leaf principles on demand. For large logs, multi-file scans, or parallel reviews, the parent passes file paths rather than pasting raw dumps, and the subagent returns only compact findings and proof. Fresh tasks spawn fresh subagents by default, reusing an existing worker only when preserving uncommitted edits, an isolated workspace, or a live process.

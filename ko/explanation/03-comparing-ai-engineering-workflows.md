@@ -8,7 +8,7 @@
 
 | 프레임워크 | 진입점 및 대표 명령 | 가장 강한 단계 | 교훈 지속 방식 | 가장 적합한 상황 |
 | --- | --- | --- | --- | --- |
-| `pstack` (Lauren Tan) | 22개 Playbooks, 35개 Skills, 24개 Principles를 로드하는 단일 `/poteto-mode` 라우터 | 런타임 증명, 브라운필드 디버깅/프로파일링, 다중 모델 리뷰 (`/interrogate`, `/arena`), TLA+/Lean 4 | `/correct` 4계층 사다리: 코드 구조, 타입, 테스트 우선; 산문 규칙은 최후 수단 | 복잡한 기존 코드베이스, 고신뢰 배포, 버그/성능/리팩토링/야간 작업을 한 시스템에서 처리하려는 팀 |
+| `pstack` (Lauren Tan) | 22개 Playbooks, 36개 Skills, 24개 Principles를 로드하는 단일 `/poteto-mode` 라우터 | 런타임 증명, 브라운필드 디버깅/프로파일링, 다중 모델 리뷰 (`/interrogate`, `/arena`), TLA+/Lean 4 | `/correct` 4계층 사다리: 코드 구조, 타입, 테스트 우선; 산문 규칙은 최후 수단 | 복잡한 기존 코드베이스, 고신뢰 배포, 버그/성능/리팩토링/야간 작업을 한 시스템에서 처리하려는 팀 |
 | `mattpocock/skills` (Matt Pocock) | `/grill-me` -> `/to-spec` -> `/to-tickets` -> `/tdd` -> `/code-review` | 모호함이 사라질 때까지 권장 답변과 함께 의사결정 트리를 따라 진행하는 코딩 전 인터뷰 | 저장소에 ADR과 용어집 항목을 작성하는 `/grill-with-docs` | 코딩 전 합의가 반드시 필요한 모호한 명세와 미확정 API 경계 |
 | `obra/superpowers` (Jesse Vincent) | `brainstorming` -> `writing-plans` -> `subagent-driven-development` -> TDD | 엄격한 프로세스 게이트: 2~5분 원자적 작업, 작업별 새 서브에이전트, 엄격한 Red-Green TDD | 모듈형 Markdown 스킬과 2단계 리뷰 (명세 준수 후 코드 품질) | 엄격한 TDD 규율로 에이전트의 테스트 건너뛰기를 막아야 하는 테스트 기반 저장소 |
 | `garrytan/gstack` (Garry Tan / YC) | `/office-hours`, `/plan-ceo-review` -> `/review` -> `/browse`, `/qa` -> `/ship` | 제품/CEO 프레이밍과 라이브 종단간 UI QA를 위한 상주 Chromium 데몬 (`/browse`) | 역할 기반 `SKILL.md` 명령과 근거 기반 PR/CHANGELOG 배포 | 브라우저 수준 검증과 빠른 릴리스를 중시하는 웹/SaaS 스타트업 |

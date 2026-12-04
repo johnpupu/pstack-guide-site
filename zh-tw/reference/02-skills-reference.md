@@ -1,18 +1,18 @@
-# 35 個 Skill 與 2 個內建 Agent 全量速查表
+# 36 個 Skill 與 2 個內建 Agent 全量速查表
 
-本速查表基於本地 `pstack` 外掛原始碼（`v0.15.50`）整理，涵蓋全部 35 個非原則類 Skill（可按需呼叫的任務指令包）與 2 個內建 Agent（由主工作階段派發執行的子代理）。文中 24 條 `principle-*` 編碼原則屬於單條約束規則，由 `/poteto-mode` 在執行中按需引用，不計入這 35 個工具型 Skill。
+本速查表基於本地 `pstack` 外掛原始碼（`v0.15.51`）整理，涵蓋全部 36 個非原則類 Skill（可按需呼叫的任務指令包）與 2 個內建 Agent（由主工作階段派發執行的子代理）。文中 24 條 `principle-*` 編碼原則屬於單條約束規則，由 `/poteto-mode` 在執行中按需引用，不計入這 36 個工具型 Skill。
 
 ## 呼叫模式與通用邊界
 
 在使用下表前，先區分 `pstack` 中能力載入的三種觸發方式：
 
-- **自然語言自動觸發**：在全部 35 個 Skill 中，只有 `/setup-pstack` 未設定 `disable-model-invocation: true`。當你在對話中提到設定模型或推理預算時，系統會自動載入它。其餘 34 個 Skill 均禁止模型擅自載入。
+- **自然語言自動觸發**：在全部 36 個 Skill 中，只有 `/setup-pstack` 未設定 `disable-model-invocation: true`。當你在對話中提到設定模型或推理預算時，系統會自動載入它。其餘 35 個 Skill 均禁止模型擅自載入。
 - **使用者顯式觸發**：在對話框輸入 `/<name>` 直接執行對應 Skill。若你在 Claude Code 中使用該外掛，命令統一帶有外掛前綴，即 `/pstack:<name>`，例如 `/pstack:poteto-mode`。
 - **工作流內部路由**：當你啟動 `/poteto-mode`（`pstack` 的任務總入口）後，它會根據任務匹配對應的 Playbook（分步執行清單），並在步驟需要時自動呼叫其他 Skill（例如跨模組改介面前呼叫 `/architect`、交付文件前呼叫 `/unslop`）。在 Cursor 中，用 Enter 送出 `/poteto-mode` 僅在當前幾輪生效；使用 `Option+Enter`（Mac）或 `Alt+Enter`（Windows）將其設為 Custom Mode（持久模式）後，它會在整個工作階段中持續生效，直到你主動退出或輸入「new task」切換任務。
 
 此外，部分 Skill 會指定獨立的模型角色或檔案路徑作用域。例如 `/typescript-best-practices` 帶有 `paths: ["**/*.ts", "**/*.tsx"]` 路徑限定；`arena`、`swarm`、`interrogate` 等多代理工作流會讀取 `/setup-pstack` 產生的模型設定檔（Cursor 中為 `~/.cursor/rules/pstack-models.mdc`，Antigravity 中為 `~/.gemini/config/rules/pstack-models.md`）。
 
-## 35 個非原則類 Skill 速查表
+## 36 個非原則類 Skill 速查表
 
 ### 入口、設定與協助（3 個）
 
@@ -81,11 +81,12 @@
 | `/maintain-formal-verification-skill` | 手動輸入 `/maintain-formal-verification-skill` | 當受保護的業務程式碼合併新提交或重構後，對照最後同步的 Commit 逐條審查變更，更新形式化模型或約束，重新執行並明確區分「驗證模型過期（drift）」還是「程式碼真有 Bug」。 | 僅修改驗證模型、測試夾具和驗證 Skill 本身，不改產品程式碼，也不得為了跑通而削弱原有不變量屬性。 | [形式化驗證與狀態圖](../how-to/08-formal-verification-and-statecharts.md) |
 | `/statechart` | 手動輸入 `/statechart`，或由形式化驗證 Skill 在跑 TLA+ / Lean 4 時呼叫 | 支援兩種模式：用 TLC 檢查 `TLA+` 模型並產生彩色 Mermaid 狀態圖（預設上限 500 狀態、20 條箭頭，超限僅畫違例路徑）；或直接編譯 `Lean 4`（`v4.34.1`）定理檔案產生引理依賴圖 `lemmas.mmd`（上限 60 節點）、證明樹 `proof.mmd`（上限 40 塊）與審計報告 `report.md`。 | `--view` 嚴禁隱藏 `sorry`、失敗步驟、自訂公理或未檢原生程式碼，也不能竄改可信分級；Lean 模式退出碼 `0` 表示封閉證明，`1` 表示含審計問題，`2` 表示參數或可靠性校驗失敗。詳細參數見 [專項速查與術語表](04-specialized-reference-and-glossary.md)。 | [形式化驗證與狀態圖](../how-to/08-formal-verification-and-statecharts.md) |
 
-### 經驗沉澱與團隊規範固化（3 個）
+### 經驗沉澱與團隊規範固化（4 個）
 
 | Skill | 呼叫方式 | 核心作用（白話說明） | 適用邊界與不適用場景 | 實戰章節 |
 | --- | --- | --- | --- | --- |
 | `/correct` | 手動輸入 `/correct` | 梳理近期提交、回滾紀錄和審查意見，歸納 Agent 反覆犯錯的同類問題（出現 2 次以上才算一類），按「架構消除 > 型別限制 > 報錯即指明修法的 Lint/CI 檢查 > 行為測試 > 規則文件」的優先級落地防錯機制。 | 每條新加的攔截檢查都要用歷史真實錯誤證明它能攔截失敗；純靠寫自然語言規則而不配檢查手段是最後保底方案。 | [團隊規範與自訂 Skill](../how-to/13-team-standards-and-custom-skills.md) |
+| `/no-prose` | 手動輸入 `/no-prose`（`disable-model-invocation: true`） | 盤點作用域內面向代理的非結構化 Markdown（`AGENTS.md`、`CLAUDE.md`、`.cursor/rules/**`、`.cursor/skills/**` 與架構文件），按 `principle-encode-lessons-in-structure` 先把可校驗規則轉為程式碼/型別/Lint/測試並刪死文件，再對剩餘文字按 `eval` 跑三臂盲測消融並淘汰未達門檻內容。 | 零剩餘或僅剩簡短維運與策略護欄時直接收尾，不做冗餘消融；絕不憑猜測刪除執行或安全護欄；重複失敗模式須編碼成檢查而非補寫散文。 | [團隊規範與自訂 Skill](../how-to/13-team-standards-and-custom-skills.md) |
 | `/reflect` | 手動輸入 `/reflect` | 通讀當前完整工作階段紀錄，提取半年後依然成立的經驗教訓（如使用者糾偏、隱藏命令習慣、遺漏的實機核驗），分別路由到「接受/拒絕/待辦檢查項」清單，經你核准後修改對應 Skill。 | 嚴禁直接修改外掛快取目錄（`plugins/cache/`）裡的唯讀原始碼，只能複製到專案或個人 Skill 目錄修改；也不會私自提交 PR。 | [團隊規範與自訂 Skill](../how-to/13-team-standards-and-custom-skills.md) |
 | `/automate-me` | 手動輸入 `/automate-me` | 掃描當前工作區的近期歷史工作階段，結合結構化多選問答提煉你的個人協作偏好，透過宿主內建 `/create-skill` 與 `/unslop` 產生或更新專屬的個人 `-mode` Skill。 | 只在當前工作區歷史紀錄裡挖掘，絕不跨專案讀取私密聊天紀錄；適合沉澱跨任務通用的工作風格，如果是單一窄流程（如怎麼寫提交訊息），直接用普通 Skill 即可。 | [團隊規範與自訂 Skill](../how-to/13-team-standards-and-custom-skills.md) |
 
@@ -109,10 +110,11 @@
 | `/interrogate` vs `/blast-radius` | `/interrogate` 找多模型攻破當前改動本身的邏輯漏洞；`/blast-radius` 順著呼叫鏈和執行時依賴往下查它會不會把別處弄壞，並用腳本證明關鍵安全前提。 | 質疑 PR 實作靠不靠譜用 `/interrogate`；擔心小改動波及隱藏上游或第三方函式庫行為用 `/blast-radius`。 |
 | `/recall` vs `/ketchup` vs `session-pickup` | `/recall` 跨最近多條工作階段與工單重建某主題的全域上下文；`/ketchup` 只總結當前對話自你上一條訊息以來的進展和待拍板事項；`session-pickup` 是接管某一個特定分支或舊工作階段的 Playbook。 | 隔幾天繼續某專案用 `/recall`，長工作階段中途看總結和待辦確認用 `/ketchup`，明確接手某個具體分支用 `/poteto-mode` 觸發 `session-pickup`。 |
 | `/figure-it-out` vs `autonomous-run` | `/figure-it-out` 適用於沒有現成範本的大工程，核心是先為你設計出帶審計軌跡的階段方案；`autonomous-run` 是 `/poteto-mode` 內部 Playbook，負責照著已有終止條件無人值守推進單個任務。 | 任務形狀未知、需要邊做邊沉澱可審計流程用 `/figure-it-out`；目標和驗收命令已經明確、只想讓它自己跑到綠燈用 `autonomous-run`。 |
+| `/correct` vs `/no-prose` | `/correct` 從近期提交和審查裡反覆出現的代理錯誤出發，由下而上編碼儲存庫防線；`/no-prose` 由上而下審計現有文件、規則和 Skill，先將可校驗規則編碼，再用三臂盲測消融刪掉無效散文。 | 代理反覆踩同一類業務坑用 `/correct`；感覺 `AGENTS.md`、規則或 Skill 越寫越長且不確定哪些真有效用 `/no-prose`。 |
 
 ### 常見但並非 `pstack` 自帶的斜線命令
 
-在外掛文件或工作流步驟中偶爾會遇到以下命令，它們屬於宿主環境或其他外掛，不屬於 `pstack` 的 35 個 Skill：
+在外掛文件或工作流步驟中偶爾會遇到以下命令，它們屬於宿主環境或其他外掛，不屬於 `pstack` 的 36 個 Skill：
 
 - `/add-plugin`、`/plugin`：宿主（Cursor 或 Claude Code）的外掛安裝與市場管理命令，用於安裝 `pstack`。
 - `/loop`、`/create-skill`：宿主內建功能（分別用於定時迴圈執行檢查與建立 Skill 檔案），其中 `/automate-me` 會呼叫 `/create-skill` 寫入磁碟。

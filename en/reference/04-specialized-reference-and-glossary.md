@@ -69,7 +69,7 @@ This page brings together five frequently consulted references: all 16 TypeScrip
 | --- | --- |
 | `Playbook` | One of the 22 step-by-step checklists built into `/poteto-mode`, defining triggers, stages, verification gates, and deliverables for a class of engineering task. |
 | `Principle` | One of the 24 engineering decision rules loaded lazily by `/poteto-mode` at key forks to govern design tradeoffs, verification bars, and mid-run course correction. |
-| `Skill` | An on-demand instruction package invoked directly or routed by a Playbook (`pstack` ships 35 non-principle Skills and can generate project-local Skills). |
+| `Skill` | An on-demand instruction package invoked directly or routed by a Playbook (`pstack` ships 36 non-principle Skills and can generate project-local Skills). |
 | `Harness` | The host adapter layer (such as `docs/harness/antigravity.md` or `claude-code.md`) that maps Cursor tool names, model tiers, and file paths to another host platform. |
 | `worktree` | Git's multi-working-tree feature giving each branch its own folder so concurrent subagents can edit and verify branches without colliding on uncommitted files. |
 | `Verdict` | The structured acceptance ruling (`PASS`, `PASS+NOTES`, or blocked) issued by an independent verifier agent after live testing and diff auditing; required before `shipping` or `autopilot-full` merges to main. |
@@ -84,13 +84,13 @@ This page brings together five frequently consulted references: all 16 TypeScrip
 
 ## Cross-host installation and upgrade reference
 
-`pstack` (`v0.15.50`) supports Cursor, Claude Code, and Antigravity. Use this table to check install commands, slash prefixes, model rule paths, and upgrade steps.
+`pstack` (`v0.15.51`) supports Cursor, Claude Code, and Antigravity. Use this table to check install commands, slash prefixes, model rule paths, and upgrade steps.
 
-| Host platform | Installation | Slash command format | Model rule file path | Project and personal skill directories | Upgrade and refresh notes (`v0.15.50`) |
+| Host platform | Installation | Slash command format | Model rule file path | Project and personal skill directories | Upgrade and refresh notes (`v0.15.51`) |
 | --- | --- | --- | --- | --- | --- |
 | Cursor | Run `/add-plugin pstack` in chat | `/poteto-mode` (`Option+Enter` or `Alt+Enter` enables persistent Custom Mode) | `~/.cursor/rules/pstack-models.mdc` | `.cursor/skills/`, `~/.cursor/skills/` | Update through the plugin manager; rerun `/setup-pstack` whenever default model assignments change to refresh old defaults while keeping custom overrides. |
 | Claude Code | Run `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins` | Namespaced `/pstack:<name>` (such as `/pstack:poteto-mode`, `/pstack:setup-pstack`) | `~/.claude/rules/pstack-models.md` | Follows Claude Code plugin and rule paths (see `docs/harness/claude-code.md`) | Third-party marketplaces leave auto-update off by default. Open `/plugin`, select `cursor-plugins` under **Marketplaces**, and choose **enable auto-update**, or run `claude plugin update pstack@cursor-plugins`. |
-| Antigravity | Place the plugin at `~/.gemini/config/plugins/pstack` (global) or `<workspace>/.agents/plugins/pstack` (workspace) | `/poteto-mode` (no plugin prefix) | `~/.gemini/config/rules/pstack-models.md` (must include `trigger: always_on` YAML frontmatter or it is silently ignored) | `.agents/skills/` (workspace), `~/.gemini/config/skills/` (global) | After syncing `v0.15.50`, rerun `/setup-pstack` to map roles to `inherit`, `pro`, `flash`, or `flash_lite` and start a new session. Cursor-only steps map or emit one-line skips per `docs/harness/antigravity.md`. |
+| Antigravity | Place the plugin at `~/.gemini/config/plugins/pstack` (global) or `<workspace>/.agents/plugins/pstack` (workspace) | `/poteto-mode` (no plugin prefix) | `~/.gemini/config/rules/pstack-models.md` (must include `trigger: always_on` YAML frontmatter or it is silently ignored) | `.agents/skills/` (workspace), `~/.gemini/config/skills/` (global) | After syncing `v0.15.51`, rerun `/setup-pstack` to map roles to `inherit`, `pro`, `flash`, or `flash_lite` and start a new session. Cursor-only steps map or emit one-line skips per `docs/harness/antigravity.md`. |
 
 ## Where to go next
 

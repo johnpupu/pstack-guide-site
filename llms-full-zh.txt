@@ -1,4 +1,4 @@
-# pstack 工程实战手册（v0.15.50）- 简体中文完整版
+# pstack 工程实战手册（v0.15.51）- 简体中文完整版
 
 Canonical: https://pstack.qiwihui.com/
 Index: https://pstack.qiwihui.com/llms-zh.txt
@@ -1421,7 +1421,7 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 
 口头纠正 AI 只能管住当前对话，新开会话后还是会重复踩坑。新启动的 Agent 只看眼前打开的文件，会照着附近最像的代码抄，所以长篇提示词规则往往失效。
 
-本文说明怎样用 `/correct` 把重复错误拦在代码结构里，用 `/reflect` 把对话教训沉淀到现有 Skill，用 `/automate-me`、`authoring-a-skill` 与 `eval` 制作并盲测自定义 Skill，以及用 `/technical-writing`、`/unslop` 和 `/bro` 保持文档清晰。如需搭建通过 Webhook 和 Tailscale 唤醒机器人的网页控制面板（`/make-bot-ui`），请查阅[专项参考与术语表](../reference/04-specialized-reference-and-glossary.md)。
+本文说明怎样用 `/correct` 把重复错误拦在代码结构里，用 `/no-prose` 自上而下审计并裁减面向代理的文档膨胀，用 `/reflect` 把对话教训沉淀到现有 Skill，用 `/automate-me`、`authoring-a-skill` 与 `eval` 制作并盲测自定义 Skill，以及用 `/technical-writing`、`/unslop` 和 `/bro` 保持文档清晰。如需搭建通过 Webhook 和 Tailscale 唤醒机器人的网页控制面板（`/make-bot-ui`），请查阅[专项参考与术语表](../reference/04-specialized-reference-and-glossary.md)。
 
 ## 用 `/correct` 把反复踩的坑锁进仓库结构
 
@@ -1440,6 +1440,19 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 
 1. Agent 按错误类别给出证据、选定层级及放弃更高层级的原因，逐类提交修复，并证明本地与 CI 用同一条命令都能拦住历史错例。
 2. 确需豁免的调用处，只能在报错行标注原因、过期日期和审批人。
+
+## 用 `/no-prose` 审计并裁减面向代理的文档膨胀
+
+`/correct` 和 `/no-prose` 分别从两端分工：`/correct` 从反复出现的代理错误出发自下而上编码仓库防线，而 `/no-prose`（默认设 `disable-model-invocation: true`）自上而下审计作用域内面向代理的非结构化 Markdown（`AGENTS.md`、`CLAUDE.md`、`.cursor/rules/**`、`.cursor/skills/**` 与架构文档），按四步裁掉无效说明：
+
+1. **逐条盘点分类**：多文件审计先记录各自和总字节数，按单条声明分类为「复述代码或类型」「可机械化校验」「不可约简的判断规则」。
+2. **先编码强制执行，再删废话**：联动 `principle-encode-lessons-in-structure`，删除已被代码、类型或 Lint 覆盖的说明；把可校验规则落为类型、指明替代用法的 Lint 或测试，确认能抓到真实违规后再删掉原文本（绝不与检查并存，也不凭猜测删除运行期或安全护栏）；精简常驻根文件。若零剩余或仅剩简短的不可编码运维与策略护栏，直接收尾而不做冗余消融。
+3. **三臂盲测消融**：仍有散文需要论证留存价值时，按 `eval` 清单选 1 到 2 个带客观评分标准和探针测试的真实任务，事前登记裁剪门槛，在干净提交上各跑 3 组独立对照（A 完整指令与 Skill、B 仅领域指令、C 仅最小根指令且零 Skill 与额外文档），核对原始日志里真实打开过的文件与串题泄漏，只对脱敏 diff 和产物跑探针测试与跨厂商盲评。
+4. **按门槛裁减并编码失败模式**：汇总 A/B/C 中位数、离散度、探针通过率与字节变化，删除未达门槛的文本，并把跨重复实验反复出现的失败模式落为测试、类型或 Lint，而非补写散文。
+
+```text
+/no-prose 审计本仓库根目录 AGENTS.md 与 .cursor/rules/，把可检查的约定转成 Lint 或测试并删除重复文档，对剩余文本跑三臂盲测消融。
+```
 
 ## 用 `/reflect` 把单次对话教训沉淀到已有 Skill
 
@@ -1474,11 +1487,12 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 
 ### 用 `eval` 做盲测验证
 
-改完 Skill 后直接问模型“新版好不好”会失真，因为模型会顺着规则名字迎合回答。让 `/poteto-mode` 执行 `eval`（对照盲测）清单：
+改完 Skill 后直接问模型“新版好不好”会失真，因为模型会顺着规则名字迎合回答。让 `/poteto-mode` 执行按改动规模裁定力度的 `eval` 清单（机械式修复跳过完整盲测，只启用能改变合入决策的控制项）：
 
-1. **制定保密评分表**：先写 3 到 6 条仅给裁判看的评分准则。
-2. **彻底去标识化**：准备隔离目录与贴近真实用户的提示词。目录名、文件名和提示词里严禁出现 `eval`、`test`、`judge`、`rubric`、`score`、`compare`、`benchmark`、`candidate`、`arena` 等词，也不准要求自报使用了哪些 Skill。
-3. **并行盲审与核查日志**：按 `/arena` 流程让多模型并行完成任务，由另一模型家族裁判按脱敏编号打分；最后亲自核对本地会话日志里它实际打开过的文件并通读产物，决定是否上线。
+1. **事前登记与对照设计**：开跑前冻结变体、任务、校验项、排除规则与晋级门槛；同一 `(task, model)` 配对未修改对照组，存在误触发或膨胀风险时补负对照任务，多部分改动加最小子集或留一消融；先定义确定性行为检查，仅为主观维度保留 3 到 6 条保密评分准则。
+2. **彻底去标识与基线试跑**：准备隔离目录与贴近真实用户的提示词（严禁出现 `eval`、`test`、`judge`、`experiment`、`rubric`、`score`、`compare`、`benchmark`、`candidate`、`arena`，也不准要求自报 Skill）；扩量前先单次试跑基线以排除天花板或地板效应。
+3. **重复并行与防偏置盲评**：按 `/arena` 并行多模型，随机波动可能翻转结论时跑 `k >= 2` 次重复（报告离散度或 `pass^k`，噪声内差异标为无定论）；先跑确定性检查（能定结论就跳过裁判），否则派跨厂商盲评裁判，两两对比交换 A/B 顺序跑两轮（翻转记平局）并核查冗长偏置（verbosity bias）。
+4. **审计日志与人工对照**：读当前工作区 `agent-transcripts/`（严禁跨 `~/.cursor/projects/*/` 扫描）确认变体真实打开且对照组零串题；出现退出或未按规程执行时先报告全量意向性分析（intention-to-treat）；涉及人类阅读文本或判断质量时输出盲化基线/变体对照，人工通读后决定晋级、精简或否决。
 
 ## 用 `/technical-writing`、`/unslop` 和 `/bro` 保持文档清晰
 
@@ -1514,7 +1528,7 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 
 ## `/poteto-mode` 轻量路由器与子代理隔离
 
-本地 `pstack` v0.15.50 包含 59 个技能目录（35 个功能型 Skill 与 24 条 `principle-*` 判断原则）、22 份 Playbook 工作清单和 2 个内置 Agent。如果开局把上百份文档全部塞进对话，模型既会被无关细则分散注意力，又会挤占源码与报错日志的空间，导致早期细节被提前压缩丢失。这正是 `guard-the-context-window` 原则要防住的退化。
+本地 `pstack` v0.15.51 包含 60 个技能目录（36 个功能型 Skill 与 24 条 `principle-*` 判断原则）、22 份 Playbook 工作清单和 2 个内置 Agent。如果开局把上百份文档全部塞进对话，模型既会被无关细则分散注意力，又会挤占源码与报错日志的空间，导致早期细节被提前压缩丢失。这正是 `guard-the-context-window` 原则要防住的退化。
 
 因此，`/poteto-mode` 被设计成一个仅百余行的轻量路由器：
 
@@ -1526,7 +1540,7 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 | --- | --- | --- | --- |
 | Playbook（工作清单） | 22 份，`poteto-mode/playbooks/` | 规定执行顺序与验收门槛 | 匹配任务后只读 1 份，写入待办 |
 | Principle（判断原则） | 24 条，`principle-*` 目录 | 约束工程取舍与验证标准 | 路由器只带索引，命中才读全文 |
-| Skill（可复用工具） | 35 个独立技能目录 | 封装查因、设计、审查等动作 | 显式调用或清单步骤触发时加载 |
+| Skill（可复用工具） | 36 个独立技能目录 | 封装查因、设计、审查等动作 | 显式调用或清单步骤触发时加载 |
 | `poteto-agent` | 内置子代理，`agents/` | 在隔离线程处理耗时大负载任务 | 主对话派发调查、改写或审查时启动 |
 
 主线程与 `poteto-agent` 构成双层隔离。普通通用子代理看不到斜杠命令加载的规范，容易偏离工程要求；`poteto-agent` 启动时首行即接收读取 `worker.md` 的指令，完整读取 `poteto-mode` 的 `SKILL.md` 与宿主适配文档，并按需查阅叶节点原则。面对长日志、多文件扫描或并行评审，主线程只传递文件路径指针，由子代理消化后只带回精简结论与验证结果；默认每次新任务起新子代理，仅在需保留未提交改动、独立工作区或运行进程时才复用。
@@ -1662,7 +1676,7 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 
 `pstack` 用子代理、独立验证和多模型面板换取确定性，代价是更高的 Token 消耗和等待时间。把每处单行修改都套进全套工作流，既浪费额度又拖慢节奏。
 
-本文给出四项直接可落地的操作边界：何时不用 `/poteto-mode` 以及怎样退出、如何按预算和面板长度压低 Token 成本、如何用 `/poteto-help` 零消耗选型并对照 FAQ 排障，以及升级到 `v0.15.50` 时的规则迁移注意点。
+本文给出四项直接可落地的操作边界：何时不用 `/poteto-mode` 以及怎样退出、如何按预算和面板长度压低 Token 成本、如何用 `/poteto-help` 零消耗选型并对照 FAQ 排障，以及升级到 `v0.15.51` 时的规则迁移注意点。
 
 ## 何时不用 `/poteto-mode` 与退出准则
 
@@ -1719,7 +1733,7 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 
 升级插件后，按下面四步确认环境与规则文件同步到最新规范：
 
-1. **核对当前版本**：查看插件目录下的 `plugin.json`（Antigravity 为 `.antigravity-plugin/plugin.json`），确认已更新到 `v0.15.50`。Claude Code 中第三方市场默认关闭自动更新，可在 `/plugin` 的市场页开启或手动更新。
+1. **核对当前版本**：查看插件目录下的 `plugin.json`（Antigravity 为 `.antigravity-plugin/plugin.json`），确认已更新到 `v0.15.51`。Claude Code 中第三方市场默认关闭自动更新，可在 `/plugin` 的市场页开启或手动更新。
 2. **重跑 `/setup-pstack` 完成旧规则迁移**：旧配置中的 `# budget: unlimited` 会在重跑时自动迁为 `large`（当前所有角色均以 `xhigh` 为上限）；早于 `# defaults: 3` 的旧默认项与已退役角色行也会被自动清理，同时保留你手工改动过的角色选择。
 3. **核对各宿主规则路径**：Cursor 写入 `~/.cursor/rules/pstack-models.mdc`（含 `alwaysApply: true`），Claude Code 写入 `~/.claude/rules/pstack-models.md`，Antigravity 写入 `~/.gemini/config/rules/pstack-models.md`（含 `trigger: always_on` 且只用 `inherit`/`pro`/`flash`/`flash_lite` 四档枚举，不写 Cursor slug）。
 4. **新开会话验证生效**：规则重写完成后新开会话，先发一条 `/poteto-help` 检查模型配置状态再启动正式任务。
@@ -1783,7 +1797,7 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 | `perf-issue` | 针对单次可感知的性能慢点做定位与优化。例如：“大列表开启虚拟滚动仍卡顿 1 秒多，抓 Trace 并提速”。 | 1. 在对应运行面采集基线 Trace 并通过 `/benchmark-checklist` 核验。<br>2. 结合源码按性能七原则由低成本到高成本排查（不做、不重做、少做、延后做、闲时做、并发做、便宜做），达标即停。<br>3. 跨边界先跑 `/architect`，再由 `perf-issue` 模型子代理改码并重采 Trace。<br>4. 导入 SQLite 等工具对比前后数据，引用测量结果走 `opening-a-pr`。 | 禁止未测先改或只看源码猜瓶颈；所有数字必须过 `/benchmark-checklist` 排除限速器、错误与噪声。 | 基线数据、优化后数据、差值变化、Trace 产物路径以及附带实测数据的 PR。 | [性能定位与持续调优](../how-to/06-profile-and-optimize-perf.md) |
 | `hillclimb` | 围绕单一量化指标开展多轮科学实验与持续爬坡。例如：“把解析耗时降低 50% 以上且至少迭代 10 轮”。 | 1. 先选定能复现投诉的典型负载，锁定单一指标、方向及“目标值 + 最低轮次”停止条件。<br>2. 搭建并冻结测量脚本，经 `/benchmark-checklist` 校验敏感度后记录基线与回归门禁绿灯。<br>3. 用 `/show-me-your-work` 建 gitignore 的 `decision.tsv` 台账。<br>4. 每轮提出单一机制假设，派 `hillclimb` 模型子代理（独立假设可分 worktree 并行）实施并测量，达标且回归全绿才单独提交，否则全量回滚。<br>5. 遇平台期换方向或做更大胆简化；达标后按序堆叠提交走 `opening-a-pr`。 | 严格单变量实验（严禁叠加未验证改动）；正确性与简洁度高于指标数字；不可放宽停止条件强行收工。 | 指标与目标、基线到终值百分比变化、轮次统计（采纳与回滚）、每条改动说明、`decision.tsv` 路径、下一步方向及 PR。 | [性能定位与持续调优](../how-to/06-profile-and-optimize-perf.md) |
 | `visual-parity` | 两套 UI 实现之间要求像素级完全一致。例如：“迁移后弹窗行距偏高，按参考图调到像素完全对齐”。 | 1. 先建立视觉回归基线测试脚本，截取原实现与目标在各状态下的参考图。<br>2. 共享基础组件先作为阻塞前置迁移，其余按单组件单所有者分 worktree 并行。<br>3. 在目标运行面做图像像素 diff，发现非零像素差即配合 `/loop` 逐项排查直到差值为 0。<br>4. 按组件或安全批次走 `opening-a-pr`。 | 严禁修改基线截图、篡改对比脚本或为了通过 diff 扭曲组件结构；不接受肉眼目测，只认像素差分归零。 | 已迁移组件列表、各组件像素 diff 结果、基线工具路径与剩余清单。 | [开发新功能与重构](../how-to/05-build-features-and-refactor.md) |
-| `eval` | 对 Skill、提示词或规则改动做盲测对比实验，验证是否真正改善 Agent 表现。例如：“盲测新版提示词和旧版在真实任务里的代码质量差异”。 | 1. 定义待测变体与仅供裁判使用的 3 到 6 条评分细则。<br>2. 搭建脱敏工作目录，剔除所有 `eval`、`test`、`judge`、`rubric`、`arena`、`benchmark` 等提示词泄漏字样。<br>3. 用自然用户口吻发同一条提示词，按 `/arena` 在多模型上并行跑候选者（互不知晓且不要求自报规则）。<br>4. 派跨家族盲评裁判按脱敏标签打分。<br>5. 直接读工作区 `agent-transcripts` 核对真实打开的文件与代码结构，人工通读后交叉合成结论。 | 严格防泄漏；禁止采信候选者自述，须核对真实文件阅读轨迹与代码形状；人机结论分歧时排查偏见或细则歧义。 | 待测变体、评分细则、各候选者观察笔记、裁判裁定、综合对比与是否推广建议。 | [团队规范与自定义 Skill](../how-to/13-team-standards-and-custom-skills.md) |
+| `eval` | 对 Skill、提示词或规则改动做按规模裁定的盲测对照实验，验证是否真正改善 Agent 表现。例如：“盲测新版提示词和旧版在真实任务里的代码质量差异”。 | 1. 事前登记与对照：冻结变体、任务、确定性检查、排除规则与晋级门槛，配对对照组、负对照（防膨胀）与留一消融；主观维度写 3 到 6 条保密准则。<br>2. 去标识与试跑：隔离目录并剔除 `eval`/`test`/`judge`/`experiment`/`rubric`/`score`/`compare`/`benchmark`/`candidate`/`arena` 泄漏词，单次试跑基线排天花板/地板效应。<br>3. 重复与盲评：按 `/arena` 多模型并行，波动大时跑 `k >= 2` 次重复（报告离散度或 `pass^k`）；确定性检查先于跨厂商裁判，两两对比交换 A/B 顺序并查冗长偏置。<br>4. 审计日志与交付：读当前工作区 `agent-transcripts/` 验证遵循度与防串题，先报全量意向性分析（intention-to-treat），对文本/判断类任务附盲化对照 pairs 并人工通读合成。 | 机械修复跳过完整 eval，仅启用影响合入决策的控制项；严禁跨 `~/.cursor/projects/*/` 扫描；先定性校验后模型裁判；禁信候选者自述。 | 待测变体、检查与准则、各候选笔记、裁判裁定（若运行）、盲化对照 pairs、综合判断与晋级/精简/否决建议。 | [团队规范与自定义 Skill](../how-to/13-team-standards-and-custom-skills.md) |
 
 ## PR & Delivery（PR 与交付）
 
@@ -1819,7 +1833,7 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 
 ## 下一步读什么
 
-- 查阅全部 35 个 Skill 与 2 个内置 Agent 的调用边界：[Skills 与 Agent 全量速查表](02-skills-reference.md)。
+- 查阅全部 36 个 Skill 与 2 个内置 Agent 的调用边界：[Skills 与 Agent 全量速查表](02-skills-reference.md)。
 - 按现象查找可直接复制的纠偏原则短句：[24 条工程原则速查表](03-principles-reference.md)。
 - 了解 `/poteto-mode` 如何匹配 Playbook 并按需加载原则：[底层架构、按需路由与安全自动化](../explanation/02-architecture-and-safe-automation.md)。
 
@@ -1827,21 +1841,21 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 
 <!-- Chapter 21 | Part: 第四部分 · 全量速查与技术参考 | HTML: https://pstack.qiwihui.com/reference/02-skills-reference.html | MD: https://pstack.qiwihui.com/reference/02-skills-reference.md -->
 
-# 35 个 Skill 与 2 个内置 Agent 全量速查表
+# 36 个 Skill 与 2 个内置 Agent 全量速查表
 
-本速查表基于本地 `pstack` 插件源码（`v0.15.50`）整理，涵盖全部 35 个非原则类 Skill（可按需调用的任务指令包）与 2 个内置 Agent（由主会话派发执行的子代理）。文中 24 条 `principle-*` 编码原则属于单条约束规则，由 `/poteto-mode` 在执行中按需引用，不计入这 35 个工具型 Skill。
+本速查表基于本地 `pstack` 插件源码（`v0.15.51`）整理，涵盖全部 36 个非原则类 Skill（可按需调用的任务指令包）与 2 个内置 Agent（由主会话派发执行的子代理）。文中 24 条 `principle-*` 编码原则属于单条约束规则，由 `/poteto-mode` 在执行中按需引用，不计入这 36 个工具型 Skill。
 
 ## 调用模式与通用边界
 
 在使用下表前，先区分 `pstack` 中能力加载的三种触发方式：
 
-- **自然语言自动触发**：在全部 35 个 Skill 中，只有 `/setup-pstack` 未设置 `disable-model-invocation: true`。当你在对话中提到配置模型或推理预算时，系统会自动加载它。其余 34 个 Skill 均禁止模型擅自加载。
+- **自然语言自动触发**：在全部 36 个 Skill 中，只有 `/setup-pstack` 未设置 `disable-model-invocation: true`。当你在对话中提到配置模型或推理预算时，系统会自动加载它。其余 35 个 Skill 均禁止模型擅自加载。
 - **用户显式触发**：在对话框输入 `/<name>` 直接运行对应 Skill。若你在 Claude Code 中使用该插件，命令统一带有插件前缀，即 `/pstack:<name>`，例如 `/pstack:poteto-mode`。
 - **工作流内部路由**：当你启动 `/poteto-mode`（`pstack` 的任务总入口）后，它会根据任务匹配对应的 Playbook（分步执行清单），并在步骤需要时自动调用其它 Skill（例如跨模块改接口前调用 `/architect`、交付文档前调用 `/unslop`）。在 Cursor 中，用回车发送 `/poteto-mode` 仅在当前几轮生效；使用 `Option+Enter`（Mac）或 `Alt+Enter`（Windows）将其设为 Custom Mode（持久模式）后，它会在整个会话中持续生效，直到你主动退出或输入“new task”切换任务。
 
 此外，部分 Skill 会指定独立的模型角色或文件路径作用域。例如 `/typescript-best-practices` 带有 `paths: ["**/*.ts", "**/*.tsx"]` 路径限定；`arena`、`swarm`、`interrogate` 等多代理工作流会读取 `/setup-pstack` 生成的模型配置文件（Cursor 中为 `~/.cursor/rules/pstack-models.mdc`，Antigravity 中为 `~/.gemini/config/rules/pstack-models.md`）。
 
-## 35 个非原则类 Skill 速查表
+## 36 个非原则类 Skill 速查表
 
 ### 入口、配置与帮助（3 个）
 
@@ -1910,11 +1924,12 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 | `/maintain-formal-verification-skill` | 手动输入 `/maintain-formal-verification-skill` | 当受保护的业务代码合并新提交或重构后，对照最后同步的 Commit 逐条审查变更，更新形式化模型或约束，重新运行并明确区分“验证模型过期（drift）”还是“代码真有 Bug”。 | 仅修改验证模型、测试夹具和验证 Skill 本身，不改产品代码，也不得为了跑通而削弱原有不变量属性。 | [形式化验证与状态图](../how-to/08-formal-verification-and-statecharts.md) |
 | `/statechart` | 手动输入 `/statechart`，或由形式化验证 Skill 在跑 TLA+ / Lean 4 时调用 | 支持两种模式：用 TLC 检查 `TLA+` 模型并生成彩色 Mermaid 状态图（默认上限 500 状态、20 条箭头，超限仅画违例路径）；或直接编译 `Lean 4`（`v4.34.1`）定理文件生成引理依赖图 `lemmas.mmd`（上限 60 节点）、证明树 `proof.mmd`（上限 40 块）与审计报告 `report.md`。 | `--view` 严禁隐藏 `sorry`、失败步骤、自定义公理或未检原生代码，也不能篡改可信分级；Lean 模式退出码 `0` 表示闭证明，`1` 表示含审计问题，`2` 表示参数或可靠性校验失败。详细参数见 [专项速查与术语表](04-specialized-reference-and-glossary.md)。 | [形式化验证与状态图](../how-to/08-formal-verification-and-statecharts.md) |
 
-### 经验沉淀与团队规范固化（3 个）
+### 经验沉淀与团队规范固化（4 个）
 
 | Skill | 调用方式 | 核心作用（白话说明） | 适用边界与不适用场景 | 实战章节 |
 | --- | --- | --- | --- | --- |
 | `/correct` | 手动输入 `/correct` | 梳理近期提交、回滚记录和评审意见，归纳 Agent 反复犯错的同类问题（出现 2 次以上才算一类），按“架构消除 > 类型限制 > 报错即指明修法的 Lint/CI 检查 > 行为测试 > 规则文档”的优先级落地防错机制。 | 每条新加的拦截检查都要用历史真实错误证明它能拦截失败；纯靠写自然语言规则而不配检查手段是最后保底方案。 | [团队规范与自定义 Skill](../how-to/13-team-standards-and-custom-skills.md) |
+| `/no-prose` | 手动输入 `/no-prose`（`disable-model-invocation: true`） | 盘点作用域内面向代理的非结构化 Markdown（`AGENTS.md`、`CLAUDE.md`、`.cursor/rules/**`、`.cursor/skills/**` 与架构文档），按 `principle-encode-lessons-in-structure` 先把可校验规则转为代码/类型/Lint/测试并删死文档，再对剩余文本按 `eval` 跑三臂盲测消融并淘汰未达门槛内容。 | 零剩余或仅剩简短运维与策略护栏时直接收尾，不做冗余消融；绝不凭猜测删除运行或安全护栏；重复失败模式须编码成检查而非补写散文。 | [团队规范与自定义 Skill](../how-to/13-team-standards-and-custom-skills.md) |
 | `/reflect` | 手动输入 `/reflect` | 通读当前完整会话记录，提取半年后依然成立的经验教训（如用户纠偏、隐藏命令习惯、遗漏的真机核验），分别路由到“接受/拒绝/待办检查项”清单，经你批准后修改对应 Skill。 | 严禁直接修改插件缓存目录（`plugins/cache/`）里的只读源码，只能复制到项目或个人 Skill 目录修改；也不会私自提交 PR。 | [团队规范与自定义 Skill](../how-to/13-team-standards-and-custom-skills.md) |
 | `/automate-me` | 手动输入 `/automate-me` | 扫描当前工作区的近期历史会话，结合结构化多选问答提炼你的个人协作偏好，通过宿主内置 `/create-skill` 与 `/unslop` 生成或更新专属的个人 `-mode` Skill。 | 只在当前工作区历史记录里挖掘，绝不跨项目读取私密聊天记录；适合沉淀跨任务通用的工作风格，如果是单一窄流程（如怎么写提交信息），直接用普通 Skill 即可。 | [团队规范与自定义 Skill](../how-to/13-team-standards-and-custom-skills.md) |
 
@@ -1938,10 +1953,11 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 | `/interrogate` vs `/blast-radius` | `/interrogate` 找多模型攻破当前改动本身的逻辑漏洞；`/blast-radius` 顺着调用链和运行时依赖往下查它会不会把别处弄坏，并用脚本证明关键安全前提。 | 质疑 PR 实现靠不靠谱用 `/interrogate`；担心小改动波及隐藏上游或第三方库行为用 `/blast-radius`。 |
 | `/recall` vs `/ketchup` vs `session-pickup` | `/recall` 跨最近多条会话与工单重建某主题的全局上下文；`/ketchup` 只总结当前对话自你上一条消息以来的进展和待拍板事项；`session-pickup` 是接管某一个特定分支或旧会话的 Playbook。 | 隔几天继续某项目用 `/recall`，长会话中途看总结和待办确认用 `/ketchup`，明确接手某个具体分支用 `/poteto-mode` 触发 `session-pickup`。 |
 | `/figure-it-out` vs `autonomous-run` | `/figure-it-out` 适用于没有现成模板的大工程，核心是先为你设计出带审计轨迹的阶段方案；`autonomous-run` 是 `/poteto-mode` 内部 Playbook，负责照着已有终止条件无人值守推进单个任务。 | 任务形状未知、需要边做边沉淀可审计流程用 `/figure-it-out`；目标和验收命令已经明确、只想让它自己跑到绿灯用 `autonomous-run`。 |
+| `/correct` vs `/no-prose` | `/correct` 从近期提交和审查里反复出现的代理错误出发，自下而上编码仓库防线；`/no-prose` 自上而下审计现有文档、规则和 Skill，先将可校验规则编码，再用三臂盲测消融删掉无效散文。 | 代理反复踩同一类业务坑用 `/correct`；感觉 `AGENTS.md`、规则或 Skill 越写越长且不确定哪些真有效用 `/no-prose`。 |
 
 ### 常见但并非 `pstack` 自带的斜杠命令
 
-在插件文档或工作流步骤中偶尔会遇到以下命令，它们属于宿主环境或其他插件，不属于 `pstack` 的 35 个 Skill：
+在插件文档或工作流步骤中偶尔会遇到以下命令，它们属于宿主环境或其他插件，不属于 `pstack` 的 36 个 Skill：
 
 - `/add-plugin`、`/plugin`：宿主（Cursor 或 Claude Code）的插件安装与市场管理命令，用于安装 `pstack`。
 - `/loop`、`/create-skill`：宿主内置功能（分别用于定时循环执行检查与创建 Skill 文件），其中 `/automate-me` 会调用 `/create-skill` 落盘。
@@ -1972,7 +1988,7 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 
 # 24 条工程原则速查表
 
-在 `pstack`（`v0.15.50`）中，工程原则（Principle）不是从头走到尾的操作清单（那是 Playbook），也不是具体工具或脚本（那是 Skill），而是 `/poteto-mode` 在任务推进到特定拐点时按需加载（lazy loading）的决策准绳。触发对应条件时，Agent 必须先完整读取该原则的 `SKILL.md` 文件，再按约束做出工程取舍，并在回复中点名哪条原则改变了哪项具体决策。
+在 `pstack`（`v0.15.51`）中，工程原则（Principle）不是从头走到尾的操作清单（那是 Playbook），也不是具体工具或脚本（那是 Skill），而是 `/poteto-mode` 在任务推进到特定拐点时按需加载（lazy loading）的决策准绳。触发对应条件时，Agent 必须先完整读取该原则的 `SKILL.md` 文件，再按约束做出工程取舍，并在回复中点名哪条原则改变了哪项具体决策。
 
 全部 24 条原则按工程职责分为 5 组：Core（10 条）、Architecture（6 条）、Verification（5 条）、Delegation（2 条）、Meta（1 条）。下表为每一条原则都配好了可直接复制发送的一句话纠偏指令和关联实战章节。
 
@@ -2046,7 +2062,7 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 ## 下一步读什么
 
 - 学习在对话中途用原则短句纠偏的完整操作方法：[写好提示词与中途纠偏](../how-to/01-frame-prompts-and-steer.md)。
-- 查阅 22 个 Playbook 与 35 个 Skill 的触发与分工：[Playbooks 全量速查表](01-playbooks-reference.md)、[Skills 与 Agent 全量速查表](02-skills-reference.md)。
+- 查阅 22 个 Playbook 与 36 个 Skill 的触发与分工：[Playbooks 全量速查表](01-playbooks-reference.md)、[Skills 与 Agent 全量速查表](02-skills-reference.md)。
 - 查看 TypeScript 16 条实践规则与全书术语定义：[专项速查、跨宿主安装与全书术语表](04-specialized-reference-and-glossary.md)。
 
 ---
@@ -2124,7 +2140,7 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 | --- | --- |
 | `Playbook` | `/poteto-mode` 内置的分步工作清单（共 22 份），定义某类工程任务的触发条件、阶段步骤、验证门槛与产出物。 |
 | `Principle` | 工程决策原则（共 24 条），由 `/poteto-mode` 在触发拐点按需加载，用来约束设计取舍、验证底线与中途纠偏。 |
-| `Skill` | 可独立调用或被 Playbook 路由调用的任务指令包（`pstack` 含 35 个非原则类 Skill，另支持在仓库中生成项目本地 Skill）。 |
+| `Skill` | 可独立调用或被 Playbook 路由调用的任务指令包（`pstack` 含 36 个非原则类 Skill，另支持在仓库中生成项目本地 Skill）。 |
 | `Harness` | 宿主平台适配层与运行壳（如 `docs/harness/antigravity.md`、`claude-code.md`），负责把 Skill 中的工具名、模型档位和目录路径映射到具体宿主。 |
 | `worktree` | Git 的多工作树机制，让多个分支各自拥有独立文件夹，方便多个子代理并发改码或验证而不互相覆盖未提交文件。 |
 | `Verdict` | 独立验收代理在真实运行面实测并审计 diff 后给出的结构化结论（如 `PASS`、`PASS+NOTES` 或失败阻断），是 `shipping` 与 `autopilot-full` 合入主干的硬门槛。 |
@@ -2139,13 +2155,13 @@ AI 写完代码常留下过程解说、注释掉的废弃代码，或用于绕�
 
 ## 跨宿主安装与升级速查表
 
-`pstack`（`v0.15.50`）官方支持 Cursor、Claude Code 与 Antigravity 三种宿主环境，下表列出安装命令、斜杠前缀、模型规则路径与升级要点。
+`pstack`（`v0.15.51`）官方支持 Cursor、Claude Code 与 Antigravity 三种宿主环境，下表列出安装命令、斜杠前缀、模型规则路径与升级要点。
 
-| 宿主平台 | 安装方式 | 斜杠命令写法 | 模型规则文件路径 | 项目与个人 Skill 目录 | 升级与刷新要点（`v0.15.50`） |
+| 宿主平台 | 安装方式 | 斜杠命令写法 | 模型规则文件路径 | 项目与个人 Skill 目录 | 升级与刷新要点（`v0.15.51`） |
 | --- | --- | --- | --- | --- | --- |
 | Cursor | 在对话中输入 `/add-plugin pstack` | `/poteto-mode`（`Option+Enter` / `Alt+Enter` 可切为 Custom Mode 持久模式） | `~/.cursor/rules/pstack-models.mdc` | `.cursor/skills/`、`~/.cursor/skills/` | 通过插件系统更新；更新后若默认模型变更，重跑 `/setup-pstack` 刷新旧默认值并保留自定义覆盖。 |
 | Claude Code | 运行 `/plugin marketplace add cursor/plugins`，再运行 `/plugin install pstack@cursor-plugins` | 带命名空间前缀 `/pstack:<name>`（如 `/pstack:poteto-mode`、`/pstack:setup-pstack`） | `~/.claude/rules/pstack-models.md` | 遵循 Claude Code 插件与规则目录（参见 `docs/harness/claude-code.md`） | 第三方市场默认关闭自动更新；可在 `/plugin` 的 Marketplaces 页签为 `cursor-plugins` 开启 **enable auto-update**，或手动运行 `claude plugin update pstack@cursor-plugins`。 |
-| Antigravity | 将插件放入 `~/.gemini/config/plugins/pstack`（全局）或 `<workspace>/.agents/plugins/pstack`（工作区） | `/poteto-mode`（无插件前缀） | `~/.gemini/config/rules/pstack-models.md`（必须包含 `trigger: always_on` YAML Frontmatter，否则会被静默忽略） | `.agents/skills/`（工作区）、`~/.gemini/config/skills/`（全局） | 同步最新 `v0.15.50` 插件目录后，重跑 `/setup-pstack` 生成 `inherit`/`pro`/`flash`/`flash_lite` 角色档位并开启新会话生效；Cursor 专属步骤按 `docs/harness/antigravity.md` 映射或单行跳过。 |
+| Antigravity | 将插件放入 `~/.gemini/config/plugins/pstack`（全局）或 `<workspace>/.agents/plugins/pstack`（工作区） | `/poteto-mode`（无插件前缀） | `~/.gemini/config/rules/pstack-models.md`（必须包含 `trigger: always_on` YAML Frontmatter，否则会被静默忽略） | `.agents/skills/`（工作区）、`~/.gemini/config/skills/`（全局） | 同步最新 `v0.15.51` 插件目录后，重跑 `/setup-pstack` 生成 `inherit`/`pro`/`flash`/`flash_lite` 角色档位并开启新会话生效；Cursor 专属步骤按 `docs/harness/antigravity.md` 映射或单行跳过。 |
 
 ## 下一步读什么
 

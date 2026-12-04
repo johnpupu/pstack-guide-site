@@ -4,7 +4,7 @@ Comprendre le fonctionnement interne de `pstack` tient en trois idées : comment
 
 ## Le routeur à chargement paresseux `/poteto-mode` et l'isolation par sous-agents
 
-La version locale `pstack` v0.15.50 embarque 59 répertoires de skills (35 skills de tâche et 24 règles `principle-*`), 22 playbooks et 2 agents intégrés. Tout précharger dans chaque chat dégrade le raisonnement de deux manières : des règles sans rapport se disputent l'attention, et les vrais fichiers source ainsi que les journaux d'erreurs sont compressés trop tôt. C'est précisément cette défaillance que prévient `guard-the-context-window`.
+La version locale `pstack` v0.15.51 embarque 60 répertoires de skills (36 skills de tâche et 24 règles `principle-*`), 22 playbooks et 2 agents intégrés. Tout précharger dans chaque chat dégrade le raisonnement de deux manières : des règles sans rapport se disputent l'attention, et les vrais fichiers source ainsi que les journaux d'erreurs sont compressés trop tôt. C'est précisément cette défaillance que prévient `guard-the-context-window`.
 
 Pour éviter cette inflation, `/poteto-mode` agit comme un routeur léger d'une centaine de lignes environ :
 
@@ -16,7 +16,7 @@ Pour éviter cette inflation, `/poteto-mode` agit comme un routeur léger d'une 
 | --- | --- | --- | --- |
 | Playbook | 22 fichiers dans `poteto-mode/playbooks/` | Définit l'ordre des étapes et les jalons de vérification | Seul 1 fichier correspondant est chargé dans la liste de contrôle |
 | Principle | 24 répertoires sous `principle-*` | Encadre les compromis d'ingénierie et les preuves | Index d'une ligne dans le routeur ; texte complet au déclenchement |
-| Skill | 35 répertoires de skills autonomes | Encapsule des actions spécialisées comme la revue ou la conception | Chargé sur appel explicite ou étape de playbook |
+| Skill | 36 répertoires de skills autonomes | Encapsule des actions spécialisées comme la revue ou la conception | Chargé sur appel explicite ou étape de playbook |
 | `poteto-agent` | Sous-agent intégré dans `agents/` | Prend en charge les tâches lourdes dans un fil isolé | Créé lors de la délégation de recherche, d'édition ou de revue |
 
 Le fil principal et `poteto-agent` forment une frontière à deux niveaux. Les sous-agents génériques ne voient pas les standards des commandes slash et dérivent facilement. `poteto-agent` commence par une instruction en première ligne lui demandant de lire `worker.md`, charge le `SKILL.md` de `poteto-mode` ainsi que les règles d'adaptateur d'hôte, et lit les principes feuilles à la demande. Pour les gros journaux, les analyses multi-fichiers ou les revues parallèles, le parent transmet des chemins de fichiers plutôt que de coller des vidages bruts, et le sous-agent ne renvoie que des constats compacts et des preuves. Les nouvelles tâches créent par défaut de nouveaux sous-agents, un worker existant n'étant réutilisé que pour préserver des modifications non commitées, un espace de travail isolé ou un processus actif.

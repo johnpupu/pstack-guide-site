@@ -124,7 +124,7 @@
     "section": "Teil III · Parallele Arbeit, Auslieferung & Team-Betrieb",
     "url": "how-to/13-team-standards-and-custom-skills.html",
     "isArticle": false,
-    "headings": "Wiederkehrende Fehler mit /correct aus dem Repo verbannen Sitzungserkenntnisse mit /reflect in Skill-Änderungen überführen Eigene Workflow-Skills bauen und blind testen (eval) Persönlichen Mode-Skill generieren und Aufgaben-Skills verfassen Skill-Änderungen blind testen mit eval Dokumentation präzise halten mit /technical-writing, /unslop und /bro Wie es weitergeht",
+    "headings": "Wiederkehrende Fehler mit /correct aus dem Repo verbannen Agentenorientierten Doku-Ballast mit /no-prose auditieren und kürzen Sitzungserkenntnisse mit /reflect in Skill-Änderungen überführen Eigene Workflow-Skills bauen und blind testen (eval) Persönlichen Mode-Skill generieren und Aufgaben-Skills verfassen Skill-Änderungen blind testen mit eval Dokumentation präzise halten mit /technical-writing, /unslop und /bro Wie es weitergeht",
     "excerpt": "Teamstandards und eigene Skills Eine KI im Chat zu korrigieren schützt nur die aktuelle Unterhaltung; eine frische Sitzung macht denselben Fehler erneut. Ein neuer Agent betrachtet die geöffneten Dateien und kopiert nahe"
   },
   {
@@ -160,12 +160,12 @@
     "excerpt": "Kurzreferenz der Playbooks für alle 22 Checklisten /poteto-mode ist der zentrale Einstiegspunkt für Aufgaben in pstack. Wenn Sie eine Anfrage senden, ordnet der Agent sie einer der 22 integrierten Checklisten (Playbooks)"
   },
   {
-    "title": "21. Vollständige Referenz für 35 Skills und 2 integrierte Agents",
+    "title": "21. Vollständige Referenz für 36 Skills und 2 integrierte Agents",
     "section": "Teil IV · Vollständige Referenzen & Glossar",
     "url": "reference/02-skills-reference.html",
     "isArticle": false,
-    "headings": "Aufrufmodi und gemeinsame Grenzen Kurzreferenz für die 35 funktionalen Skills Einstieg, Einrichtung und Hilfe (3 Skills) Anforderungsklärung und Kommunikation (6 Skills) Codeverständnis und Kontextbeschaffung (4 Skills) Architektur, Programmierung und Code-Review (7 Skills) Parallele Zusammenarbeit, Langläufer und Tool-Einrichtung (5 Skills) Synchronisation des Sitzungsfortschritts (2 Skills) Laufzeit- und formale Verifikation (5 Skills) Lernen festhalten und Teamstandards (3 Skills) Kurzreferenz für die 2 integrierten Agents Verwechselbare Fähigkeiten und Grenzen von Host-Befehlen Auswahl zwischen ähnlichen Skills Häufige Slash-Befehle, die nicht in pstack eingebaut sind Reine Cursor-Funktionen und Überspringverhalten in Antigravity Nächste Schritte",
-    "excerpt": "Vollständige Referenz für 35 Skills und 2 integrierte Agents Diese Referenz basiert auf dem lokalen Quellcode des pstack-Plugins (v0.15.50). Sie deckt alle 35 funktionalen Skills (Anweisungspakete bei Bedarf) und 2 integ"
+    "headings": "Aufrufmodi und gemeinsame Grenzen Kurzreferenz für die 36 funktionalen Skills Einstieg, Einrichtung und Hilfe (3 Skills) Anforderungsklärung und Kommunikation (6 Skills) Codeverständnis und Kontextbeschaffung (4 Skills) Architektur, Programmierung und Code-Review (7 Skills) Parallele Zusammenarbeit, Langläufer und Tool-Einrichtung (5 Skills) Synchronisation des Sitzungsfortschritts (2 Skills) Laufzeit- und formale Verifikation (5 Skills) Lernen festhalten und Teamstandards (4 Skills) Kurzreferenz für die 2 integrierten Agents Verwechselbare Fähigkeiten und Grenzen von Host-Befehlen Auswahl zwischen ähnlichen Skills Häufige Slash-Befehle, die nicht in pstack eingebaut sind Reine Cursor-Funktionen und Überspringverhalten in Antigravity Nächste Schritte",
+    "excerpt": "Vollständige Referenz für 36 Skills und 2 integrierte Agents Diese Referenz basiert auf dem lokalen Quellcode des pstack-Plugins (v0.15.51). Sie deckt alle 36 funktionalen Skills (Anweisungspakete bei Bedarf) und 2 integ"
   },
   {
     "title": "22. Referenz der 24 Engineering-Prinzipien",
@@ -173,7 +173,7 @@
     "url": "reference/03-principles-reference.html",
     "isArticle": false,
     "headings": "So nutzt du diese Referenz Zentrale Entwurfsprinzipien (10) Architektur- und Datengrenzprinzipien (6) Verifikations- und Debugging-Prinzipien (5) Delegations- und Zusammenarbeitsprinzipien (2) Meta-Prinzip (1) Häufige Korrektur-Prompts Wie es weitergeht",
-    "excerpt": "Referenz der 24 Engineering-Prinzipien In pstack (v0.15.50) ist ein Engineering-Prinzip eine Entscheidungsregel, keine schrittweise Playbook-Checkliste und kein eigenständiges Skill-Werkzeug. /poteto-mode lädt jedes Prin"
+    "excerpt": "Referenz der 24 Engineering-Prinzipien In pstack (v0.15.51) ist ein Engineering-Prinzip eine Entscheidungsregel, keine schrittweise Playbook-Checkliste und kein eigenständiges Skill-Werkzeug. /poteto-mode lädt jedes Prin"
   },
   {
     "title": "23. Spezialreferenz, plattformübergreifendes Setup und Glossar",

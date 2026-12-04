@@ -2,7 +2,7 @@
 
 Eine KI im Chat zu korrigieren schützt nur die aktuelle Unterhaltung; eine frische Sitzung macht denselben Fehler erneut. Ein neuer Agent betrachtet die geöffneten Dateien und kopiert nahegelegene Muster, sodass lange Prompt-Regeln schnell verblassen.
 
-Diese Anleitung zeigt, wie du wiederkehrende Fehler mit `/correct` dauerhaft aus dem Repository aussperrst, Sitzungserkenntnisse mit `/reflect` in Skill-Aktualisierungen umwandelst, eigene Skills mit `/automate-me`, `authoring-a-skill` und `eval` baust und blind testest sowie Dokumentation mit `/technical-writing`, `/unslop` und `/bro` präzise hältst. Zum Einrichten einer Webhook-Button-Seite über Tailscale mit `/make-bot-ui` siehe [Spezialreferenz und Glossar](../reference/04-specialized-reference-and-glossary.md).
+Diese Anleitung zeigt, wie du wiederkehrende Fehler mit `/correct` dauerhaft aus dem Repository aussperrst, mit `/no-prose` agentenorientierten Dokumentationsballast von oben nach unten auditierst und kürzt, Sitzungserkenntnisse mit `/reflect` in Skill-Aktualisierungen umwandelst, eigene Skills mit `/automate-me`, `authoring-a-skill` und `eval` baust und blind testest sowie Dokumentation mit `/technical-writing`, `/unslop` und `/bro` präzise hältst. Zum Einrichten einer Webhook-Button-Seite über Tailscale mit `/make-bot-ui` siehe [Spezialreferenz und Glossar](../reference/04-specialized-reference-and-glossary.md).
 
 ## Wiederkehrende Fehler mit `/correct` aus dem Repo verbannen
 
@@ -21,6 +21,19 @@ Sobald derselbe Fehler zweimal in einem Repository auftritt, führe `/correct` a
 
 1. Der Agent legt pro Fehlerkategorie Nachweise vor, erläutert die gewählte Schicht und warum höhere Schichten übersprungen wurden, committet Korrekturen je Kategorie und weist nach, dass derselbe lokale und CI-Befehl historische Fehlschläge abfängt.
 2. Jede notwendige Ausnahme wird direkt im Code mit Begründung, Ablaufdatum und genehmigender Person annotiert.
+
+## Agentenorientierten Doku-Ballast mit `/no-prose` auditieren und kürzen
+
+`/correct` und `/no-prose` teilen sich die Arbeit von zwei Seiten: `/correct` kodiert Schutzmechanismen im Repo von unten nach oben ausgehend von wiederkehrenden Agenten-Fehlern, während `/no-prose` (standardmäßig `disable-model-invocation: true`) unstrukturiertes agentenorientiertes Markdown im Zielbereich (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**` und Architekturdoku) von oben nach unten in vier Schritten auditiert und kürzt:
+
+1. **Einzelne Aussagen inventarisieren und klassifizieren**: Erfasse bei Multi-Datei-Audits jede Einzeldatei- und Gesamt-Bytegröße und stufe jede einzelne Aussage als "wiederholt Code oder Typen", "mechanisch prüfbar" oder "nicht reduzierbare Ermessensregel" ein.
+2. **Zuerst erzwingen, dann toten Prosa-Text löschen**: Wende `principle-encode-lessons-in-structure` an, lösche Aussagen, die bereits durch Code, Typen oder Linter abgedeckt sind, überführe prüfbare Regeln in Typen, Lints mit Verweis auf den Ersatz oder Tests, weise nach, dass jede neue Prüfung echte Verstöße abfängt, und lösche den ersetzten Text (niemals doppelt neben der Prüfung stehen lassen und niemals Laufzeit- oder Sicherheits-Leitplanken auf Verdacht entfernen); kürze stets geladene Root-Dateien. Bleibt null Text übrig oder nur knappe nicht-kodierbare Betriebs- und Policy-Leitplanken, beende direkt ohne unnötige Ablation.
+3. **Drei-Arm-Blindablation auf verbleibender Prosa**: Wenn noch Prosa begründet werden muss, wähle gemäß `eval` 1 bis 2 reale Aufgaben mit objektiver Rubric und Probe-Tests, registriere die Streichschwelle vorab, lasse auf sauberen Commits je 3 isolierte Wiederholungen laufen (A volle Instruktionen und Skills, B nur Domänen-Instruktionen, C nur minimale Root-Instruktionen ohne Skills und Zusatzdoku), prüfe die Roh-Transkripte auf tatsächlich geöffnete Dateien sowie Cross-Condition-Leaks und bewerte ausschließlich bereinigte Diffs und Artefakte per Probe-Test und modellübergreifender Blind-Jury.
+4. **Nach Schwelle kürzen und Fehlermuster kodieren**: Fasse Mediane, Streuung, Probe-Bestehensquoten und Byte-Änderungen über A/B/C zusammen, lösche alle Texte unterhalb der Schwelle und gieße wiederkehrende Fehlermuster über Wiederholungen hinweg in Tests, Typen oder Lints statt in neue Prosa.
+
+```text
+/no-prose Auditiere AGENTS.md im Repo-Root und .cursor/rules/, überführe prüfbare Konventionen in Lints oder Tests, lösche redundante Doku und starte auf dem Resttext eine Drei-Arm-Blindablation.
+```
 
 ## Sitzungserkenntnisse mit `/reflect` in Skill-Änderungen überführen
 
@@ -55,11 +68,12 @@ Um einen zweckgebundenen Aufgaben-Skill zu verfassen oder zu aktualisieren, leit
 
 ### Skill-Änderungen blind testen mit `eval`
 
-Ein Modell direkt zu fragen, ob ein neuer Skill besser ist, liefert verzerrte Antworten, weil es die Regelnamen spiegelt. Führe stattdessen das Playbook `eval` unter `/poteto-mode` aus:
+Ein Modell direkt zu fragen, ob ein neuer Skill besser ist, liefert verzerrte Antworten, weil es die Regelnamen spiegelt. Lasse `/poteto-mode` das an die Änderungsgröße angepasste Playbook `eval` ausführen (bei rein mechanischen Fixes entfällt der volle `eval`-Lauf; aktiviere nur Kontrollen, die die Merge-Entscheidung verändern können):
 
-1. **Privaten Bewertungsmaßstab schreiben**: Definiere 3 bis 6 Kriterien, die nur der bewertenden Instanz sichtbar sind.
-2. **Alle Kennzeichnungen entfernen**: Bereite isolierte Verzeichnisse und realistische Nutzer-Prompts vor. Verwende niemals Wörter wie `eval`, `test`, `judge`, `rubric`, `score`, `compare`, `benchmark`, `candidate` oder `arena` in Pfaden, Dateinamen oder Prompts und verlange von Workern niemals anzugeben, welche Skills sie geladen haben.
-3. **Paralleles Blind-Review ausführen und Transkripte prüfen**: Lasse mehrere Modelle parallel wie bei `/arena` laufen, lasse eine bewertende Instanz aus einer anderen Modellfamilie anonymisierte IDs bewerten und prüfe anschließend selbst die lokalen Transkripte auf geöffnete Dateien sowie die Ausgaben vor der Auslieferung.
+1. **Vorab-Registrierung und Kontrolldesign**: Friere Varianten, Aufgaben, Prüfungen, Ausschlussregeln und Beförderungsschwelle vor dem Start ein; paare auf identischen `(task, model)`-Zellen mit einer unveränderten Kontrollgruppe, ergänze bei Risiko für Über-Auslösung oder Ballast eine Negativ-Kontrollaufgabe und fahre bei mehrteiligen Änderungen eine Minimal-Teilmengen- oder Leave-one-out-Ablation; definiere deterministische Verhaltensprüfungen zuerst und reserviere 3 bis 6 vertrauliche Bewertungskriterien nur für subjektive Dimensionen.
+2. **Kennzeichnungen entfernen und Baseline-Pilot**: Richte isolierte Verzeichnisse und realistische Nutzer-Prompts ein (verwende niemals `eval`, `test`, `judge`, `experiment`, `rubric`, `score`, `compare`, `benchmark`, `candidate` oder `arena` und fordere keine Selbstauskunft zu geladenen Skills); fahre vor dem Hochskalieren einen einzelnen Baseline-Pilotlauf, um Decken- oder Bodeneffekte auszuschließen.
+3. **Wiederholungen, Parallelisierung und entzerrte Blindbewertung**: Lasse mehrere Modelle parallel über `/arena` laufen und führe bei möglicher Ergebnisumkehr durch Zufallsrauschen `k >= 2` Wiederholungen aus (Streubreite oder `pass^k` berichten, Unterschiede im Rauschen als unentschieden markieren); lasse deterministische Prüfungen zuerst entscheiden (bei eindeutigem Befund Jury überspringen), sonst prüft ein blinder anbieterübergreifender Juror paarweise in zwei Durchgängen mit getauschter A/B-Reihenfolge (Reihenfolge-Kipper zählen als Unentschieden) und prüft auf Verbosity-Bias.
+4. **Transkript-Audit und menschlicher Abgleich**: Lies `agent-transcripts/` im aktiven Arbeitsbereich (niemals über `~/.cursor/projects/*/` scannen), um das tatsächliche Öffnen der Variante und null Kontamination der Kontrollgruppe zu belegen; bei Abbrüchen oder Protokollabweichungen zuerst Gesamtzahlen nach Intention-to-treat berichten; füge bei von Menschen gelesenen Texten oder Qualitätsurteilen verblindete Baseline-gegen-Variante-Paare bei und entscheide nach eigener Lektüre über Übernahme, Kürzung oder Verwerfung.
 
 ## Dokumentation präzise halten mit `/technical-writing`, `/unslop` und `/bro`
 

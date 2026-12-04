@@ -1,6 +1,6 @@
 # 24 engineering principles reference
 
-In `pstack` (`v0.15.50`), an engineering principle is a decision rule, not a step-by-step Playbook checklist and not a standalone Skill tool. `/poteto-mode` loads each principle on demand when a task hits a matching decision point. Before acting, the agent reads the full `SKILL.md` file for that principle, follows its constraints, and states in its reply which principle changed which decision.
+In `pstack` (`v0.15.51`), an engineering principle is a decision rule, not a step-by-step Playbook checklist and not a standalone Skill tool. `/poteto-mode` loads each principle on demand when a task hits a matching decision point. Before acting, the agent reads the full `SKILL.md` file for that principle, follows its constraints, and states in its reply which principle changed which decision.
 
 The 24 principles are organized into five groups by role: Core (10), Architecture (6), Verification (5), Delegation (2), and Meta (1). Every row below includes a ready-to-copy one-line correction prompt and links back to the matching scenario guides.
 

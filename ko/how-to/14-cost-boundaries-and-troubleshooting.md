@@ -2,7 +2,7 @@
 
 `pstack`은 서브에이전트, 독립 검증, 다중 모델 리뷰 패널을 위해 추가 토큰과 실행 시간을 투자합니다. 한 줄짜리 수정에 전체 워크플로를 돌리면 얻는 이득 없이 할당량만 소모하고 속도만 느려집니다.
 
-이 가이드에서는 네 가지 운영 가드레일을 다룹니다. 언제 `/poteto-mode`를 건너뛰거나 종료해야 하는지, 토큰과 모델 비용을 어떻게 통제하는지, 실행 없이 라우팅과 FAQ 해결을 돕는 `/poteto-help` 활용법, 그리고 `v0.15.50`으로 업그레이드할 때 점검할 사항입니다.
+이 가이드에서는 네 가지 운영 가드레일을 다룹니다. 언제 `/poteto-mode`를 건너뛰거나 종료해야 하는지, 토큰과 모델 비용을 어떻게 통제하는지, 실행 없이 라우팅과 FAQ 해결을 돕는 `/poteto-help` 활용법, 그리고 `v0.15.51`으로 업그레이드할 때 점검할 사항입니다.
 
 ## `/poteto-mode`를 쓰지 말아야 할 때와 종료 방법
 
@@ -59,7 +59,7 @@
 
 플러그인을 업데이트한 뒤 아래 네 가지 빠른 점검을 실행해 로컬 설정이 최신 릴리스와 일치하는지 확인하십시오:
 
-1. **설치된 버전 확인**: `plugin.json`(Antigravity에서는 `.antigravity-plugin/plugin.json`)을 열어 `v0.15.50`인지 확인하십시오. Claude Code에서는 서드파티 마켓플레이스의 자동 업데이트가 기본 비활성화되어 있으므로 자동 업데이트를 켜거나 `/plugin` 마켓플레이스 탭에서 업데이트를 실행하십시오.
+1. **설치된 버전 확인**: `plugin.json`(Antigravity에서는 `.antigravity-plugin/plugin.json`)을 열어 `v0.15.51`인지 확인하십시오. Claude Code에서는 서드파티 마켓플레이스의 자동 업데이트가 기본 비활성화되어 있으므로 자동 업데이트를 켜거나 `/plugin` 마켓플레이스 탭에서 업데이트를 실행하십시오.
 2. **`/setup-pstack`을 다시 실행해 레거시 규칙 마이그레이션**: 기존 `# budget: unlimited` 줄은 자동으로 `large`로 마이그레이션됩니다(`xhigh`를 초과해 실행되는 역할은 없습니다). `# defaults: 3` 이전의 기본 항목과 폐기된 역할 줄은 정리되면서 의도적으로 지정한 오버라이드는 그대로 유지됩니다.
 3. **호스트 어댑터 규칙 경로 확인**: Cursor는 `~/.cursor/rules/pstack-models.mdc`(`alwaysApply: true`), Claude Code는 `~/.claude/rules/pstack-models.md`, Antigravity는 `~/.gemini/config/rules/pstack-models.md`(`trigger: always_on`과 Cursor 슬러그가 아닌 네 가지 티어 열거형 `inherit`, `pro`, `flash`, `flash_lite`만 사용)를 읽습니다.
 4. **새 세션을 열어 검증**: 규칙을 다시 쓴 뒤 새 채팅을 시작하고 본 작업을 띄우기 전에 `/poteto-help`로 한 번 확인하십시오.

@@ -124,8 +124,8 @@
     "section": "第三部分 · 平行協作、交付與團隊落地",
     "url": "how-to/13-team-standards-and-custom-skills.html",
     "isArticle": false,
-    "headings": "用 /correct 把反覆踩的雷鎖進儲存庫結構 用 /reflect 把單次對話教訓沉澱到已有 Skill 製作個人工作流 Skill 並做盲測（eval） 生成個人習慣 Skill 與日常編寫 用 eval 做盲測驗證 用 /technical-writing、/unslop 和 /bro 保持文件清晰 下一步讀什麼",
-    "excerpt": "團隊規範固化與自訂 Skill 口頭糾正 AI 只能管住目前對話，新開工作階段後還是會重複踩雷。新啟動的 Agent 只看眼前打開的檔案，會照著附近最像的程式碼抄，所以長篇提示詞規則往往失效。 本文說明怎樣用 /correct 把重複錯誤攔在程式碼結構裡，用 /reflect 把對話教訓沉澱到現有 Skill，用 /automate-me、authoring-a-skill 與 eval 製作並盲測自訂 Skill，以及用 /techn"
+    "headings": "用 /correct 把反覆踩的雷鎖進儲存庫結構 用 /no-prose 審計並裁減面向代理的文件膨脹 用 /reflect 把單次對話教訓沉澱到已有 Skill 製作個人工作流 Skill 並做盲測（eval） 生成個人習慣 Skill 與日常編寫 用 eval 做盲測驗證 用 /technical-writing、/unslop 和 /bro 保持文件清晰 下一步讀什麼",
+    "excerpt": "團隊規範固化與自訂 Skill 口頭糾正 AI 只能管住目前對話，新開工作階段後還是會重複踩雷。新啟動的 Agent 只看眼前打開的檔案，會照著附近最像的程式碼抄，所以長篇提示詞規則往往失效。 本文說明怎樣用 /correct 把重複錯誤攔在程式碼結構裡，用 /no-prose 由上而下審計並裁減面向代理的文件膨脹，用 /reflect 把對話教訓沉澱到現有 Skill，用 /automate-me、authoring-a-skill "
   },
   {
     "title": "17. 核心架構、跨平台適配與安全自動化",
@@ -133,7 +133,7 @@
     "url": "explanation/02-architecture-and-safe-automation.html",
     "isArticle": false,
     "headings": "/poteto-mode 輕量路由器與子代理隔離 角色化模型路由與多宿主平台適配 程式碼庫作為持久記憶與安全自動化的四個階段 下一步讀什麼",
-    "excerpt": "核心架構、跨平台適配與安全自動化 理解 pstack 的底層設計，只需要抓住三條主線：路由器如何保護有限的上下文視窗、模型與宿主適配層如何在不同工具間保持一致行為，以及為什麼工程經驗必須放進程式碼庫才能支撐安全的無人值守自動化。 /poteto-mode 輕量路由器與子代理隔離 本機 pstack v0.15.50 包含 59 個技能目錄（35 個功能型 Skill 與 24 條 principle-* 判斷原則）、22 份 Playb"
+    "excerpt": "核心架構、跨平台適配與安全自動化 理解 pstack 的底層設計，只需要抓住三條主線：路由器如何保護有限的上下文視窗、模型與宿主適配層如何在不同工具間保持一致行為，以及為什麼工程經驗必須放進程式碼庫才能支撐安全的無人值守自動化。 /poteto-mode 輕量路由器與子代理隔離 本機 pstack v0.15.51 包含 60 個技能目錄（36 個功能型 Skill 與 24 條 principle-* 判斷原則）、22 份 Playb"
   },
   {
     "title": "18. pstack 與主流 AI 工程工作流對比",
@@ -149,7 +149,7 @@
     "url": "how-to/14-cost-boundaries-and-troubleshooting.html",
     "isArticle": false,
     "headings": "何時不用 /poteto-mode 與退出準則 控制 Token 與模型成本 用 /poteto-help 零消耗選型與排錯 升級與遷移注意點 下一步讀什麼",
-    "excerpt": "成本邊界、升級與疑難排解 FAQ pstack 用子代理、獨立驗證和多模型面板換取確定性，代價是更高的 Token 消耗和等待時間。把每處單行修改都套進全套工作流，既浪費額度又拖慢節奏。 本文給出四項直接可落地的操作邊界：何時不用 /poteto-mode 以及怎樣退出、如何按預算和面板長度壓低 Token 成本、如何用 /poteto-help 零消耗選型並對照 FAQ 排錯，以及升級到 v0.15.50 時的規則遷移注意點。 何時不"
+    "excerpt": "成本邊界、升級與疑難排解 FAQ pstack 用子代理、獨立驗證和多模型面板換取確定性，代價是更高的 Token 消耗和等待時間。把每處單行修改都套進全套工作流，既浪費額度又拖慢節奏。 本文給出四項直接可落地的操作邊界：何時不用 /poteto-mode 以及怎樣退出、如何按預算和面板長度壓低 Token 成本、如何用 /poteto-help 零消耗選型並對照 FAQ 排錯，以及升級到 v0.15.51 時的規則遷移注意點。 何時不"
   },
   {
     "title": "20. Playbooks 全量速查（22 個工作清單）",
@@ -160,12 +160,12 @@
     "excerpt": "Playbooks 全量速查（22 個工作清單） /poteto-mode 是 pstack 的任務總入口。收到需求後，Agent 不會憑感覺自由發揮，而是從內建的 22 份標準化工作清單（Playbook）中匹配最貼合的一份，把清單步驟放進待辦清單並按順序推進。本文件按 5 個工程階段彙整全部 22 個 Playbook，方便你核對觸發條件、核心流程、驗證門檻、最終產出與對應實戰章節。 常見工程術語速解 如果你剛開始接觸工程化 AI "
   },
   {
-    "title": "21. 35 個 Skill 與 2 個內建 Agent 全量速查表",
+    "title": "21. 36 個 Skill 與 2 個內建 Agent 全量速查表",
     "section": "第四部分 · 全量速查與技術參考",
     "url": "reference/02-skills-reference.html",
     "isArticle": false,
-    "headings": "呼叫模式與通用邊界 35 個非原則類 Skill 速查表 入口、設定與協助（3 個） 需求打磨與溝通表達（6 個） 程式碼理解與上下文檢索（4 個） 架構設計、編碼與程式碼審查（7 個） 平行協作、長程託管與工具搭建（5 個） 工作階段進度同步（2 個） 執行時驗證與形式化驗證（5 個） 經驗沉澱與團隊規範固化（3 個） 2 個內建 Agent 速查表 易混能力對照與宿主命令邊界 功能相近的 Skill 怎麼選 常見但並非 pstack 自帶的斜線命令 Cursor 專屬能力與 Antigravity 適配跳過行為 下一步讀什麼",
-    "excerpt": "35 個 Skill 與 2 個內建 Agent 全量速查表 本速查表基於本地 pstack 外掛原始碼（v0.15.50）整理，涵蓋全部 35 個非原則類 Skill（可按需呼叫的任務指令包）與 2 個內建 Agent（由主工作階段派發執行的子代理）。文中 24 條 principle-* 編碼原則屬於單條約束規則，由 /poteto-mode 在執行中按需引用，不計入這 35 個工具型 Skill。 呼叫模式與通用邊界 在使用下表前"
+    "headings": "呼叫模式與通用邊界 36 個非原則類 Skill 速查表 入口、設定與協助（3 個） 需求打磨與溝通表達（6 個） 程式碼理解與上下文檢索（4 個） 架構設計、編碼與程式碼審查（7 個） 平行協作、長程託管與工具搭建（5 個） 工作階段進度同步（2 個） 執行時驗證與形式化驗證（5 個） 經驗沉澱與團隊規範固化（4 個） 2 個內建 Agent 速查表 易混能力對照與宿主命令邊界 功能相近的 Skill 怎麼選 常見但並非 pstack 自帶的斜線命令 Cursor 專屬能力與 Antigravity 適配跳過行為 下一步讀什麼",
+    "excerpt": "36 個 Skill 與 2 個內建 Agent 全量速查表 本速查表基於本地 pstack 外掛原始碼（v0.15.51）整理，涵蓋全部 36 個非原則類 Skill（可按需呼叫的任務指令包）與 2 個內建 Agent（由主工作階段派發執行的子代理）。文中 24 條 principle-* 編碼原則屬於單條約束規則，由 /poteto-mode 在執行中按需引用，不計入這 36 個工具型 Skill。 呼叫模式與通用邊界 在使用下表前"
   },
   {
     "title": "22. 24 條工程原則速查表",
@@ -173,7 +173,7 @@
     "url": "reference/03-principles-reference.html",
     "isArticle": false,
     "headings": "如何使用本速查表 核心設計原則（Core，10 條） 架構與資料邊界原則（Architecture，6 條） 驗證與除錯原則（Verification，5 條） 委派與協作原則（Delegation，2 條） 元原則（Meta，1 條） 高頻跑偏現象速查 下一步讀什麼",
-    "excerpt": "24 條工程原則速查表 在 pstack（v0.15.50）中，工程原則（Principle）不是從頭走到尾的操作清單（那是 Playbook），也不是具體工具或腳本（那是 Skill），而是 /poteto-mode 在任務推進到特定轉折點時按需載入（lazy loading）的決策準繩。觸發對應條件時，Agent 必須先完整讀取該原則的 SKILL.md 檔案，再依約束做出工程取捨，並在回覆中點名哪條原則改變了哪項具體決策。 全部 "
+    "excerpt": "24 條工程原則速查表 在 pstack（v0.15.51）中，工程原則（Principle）不是從頭走到尾的操作清單（那是 Playbook），也不是具體工具或腳本（那是 Skill），而是 /poteto-mode 在任務推進到特定轉折點時按需載入（lazy loading）的決策準繩。觸發對應條件時，Agent 必須先完整讀取該原則的 SKILL.md 檔案，再依約束做出工程取捨，並在回覆中點名哪條原則改變了哪項具體決策。 全部 "
   },
   {
     "title": "23. 專項速查、跨宿主安裝與全書術語表",

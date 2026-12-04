@@ -2,7 +2,7 @@
 
 `pstack` échange davantage de jetons et de temps d'horloge contre des sous-agents, une vérification indépendante et des panels de revue multi-modèles. Lancer tout le workflow pour un correctif d'une ligne consomme du quota et vous ralentit sans bénéfice.
 
-Ce guide vous donne quatre garde-fous opérationnels : quand ignorer ou quitter `/poteto-mode`, comment maîtriser les coûts en jetons et en modèles, comment utiliser `/poteto-help` pour le routage sans exécution et la FAQ de dépannage, et quoi vérifier lors d'une mise à niveau vers `v0.15.50`.
+Ce guide vous donne quatre garde-fous opérationnels : quand ignorer ou quitter `/poteto-mode`, comment maîtriser les coûts en jetons et en modèles, comment utiliser `/poteto-help` pour le routage sans exécution et la FAQ de dépannage, et quoi vérifier lors d'une mise à niveau vers `v0.15.51`.
 
 ## Quand ne pas utiliser `/poteto-mode` et comment en sortir
 
@@ -59,7 +59,7 @@ Lorsqu'une exécution tourne mal ou qu'une configuration d'hôte se comporte biz
 
 Après avoir mis à jour le plugin, effectuez quatre vérifications rapides pour confirmer que votre configuration locale correspond à la version courante :
 
-1. **Vérifier la version installée** : Inspectez `plugin.json` (`.antigravity-plugin/plugin.json` dans Antigravity) pour confirmer `v0.15.50`. Dans Claude Code, les places de marché tierces désactivent la mise à jour automatique par défaut ; activez la mise à jour automatique ou déclenchez une mise à jour depuis l'onglet `/plugin` de la place de marché.
+1. **Vérifier la version installée** : Inspectez `plugin.json` (`.antigravity-plugin/plugin.json` dans Antigravity) pour confirmer `v0.15.51`. Dans Claude Code, les places de marché tierces désactivent la mise à jour automatique par défaut ; activez la mise à jour automatique ou déclenchez une mise à jour depuis l'onglet `/plugin` de la place de marché.
 2. **Relancer `/setup-pstack` pour migrer les anciennes règles** : Les anciennes lignes `# budget: unlimited` migrent automatiquement vers `large` (aucun rôle ne tourne au-dessus de `xhigh`). Les entrées par défaut antérieures à `# defaults: 3` et les lignes de rôles retirés sont nettoyées tandis que vos surcharges intentionnelles restent intactes.
 3. **Vérifier les chemins de règles de l'adaptateur d'hôte** : Cursor lit `~/.cursor/rules/pstack-models.mdc` (`alwaysApply: true`), Claude Code lit `~/.claude/rules/pstack-models.md`, et Antigravity lit `~/.gemini/config/rules/pstack-models.md` (avec `trigger: always_on` et uniquement les quatre énumérations de palier `inherit`, `pro`, `flash`, `flash_lite`, jamais de slugs Cursor).
 4. **Ouvrir une nouvelle session pour vérifier** : Démarrez un nouveau chat après réécriture de la règle et envoyez une vérification `/poteto-help` avant de lancer un vrai chantier.

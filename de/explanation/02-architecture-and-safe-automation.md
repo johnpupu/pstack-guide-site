@@ -4,7 +4,7 @@ Zu verstehen, wie `pstack` unter der Haube arbeitet, läuft auf drei Grundgedank
 
 ## Der Lazy-Loading-Router `/poteto-mode` und Subagenten-Isolation
 
-Das lokale `pstack` v0.15.50 liefert 59 Skill-Verzeichnisse (35 Aufgaben-Skills und 24 `principle-*`-Regeln), 22 Playbooks und 2 eingebaute Agenten aus. Alle davon vorab in jeden Chat zu laden verschlechtert das Schlussfolgern auf zwei Arten: Unbeteiligte Regeln konkurrieren um Aufmerksamkeit, und echte Quelldateien sowie Fehlerprotokolle werden zu früh komprimiert. Genau diesen Fehler verhindert `guard-the-context-window`.
+Das lokale `pstack` v0.15.51 liefert 60 Skill-Verzeichnisse (36 Aufgaben-Skills und 24 `principle-*`-Regeln), 22 Playbooks und 2 eingebaute Agenten aus. Alle davon vorab in jeden Chat zu laden verschlechtert das Schlussfolgern auf zwei Arten: Unbeteiligte Regeln konkurrieren um Aufmerksamkeit, und echte Quelldateien sowie Fehlerprotokolle werden zu früh komprimiert. Genau diesen Fehler verhindert `guard-the-context-window`.
 
 Um diese Aufblähung zu vermeiden, arbeitet `/poteto-mode` als schlanker Router mit rund hundert Zeilen:
 
@@ -16,7 +16,7 @@ Um diese Aufblähung zu vermeiden, arbeitet `/poteto-mode` als schlanker Router 
 | --- | --- | --- | --- |
 | Playbook | 22 Dateien in `poteto-mode/playbooks/` | Legt Schrittfolge und Verifikations-Gates fest | Nur 1 passende Datei lädt in die Checkliste |
 | Prinzip | 24 Verzeichnisse unter `principle-*` | Begrenzt technische Abwägungen und Nachweise | Einzeiliger Index im Router; Volltext bei Auslösung |
-| Skill | 35 eigenständige Skill-Verzeichnisse | Kapselt spezialisierte Aktionen wie Review oder Entwurf | Geladen bei explizitem Aufruf oder Playbook-Schritt |
+| Skill | 36 eigenständige Skill-Verzeichnisse | Kapselt spezialisierte Aktionen wie Review oder Entwurf | Geladen bei explizitem Aufruf oder Playbook-Schritt |
 | `poteto-agent` | Eingebauter Subagent in `agents/` | Übernimmt schwere Arbeit in einem isolierten Thread | Gestartet beim Delegieren von Recherche, Änderungen oder Review |
 
 Der Haupt-Thread und `poteto-agent` bilden eine zweischichtige Grenze. Generische Subagenten kennen keine Slash-Command-Standards und driften leicht ab. `poteto-agent` beginnt mit der Erstzeilen-Anweisung, `worker.md` zu lesen, lädt die `SKILL.md` von `poteto-mode` sowie Host-Adapter-Regeln und liest Blatt-Prinzipien bei Bedarf nach. Bei großen Logs, Scans über viele Dateien oder parallelen Reviews übergibt der Parent Dateipfade statt roher Dumps, und der Subagent liefert nur kompakte Befunde und Nachweise zurück. Neue Aufgaben starten standardmäßig frische Subagenten; ein bestehender Worker wird nur wiederverwendet, um uncommittete Änderungen, einen isolierten Arbeitsbereich oder einen laufenden Prozess zu erhalten.

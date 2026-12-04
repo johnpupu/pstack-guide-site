@@ -1,6 +1,6 @@
 # Référence des 24 principes d'ingénierie
 
-Dans `pstack` (`v0.15.50`), un principe d'ingénierie est une règle de décision, pas une liste de contrôle étape par étape de Playbook ni un outil Skill autonome. `/poteto-mode` charge chaque principe à la demande lorsqu'une tâche atteint un point de décision correspondant. Avant d'agir, l'agent lit intégralement le fichier `SKILL.md` de ce principe, respecte ses contraintes et précise dans sa réponse quel principe a modifié quelle décision.
+Dans `pstack` (`v0.15.51`), un principe d'ingénierie est une règle de décision, pas une liste de contrôle étape par étape de Playbook ni un outil Skill autonome. `/poteto-mode` charge chaque principe à la demande lorsqu'une tâche atteint un point de décision correspondant. Avant d'agir, l'agent lit intégralement le fichier `SKILL.md` de ce principe, respecte ses contraintes et précise dans sa réponse quel principe a modifié quelle décision.
 
 Les 24 principes sont regroupés en cinq catégories selon leur rôle : Cœur (10), Architecture (6), Vérification (5), Délégation (2) et Méta (1). Chaque ligne ci-dessous inclut un prompt de correction en une ligne prêt à copier et renvoie vers les guides de scénarios correspondants.
 

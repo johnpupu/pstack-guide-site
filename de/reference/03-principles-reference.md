@@ -1,6 +1,6 @@
 # Referenz der 24 Engineering-Prinzipien
 
-In `pstack` (`v0.15.50`) ist ein Engineering-Prinzip eine Entscheidungsregel, keine schrittweise Playbook-Checkliste und kein eigenständiges Skill-Werkzeug. `/poteto-mode` lädt jedes Prinzip bei Bedarf, sobald eine Aufgabe einen passenden Entscheidungspunkt erreicht. Vor dem Handeln liest der Agent die vollständige Datei `SKILL.md` dieses Prinzips, befolgt dessen Vorgaben und nennt in seiner Antwort, welches Prinzip welche Entscheidung geändert hat.
+In `pstack` (`v0.15.51`) ist ein Engineering-Prinzip eine Entscheidungsregel, keine schrittweise Playbook-Checkliste und kein eigenständiges Skill-Werkzeug. `/poteto-mode` lädt jedes Prinzip bei Bedarf, sobald eine Aufgabe einen passenden Entscheidungspunkt erreicht. Vor dem Handeln liest der Agent die vollständige Datei `SKILL.md` dieses Prinzips, befolgt dessen Vorgaben und nennt in seiner Antwort, welches Prinzip welche Entscheidung geändert hat.
 
 Die 24 Prinzipien gliedern sich nach ihrer Rolle in fünf Gruppen: Kernprinzipien (10), Architektur (6), Verifikation (5), Delegation (2) und Meta (1). Jede Zeile enthält einen kopierfertigen Einzeiler zur Kurskorrektur und verlinkt zurück auf die passenden Szenario-Leitfäden.
 

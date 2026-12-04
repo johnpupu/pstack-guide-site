@@ -69,7 +69,7 @@ Cette page rassemble cinq références fréquemment consultées : les 16 règles
 | --- | --- |
 | `Playbook` | L'une des 22 listes de contrôle étape par étape intégrées à `/poteto-mode`, définissant déclencheurs, phases, portes de vérification et livrables pour une classe de tâches d'ingénierie. |
 | `Principle` | L'une des 24 règles de décision d'ingénierie chargées à la demande par `/poteto-mode` aux embranchements clés pour gouverner les compromis de conception, les exigences de vérification et les corrections de cap en cours d'exécution. |
-| `Skill` | Un paquet d'instructions à la demande invoqué directement ou routé par un Playbook (`pstack` fournit 35 Skills hors principes et peut générer des Skills locaux au projet). |
+| `Skill` | Un paquet d'instructions à la demande invoqué directement ou routé par un Playbook (`pstack` fournit 36 Skills hors principes et peut générer des Skills locaux au projet). |
 | `Harness` | La couche d'adaptation hôte (telle que `docs/harness/antigravity.md` ou `claude-code.md`) qui transpose les noms d'outils, niveaux de modèles et chemins de fichiers de Cursor vers une autre plateforme hôte. |
 | `worktree` | Fonctionnalité multi-arbres de travail de Git donnant à chaque branche son propre dossier afin que des sous-agents concurrents puissent éditer et vérifier des branches sans entrer en collision sur des fichiers non validés. |
 | `Verdict` | La décision structurée d'acceptation (`PASS`, `PASS+NOTES` ou bloqué) émise par un agent vérificateur indépendant après tests en conditions réelles et audit du diff ; requise avant que `shipping` ou `autopilot-full` ne fusionne vers main. |
@@ -84,13 +84,13 @@ Cette page rassemble cinq références fréquemment consultées : les 16 règles
 
 ## Référence d'installation et de mise à niveau multi-hôte
 
-`pstack` (`v0.15.50`) prend en charge Cursor, Claude Code et Antigravity. Utilisez ce tableau pour vérifier les commandes d'installation, les préfixes slash, les chemins des règles de modèles et les étapes de mise à niveau.
+`pstack` (`v0.15.51`) prend en charge Cursor, Claude Code et Antigravity. Utilisez ce tableau pour vérifier les commandes d'installation, les préfixes slash, les chemins des règles de modèles et les étapes de mise à niveau.
 
-| Plateforme hôte | Installation | Format des commandes slash | Chemin du fichier de règles de modèles | Répertoires de skills projet et personnels | Notes de mise à niveau et d'actualisation (`v0.15.50`) |
+| Plateforme hôte | Installation | Format des commandes slash | Chemin du fichier de règles de modèles | Répertoires de skills projet et personnels | Notes de mise à niveau et d'actualisation (`v0.15.51`) |
 | --- | --- | --- | --- | --- | --- |
 | Cursor | Exécuter `/add-plugin pstack` dans la discussion | `/poteto-mode` (`Option+Enter` ou `Alt+Enter` active le Custom Mode persistant) | `~/.cursor/rules/pstack-models.mdc` | `.cursor/skills/`, `~/.cursor/skills/` | Mettre à jour via le gestionnaire de plugins ; relancer `/setup-pstack` dès que les affectations de modèles par défaut changent pour actualiser les anciens défauts tout en conservant les surcharges personnalisées. |
 | Claude Code | Exécuter `/plugin marketplace add cursor/plugins`, puis `/plugin install pstack@cursor-plugins` | Préfixées `/pstack:<name>` (telles que `/pstack:poteto-mode`, `/pstack:setup-pstack`) | `~/.claude/rules/pstack-models.md` | Suit les chemins de plugins et de règles de Claude Code (voir `docs/harness/claude-code.md`) | Les places de marché tierces désactivent la mise à jour automatique par défaut. Ouvrir `/plugin`, sélectionner `cursor-plugins` sous **Marketplaces** et choisir **enable auto-update**, ou exécuter `claude plugin update pstack@cursor-plugins`. |
-| Antigravity | Placer le plugin dans `~/.gemini/config/plugins/pstack` (global) ou `<workspace>/.agents/plugins/pstack` (espace de travail) | `/poteto-mode` (sans préfixe de plugin) | `~/.gemini/config/rules/pstack-models.md` (doit inclure le frontmatter YAML `trigger: always_on`, sinon il est silencieusement ignoré) | `.agents/skills/` (espace de travail), `~/.gemini/config/skills/` (global) | Après synchronisation de `v0.15.50`, relancer `/setup-pstack` pour associer les rôles à `inherit`, `pro`, `flash` ou `flash_lite` et démarrer une nouvelle session. Les étapes propres à Cursor sont transposées ou émettent des sauts d'une ligne selon `docs/harness/antigravity.md`. |
+| Antigravity | Placer le plugin dans `~/.gemini/config/plugins/pstack` (global) ou `<workspace>/.agents/plugins/pstack` (espace de travail) | `/poteto-mode` (sans préfixe de plugin) | `~/.gemini/config/rules/pstack-models.md` (doit inclure le frontmatter YAML `trigger: always_on`, sinon il est silencieusement ignoré) | `.agents/skills/` (espace de travail), `~/.gemini/config/skills/` (global) | Après synchronisation de `v0.15.51`, relancer `/setup-pstack` pour associer les rôles à `inherit`, `pro`, `flash` ou `flash_lite` et démarrer une nouvelle session. Les étapes propres à Cursor sont transposées ou émettent des sauts d'une ligne selon `docs/harness/antigravity.md`. |
 
 ## Pour aller plus loin
 

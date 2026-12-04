@@ -69,7 +69,7 @@
 | --- | --- |
 | `Playbook` | `/poteto-mode` 內建的分步工作清單（共 22 份），定義某類工程任務的觸發條件、階段步驟、驗證門檻與產出物。 |
 | `Principle` | 工程決策原則（共 24 條），由 `/poteto-mode` 在觸發轉折點按需載入，用來約束設計取捨、驗證底線與中途糾偏。 |
-| `Skill` | 可獨立呼叫或被 Playbook 路由呼叫的任務指令包（`pstack` 含 35 個非原則類 Skill，另支援在儲存庫中產生專案本機 Skill）。 |
+| `Skill` | 可獨立呼叫或被 Playbook 路由呼叫的任務指令包（`pstack` 含 36 個非原則類 Skill，另支援在儲存庫中產生專案本機 Skill）。 |
 | `Harness` | 宿主平台適配層與執行殼（如 `docs/harness/antigravity.md`、`claude-code.md`），負責把 Skill 中的工具名稱、模型檔位和目錄路徑對應到具體宿主。 |
 | `worktree` | Git 的多工作樹機制，讓多個分支各自擁有獨立資料夾，方便多個子代理並發改碼或驗證而不互相覆蓋未提交檔案。 |
 | `Verdict` | 獨立驗收代理在真實執行面實測並稽核 diff 後給出的結構化結論（如 `PASS`、`PASS+NOTES` 或失敗阻斷），是 `shipping` 與 `autopilot-full` 合併進主幹的硬門檻。 |
@@ -84,13 +84,13 @@
 
 ## 跨宿主安裝與升級速查表
 
-`pstack`（`v0.15.50`）官方支援 Cursor、Claude Code 與 Antigravity 三種宿主環境，下表列出安裝命令、斜線前綴、模型規則路徑與升級要點。
+`pstack`（`v0.15.51`）官方支援 Cursor、Claude Code 與 Antigravity 三種宿主環境，下表列出安裝命令、斜線前綴、模型規則路徑與升級要點。
 
-| 宿主平台 | 安裝方式 | 斜線命令寫法 | 模型規則檔案路徑 | 專案與個人 Skill 目錄 | 升級與重新整理要點（`v0.15.50`） |
+| 宿主平台 | 安裝方式 | 斜線命令寫法 | 模型規則檔案路徑 | 專案與個人 Skill 目錄 | 升級與重新整理要點（`v0.15.51`） |
 | --- | --- | --- | --- | --- | --- |
 | Cursor | 在對話中輸入 `/add-plugin pstack` | `/poteto-mode`（`Option+Enter` / `Alt+Enter` 可切為 Custom Mode 持久模式） | `~/.cursor/rules/pstack-models.mdc` | `.cursor/skills/`、`~/.cursor/skills/` | 透過外掛程式系統更新；更新後若預設模型變更，重跑 `/setup-pstack` 重新整理舊預設值並保留自訂覆蓋。 |
 | Claude Code | 執行 `/plugin marketplace add cursor/plugins`，再執行 `/plugin install pstack@cursor-plugins` | 帶命名空間前綴 `/pstack:<name>`（如 `/pstack:poteto-mode`、`/pstack:setup-pstack`） | `~/.claude/rules/pstack-models.md` | 遵循 Claude Code 外掛程式與規則目錄（參見 `docs/harness/claude-code.md`） | 第三方市集預設關閉自動更新；可在 `/plugin` 的 Marketplaces 分頁為 `cursor-plugins` 開啟 **enable auto-update**，或手動執行 `claude plugin update pstack@cursor-plugins`。 |
-| Antigravity | 將外掛程式放入 `~/.gemini/config/plugins/pstack`（全域）或 `<workspace>/.agents/plugins/pstack`（工作區） | `/poteto-mode`（無外掛程式前綴） | `~/.gemini/config/rules/pstack-models.md`（必須包含 `trigger: always_on` YAML Frontmatter，否則會被靜默忽略） | `.agents/skills/`（工作區）、`~/.gemini/config/skills/`（全域） | 同步最新 `v0.15.50` 外掛程式目錄後，重跑 `/setup-pstack` 產生 `inherit`/`pro`/`flash`/`flash_lite` 角色檔位並開啟新工作階段生效；Cursor 專屬步驟依 `docs/harness/antigravity.md` 對應或單行跳過。 |
+| Antigravity | 將外掛程式放入 `~/.gemini/config/plugins/pstack`（全域）或 `<workspace>/.agents/plugins/pstack`（工作區） | `/poteto-mode`（無外掛程式前綴） | `~/.gemini/config/rules/pstack-models.md`（必須包含 `trigger: always_on` YAML Frontmatter，否則會被靜默忽略） | `.agents/skills/`（工作區）、`~/.gemini/config/skills/`（全域） | 同步最新 `v0.15.51` 外掛程式目錄後，重跑 `/setup-pstack` 產生 `inherit`/`pro`/`flash`/`flash_lite` 角色檔位並開啟新工作階段生效；Cursor 專屬步驟依 `docs/harness/antigravity.md` 對應或單行跳過。 |
 
 ## 下一步讀什麼
 

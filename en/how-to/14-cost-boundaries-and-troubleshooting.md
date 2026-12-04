@@ -2,7 +2,7 @@
 
 `pstack` trades extra tokens and wall-clock time for subagents, independent verification, and multi-model review panels. Running the full workflow on a one-line fix burns quota and slows you down for no gain.
 
-This guide gives you four operational guardrails: when to skip or exit `/poteto-mode`, how to keep token and model costs in check, how to use `/poteto-help` for zero-execution routing and FAQ troubleshooting, and what to verify when upgrading to `v0.15.50`.
+This guide gives you four operational guardrails: when to skip or exit `/poteto-mode`, how to keep token and model costs in check, how to use `/poteto-help` for zero-execution routing and FAQ troubleshooting, and what to verify when upgrading to `v0.15.51`.
 
 ## When not to use `/poteto-mode` and how to exit
 
@@ -59,7 +59,7 @@ When a run goes wrong or a host setup misbehaves, match the symptom in this FAQ:
 
 After updating the plugin, run four quick checks to confirm your local configuration matches the current release:
 
-1. **Check the installed version**: Inspect `plugin.json` (`.antigravity-plugin/plugin.json` in Antigravity) to confirm `v0.15.50`. In Claude Code, third-party marketplaces disable auto-update by default; enable auto-update or trigger an update from the `/plugin` marketplace tab.
+1. **Check the installed version**: Inspect `plugin.json` (`.antigravity-plugin/plugin.json` in Antigravity) to confirm `v0.15.51`. In Claude Code, third-party marketplaces disable auto-update by default; enable auto-update or trigger an update from the `/plugin` marketplace tab.
 2. **Rerun `/setup-pstack` to migrate legacy rules**: Legacy `# budget: unlimited` lines migrate automatically to `large` (no role runs above `xhigh`). Pre-`# defaults: 3` default entries and retired role lines are cleaned up while your intentional overrides stay intact.
 3. **Verify host adapter rule paths**: Cursor reads `~/.cursor/rules/pstack-models.mdc` (`alwaysApply: true`), Claude Code reads `~/.claude/rules/pstack-models.md`, and Antigravity reads `~/.gemini/config/rules/pstack-models.md` (with `trigger: always_on` and only the four tier enums `inherit`, `pro`, `flash`, `flash_lite`, never Cursor slugs).
 4. **Open a fresh session to verify**: Start a new chat after rewriting the rule and send one `/poteto-help` check before launching real work.

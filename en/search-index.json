@@ -124,7 +124,7 @@
     "section": "Part III · Parallel Collaboration, Shipping & Team Rollout",
     "url": "how-to/13-team-standards-and-custom-skills.html",
     "isArticle": false,
-    "headings": "Lock repeated mistakes out of the repo with /correct Turn session lessons into skill edits with /reflect Build custom workflow skills and blind-test them (eval) Generate a personal mode skill and author task skills Blind-test skill changes with eval Keep docs crisp with /technical-writing, /unslop, and /bro Where to go next",
+    "headings": "Lock repeated mistakes out of the repo with /correct Audit and prune bloated agent-facing docs with /no-prose Turn session lessons into skill edits with /reflect Build custom workflow skills and blind-test them (eval) Generate a personal mode skill and author task skills Blind-test skill changes with eval Keep docs crisp with /technical-writing, /unslop, and /bro Where to go next",
     "excerpt": "Team standards and custom skills Correcting an AI in chat only protects the current conversation; a fresh session will make the same mistake again. A new agent looks at the files it opens and copies nearby patterns, so l"
   },
   {
@@ -160,12 +160,12 @@
     "excerpt": "Playbooks quick reference for all 22 checklists /poteto-mode is the main task entry point in pstack. When you send a request, the agent matches it to one of 22 built-in checklists (playbooks), loads the steps into a to-d"
   },
   {
-    "title": "21. Complete reference for 35 skills and 2 built-in agents",
+    "title": "21. Complete reference for 36 skills and 2 built-in agents",
     "section": "Part IV · Reference Appendices & Glossary",
     "url": "reference/02-skills-reference.html",
     "isArticle": false,
-    "headings": "Invocation modes and common boundaries Quick reference for the 35 functional skills Entry, setup, and help (3 skills) Requirement shaping and communication (6 skills) Code understanding and context retrieval (4 skills) Architecture, coding, and code review (7 skills) Parallel collaboration, long-running jobs, and tool setup (5 skills) Session progress sync (2 skills) Runtime and formal verification (5 skills) Learning capture and team standards (3 skills) Quick reference for the 2 built-in agents Confusable capabilities and host command boundaries How to choose between similar skills Common slash commands not built into pstack Cursor-only features and Antigravity skip behavior Where to go next",
-    "excerpt": "Complete reference for 35 skills and 2 built-in agents This reference is based on the local pstack plugin source code (v0.15.50). It covers all 35 functional Skills (on-demand task instruction packages) and 2 built-in Ag"
+    "headings": "Invocation modes and common boundaries Quick reference for the 36 functional skills Entry, setup, and help (3 skills) Requirement shaping and communication (6 skills) Code understanding and context retrieval (4 skills) Architecture, coding, and code review (7 skills) Parallel collaboration, long-running jobs, and tool setup (5 skills) Session progress sync (2 skills) Runtime and formal verification (5 skills) Learning capture and team standards (4 skills) Quick reference for the 2 built-in agents Confusable capabilities and host command boundaries How to choose between similar skills Common slash commands not built into pstack Cursor-only features and Antigravity skip behavior Where to go next",
+    "excerpt": "Complete reference for 36 skills and 2 built-in agents This reference is based on the local pstack plugin source code (v0.15.51). It covers all 36 functional Skills (on-demand task instruction packages) and 2 built-in Ag"
   },
   {
     "title": "22. 24 engineering principles reference",
@@ -173,7 +173,7 @@
     "url": "reference/03-principles-reference.html",
     "isArticle": false,
     "headings": "How to use this reference Core design principles (10) Architecture and data boundary principles (6) Verification and debugging principles (5) Delegation and collaboration principles (2) Meta principle (1) High-frequency correction prompts Where to go next",
-    "excerpt": "24 engineering principles reference In pstack (v0.15.50), an engineering principle is a decision rule, not a step-by-step Playbook checklist and not a standalone Skill tool. /poteto-mode loads each principle on demand wh"
+    "excerpt": "24 engineering principles reference In pstack (v0.15.51), an engineering principle is a decision rule, not a step-by-step Playbook checklist and not a standalone Skill tool. /poteto-mode loads each principle on demand wh"
   },
   {
     "title": "23. Specialized reference, cross-host setup, and glossary",

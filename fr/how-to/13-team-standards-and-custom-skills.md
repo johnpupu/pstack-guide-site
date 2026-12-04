@@ -2,7 +2,7 @@
 
 Corriger une IA dans le chat ne protège que la conversation en cours ; une nouvelle session reproduira exactement la même erreur. Un nouvel agent examine les fichiers qu'il ouvre et recopie les schémas voisins, si bien que les longues règles en prompt s'estompent rapidement.
 
-Ce guide montre comment verrouiller les erreurs récurrentes hors de votre dépôt avec `/correct`, transformer les leçons de session en mises à jour de skills avec `/reflect`, créer et tester à l'aveugle des skills personnalisés avec `/automate-me`, `authoring-a-skill` et `eval`, et garder une documentation nette avec `/technical-writing`, `/unslop` et `/bro`. Pour configurer une page de boutons webhook via Tailscale avec `/make-bot-ui`, consultez [Référence spécialisée et glossaire](../reference/04-specialized-reference-and-glossary.md).
+Ce guide montre comment verrouiller les erreurs récurrentes hors de votre dépôt avec `/correct`, auditer et élaguer de haut en bas l'inflation documentaire destinée aux agents avec `/no-prose`, transformer les leçons de session en mises à jour de skills avec `/reflect`, créer et tester à l'aveugle des skills personnalisés avec `/automate-me`, `authoring-a-skill` et `eval`, et garder une documentation nette avec `/technical-writing`, `/unslop` et `/bro`. Pour configurer une page de boutons webhook via Tailscale avec `/make-bot-ui`, consultez [Référence spécialisée et glossaire](../reference/04-specialized-reference-and-glossary.md).
 
 ## Verrouiller les erreurs récurrentes hors du dépôt avec `/correct`
 
@@ -21,6 +21,19 @@ Dès qu'une même erreur se produit deux fois dans un dépôt, lancez `/correct`
 
 1. L'agent présente des preuves par catégorie d'erreur, explique la couche retenue et pourquoi les couches supérieures ont été écartées, commite les correctifs par catégorie et prouve que la même commande locale et CI intercepte les échecs historiques.
 2. Toute dérogation nécessaire est annotée en ligne avec une justification, une date d'expiration et un approbateur.
+
+## Auditer et élaguer la prose destinée aux agents avec `/no-prose`
+
+`/correct` et `/no-prose` se répartissent le travail des deux côtés : `/correct` encode des garde-fous dans le dépôt de bas en haut à partir des erreurs récurrentes des agents, tandis que `/no-prose` (`disable-model-invocation: true` par défaut) audite de haut en bas le Markdown non structuré destiné aux agents dans le périmètre (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**` et la documentation d'architecture) en quatre étapes :
+
+1. **Inventorier et classer chaque affirmation** : Lors d'audits multi-fichiers, relevez la taille en octets de chaque fichier et le total avant et après édition, puis classez chaque affirmation individuelle comme "redite du code ou des types", "vérifiable mécaniquement" ou "règle de jugement irréductible".
+2. **Faire appliquer d'abord, puis supprimer la prose morte** : Appliquez `principle-encode-lessons-in-structure`, supprimez les passages déjà couverts par le code, les types ou le linter, convertissez les règles vérifiables en types, lints nommant le remplacement ou tests, vérifiez que chaque nouveau contrôle échoue sur une vraie violation avant de supprimer le texte remplacé (ne laissez jamais de doublon à côté du contrôle et ne supprimez jamais un garde-fou opérationnel ou de sécurité sur simple supposition), et réduisez les fichiers racine toujours chargés. S'il ne reste rien ou seulement de brefs garde-fous d'exploitation ou de politique non encodables, arrêtez ici sans lancer d'ablation superflue.
+3. **Exécuter une ablation en aveugle à trois bras sur la prose restante** : S'il reste de la prose à justifier, choisissez selon `eval` 1 ou 2 tâches réelles avec grille objective et tests sondes, pré-enregistrez le seuil d'élagage, lancez 3 répétitions isolées sur des commits propres (A instructions et skills complets, B instructions de domaine seules, C instructions racine minimales sans skills ni documents supplémentaires), vérifiez dans les transcriptions brutes les fichiers réellement ouverts et l'absence de fuite entre conditions, puis évaluez uniquement les diffs et artefacts assainis par tests sondes et juge inter-fournisseurs en aveugle.
+4. **Élaguer selon le seuil et encoder les modes d'échec** : Synthétisez les médianes, la dispersion, les taux de réussite des sondes et l'évolution en octets sur A, B et C, supprimez tout texte sous le seuil et convertissez tout mode d'échec récurrent d'une répétition à l'autre en test, type ou lint plutôt qu'en nouvelle prose.
+
+```text
+/no-prose Audite AGENTS.md à la racine du dépôt et .cursor/rules/, convertis les conventions vérifiables en lints ou tests, supprime la documentation redondante et lance une ablation en aveugle à trois bras sur le texte restant.
+```
 
 ## Transformer les leçons de session en modifications de skills avec `/reflect`
 
@@ -55,11 +68,12 @@ Pour rédiger ou mettre à jour un skill dédié à une tâche unique, passez pa
 
 ### Tester à l'aveugle les modifications de skills avec `eval`
 
-Demander directement à un modèle si un nouveau skill est meilleur produit des réponses biaisées, car il reprend en miroir les noms des règles. Exécutez plutôt le playbook `eval` sous `/poteto-mode` :
+Demander directement à un modèle si un nouveau skill est meilleur produit des réponses biaisées, car il reprend en miroir les noms des règles. Faites exécuter par `/poteto-mode` le playbook `eval` dimensionné à l'ampleur du changement (omettez l'évaluation complète pour les correctifs mécaniques et n'activez que les contrôles susceptibles de changer la décision de fusion) :
 
-1. **Rédiger une grille privée** : Définissez de 3 à 6 critères visibles uniquement par le juge.
-2. **Supprimer tout identifiant** : Préparez des répertoires isolés et des prompts utilisateur réalistes. N'incluez jamais de mots comme `eval`, `test`, `judge`, `rubric`, `score`, `compare`, `benchmark`, `candidate` ou `arena` dans les chemins, noms de fichiers ou prompts, et ne demandez jamais aux workers d'indiquer quels skills ils ont chargés.
-3. **Lancer une revue parallèle à l'aveugle et vérifier les transcriptions** : Exécutez plusieurs modèles en parallèle comme avec `/arena`, faites noter des identifiants anonymisés par un juge issu d'une autre famille de modèles, puis inspectez vous-même les transcriptions locales pour vérifier quels fichiers ont été ouverts et lisez les sorties avant de livrer.
+1. **Pré-enregistrement et plan expérimental** : Figez les variantes, tâches, vérifications, règles d'exclusion et seuils de promotion avant l'exécution ; appariez sur les mêmes cellules `(task, model)` avec un bras témoin non modifié, ajoutez une tâche témoin négative en cas de risque de sur-déclenchement ou d'enflure, et menez une ablation (sous-ensemble minimal ou leave-one-out) pour les changements multi-parties ; définissez d'abord des contrôles comportementaux déterministes et limitez la grille privée à 3 à 6 critères pour les seules dimensions subjectives.
+2. **Assainissement complet et pilote de référence** : Préparez des répertoires isolés et des prompts fidèles à un usage réel (bannissez `eval`, `test`, `judge`, `experiment`, `rubric`, `score`, `compare`, `benchmark`, `candidate` et `arena`, et n'exigez jamais l'auto-déclaration des skills) ; réalisez un essai pilote unique sur la référence avant de passer à l'échelle pour écarter les effets plafond ou plancher.
+3. **Répétitions en parallèle et arbitrage en aveugle dé-biaisé** : Parallélisez sur plusieurs modèles via `/arena` avec `k >= 2` répétitions lorsque la variance stochastique peut inverser le verdict (indiquez la dispersion ou `pass^k` et déclarez non concluants les écarts dans le bruit) ; faites trancher d'abord les contrôles déterministes (omettez le juge s'ils suffisent), sinon confiez l'arbitrage à un juge en aveugle d'un autre fournisseur, inversez l'ordre A/B sur deux passes par paire (les basculements comptent comme égalités) et vérifiez le biais de verbosité.
+4. **Audit des transcriptions et relecture humaine** : Lisez `agent-transcripts/` dans l'espace de travail actif (ne parcourez jamais `~/.cursor/projects/*/`) pour vérifier l'ouverture effective de la variante et l'absence de contamination du témoin ; en cas d'abandon ou de non-respect du protocole, publiez d'abord les totaux en intention de traiter (intention-to-treat) ; pour les textes ou jugements lus par des humains, fournissez des paires référence/variante anonymisées et décidez après lecture complète de promouvoir, réduire ou rejeter.
 
 ## Garder une documentation nette avec `/technical-writing`, `/unslop` et `/bro`
 

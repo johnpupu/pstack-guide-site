@@ -2,7 +2,7 @@
 
 `pstack` tauscht zusätzliche Tokens und Laufzeit gegen Subagenten, unabhängige Verifikation und Multi-Modell-Review-Panels. Den vollen Workflow auf eine Einzeilen-Korrektur anzuwenden verbrennt Kontingent und bremst dich ohne Gegenwert aus.
 
-Diese Anleitung gibt dir vier operative Leitplanken: wann du `/poteto-mode` überspringst oder verlässt, wie du Token- und Modellkosten im Griff behältst, wie du `/poteto-help` für kostenfreies Routing und FAQ-Fehlerbehebung nutzt und was du beim Upgrade auf `v0.15.50` prüfst.
+Diese Anleitung gibt dir vier operative Leitplanken: wann du `/poteto-mode` überspringst oder verlässt, wie du Token- und Modellkosten im Griff behältst, wie du `/poteto-help` für kostenfreies Routing und FAQ-Fehlerbehebung nutzt und was du beim Upgrade auf `v0.15.51` prüfst.
 
 ## Wann du `/poteto-mode` nicht nutzt und wie du aussteigst
 
@@ -59,7 +59,7 @@ Wenn ein Lauf schiefgeht oder ein Host-Setup sich unerwartet verhält, ordne das
 
 Führe nach dem Aktualisieren des Plugins vier kurze Prüfungen aus, um sicherzustellen, dass deine lokale Konfiguration zum aktuellen Release passt:
 
-1. **Installierte Version prüfen**: Sieh in `plugin.json` (`.antigravity-plugin/plugin.json` in Antigravity) nach, um `v0.15.50` zu bestätigen. In Claude Code deaktivieren Drittanbieter-Marketplaces automatische Updates standardmäßig; aktiviere Auto-Update oder stoße eine Aktualisierung über den Tab `/plugin` im Marketplace an.
+1. **Installierte Version prüfen**: Sieh in `plugin.json` (`.antigravity-plugin/plugin.json` in Antigravity) nach, um `v0.15.51` zu bestätigen. In Claude Code deaktivieren Drittanbieter-Marketplaces automatische Updates standardmäßig; aktiviere Auto-Update oder stoße eine Aktualisierung über den Tab `/plugin` im Marketplace an.
 2. **`/setup-pstack` zur Migration alter Regeln erneut ausführen**: Veraltete `# budget: unlimited`-Zeilen migrieren automatisch auf `large` (keine Rolle läuft oberhalb von `xhigh`). Standardeinträge vor `# defaults: 3` sowie ausgemusterte Rollenzeilen werden bereinigt, während deine bewussten Überschreibungen erhalten bleiben.
 3. **Host-Adapter-Regelpfade verifizieren**: Cursor liest `~/.cursor/rules/pstack-models.mdc` (`alwaysApply: true`), Claude Code liest `~/.claude/rules/pstack-models.md` und Antigravity liest `~/.gemini/config/rules/pstack-models.md` (mit `trigger: always_on` und ausschließlich den vier Stufen-Enums `inherit`, `pro`, `flash`, `flash_lite`, niemals Cursor-Slugs).
 4. **Zur Verifikation eine frische Sitzung öffnen**: Starte nach dem Neuschreiben der Regel einen neuen Chat und sende eine `/poteto-help`-Prüfung, bevor du echte Arbeit anstößt.

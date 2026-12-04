@@ -124,7 +124,7 @@
     "section": "Partie III · Collaboration parallèle, livraison et équipe",
     "url": "how-to/13-team-standards-and-custom-skills.html",
     "isArticle": false,
-    "headings": "Verrouiller les erreurs récurrentes hors du dépôt avec /correct Transformer les leçons de session en modifications de skills avec /reflect Créer des skills de workflow personnalisés et les tester à l'aveugle (eval) Générer un skill de mode personnel et rédiger des skills de tâche Tester à l'aveugle les modifications de skills avec eval Garder une documentation nette avec /technical-writing, /unslop et /bro Aller plus loin",
+    "headings": "Verrouiller les erreurs récurrentes hors du dépôt avec /correct Auditer et élaguer la prose destinée aux agents avec /no-prose Transformer les leçons de session en modifications de skills avec /reflect Créer des skills de workflow personnalisés et les tester à l'aveugle (eval) Générer un skill de mode personnel et rédiger des skills de tâche Tester à l'aveugle les modifications de skills avec eval Garder une documentation nette avec /technical-writing, /unslop et /bro Aller plus loin",
     "excerpt": "Standards d'équipe et skills personnalisés Corriger une IA dans le chat ne protège que la conversation en cours ; une nouvelle session reproduira exactement la même erreur. Un nouvel agent examine les fichiers qu'il ouvr"
   },
   {
@@ -160,12 +160,12 @@
     "excerpt": "Aide-mémoire des playbooks pour les 22 listes de contrôle /poteto-mode est le point d'entrée principal des tâches dans pstack. Lorsque vous envoyez une demande, l'agent l'associe à l'une des 22 listes de contrôle intégré"
   },
   {
-    "title": "21. Référence complète des 35 skills et 2 agents intégrés",
+    "title": "21. Référence complète des 36 skills et 2 agents intégrés",
     "section": "Partie IV · Références complètes et glossaire",
     "url": "reference/02-skills-reference.html",
     "isArticle": false,
-    "headings": "Modes d'invocation et limites communes Référence rapide des 35 skills fonctionnels Entrée, configuration et aide (3 skills) Formulation des besoins et communication (6 skills) Compréhension du code et récupération de contexte (4 skills) Architecture, programmation et revue de code (7 skills) Collaboration parallèle, tâches longues et configuration d'outils (5 skills) Synchronisation de l'avancement de session (2 skills) Vérification à l'exécution et vérification formelle (5 skills) Capitalisation des apprentissages et normes d'équipe (3 skills) Référence rapide des 2 agents intégrés Capacités proches et limites des commandes hôtes Comment choisir entre des skills similaires Commandes slash courantes non intégrées à pstack Fonctionnalités propres à Cursor et comportement d'omission dans Antigravity Pour aller plus loin",
-    "excerpt": "Référence complète des 35 skills et 2 agents intégrés Cette référence s'appuie sur le code source local du plugin pstack (v0.15.50). Elle couvre les 35 Skills fonctionnels (ensembles d'instructions de tâche chargés à la "
+    "headings": "Modes d'invocation et limites communes Référence rapide des 36 skills fonctionnels Entrée, configuration et aide (3 skills) Formulation des besoins et communication (6 skills) Compréhension du code et récupération de contexte (4 skills) Architecture, programmation et revue de code (7 skills) Collaboration parallèle, tâches longues et configuration d'outils (5 skills) Synchronisation de l'avancement de session (2 skills) Vérification à l'exécution et vérification formelle (5 skills) Capitalisation des apprentissages et normes d'équipe (4 skills) Référence rapide des 2 agents intégrés Capacités proches et limites des commandes hôtes Comment choisir entre des skills similaires Commandes slash courantes non intégrées à pstack Fonctionnalités propres à Cursor et comportement d'omission dans Antigravity Pour aller plus loin",
+    "excerpt": "Référence complète des 36 skills et 2 agents intégrés Cette référence s'appuie sur le code source local du plugin pstack (v0.15.51). Elle couvre les 36 Skills fonctionnels (ensembles d'instructions de tâche chargés à la "
   },
   {
     "title": "22. Référence des 24 principes d'ingénierie",
@@ -173,7 +173,7 @@
     "url": "reference/03-principles-reference.html",
     "isArticle": false,
     "headings": "Comment utiliser cette référence Principes de conception fondamentaux (10) Principes d'architecture et de frontières de données (6) Principes de vérification et de débogage (5) Principes de délégation et de collaboration (2) Métaprincipe (1) Prompts de correction fréquents Pour aller plus loin",
-    "excerpt": "Référence des 24 principes d'ingénierie Dans pstack (v0.15.50), un principe d'ingénierie est une règle de décision, pas une liste de contrôle étape par étape de Playbook ni un outil Skill autonome. /poteto-mode charge ch"
+    "excerpt": "Référence des 24 principes d'ingénierie Dans pstack (v0.15.51), un principe d'ingénierie est une règle de décision, pas une liste de contrôle étape par étape de Playbook ni un outil Skill autonome. /poteto-mode charge ch"
   },
   {
     "title": "23. Référence spécialisée, configuration multi-hôte et glossaire",
