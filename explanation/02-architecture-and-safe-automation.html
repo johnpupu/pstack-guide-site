@@ -9,7 +9,41 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>17. 核心架构、跨平台适配与安全自动化 | pstack 工程实战手册</title>
+  <title>核心架构、跨平台适配与安全自动化 | pstack 工程实战手册</title>
+  <meta name="description" content="理解 pstack 的底层设计，只需要抓住三条主线：路由器如何保护有限的上下文窗口、模型与宿主适配层如何在不同工具间保持一致行为，以及为什么工程经验必须放进代码库才能支撑安全的无人值守自动化。 /poteto-mode 轻量路由器与子代理隔离 本地 pstack v0.15.50 包含 59 个技能目录（35…" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="qiwihui" />
+  <link rel="canonical" href="https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/02-architecture-and-safe-automation.html" />
+  <link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.html" />
+  <link rel="alternate" hreflang="ja" href="https://pstack.qiwihui.com/ja/explanation/02-architecture-and-safe-automation.html" />
+  <link rel="alternate" hreflang="ko" href="https://pstack.qiwihui.com/ko/explanation/02-architecture-and-safe-automation.html" />
+  <link rel="alternate" hreflang="de" href="https://pstack.qiwihui.com/de/explanation/02-architecture-and-safe-automation.html" />
+  <link rel="alternate" hreflang="fr" href="https://pstack.qiwihui.com/fr/explanation/02-architecture-and-safe-automation.html" />
+  <link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.html" />
+  <link rel="alternate" type="text/markdown" href="../explanation/02-architecture-and-safe-automation.md" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://pstack.qiwihui.com/llms.txt" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="pstack 工程实战手册" />
+  <meta property="og:title" content="核心架构、跨平台适配与安全自动化 | pstack 工程实战手册" />
+  <meta property="og:description" content="理解 pstack 的底层设计，只需要抓住三条主线：路由器如何保护有限的上下文窗口、模型与宿主适配层如何在不同工具间保持一致行为，以及为什么工程经验必须放进代码库才能支撑安全的无人值守自动化。 /poteto-mode 轻量路由器与子代理隔离 本地 pstack v0.15.50 包含 59 个技能目录（35…" />
+  <meta property="og:url" content="https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:image" content="https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="800" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="核心架构、跨平台适配与安全自动化 | pstack 工程实战手册" />
+  <meta name="twitter:description" content="理解 pstack 的底层设计，只需要抓住三条主线：路由器如何保护有限的上下文窗口、模型与宿主适配层如何在不同工具间保持一致行为，以及为什么工程经验必须放进代码库才能支撑安全的无人值守自动化。 /poteto-mode 轻量路由器与子代理隔离 本地 pstack v0.15.50 包含 59 个技能目录（35…" />
+  <meta name="twitter:image" content="https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html#article","headline":"核心架构、跨平台适配与安全自动化","description":"理解 pstack 的底层设计，只需要抓住三条主线：路由器如何保护有限的上下文窗口、模型与宿主适配层如何在不同工具间保持一致行为，以及为什么工程经验必须放进代码库才能支撑安全的无人值守自动化。 /poteto-mode 轻量路由器与子代理隔离 本地 pstack v0.15.50 包含 59 个技能目录（35…","url":"https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html","inLanguage":"zh-Hans","image":"https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg","dateModified":"2026-12-04","author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com"},"isPartOf":{"@type":"Book","@id":"https://pstack.qiwihui.com/#book","name":"pstack 工程实战手册","url":"https://pstack.qiwihui.com/"},"articleSection":"第三部分 · 并行协作、交付与团队落地","position":17},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 工程实战手册","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":2,"name":"第三部分 · 并行协作、交付与团队落地","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":3,"name":"17. 核心架构、跨平台适配与安全自动化","item":"https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
   <script>

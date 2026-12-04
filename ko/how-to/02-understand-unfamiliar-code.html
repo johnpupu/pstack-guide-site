@@ -9,7 +9,41 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>05. 낯선 코드베이스, 오너십, 설계 이력 이해하기 | pstack 엔지니어링 실전 핸드북</title>
+  <title>낯선 코드베이스, 오너십, 설계 이력 이해하기 | pstack 엔지니어링 실전 핸드북</title>
+  <meta name="description" content="내용을 잘 모르는 코드를 수정하는 것은 미묘한 회귀 버그(regression)를 만드는 가장 빠른 지름길이며, 이는 사람과 에이전트 모두에게 해당합니다. AI의 코드 수정이 실패하는 이유는 보통 두 가지 중 하나입니다. 에이전트가 사용자의 목표를 잘못 해석했거나, 충분한 맥락…" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="qiwihui" />
+  <link rel="canonical" href="https://pstack.qiwihui.com/ko/how-to/02-understand-unfamiliar-code.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/02-understand-unfamiliar-code.html" />
+  <link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/02-understand-unfamiliar-code.html" />
+  <link rel="alternate" hreflang="ja" href="https://pstack.qiwihui.com/ja/how-to/02-understand-unfamiliar-code.html" />
+  <link rel="alternate" hreflang="ko" href="https://pstack.qiwihui.com/ko/how-to/02-understand-unfamiliar-code.html" />
+  <link rel="alternate" hreflang="de" href="https://pstack.qiwihui.com/de/how-to/02-understand-unfamiliar-code.html" />
+  <link rel="alternate" hreflang="fr" href="https://pstack.qiwihui.com/fr/how-to/02-understand-unfamiliar-code.html" />
+  <link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/how-to/02-understand-unfamiliar-code.html" />
+  <link rel="alternate" type="text/markdown" href="../../ko/how-to/02-understand-unfamiliar-code.md" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://pstack.qiwihui.com/llms.txt" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="pstack 엔지니어링 실전 핸드북" />
+  <meta property="og:title" content="낯선 코드베이스, 오너십, 설계 이력 이해하기 | pstack 엔지니어링 실전 핸드북" />
+  <meta property="og:description" content="내용을 잘 모르는 코드를 수정하는 것은 미묘한 회귀 버그(regression)를 만드는 가장 빠른 지름길이며, 이는 사람과 에이전트 모두에게 해당합니다. AI의 코드 수정이 실패하는 이유는 보통 두 가지 중 하나입니다. 에이전트가 사용자의 목표를 잘못 해석했거나, 충분한 맥락…" />
+  <meta property="og:url" content="https://pstack.qiwihui.com/ko/how-to/02-understand-unfamiliar-code.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:image" content="https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="800" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="낯선 코드베이스, 오너십, 설계 이력 이해하기 | pstack 엔지니어링 실전 핸드북" />
+  <meta name="twitter:description" content="내용을 잘 모르는 코드를 수정하는 것은 미묘한 회귀 버그(regression)를 만드는 가장 빠른 지름길이며, 이는 사람과 에이전트 모두에게 해당합니다. AI의 코드 수정이 실패하는 이유는 보통 두 가지 중 하나입니다. 에이전트가 사용자의 목표를 잘못 해석했거나, 충분한 맥락…" />
+  <meta name="twitter:image" content="https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://pstack.qiwihui.com/ko/how-to/02-understand-unfamiliar-code.html#article","headline":"낯선 코드베이스, 오너십, 설계 이력 이해하기","description":"내용을 잘 모르는 코드를 수정하는 것은 미묘한 회귀 버그(regression)를 만드는 가장 빠른 지름길이며, 이는 사람과 에이전트 모두에게 해당합니다. AI의 코드 수정이 실패하는 이유는 보통 두 가지 중 하나입니다. 에이전트가 사용자의 목표를 잘못 해석했거나, 충분한 맥락…","url":"https://pstack.qiwihui.com/ko/how-to/02-understand-unfamiliar-code.html","inLanguage":"ko","image":"https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg","dateModified":"2026-12-04","author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com"},"isPartOf":{"@type":"Book","@id":"https://pstack.qiwihui.com/ko/#book","name":"pstack 엔지니어링 실전 핸드북","url":"https://pstack.qiwihui.com/ko/"},"articleSection":"2부 · 일상 개발과 검증 루프","position":5},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 엔지니어링 실전 핸드북","item":"https://pstack.qiwihui.com/ko/"},{"@type":"ListItem","position":2,"name":"2부 · 일상 개발과 검증 루프","item":"https://pstack.qiwihui.com/ko/"},{"@type":"ListItem","position":3,"name":"05. 낯선 코드베이스, 오너십, 설계 이력 이해하기","item":"https://pstack.qiwihui.com/ko/how-to/02-understand-unfamiliar-code.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <link rel="stylesheet" href="../../assets/style.css" />
   <script>

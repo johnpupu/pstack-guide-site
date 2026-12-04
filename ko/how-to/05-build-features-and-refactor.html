@@ -9,7 +9,41 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>08. /poteto-mode로 기능 구현 및 안전한 리팩토링하기 | pstack 엔지니어링 실전 핸드북</title>
+  <title>/poteto-mode로 기능 구현 및 안전한 리팩토링하기 | pstack 엔지니어링 실전 핸드북</title>
+  <meta name="description" content="AI에게 새 기능을 추가하거나 오래된 코드를 정리해 달라고 바로 요청하면, 데이터 구조와 모듈 경계를 정하기도 전에 로직부터 작성하는 경우가 많습니다. 그 결과 새 기능은 온갖 불리언 플래그로 얽히고, 리팩토링은 슬그머니 기존 동작을 바꾸거나 호환성 심(shim)을 뒤에 남겨…" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="qiwihui" />
+  <link rel="canonical" href="https://pstack.qiwihui.com/ko/how-to/05-build-features-and-refactor.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/05-build-features-and-refactor.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/05-build-features-and-refactor.html" />
+  <link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/05-build-features-and-refactor.html" />
+  <link rel="alternate" hreflang="ja" href="https://pstack.qiwihui.com/ja/how-to/05-build-features-and-refactor.html" />
+  <link rel="alternate" hreflang="ko" href="https://pstack.qiwihui.com/ko/how-to/05-build-features-and-refactor.html" />
+  <link rel="alternate" hreflang="de" href="https://pstack.qiwihui.com/de/how-to/05-build-features-and-refactor.html" />
+  <link rel="alternate" hreflang="fr" href="https://pstack.qiwihui.com/fr/how-to/05-build-features-and-refactor.html" />
+  <link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/how-to/05-build-features-and-refactor.html" />
+  <link rel="alternate" type="text/markdown" href="../../ko/how-to/05-build-features-and-refactor.md" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://pstack.qiwihui.com/llms.txt" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="pstack 엔지니어링 실전 핸드북" />
+  <meta property="og:title" content="/poteto-mode로 기능 구현 및 안전한 리팩토링하기 | pstack 엔지니어링 실전 핸드북" />
+  <meta property="og:description" content="AI에게 새 기능을 추가하거나 오래된 코드를 정리해 달라고 바로 요청하면, 데이터 구조와 모듈 경계를 정하기도 전에 로직부터 작성하는 경우가 많습니다. 그 결과 새 기능은 온갖 불리언 플래그로 얽히고, 리팩토링은 슬그머니 기존 동작을 바꾸거나 호환성 심(shim)을 뒤에 남겨…" />
+  <meta property="og:url" content="https://pstack.qiwihui.com/ko/how-to/05-build-features-and-refactor.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:image" content="https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="800" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="/poteto-mode로 기능 구현 및 안전한 리팩토링하기 | pstack 엔지니어링 실전 핸드북" />
+  <meta name="twitter:description" content="AI에게 새 기능을 추가하거나 오래된 코드를 정리해 달라고 바로 요청하면, 데이터 구조와 모듈 경계를 정하기도 전에 로직부터 작성하는 경우가 많습니다. 그 결과 새 기능은 온갖 불리언 플래그로 얽히고, 리팩토링은 슬그머니 기존 동작을 바꾸거나 호환성 심(shim)을 뒤에 남겨…" />
+  <meta name="twitter:image" content="https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://pstack.qiwihui.com/ko/how-to/05-build-features-and-refactor.html#article","headline":"/poteto-mode로 기능 구현 및 안전한 리팩토링하기","description":"AI에게 새 기능을 추가하거나 오래된 코드를 정리해 달라고 바로 요청하면, 데이터 구조와 모듈 경계를 정하기도 전에 로직부터 작성하는 경우가 많습니다. 그 결과 새 기능은 온갖 불리언 플래그로 얽히고, 리팩토링은 슬그머니 기존 동작을 바꾸거나 호환성 심(shim)을 뒤에 남겨…","url":"https://pstack.qiwihui.com/ko/how-to/05-build-features-and-refactor.html","inLanguage":"ko","image":"https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg","dateModified":"2026-12-04","author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com"},"isPartOf":{"@type":"Book","@id":"https://pstack.qiwihui.com/ko/#book","name":"pstack 엔지니어링 실전 핸드북","url":"https://pstack.qiwihui.com/ko/"},"articleSection":"2부 · 일상 개발과 검증 루프","position":8},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 엔지니어링 실전 핸드북","item":"https://pstack.qiwihui.com/ko/"},{"@type":"ListItem","position":2,"name":"2부 · 일상 개발과 검증 루프","item":"https://pstack.qiwihui.com/ko/"},{"@type":"ListItem","position":3,"name":"08. /poteto-mode로 기능 구현 및 안전한 리팩토링하기","item":"https://pstack.qiwihui.com/ko/how-to/05-build-features-and-refactor.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <link rel="stylesheet" href="../../assets/style.css" />
   <script>

@@ -9,7 +9,41 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>14. 提交 PR、看护流水线与安全合入 | pstack 工程实战手册</title>
+  <title>提交 PR、看护流水线与安全合入 | pstack 工程实战手册</title>
+  <meta name="description" content="本地跑通测试只是交付的一半。让 AI 直接开 PR、盯 CI 并合入主干时，它常会跳过真实验证，或在遇到冲突时擅自强推覆盖历史。 /poteto-mode 将交付拆成五份清单：提交 PR（opening-a-pr）、看护流水线（babysit）、栈式验真合入（shipping）、多阶段计划（multi-phase…" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="qiwihui" />
+  <link rel="canonical" href="https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/11-pr-shipping-and-babysit.html" />
+  <link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/11-pr-shipping-and-babysit.html" />
+  <link rel="alternate" hreflang="ja" href="https://pstack.qiwihui.com/ja/how-to/11-pr-shipping-and-babysit.html" />
+  <link rel="alternate" hreflang="ko" href="https://pstack.qiwihui.com/ko/how-to/11-pr-shipping-and-babysit.html" />
+  <link rel="alternate" hreflang="de" href="https://pstack.qiwihui.com/de/how-to/11-pr-shipping-and-babysit.html" />
+  <link rel="alternate" hreflang="fr" href="https://pstack.qiwihui.com/fr/how-to/11-pr-shipping-and-babysit.html" />
+  <link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/how-to/11-pr-shipping-and-babysit.html" />
+  <link rel="alternate" type="text/markdown" href="../how-to/11-pr-shipping-and-babysit.md" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://pstack.qiwihui.com/llms.txt" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="pstack 工程实战手册" />
+  <meta property="og:title" content="提交 PR、看护流水线与安全合入 | pstack 工程实战手册" />
+  <meta property="og:description" content="本地跑通测试只是交付的一半。让 AI 直接开 PR、盯 CI 并合入主干时，它常会跳过真实验证，或在遇到冲突时擅自强推覆盖历史。 /poteto-mode 将交付拆成五份清单：提交 PR（opening-a-pr）、看护流水线（babysit）、栈式验真合入（shipping）、多阶段计划（multi-phase…" />
+  <meta property="og:url" content="https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:image" content="https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="800" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="提交 PR、看护流水线与安全合入 | pstack 工程实战手册" />
+  <meta name="twitter:description" content="本地跑通测试只是交付的一半。让 AI 直接开 PR、盯 CI 并合入主干时，它常会跳过真实验证，或在遇到冲突时擅自强推覆盖历史。 /poteto-mode 将交付拆成五份清单：提交 PR（opening-a-pr）、看护流水线（babysit）、栈式验真合入（shipping）、多阶段计划（multi-phase…" />
+  <meta name="twitter:image" content="https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html#article","headline":"提交 PR、看护流水线与安全合入","description":"本地跑通测试只是交付的一半。让 AI 直接开 PR、盯 CI 并合入主干时，它常会跳过真实验证，或在遇到冲突时擅自强推覆盖历史。 /poteto-mode 将交付拆成五份清单：提交 PR（opening-a-pr）、看护流水线（babysit）、栈式验真合入（shipping）、多阶段计划（multi-phase…","url":"https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html","inLanguage":"zh-Hans","image":"https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg","dateModified":"2026-12-04","author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com"},"isPartOf":{"@type":"Book","@id":"https://pstack.qiwihui.com/#book","name":"pstack 工程实战手册","url":"https://pstack.qiwihui.com/"},"articleSection":"第三部分 · 并行协作、交付与团队落地","position":14},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 工程实战手册","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":2,"name":"第三部分 · 并行协作、交付与团队落地","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":3,"name":"14. 提交 PR、看护流水线与安全合入","item":"https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
   <script>

@@ -9,7 +9,41 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>09. Profiler les goulots d'étranglement et optimiser les performances avec /poteto-mode | Manuel d’ingénierie pstack</title>
+  <title>Profiler les goulots d'étranglement et optimiser les performances avec /poteto-mode | Manuel d’ingénierie pstack</title>
+  <meta name="description" content="Lorsque vous demandez directement à une IA d'optimiser du code lent, elle ajoute souvent une couche de cache rapide ou ajuste une boucle, et peut même…" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="qiwihui" />
+  <link rel="canonical" href="https://pstack.qiwihui.com/fr/how-to/06-profile-and-optimize-perf.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/06-profile-and-optimize-perf.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html" />
+  <link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/06-profile-and-optimize-perf.html" />
+  <link rel="alternate" hreflang="ja" href="https://pstack.qiwihui.com/ja/how-to/06-profile-and-optimize-perf.html" />
+  <link rel="alternate" hreflang="ko" href="https://pstack.qiwihui.com/ko/how-to/06-profile-and-optimize-perf.html" />
+  <link rel="alternate" hreflang="de" href="https://pstack.qiwihui.com/de/how-to/06-profile-and-optimize-perf.html" />
+  <link rel="alternate" hreflang="fr" href="https://pstack.qiwihui.com/fr/how-to/06-profile-and-optimize-perf.html" />
+  <link rel="alternate" hreflang="x-default" href="https://pstack.qiwihui.com/en/how-to/06-profile-and-optimize-perf.html" />
+  <link rel="alternate" type="text/markdown" href="../../fr/how-to/06-profile-and-optimize-perf.md" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://pstack.qiwihui.com/llms.txt" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Manuel d’ingénierie pstack" />
+  <meta property="og:title" content="Profiler les goulots d'étranglement et optimiser les performances avec /poteto-mode | Manuel d’ingénierie pstack" />
+  <meta property="og:description" content="Lorsque vous demandez directement à une IA d'optimiser du code lent, elle ajoute souvent une couche de cache rapide ou ajuste une boucle, et peut même…" />
+  <meta property="og:url" content="https://pstack.qiwihui.com/fr/how-to/06-profile-and-optimize-perf.html" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:image" content="https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="800" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Profiler les goulots d'étranglement et optimiser les performances avec /poteto-mode | Manuel d’ingénierie pstack" />
+  <meta name="twitter:description" content="Lorsque vous demandez directement à une IA d'optimiser du code lent, elle ajoute souvent une couche de cache rapide ou ajuste une boucle, et peut même…" />
+  <meta name="twitter:image" content="https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://pstack.qiwihui.com/fr/how-to/06-profile-and-optimize-perf.html#article","headline":"Profiler les goulots d'étranglement et optimiser les performances avec /poteto-mode","description":"Lorsque vous demandez directement à une IA d'optimiser du code lent, elle ajoute souvent une couche de cache rapide ou ajuste une boucle, et peut même…","url":"https://pstack.qiwihui.com/fr/how-to/06-profile-and-optimize-perf.html","inLanguage":"fr","image":"https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg","dateModified":"2026-12-04","author":{"@type":"Person","name":"qiwihui","url":"https://qiwihui.com"},"isPartOf":{"@type":"Book","@id":"https://pstack.qiwihui.com/fr/#book","name":"Manuel d’ingénierie pstack","url":"https://pstack.qiwihui.com/fr/"},"articleSection":"Partie II · Développement quotidien et vérification","position":9},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manuel d’ingénierie pstack","item":"https://pstack.qiwihui.com/fr/"},{"@type":"ListItem","position":2,"name":"Partie II · Développement quotidien et vérification","item":"https://pstack.qiwihui.com/fr/"},{"@type":"ListItem","position":3,"name":"09. Profiler les goulots d'étranglement et optimiser les performances avec /poteto-mode","item":"https://pstack.qiwihui.com/fr/how-to/06-profile-and-optimize-perf.html"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <link rel="stylesheet" href="../../assets/style.css" />
   <script>
