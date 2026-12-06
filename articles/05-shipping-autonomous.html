@@ -65,9 +65,6 @@
       --coffee-bg-hover: #f5d000;
       --coffee-ink: #1a1400;
       --coffee-border: #d9b500;
-      --coffee-soft: #fff8db;
-      --coffee-soft-border: #e5c100;
-      --coffee-soft-ink: #6e4a00;
     }
     html[data-theme="dark"] {
       --bg: #0b1120;
@@ -86,9 +83,6 @@
       --coffee-bg-hover: #ffe53b;
       --coffee-ink: #1a1400;
       --coffee-border: #e6c200;
-      --coffee-soft: rgba(255, 221, 0, 0.12);
-      --coffee-soft-border: rgba(255, 221, 0, 0.42);
-      --coffee-soft-ink: #ffe055;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -203,7 +197,14 @@
     }
     .main { flex: 1; min-width: 0; padding: 28px 28px 72px; }
     .content { max-width: 760px; margin: 0 auto; }
-    .back-link { display: inline-block; font-size: 13px; color: var(--sub); margin-bottom: 14px; }
+    .back-link { display: inline-block; font-size: 13px; color: var(--sub); margin-bottom: 0; }
+    .article-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
     .cover-img {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -308,53 +309,21 @@
     .site-footer-links a { color: var(--sub); }
     .site-footer-links a:hover { color: var(--accent); }
     .footer-sep { opacity: 0.55; }
-    .support-btn {
+    .topbar-coffee {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 13px;
-      border: 1px solid var(--coffee-soft-border);
+      padding: 6px 12px;
       border-radius: 999px;
-      background: var(--coffee-soft);
-      color: var(--coffee-soft-ink);
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.3;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-    .support-btn:hover { border-color: var(--coffee-border); background: var(--coffee-bg); color: var(--coffee-ink); text-decoration: none; }
-    .support-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
-    .coffee-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 9px 16px;
-      border-radius: 8px;
       background: var(--coffee-bg);
       color: var(--coffee-ink);
       border: 1px solid var(--coffee-border);
+      font-size: 13px;
       font-weight: 700;
-      font-size: 14px;
       white-space: nowrap;
-      text-decoration: none;
+      flex-shrink: 0;
     }
-    .coffee-cta:hover { background: var(--coffee-bg-hover); color: var(--coffee-ink); text-decoration: none; }
-    .sidebar-coffee {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      width: 100%;
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: var(--coffee-bg);
-      color: var(--coffee-ink);
-      border: 1px solid var(--coffee-border);
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .sidebar-coffee:hover { background: var(--coffee-bg-hover); color: var(--coffee-ink); text-decoration: none; }
+    .topbar-coffee:hover { background: var(--coffee-bg-hover); color: var(--coffee-ink); text-decoration: none; }
     .mobile-coffee {
       display: inline-flex;
       align-items: center;
@@ -369,21 +338,6 @@
       white-space: nowrap;
     }
     .mobile-coffee:hover { background: var(--coffee-bg-hover); color: var(--coffee-ink); text-decoration: none; }
-    .support-card {
-      margin: 32px 0 8px;
-      padding: 16px 18px;
-      border: 1px solid var(--coffee-soft-border);
-      border-radius: var(--radius);
-      background: var(--coffee-soft);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .support-card-body { flex: 1 1 260px; min-width: 0; }
-    .support-card-title { font-size: 15.5px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-    .support-card-desc { margin: 0; font-size: 13.5px; color: var(--sub); line-height: 1.55; }
     .article-meta {
       display: flex;
       flex-wrap: wrap;
@@ -396,6 +350,7 @@
     @media (max-width: 960px) {
       .shell { display: block; }
       .mobile-bar { display: flex; }
+      .topbar-coffee { display: none; }
       .sidebar {
         position: fixed;
         left: 0;
@@ -412,7 +367,6 @@
     @media (max-width: 680px) {
       .article-nav { grid-template-columns: minmax(0, 1fr); }
       .site-footer { flex-direction: column; align-items: flex-start; gap: 10px; }
-      .support-card { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -447,7 +401,6 @@
         <a href="#h2-3" class="sub-link">跨平台适配：零侵入迁移到 Antigravity 与 Claude Code</a>
         <a href="#h2-4" class="sub-link">给工程师的落地建议</a>
       </nav>
-      <a class="sidebar-coffee" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>请作者喝杯咖啡</span></a>
       <div class="sidebar-foot">
         <span style="font-size:12px; color:var(--sub);">pstack 工程化系列</span>
         <button class="btn-ghost" id="theme-toggle-desktop" type="button">深浅色</button>
@@ -456,7 +409,10 @@
 
     <main class="main">
       <article class="content">
-        <a class="back-link" href="/#sec-articles">← 返回 pstack 工程实战手册</a>
+        <div class="article-top-row">
+          <a class="back-link" href="/#sec-articles">← 返回 pstack 工程实战手册</a>
+          <a class="topbar-coffee" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>请作者喝杯咖啡</span></a>
+        </div>
         <img class="cover-img" src="/covers/05-cover.jpg" alt="无人值守、安全合入与跨平台适配：pstack 的工程化收官" width="1376" height="768" fetchpriority="high" decoding="async" />
         <div class="article-meta">
           <span class="badge">第 5 篇</span>
@@ -489,14 +445,6 @@
 <p>如果你想把 <code>pstack</code> 的这套工程化方法用到自己的日常开发里，建议按以下顺序推进，不要一步到位全开：</p>
 <ol><li><strong>先跑通单代理深度</strong>：用 <code>/poteto-mode</code> 配合 <code>Feature</code> 和 <code>Bug fix</code> 走完几个真实任务，习惯“只给目标和可判定验收标准，不写步骤”的提示词写法。</li><li><strong>补齐实证与纠偏防线</strong>：落实 <code>Prove It Works</code>，用 <code>/correct</code> 把团队里重复踩坑的规则变成架构约束、类型或 lint。</li><li><strong>最后再开循环与多代理</strong>：确认单代理已经能稳定交付并自证可用后，再按需引入 <code>/arena</code>、<code>/swarm</code>、<code>/interrogate</code> 和过夜的 <code>Autonomous run</code>。</li></ol>
 
-        <aside class="support-card" aria-label="请作者喝杯咖啡">
-          <div class="support-card-body">
-            <div class="support-card-title">觉得这篇拆解有帮助？</div>
-            <p class="support-card-desc">pstack 深度系列与 23 章实践手册均免费开放阅读。如果省下了你的排障或选型时间，欢迎请作者喝杯咖啡。</p>
-          </div>
-          <a class="coffee-cta" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>请作者喝杯咖啡</span></a>
-        </aside>
-
         <nav class="article-nav" aria-label="上下篇导航">
           <a class="nav-card" href="/articles/04-principles-correct.html"><span class="nav-dir">← 上一篇</span><span class="nav-title">24 条原则与 /correct：把一次纠偏变成永久防线</span></a>
           <a class="nav-card" href="/tutorials/01-first-verified-task.html"><span class="nav-dir">开始实践 →</span><span class="nav-title">第 01 章：安装、配置与首个带验证的任务</span></a>
@@ -511,7 +459,6 @@
             <span class="footer-sep" aria-hidden="true">·</span>
             <a href="https://www.youtube.com/@hackchris" target="_blank" rel="noopener noreferrer">YouTube (@hackchris)</a>
           </div>
-          <a class="support-btn" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>请作者喝杯咖啡</span></a>
         </footer>
       </article>
     </main>
