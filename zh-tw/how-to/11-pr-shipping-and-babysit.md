@@ -1,3 +1,16 @@
+---
+title: "提交 PR、看護流水線與安全合併"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第三部分 · 平行協作、交付與團隊落地"
+chapter: "14"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/how-to/11-pr-shipping-and-babysit.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/how-to/11-pr-shipping-and-babysit.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 提交 PR、看護流水線與安全合併
 
 本機跑通測試只是交付的一半。讓 AI 直接開 PR、盯 CI 並合併主幹時，它常會跳過真實驗證，或在遇到衝突時擅自強制推送覆蓋歷史。

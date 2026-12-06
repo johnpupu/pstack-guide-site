@@ -1,3 +1,16 @@
+---
+title: "Bugs mit /poteto-mode untersuchen und beheben"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil II · Entwicklungsalltag & Verifikation"
+chapter: "07"
+canonical_html: "https://pstack.qiwihui.com/de/how-to/04-investigate-and-fix-bugs.html"
+markdown_url: "https://pstack.qiwihui.com/de/how-to/04-investigate-and-fix-bugs.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Bugs mit `/poteto-mode` untersuchen und beheben
 
 Wenn du eine KI direkt bittest, einen Bug zu beheben, liest sie oft nur wenige Zeilen Code, rät eine Ursache und fügt Null-Check-Patches hinzu. Solche Patches stoppen den Fehler an der Oberfläche, verbergen aber das eigentliche Problem.

@@ -1,3 +1,16 @@
+---
+title: "Référence des 24 principes d'ingénierie"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie IV · Références complètes et glossaire"
+chapter: "22"
+canonical_html: "https://pstack.qiwihui.com/fr/reference/03-principles-reference.html"
+markdown_url: "https://pstack.qiwihui.com/fr/reference/03-principles-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Référence des 24 principes d'ingénierie
 
 Dans `pstack` (`v0.15.51`), un principe d'ingénierie est une règle de décision, pas une liste de contrôle étape par étape de Playbook ni un outil Skill autonome. `/poteto-mode` charge chaque principe à la demande lorsqu'une tâche atteint un point de décision correspondant. Avant d'agir, l'agent lit intégralement le fichier `SKILL.md` de ce principe, respecte ses contraintes et précise dans sa réponse quel principe a modifié quelle décision.

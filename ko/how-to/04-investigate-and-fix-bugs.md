@@ -1,3 +1,16 @@
+---
+title: "/poteto-mode로 버그 조사 및 수정하기"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "2부 · 일상 개발과 검증 루프"
+chapter: "07"
+canonical_html: "https://pstack.qiwihui.com/ko/how-to/04-investigate-and-fix-bugs.html"
+markdown_url: "https://pstack.qiwihui.com/ko/how-to/04-investigate-and-fix-bugs.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # `/poteto-mode`로 버그 조사 및 수정하기
 
 AI에게 버그를 바로 고쳐 달라고 요청하면, 코드 몇 줄만 읽고 원인을 추측한 뒤 null 체크 패치를 추가하는 경우가 많습니다. 이런 패치는 표면적인 오류만 멈출 뿐 실제 문제를 가려 버립니다.

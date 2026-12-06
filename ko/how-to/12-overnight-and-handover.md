@@ -1,3 +1,16 @@
+---
+title: "야간 자율 실행, 일시 중지 및 작업 인수인계"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "3부 · 병렬 협업, 배포와 팀 도입"
+chapter: "15"
+canonical_html: "https://pstack.qiwihui.com/ko/how-to/12-overnight-and-handover.html"
+markdown_url: "https://pstack.qiwihui.com/ko/how-to/12-overnight-and-handover.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 야간 자율 실행, 일시 중지 및 작업 인수인계
 
 AI를 몇 시간 동안 자율적으로 실행하면 두 가지 실패 패턴이 빠르게 나타납니다. 객관적인 완료 조건이 없으면 부실한 결과로 조기에 멈추고, 반대로 마무리되지 않은 미커밋 변경 사항을 남기면 다음 세션에서 처음부터 다시 시작해야 합니다.

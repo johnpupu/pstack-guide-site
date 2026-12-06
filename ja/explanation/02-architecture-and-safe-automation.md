@@ -1,3 +1,16 @@
+---
+title: "アーキテクチャ、アダプター、安全な自動化"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第3部 · 並列協働・出荷とチーム定着"
+chapter: "17"
+canonical_html: "https://pstack.qiwihui.com/ja/explanation/02-architecture-and-safe-automation.html"
+markdown_url: "https://pstack.qiwihui.com/ja/explanation/02-architecture-and-safe-automation.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # アーキテクチャ、アダプター、安全な自動化
 
 `pstack` が内部でどのように機能するかを理解するには、3つの考え方に集約されます。ルーターが有限のコンテキストウィンドウをどう保護するか、モデルルーティングとホストアダプターがツール間でワークフローの可搬性をどう保つか、そして無人自動化が安全になる前にエンジニアリング記憶をコードベースへ置かなければならない理由です。

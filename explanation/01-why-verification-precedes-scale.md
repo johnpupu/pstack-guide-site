@@ -1,3 +1,16 @@
+---
+title: "为什么先建立验证闭环，再放大并行规模"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第一部分 · 起步与核心方法"
+chapter: "04"
+canonical_html: "https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html"
+markdown_url: "https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 为什么先建立验证闭环，再放大并行规模
 
 刚接触 AI 编程工具时，很多人会有一个直觉：既然一个 Agent 写代码很快，那同时开五个、十个并行跑，交付速度就能翻倍。但在没有验证门槛的前提下直接堆并行数量，结果往往恰恰相反：改动量变大了，需要人工逐行核对、排查隐藏报错、收拾返工烂摊子的工作也成倍增加。

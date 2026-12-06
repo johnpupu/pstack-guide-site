@@ -1,3 +1,16 @@
+---
+title: "Warum Verifikation vor Skalierung kommt"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil I · Einstieg & Grundprinzipien"
+chapter: "04"
+canonical_html: "https://pstack.qiwihui.com/de/explanation/01-why-verification-precedes-scale.html"
+markdown_url: "https://pstack.qiwihui.com/de/explanation/01-why-verification-precedes-scale.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Warum Verifikation vor Skalierung kommt
 
 Beim ersten Einsatz von KI-Programmierwerkzeugen teilen viele eine naheliegende Intuition: Wenn ein Agent schnell Code schreibt, müssten fünf oder zehn parallel laufende Agenten die Liefergeschwindigkeit vervielfachen. Ohne Verifikations-Gate bewirkt mehr Parallelität jedoch das Gegenteil. Du erhältst mehr geänderte Zeilen, was den manuellen Aufwand vervielfacht, jede Zeile zu prüfen, versteckte Bugs aufzuspüren und fehlgeschlagene Umschreibungen aufzuräumen.

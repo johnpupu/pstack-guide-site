@@ -1,3 +1,16 @@
+---
+title: "用 /poteto-mode 排查与修复 Bug"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第二部分 · 日常开发与验证闭环"
+chapter: "07"
+canonical_html: "https://pstack.qiwihui.com/how-to/04-investigate-and-fix-bugs.html"
+markdown_url: "https://pstack.qiwihui.com/how-to/04-investigate-and-fix-bugs.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 用 `/poteto-mode` 排查与修复 Bug
 
 直接让 AI 修 Bug 时，它经常看几行代码就猜一个原因，顺手加几层判空补丁交差。补丁表面上止住了报错，实际上掩盖了真正的问题。

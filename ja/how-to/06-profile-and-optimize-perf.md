@@ -1,3 +1,16 @@
+---
+title: "/poteto-mode でボトルネックを計測しパフォーマンスを最適化する"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第2部 · 日常開発と検証ループ"
+chapter: "09"
+canonical_html: "https://pstack.qiwihui.com/ja/how-to/06-profile-and-optimize-perf.html"
+markdown_url: "https://pstack.qiwihui.com/ja/how-to/06-profile-and-optimize-perf.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # `/poteto-mode` でボトルネックを計測しパフォーマンスを最適化する
 
 AI に遅いコードの最適化を直接頼むと、手っ取り早いキャッシュ層を追加したりループを少し書き換えたりしがちで、計測もせずに大幅な高速化を達成したと主張することさえあります。計測なき最適化は効果が出ないことが多く、気づきにくいバグを招く恐れもあります。

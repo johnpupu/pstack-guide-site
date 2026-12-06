@@ -1,3 +1,16 @@
+---
+title: "成本边界、升级与故障排查 FAQ"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第三部分 · 并行协作、交付与团队落地"
+chapter: "19"
+canonical_html: "https://pstack.qiwihui.com/how-to/14-cost-boundaries-and-troubleshooting.html"
+markdown_url: "https://pstack.qiwihui.com/how-to/14-cost-boundaries-and-troubleshooting.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 成本边界、升级与故障排查 FAQ
 
 `pstack` 用子代理、独立验证和多模型面板换取确定性，代价是更高的 Token 消耗和等待时间。把每处单行修改都套进全套工作流，既浪费额度又拖慢节奏。

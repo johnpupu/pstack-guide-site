@@ -1,3 +1,16 @@
+---
+title: "Relire les PR des coéquipiers et gérer les fils de revue humains"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie III · Collaboration parallèle, livraison et équipe"
+chapter: "13"
+canonical_html: "https://pstack.qiwihui.com/fr/how-to/10-review-others-prs-and-threads.html"
+markdown_url: "https://pstack.qiwihui.com/fr/how-to/10-review-others-prs-and-threads.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Relire les PR des coéquipiers et gérer les fils de revue humains
 
 La revue de la PR d'un coéquipier échoue généralement de deux manières. Soit vous parcourez le diff en diagonale, approuvez parce qu'il paraît plausible et laissez passer une régression subtile sur la branche principale. Soit vous réagissez à chaque commentaire sur votre propre PR sans vérifier le code au préalable, en empilant des rustines défensives pour de fausses alertes.

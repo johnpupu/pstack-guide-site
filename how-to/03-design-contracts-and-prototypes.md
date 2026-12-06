@@ -1,3 +1,16 @@
+---
+title: "在写正式代码前锁定契约、架构与原型"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第二部分 · 日常开发与验证闭环"
+chapter: "06"
+canonical_html: "https://pstack.qiwihui.com/how-to/03-design-contracts-and-prototypes.html"
+markdown_url: "https://pstack.qiwihui.com/how-to/03-design-contracts-and-prototypes.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 在写正式代码前锁定契约、架构与原型
 
 设计新模块或跨边界改动时，最常见的两个误区正好相反：一种是照单全收 Agent 想到的第一个结构，另一种是脱离可运行代码、只在纯文字方案里空谈风险。

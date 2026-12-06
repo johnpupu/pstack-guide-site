@@ -1,3 +1,16 @@
+---
+title: "Investigate and fix bugs with /poteto-mode"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part II · Daily Engineering & Verification Workflows"
+chapter: "07"
+canonical_html: "https://pstack.qiwihui.com/en/how-to/04-investigate-and-fix-bugs.html"
+markdown_url: "https://pstack.qiwihui.com/en/how-to/04-investigate-and-fix-bugs.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Investigate and fix bugs with `/poteto-mode`
 
 When you ask an AI to fix a bug directly, it often reads a few lines of code, guesses a cause, and adds null-check patches. Those patches stop the error on the surface, but they hide the real problem.

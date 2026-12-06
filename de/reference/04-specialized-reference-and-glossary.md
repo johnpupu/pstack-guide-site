@@ -1,3 +1,16 @@
+---
+title: "Spezialreferenz, plattformübergreifendes Setup und Glossar"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil IV · Vollständige Referenzen & Glossar"
+chapter: "23"
+canonical_html: "https://pstack.qiwihui.com/de/reference/04-specialized-reference-and-glossary.html"
+markdown_url: "https://pstack.qiwihui.com/de/reference/04-specialized-reference-and-glossary.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Spezialreferenz, plattformübergreifendes Setup und Glossar
 
 Diese Seite bündelt fünf häufig konsultierte Referenzen: alle 16 TypeScript-Engineering-Regeln aus `/typescript-best-practices`, die `/statechart`-Flags und Exit-Codes für TLA+, Pele und Lean 4, die Webhook- und Tailscale-Anbindung von `/make-bot-ui`, das Handbuch-Glossar sowie eine plattformübergreifende Installations- und Upgrade-Tabelle für Cursor, Claude Code und Antigravity.

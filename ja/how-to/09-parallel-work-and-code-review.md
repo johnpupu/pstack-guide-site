@@ -1,3 +1,16 @@
+---
+title: "並列開発と多角的なコードレビュー"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第3部 · 並列協働・出荷とチーム定着"
+chapter: "12"
+canonical_html: "https://pstack.qiwihui.com/ja/how-to/09-parallel-work-and-code-review.html"
+markdown_url: "https://pstack.qiwihui.com/ja/how-to/09-parallel-work-and-code-review.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # 並列開発と多角的なコードレビュー
 
 単一の AI が一つの思考ラインに沿ってコードを書くと、最初の段階で構造を誤ったり、目先のエラーを直しながら後続の副作用を見落としたりすることがよくあります。作業を分割し、独立したエージェントに並列実行させることで、設計の盲点を早い段階で洗い出せます。

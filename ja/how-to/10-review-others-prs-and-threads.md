@@ -1,3 +1,16 @@
+---
+title: "チームメイトの PR をレビューし、人間のレビュースレッドに対応する"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第3部 · 並列協働・出荷とチーム定着"
+chapter: "13"
+canonical_html: "https://pstack.qiwihui.com/ja/how-to/10-review-others-prs-and-threads.html"
+markdown_url: "https://pstack.qiwihui.com/ja/how-to/10-review-others-prs-and-threads.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # チームメイトの PR をレビューし、人間のレビュースレッドに対応する
 
 他人の PR をレビューする際の失敗は、たいてい 2 通りのどちらかに分かれます。差分をざっと眺めて「それっぽく見える」という理由で承認し、微妙なデグレードを trunk に通してしまうか、あるいは自分の PR に付いたすべてのレビューコメントに対してコードを確認せず反射的に反応し、誤検知に対して防御的なパッチを積み上げてしまうかです。

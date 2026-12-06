@@ -1,3 +1,16 @@
+---
+title: "Schnellstart: Installieren, konfigurieren und die erste verifizierte Aufgabe ausführen"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil I · Einstieg & Grundprinzipien"
+chapter: "01"
+canonical_html: "https://pstack.qiwihui.com/de/tutorials/01-first-verified-task.html"
+markdown_url: "https://pstack.qiwihui.com/de/tutorials/01-first-verified-task.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Schnellstart: Installieren, konfigurieren und die erste verifizierte Aufgabe ausführen
 
 Wer KI zum ersten Mal Code schreiben lässt, erlebt oft dasselbe Muster: Das Modell ändert eine Datei und erklärt die Aufgabe für erledigt. Manchmal prüft es lediglich, ob der Code kompiliert, während der Endpunkt bei echten Anfragen weiterhin fehlschlägt. `pstack` erzwingt einen Standard-Workflow, der zuerst Datenstrukturen festlegt, Änderungen minimal hält und den Code in einer laufenden Umgebung verifiziert. Dieses Tutorial führt dich durch drei Schritte: das Plugin installieren, mit `/setup-pstack` Modellbudgets konfigurieren und deine erste verifizierte API-Aufgabe mit `/poteto-mode` ausführen.

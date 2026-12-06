@@ -1,3 +1,16 @@
+---
+title: "并行开发与多视角代码审查"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第三部分 · 并行协作、交付与团队落地"
+chapter: "12"
+canonical_html: "https://pstack.qiwihui.com/how-to/09-parallel-work-and-code-review.html"
+markdown_url: "https://pstack.qiwihui.com/how-to/09-parallel-work-and-code-review.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 并行开发与多视角代码审查
 
 只让一个 AI 顺着单条思路写代码，容易在第一步选错结构，或修完眼前报错却漏掉下游副作用。把任务拆给多个独立代理并行执行，能更早暴露设计盲区。

@@ -1,3 +1,16 @@
+---
+title: "Team standards and custom skills"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part III · Parallel Collaboration, Shipping & Team Rollout"
+chapter: "16"
+canonical_html: "https://pstack.qiwihui.com/en/how-to/13-team-standards-and-custom-skills.html"
+markdown_url: "https://pstack.qiwihui.com/en/how-to/13-team-standards-and-custom-skills.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Team standards and custom skills
 
 Correcting an AI in chat only protects the current conversation; a fresh session will make the same mistake again. A new agent looks at the files it opens and copies nearby patterns, so long prompt rules fade quickly.

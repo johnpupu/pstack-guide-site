@@ -1,3 +1,16 @@
+---
+title: "なぜスケールより先に検証が必要なのか"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第1部 · 導入と基本アプローチ"
+chapter: "04"
+canonical_html: "https://pstack.qiwihui.com/ja/explanation/01-why-verification-precedes-scale.html"
+markdown_url: "https://pstack.qiwihui.com/ja/explanation/01-why-verification-precedes-scale.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # なぜスケールより先に検証が必要なのか
 
 AI コーディングツールを使い始めた人の多くは、1 つのエージェントが速くコードを書けるなら、5 つや 10 個を並列に動かせば開発速度が何倍にもなるだろうと直感的に考えます。しかし、検証ゲートがないまま並列エージェントの数を増やすと、まったく逆の結果を招きます。増えるのは変更行数だけであり、結果として 1 行ずつの目視レビュー、隠れたバグの追跡、失敗した書き直しの後始末といった手作業が何倍にも膨れ上がります。

@@ -1,3 +1,16 @@
+---
+title: "全 36 スキルと 2 つの組み込みエージェント完全リファレンス"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第4部 · 全量リファレンスと用語集"
+chapter: "21"
+canonical_html: "https://pstack.qiwihui.com/ja/reference/02-skills-reference.html"
+markdown_url: "https://pstack.qiwihui.com/ja/reference/02-skills-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # 全 36 スキルと 2 つの組み込みエージェント完全リファレンス
 
 このリファレンスは、ローカルの `pstack` プラグインのソースコード（`v0.15.51`）に基づいています。全 36 個の機能 Skill（オンデマンドのタスク指示パッケージ）と 2 つの組み込み Agent（メインセッションからディスパッチされるサブエージェント）を網羅しています。24 個の `principle-*` コーディング原則は実行中に `/poteto-mode` がオンデマンドで読み込む個別のルール制約であるため、これら 36 個の機能 Skill には含まれていません。

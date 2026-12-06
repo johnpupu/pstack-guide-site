@@ -1,3 +1,16 @@
+---
+title: "빠른 시작: 설치, 설정 및 첫 검증 작업 실행하기"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "1부 · 시작하기와 핵심 원칙"
+chapter: "01"
+canonical_html: "https://pstack.qiwihui.com/ko/tutorials/01-first-verified-task.html"
+markdown_url: "https://pstack.qiwihui.com/ko/tutorials/01-first-verified-task.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 빠른 시작: 설치, 설정 및 첫 검증 작업 실행하기
 
 AI를 사용해 처음 코드를 작성할 때, 에이전트가 파일만 수정하고 작업을 완료했다고 선언하는 경우가 흔합니다. 때로는 컴파일 성공 여부만 확인하고 넘어가서 실제 요청을 보내면 엔드포인트가 실패하기도 합니다. `pstack`은 데이터 구조를 먼저 정의하고, 변경 범위를 최소화하며, 실제 실행 환경에서 코드를 검증하는 기본 워크플로를 강제합니다. 이 튜토리얼에서는 플러그인 설치, `/setup-pstack`을 통한 모델 예산 설정, 그리고 `/poteto-mode`로 첫 검증 API 작업 실행까지 세 가지 단계를 살펴봅니다.

@@ -1,3 +1,16 @@
+---
+title: "用 /poteto-mode 定位性能瓶颈与持续调优"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第二部分 · 日常开发与验证闭环"
+chapter: "09"
+canonical_html: "https://pstack.qiwihui.com/how-to/06-profile-and-optimize-perf.html"
+markdown_url: "https://pstack.qiwihui.com/how-to/06-profile-and-optimize-perf.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 用 `/poteto-mode` 定位性能瓶颈与持续调优
 
 让 AI 直接优化慢代码时，它常顺手加层缓存或改循环交差，甚至没实测就宣称“提速明显”。脱离测量的优化不仅可能无效，还会引入隐蔽缺陷。

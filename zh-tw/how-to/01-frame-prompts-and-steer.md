@@ -1,3 +1,16 @@
+---
+title: "啟動 /poteto-mode、打磨提示詞與中途糾偏"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第一部分 · 起步與核心方法"
+chapter: "03"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/how-to/01-frame-prompts-and-steer.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/how-to/01-frame-prompts-and-steer.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 啟動 `/poteto-mode`、打磨提示詞與中途糾偏
 
 向 AI 提需求時，最常見的兩個誤區是寫得太虛或管得太細。只說「幫我最佳化一下」會讓 Agent 猜驗收標準；反過來把操作步驟與 Skill 順序全寫死，又會打亂內建工作清單（Playbook）的關卡。本文講清何時啟用 `/poteto-mode`、如何用 `/poteto-help` 零消耗問路、怎樣在動手前打磨提示詞，以及偏離軌道時怎麼用一句話糾偏。

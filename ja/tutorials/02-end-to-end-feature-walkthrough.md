@@ -1,3 +1,16 @@
+---
+title: "コンテキスト整理から PR マージまでの機能開発ウォークスルー"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第1部 · 導入と基本アプローチ"
+chapter: "02"
+canonical_html: "https://pstack.qiwihui.com/ja/tutorials/02-end-to-end-feature-walkthrough.html"
+markdown_url: "https://pstack.qiwihui.com/ja/tutorials/02-end-to-end-feature-walkthrough.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # コンテキスト整理から PR マージまでの機能開発ウォークスルー
 
 単一エンドポイントのタスクを完了したら、次は複数モジュールにまたがる実際の機能開発に `pstack` を適用します。大きめの作業で最もよくある失敗は、最初から AI にコードを書かせてしまうことです。コンテキストの認識合わせや結合確認を飛ばすと、すべての変更が 1 つの巨大な PR に積み上がり、レビューが困難で壊れやすい状態になってしまいます。

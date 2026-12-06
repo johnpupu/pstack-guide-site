@@ -1,3 +1,16 @@
+---
+title: "团队规范固化与自定义 Skill"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第三部分 · 并行协作、交付与团队落地"
+chapter: "16"
+canonical_html: "https://pstack.qiwihui.com/how-to/13-team-standards-and-custom-skills.html"
+markdown_url: "https://pstack.qiwihui.com/how-to/13-team-standards-and-custom-skills.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 团队规范固化与自定义 Skill
 
 口头纠正 AI 只能管住当前对话，新开会话后还是会重复踩坑。新启动的 Agent 只看眼前打开的文件，会照着附近最像的代码抄，所以长篇提示词规则往往失效。

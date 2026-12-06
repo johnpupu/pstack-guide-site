@@ -1,3 +1,16 @@
+---
+title: "36개 Skill 및 2개 내장 Agent 전체 참조"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "4부 · 전체 레퍼런스 및 용어집"
+chapter: "21"
+canonical_html: "https://pstack.qiwihui.com/ko/reference/02-skills-reference.html"
+markdown_url: "https://pstack.qiwihui.com/ko/reference/02-skills-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 36개 Skill 및 2개 내장 Agent 전체 참조
 
 이 참조 문서는 로컬 `pstack` 플러그인 소스 코드(`v0.15.51`)를 기반으로 작성되었습니다. 전체 36개 기능성 Skill(온디맨드 작업 지침 패키지)과 2개 내장 Agent(메인 세션이 파견하는 서브에이전트)를 다룹니다. 24개 `principle-*` 코딩 원칙은 실행 중 `/poteto-mode`가 필요에 따라 불러오는 개별 규칙 제약이므로 이 36개 기능성 Skill 목록에서는 제외됩니다.

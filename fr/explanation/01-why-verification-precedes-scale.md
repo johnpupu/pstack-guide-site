@@ -1,3 +1,16 @@
+---
+title: "Pourquoi la vérification précède la mise à l'échelle"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie I · Prise en main et principes"
+chapter: "04"
+canonical_html: "https://pstack.qiwihui.com/fr/explanation/01-why-verification-precedes-scale.html"
+markdown_url: "https://pstack.qiwihui.com/fr/explanation/01-why-verification-precedes-scale.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Pourquoi la vérification précède la mise à l'échelle
 
 Lorsqu'on découvre les outils de codage IA, une intuition revient souvent : si un agent écrit du code rapidement, en lancer cinq ou dix en parallèle devrait multiplier la vitesse de livraison. Sans porte de vérification, ajouter davantage d'agents parallèles produit l'effet inverse. On obtient plus de lignes modifiées, ce qui démultiplie le travail manuel de relecture ligne par ligne, de recherche de bugs cachés et de nettoyage de réécritures ratées.

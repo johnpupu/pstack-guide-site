@@ -1,3 +1,16 @@
+---
+title: "pstack 与主流 AI 工程工作流对比"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第三部分 · 并行协作、交付与团队落地"
+chapter: "18"
+canonical_html: "https://pstack.qiwihui.com/explanation/03-comparing-ai-engineering-workflows.html"
+markdown_url: "https://pstack.qiwihui.com/explanation/03-comparing-ai-engineering-workflows.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # `pstack` 与主流 AI 工程工作流对比
 
 很多团队跨过“对话式写代码”的阶段后，都会开始寻找更稳定的工程流程。除了 `pstack`，社区目前使用较多的还有 Matt Pocock 的 `mattpocock/skills`（代表命令 `/grill-me`）、`obra/superpowers`、`garrytan/gstack`、`EveryInc/compound-engineering-plugin` 以及规范驱动的 `github/spec-kit` 和 `BMAD-METHOD`。

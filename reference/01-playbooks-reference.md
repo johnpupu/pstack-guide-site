@@ -1,3 +1,16 @@
+---
+title: "Playbooks 全量速查（22 个工作清单）"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第四部分 · 全量速查与技术参考"
+chapter: "20"
+canonical_html: "https://pstack.qiwihui.com/reference/01-playbooks-reference.html"
+markdown_url: "https://pstack.qiwihui.com/reference/01-playbooks-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # Playbooks 全量速查（22 个工作清单）
 
 `/poteto-mode` 是 `pstack` 的任务总入口。收到需求后，Agent 不会凭感觉自由发挥，而是从内置的 22 份标准化工作清单（Playbook）中匹配最贴合的一份，把清单步骤放进待办列表并按顺序推进。本文档按 5 个工程阶段汇集全部 22 个 Playbook，方便你核对触发条件、核心流程、验证门槛、最终产出与对应实战章节。

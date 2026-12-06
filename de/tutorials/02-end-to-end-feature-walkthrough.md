@@ -1,3 +1,16 @@
+---
+title: "Ein End-to-End-Feature vom Kontext bis zum gemergten PR durchspielen"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil I · Einstieg & Grundprinzipien"
+chapter: "02"
+canonical_html: "https://pstack.qiwihui.com/de/tutorials/02-end-to-end-feature-walkthrough.html"
+markdown_url: "https://pstack.qiwihui.com/de/tutorials/02-end-to-end-feature-walkthrough.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Ein End-to-End-Feature vom Kontext bis zum gemergten PR durchspielen
 
 Nach deiner ersten Aufgabe an einem einzelnen Endpunkt besteht der nächste Schritt darin, `pstack` auf ein reales modulübergreifendes Feature anzuwenden. Der häufigste Fehler bei größeren Vorhaben ist, die KI sofort Code schreiben zu lassen. Ohne abgestimmten Kontext und getestete Schnittstellen landen alle Änderungen in einem einzigen riesigen PR, der schwer zu prüfen und leicht zu beschädigen ist.

@@ -1,3 +1,16 @@
+---
+title: "PR 배포, CI 베이비시팅, 안전한 병합"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "3부 · 병렬 협업, 배포와 팀 도입"
+chapter: "14"
+canonical_html: "https://pstack.qiwihui.com/ko/how-to/11-pr-shipping-and-babysit.html"
+markdown_url: "https://pstack.qiwihui.com/ko/how-to/11-pr-shipping-and-babysit.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # PR 배포, CI 베이비시팅, 안전한 병합
 
 로컬에서 테스트를 통과하는 것은 배포의 절반에 불과합니다. AI가 알아서 PR을 열고 CI를 지켜보다가 트렁크에 병합하게 두면, 실제 검증을 건너뛰거나 충돌을 만났을 때 `force-push`를 실행해 이력을 덮어쓰는 경우가 많습니다.

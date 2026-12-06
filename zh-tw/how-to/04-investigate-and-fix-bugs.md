@@ -1,3 +1,16 @@
+---
+title: "用 /poteto-mode 排查與修復 Bug"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第二部分 · 日常開發與驗證閉環"
+chapter: "07"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/how-to/04-investigate-and-fix-bugs.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/how-to/04-investigate-and-fix-bugs.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 用 `/poteto-mode` 排查與修復 Bug
 
 直接讓 AI 修 Bug 時，它經常看幾行程式碼就猜一個原因，順手加幾層判空修補交差。修補表面上止住了報錯，實際上掩蓋了真正的問題。

@@ -1,3 +1,16 @@
+---
+title: "동료의 PR 리뷰와 사람 리뷰 스레드 대응"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "3부 · 병렬 협업, 배포와 팀 도입"
+chapter: "13"
+canonical_html: "https://pstack.qiwihui.com/ko/how-to/10-review-others-prs-and-threads.html"
+markdown_url: "https://pstack.qiwihui.com/ko/how-to/10-review-others-prs-and-threads.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 동료의 PR 리뷰와 사람 리뷰 스레드 대응
 
 다른 사람의 PR을 리뷰할 때 실패하는 방식은 대개 두 가지 중 하나입니다. diff를 대충 훑어보고 그럴듯해 보인다는 이유로 승인해 트렁크에 미묘한 회귀 버그를 들여보내거나, 반대로 내 PR에 달린 모든 리뷰 코멘트에 코드 확인 없이 반응해 오탐까지 방어적 패치로 덕지덕지 덮는 경우입니다.

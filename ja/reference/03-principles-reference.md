@@ -1,3 +1,16 @@
+---
+title: "24のエンジニアリング原則リファレンス"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第4部 · 全量リファレンスと用語集"
+chapter: "22"
+canonical_html: "https://pstack.qiwihui.com/ja/reference/03-principles-reference.html"
+markdown_url: "https://pstack.qiwihui.com/ja/reference/03-principles-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # 24のエンジニアリング原則リファレンス
 
 `pstack`（`v0.15.51`）において、エンジニアリング原則（Principle）は手順書のような Playbook のチェックリストではなく、独立した Skill ツールでもありません。`/poteto-mode` は、タスクが対応する判断ポイントに差し掛かったときに各原則をオンデマンドで読み込みます。エージェントは行動する前にその原則の `SKILL.md` ファイル全体を読み、その制約に従い、どの原則がどの判断を変えたかを回答の中で明示します。

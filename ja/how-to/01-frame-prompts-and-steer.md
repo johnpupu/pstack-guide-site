@@ -1,3 +1,16 @@
+---
+title: "/poteto-mode の起動、プロンプトの具体化、実行中の軌道修正"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第1部 · 導入と基本アプローチ"
+chapter: "03"
+canonical_html: "https://pstack.qiwihui.com/ja/how-to/01-frame-prompts-and-steer.html"
+markdown_url: "https://pstack.qiwihui.com/ja/how-to/01-frame-prompts-and-steer.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # `/poteto-mode` の起動、プロンプトの具体化、実行中の軌道修正
 
 AI に指示を出す際によく見られる失敗は、曖昧すぎるか、逆に手順を細かく指定しすぎることの 2 つです。「これを最適化して」とだけ言うとエージェントは受け入れ基準を推測せざるを得なくなり、逆に手順やスキルの順番を固定で書き連ねると、組み込みプレイブックのゲートが壊れてしまいます。本ガイドでは、`/poteto-mode` をいつ有効にすべきか、実行トークンを消費せずに `/poteto-help` に相談する方法、コーディング前にプロンプトを研ぎ澄ます手順、そして実行中に 1 文で軌道修正する方法を解説します。

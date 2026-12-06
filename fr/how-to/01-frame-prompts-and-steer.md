@@ -1,3 +1,16 @@
+---
+title: "Démarrer /poteto-mode, affiner les prompts et recadrer en cours d'exécution"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie I · Prise en main et principes"
+chapter: "03"
+canonical_html: "https://pstack.qiwihui.com/fr/how-to/01-frame-prompts-and-steer.html"
+markdown_url: "https://pstack.qiwihui.com/fr/how-to/01-frame-prompts-and-steer.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Démarrer `/poteto-mode`, affiner les prompts et recadrer en cours d'exécution
 
 Deux erreurs reviennent fréquemment lorsqu'on donne des instructions à une IA : rester trop vague ou tout microgérer étape par étape. Dire simplement « optimise ceci » force l'agent à deviner les critères d'acceptation, tandis que figer en dur les étapes et l'ordre des compétences casse les portes intégrées aux Playbooks. Ce guide explique quand activer `/poteto-mode`, comment interroger `/poteto-help` sans dépenser de jetons d'exécution, comment affiner ses prompts avant de coder et comment recadrer en une phrase.

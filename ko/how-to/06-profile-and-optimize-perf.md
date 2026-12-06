@@ -1,3 +1,16 @@
+---
+title: "/poteto-mode로 병목 프로파일링 및 성능 최적화하기"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "2부 · 일상 개발과 검증 루프"
+chapter: "09"
+canonical_html: "https://pstack.qiwihui.com/ko/how-to/06-profile-and-optimize-perf.html"
+markdown_url: "https://pstack.qiwihui.com/ko/how-to/06-profile-and-optimize-perf.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # `/poteto-mode`로 병목 프로파일링 및 성능 최적화하기
 
 AI에게 느린 코드를 바로 최적화해 달라고 요청하면, 성급하게 캐시 레이어를 하나 추가하거나 루프를 살짝 고친 뒤 측정도 없이 성능이 크게 빨라졌다고 주장하기 쉽습니다. 측정 없는 최적화는 효과가 없는 경우가 많고 미묘한 버그를 심기도 합니다.

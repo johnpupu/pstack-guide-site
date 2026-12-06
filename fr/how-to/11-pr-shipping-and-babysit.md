@@ -1,3 +1,16 @@
+---
+title: "Livrer des PR, surveiller la CI et fusionner en toute sécurité"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie III · Collaboration parallèle, livraison et équipe"
+chapter: "14"
+canonical_html: "https://pstack.qiwihui.com/fr/how-to/11-pr-shipping-and-babysit.html"
+markdown_url: "https://pstack.qiwihui.com/fr/how-to/11-pr-shipping-and-babysit.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Livrer des PR, surveiller la CI et fusionner en toute sécurité
 
 Faire passer les tests localement ne représente que la moitié de la livraison. Lorsque vous laissez une IA ouvrir des PR, surveiller la CI et fusionner vers le tronc toute seule, elle saute souvent la vérification réelle ou lance `force-push` en écrasant l'historique au premier conflit.

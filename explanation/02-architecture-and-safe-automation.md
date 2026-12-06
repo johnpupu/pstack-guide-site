@@ -1,3 +1,16 @@
+---
+title: "核心架构、跨平台适配与安全自动化"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第三部分 · 并行协作、交付与团队落地"
+chapter: "17"
+canonical_html: "https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html"
+markdown_url: "https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 核心架构、跨平台适配与安全自动化
 
 理解 `pstack` 的底层设计，只需要抓住三条主线：路由器如何保护有限的上下文窗口、模型与宿主适配层如何在不同工具间保持一致行为，以及为什么工程经验必须放进代码库才能支撑安全的无人值守自动化。

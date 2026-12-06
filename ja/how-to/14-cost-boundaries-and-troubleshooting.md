@@ -1,3 +1,16 @@
+---
+title: "コスト境界、アップグレード、トラブルシューティングFAQ"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第3部 · 並列協働・出荷とチーム定着"
+chapter: "19"
+canonical_html: "https://pstack.qiwihui.com/ja/how-to/14-cost-boundaries-and-troubleshooting.html"
+markdown_url: "https://pstack.qiwihui.com/ja/how-to/14-cost-boundaries-and-troubleshooting.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # コスト境界、アップグレード、トラブルシューティングFAQ
 
 `pstack` は追加のトークンと実行時間を引き換えに、サブエージェント、独立検証、マルチモデルレビューパネルを得ます。1行の修正に対してフルワークフローを回すと、得るものがないままクォータを消費し作業を遅くしてしまいます。

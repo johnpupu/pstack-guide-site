@@ -1,3 +1,16 @@
+---
+title: "Build repeatable runtime verification skills for your project"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part II · Daily Engineering & Verification Workflows"
+chapter: "10"
+canonical_html: "https://pstack.qiwihui.com/en/how-to/07-build-runtime-verification.html"
+markdown_url: "https://pstack.qiwihui.com/en/how-to/07-build-runtime-verification.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Build repeatable runtime verification skills for your project
 
 Every time you start a new AI conversation, the agent acts like it is seeing your repository for the first time. It does not know how to start local services, where test accounts come from, or how to simulate real user clicks and commands. As a result, it often stops after running unit tests or leaves orphan processes holding local ports.

@@ -2,6 +2,33 @@
 
 Canonical: https://pstack.qiwihui.com/
 Index: https://pstack.qiwihui.com/llms-zh.txt
+Author: qiwihui (https://qiwihui.com) | Support: https://buymeacoffee.com/qiwihui
+
+## Table of Contents
+
+- 01. 快速上手：安装、配置与首个带验证的任务 (第一部分 · 起步与核心方法) — https://pstack.qiwihui.com/tutorials/01-first-verified-task.html
+- 02. 从零走完一个完整功能：对齐背景、原型定型到合入 PR (第一部分 · 起步与核心方法) — https://pstack.qiwihui.com/tutorials/02-end-to-end-feature-walkthrough.html
+- 03. 启动 /poteto-mode、打磨提示词与中途纠偏 (第一部分 · 起步与核心方法) — https://pstack.qiwihui.com/how-to/01-frame-prompts-and-steer.html
+- 04. 为什么先建立验证闭环，再放大并行规模 (第一部分 · 起步与核心方法) — https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html
+- 05. 接手陌生代码库、查清归属与历史取舍 (第二部分 · 日常开发与验证闭环) — https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html
+- 06. 在写正式代码前锁定契约、架构与原型 (第二部分 · 日常开发与验证闭环) — https://pstack.qiwihui.com/how-to/03-design-contracts-and-prototypes.html
+- 07. 用 /poteto-mode 排查与修复 Bug (第二部分 · 日常开发与验证闭环) — https://pstack.qiwihui.com/how-to/04-investigate-and-fix-bugs.html
+- 08. 用 /poteto-mode 开发新功能与安全重构 (第二部分 · 日常开发与验证闭环) — https://pstack.qiwihui.com/how-to/05-build-features-and-refactor.html
+- 09. 用 /poteto-mode 定位性能瓶颈与持续调优 (第二部分 · 日常开发与验证闭环) — https://pstack.qiwihui.com/how-to/06-profile-and-optimize-perf.html
+- 10. 为项目建立可重复执行的运行时验证 Skill (第二部分 · 日常开发与验证闭环) — https://pstack.qiwihui.com/how-to/07-build-runtime-verification.html
+- 11. 用形式化验证与状态图兜底并发与状态机 (第二部分 · 日常开发与验证闭环) — https://pstack.qiwihui.com/how-to/08-formal-verification-and-statecharts.html
+- 12. 并行开发与多视角代码审查 (第三部分 · 并行协作、交付与团队落地) — https://pstack.qiwihui.com/how-to/09-parallel-work-and-code-review.html
+- 13. 审阅同事的 PR 与回复人工 Review 意见 (第三部分 · 并行协作、交付与团队落地) — https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.html
+- 14. 提交 PR、看护流水线与安全合入 (第三部分 · 并行协作、交付与团队落地) — https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html
+- 15. 无人值守长程运行、暂停与跨会话交接 (第三部分 · 并行协作、交付与团队落地) — https://pstack.qiwihui.com/how-to/12-overnight-and-handover.html
+- 16. 团队规范固化与自定义 Skill (第三部分 · 并行协作、交付与团队落地) — https://pstack.qiwihui.com/how-to/13-team-standards-and-custom-skills.html
+- 17. 核心架构、跨平台适配与安全自动化 (第三部分 · 并行协作、交付与团队落地) — https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html
+- 18. pstack 与主流 AI 工程工作流对比 (第三部分 · 并行协作、交付与团队落地) — https://pstack.qiwihui.com/explanation/03-comparing-ai-engineering-workflows.html
+- 19. 成本边界、升级与故障排查 FAQ (第三部分 · 并行协作、交付与团队落地) — https://pstack.qiwihui.com/how-to/14-cost-boundaries-and-troubleshooting.html
+- 20. Playbooks 全量速查（22 个工作清单） (第四部分 · 全量速查与技术参考) — https://pstack.qiwihui.com/reference/01-playbooks-reference.html
+- 21. 36 个 Skill 与 2 个内置 Agent 全量速查表 (第四部分 · 全量速查与技术参考) — https://pstack.qiwihui.com/reference/02-skills-reference.html
+- 22. 24 条工程原则速查表 (第四部分 · 全量速查与技术参考) — https://pstack.qiwihui.com/reference/03-principles-reference.html
+- 23. 专项速查、跨宿主安装与全书术语表 (第四部分 · 全量速查与技术参考) — https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.html
 
 ---
 

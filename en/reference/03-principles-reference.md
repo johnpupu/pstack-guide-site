@@ -1,3 +1,16 @@
+---
+title: "24 engineering principles reference"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part IV · Reference Appendices & Glossary"
+chapter: "22"
+canonical_html: "https://pstack.qiwihui.com/en/reference/03-principles-reference.html"
+markdown_url: "https://pstack.qiwihui.com/en/reference/03-principles-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # 24 engineering principles reference
 
 In `pstack` (`v0.15.51`), an engineering principle is a decision rule, not a step-by-step Playbook checklist and not a standalone Skill tool. `/poteto-mode` loads each principle on demand when a task hits a matching decision point. Before acting, the agent reads the full `SKILL.md` file for that principle, follows its constraints, and states in its reply which principle changed which decision.

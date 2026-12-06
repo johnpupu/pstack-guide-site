@@ -1,3 +1,16 @@
+---
+title: "用形式化驗證與狀態圖兜底並發與狀態機"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第二部分 · 日常開發與驗證閉環"
+chapter: "11"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/how-to/08-formal-verification-and-statecharts.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/how-to/08-formal-verification-and-statecharts.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 用形式化驗證與狀態圖兜底並發與狀態機
 
 單元測試與實機驗證覆蓋的是你主動跑過的路徑。像「兩個請求同時扣減同一件商品庫存導致超賣」「租約在寫入中途過期」這類並發死角，常規測試很難穩定重現。

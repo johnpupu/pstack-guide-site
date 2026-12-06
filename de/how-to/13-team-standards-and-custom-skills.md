@@ -1,3 +1,16 @@
+---
+title: "Teamstandards und eigene Skills"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil III · Parallele Arbeit, Auslieferung & Team-Betrieb"
+chapter: "16"
+canonical_html: "https://pstack.qiwihui.com/de/how-to/13-team-standards-and-custom-skills.html"
+markdown_url: "https://pstack.qiwihui.com/de/how-to/13-team-standards-and-custom-skills.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Teamstandards und eigene Skills
 
 Eine KI im Chat zu korrigieren schützt nur die aktuelle Unterhaltung; eine frische Sitzung macht denselben Fehler erneut. Ein neuer Agent betrachtet die geöffneten Dateien und kopiert nahegelegene Muster, sodass lange Prompt-Regeln schnell verblassen.

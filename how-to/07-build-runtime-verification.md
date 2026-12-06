@@ -1,3 +1,16 @@
+---
+title: "为项目建立可重复执行的运行时验证 Skill"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第二部分 · 日常开发与验证闭环"
+chapter: "10"
+canonical_html: "https://pstack.qiwihui.com/how-to/07-build-runtime-verification.html"
+markdown_url: "https://pstack.qiwihui.com/how-to/07-build-runtime-verification.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 为项目建立可重复执行的运行时验证 Skill
 
 每次开启新的 AI 对话，Agent 都像第一次接手这个仓库：不知道怎么拉起本地服务、不知道测试账号从哪来、也不清楚怎样模拟真实用户点击或执行命令。结果它往往只跑单测就交差，或者在本地留下一堆占着端口的孤儿进程。

@@ -1,3 +1,16 @@
+---
+title: "Unbekannte Codebasis, Zuständigkeiten und Designhistorie verstehen"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil II · Entwicklungsalltag & Verifikation"
+chapter: "05"
+canonical_html: "https://pstack.qiwihui.com/de/how-to/02-understand-unfamiliar-code.html"
+markdown_url: "https://pstack.qiwihui.com/de/how-to/02-understand-unfamiliar-code.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Unbekannte Codebasis, Zuständigkeiten und Designhistorie verstehen
 
 Code zu bearbeiten, den man nicht versteht, ist der schnellste Weg, subtile Regressionen auszuliefern. Das gilt für Menschen wie für Agenten. KI-Änderungen scheitern meistens aus einem von zwei Gründen: Der Agent hat dein Ziel falsch verstanden, oder er hat ohne ausreichenden Kontext gehandelt. [Prompts formulieren und Arbeit steuern](01-frame-prompts-and-steer.md) löst das erste Problem. Dieser Leitfaden löst das zweite mit fünf schreibgeschützten Verständnis-Skills in `pstack`.

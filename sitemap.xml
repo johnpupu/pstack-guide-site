@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://pstack.qiwihui.com/tutorials/01-first-verified-task.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>快速上手：安装、配置与首个带验证的任务</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tutorials/01-first-verified-task.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tutorials/01-first-verified-task.html" />
@@ -16,8 +22,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/tutorials/02-end-to-end-feature-walkthrough.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>从零走完一个完整功能：对齐背景、原型定型到合入 PR</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tutorials/02-end-to-end-feature-walkthrough.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/tutorials/02-end-to-end-feature-walkthrough.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tutorials/02-end-to-end-feature-walkthrough.html" />
@@ -29,8 +40,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/how-to/01-frame-prompts-and-steer.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/02-router-workshop.jpg</image:loc>
+      <image:title>启动 /poteto-mode、打磨提示词与中途纠偏</image:title>
+      <image:caption>/poteto-mode 调度大厅：说明目标与验收标准后，请求被分流至对应的 Playbook 轨道并按需加载工具。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/01-frame-prompts-and-steer.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/01-frame-prompts-and-steer.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/01-frame-prompts-and-steer.html" />
@@ -42,8 +58,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>为什么先建立验证闭环，再放大并行规模</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/01-why-verification-precedes-scale.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/01-why-verification-precedes-scale.html" />
@@ -55,8 +76,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>接手陌生代码库、查清归属与历史取舍</image:title>
+      <image:caption>接手陌生代码库时，先用 /how、/why、/teach 与 /recall 摸清运行路径和历史取舍，再动手改代码。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/02-understand-unfamiliar-code.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/02-understand-unfamiliar-code.html" />
@@ -68,8 +94,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/how-to/03-design-contracts-and-prototypes.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>在写正式代码前锁定契约、架构与原型</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/03-design-contracts-and-prototypes.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/03-design-contracts-and-prototypes.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/03-design-contracts-and-prototypes.html" />
@@ -81,8 +112,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/how-to/04-investigate-and-fix-bugs.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/04-bugfix-lab.jpg</image:loc>
+      <image:title>用 /poteto-mode 排查与修复 Bug</image:title>
+      <image:caption>排障实验室：先在真实运行面复现问题（REPRO FIRST），再结合运行时证据定位并验证修复。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/04-investigate-and-fix-bugs.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/04-investigate-and-fix-bugs.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/04-investigate-and-fix-bugs.html" />
@@ -94,8 +130,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/how-to/05-build-features-and-refactor.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>用 /poteto-mode 开发新功能与安全重构</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/05-build-features-and-refactor.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/05-build-features-and-refactor.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/05-build-features-and-refactor.html" />
@@ -107,8 +148,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/how-to/06-profile-and-optimize-perf.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>用 /poteto-mode 定位性能瓶颈与持续调优</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/06-profile-and-optimize-perf.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/06-profile-and-optimize-perf.html" />
@@ -120,8 +166,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/how-to/07-build-runtime-verification.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>为项目建立可重复执行的运行时验证 Skill</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/07-build-runtime-verification.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/07-build-runtime-verification.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/07-build-runtime-verification.html" />
@@ -133,8 +184,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/how-to/08-formal-verification-and-statecharts.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/05-formal-statechart.jpg</image:loc>
+      <image:title>用形式化验证与状态图兜底并发与状态机</image:title>
+      <image:caption>通过 TLA+ 与 Lean 4 把并发状态空间和证明树转为业务可读图表，提前暴露单测难以触及的违例路径。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/08-formal-verification-and-statecharts.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/08-formal-verification-and-statecharts.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/08-formal-verification-and-statecharts.html" />
@@ -146,8 +202,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/how-to/09-parallel-work-and-code-review.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/06-parallel-arena.jpg</image:loc>
+      <image:title>并行开发与多视角代码审查</image:title>
+      <image:caption>多工位隔离竞优与怀疑式审查：让 /architect、/arena 与 /interrogate 各司其职。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/09-parallel-work-and-code-review.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/09-parallel-work-and-code-review.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/09-parallel-work-and-code-review.html" />
@@ -159,8 +220,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>审阅同事的 PR 与回复人工 Review 意见</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/10-review-others-prs-and-threads.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/10-review-others-prs-and-threads.html" />
@@ -172,8 +238,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg</image:loc>
+      <image:title>提交 PR、看护流水线与安全合入</image:title>
+      <image:caption>栈式 PR 依次通过绿色验证门禁并记录可审计日志，确保合入主干前证据完整。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/11-pr-shipping-and-babysit.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/11-pr-shipping-and-babysit.html" />
@@ -185,8 +256,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/how-to/12-overnight-and-handover.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg</image:loc>
+      <image:title>无人值守长程运行、暂停与跨会话交接</image:title>
+      <image:caption>借助 decisions.tsv 决策轨迹与安全门禁，让通宵无人值守与跨会话接管有据可查。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/12-overnight-and-handover.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/12-overnight-and-handover.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/12-overnight-and-handover.html" />
@@ -198,8 +274,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/how-to/13-team-standards-and-custom-skills.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/08-team-forge.jpg</image:loc>
+      <image:title>团队规范固化与自定义 Skill</image:title>
+      <image:caption>把高频纠偏与实践经验锻造成可复用的团队 Skill 模块，持续反哺仓库工作流。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/13-team-standards-and-custom-skills.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/13-team-standards-and-custom-skills.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/13-team-standards-and-custom-skills.html" />
@@ -211,8 +292,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>核心架构、跨平台适配与安全自动化</image:title>
+      <image:caption>把规则与校验沉淀进仓库书架（Lint、Types、Tests、Verify），让每个新会话都能直接继承记忆。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/02-architecture-and-safe-automation.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.html" />
@@ -224,8 +310,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/explanation/03-comparing-ai-engineering-workflows.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>pstack 与主流 AI 工程工作流对比</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/03-comparing-ai-engineering-workflows.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/03-comparing-ai-engineering-workflows.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/03-comparing-ai-engineering-workflows.html" />
@@ -237,8 +328,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/how-to/14-cost-boundaries-and-troubleshooting.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>成本边界、升级与故障排查 FAQ</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/14-cost-boundaries-and-troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/14-cost-boundaries-and-troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/14-cost-boundaries-and-troubleshooting.html" />
@@ -250,8 +346,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/reference/01-playbooks-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Playbooks 全量速查（22 个工作清单）</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/01-playbooks-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/01-playbooks-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/01-playbooks-reference.html" />
@@ -263,8 +364,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/reference/02-skills-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>36 个 Skill 与 2 个内置 Agent 全量速查表</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/02-skills-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/02-skills-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/02-skills-reference.html" />
@@ -276,8 +382,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/reference/03-principles-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>24 条工程原则速查表</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/03-principles-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/03-principles-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/03-principles-reference.html" />
@@ -289,8 +400,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>专项速查、跨宿主安装与全书术语表</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/04-specialized-reference-and-glossary.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html" />
@@ -302,8 +418,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>pstack 工程实战手册</image:title>
+      <image:caption>pstack 工程工坊：先用实证守住质量基线，再在 4 个部分之间有序扩展开发规模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/" />
@@ -315,8 +436,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>快速上手：安裝、設定與首個帶驗證的任務</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tutorials/01-first-verified-task.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tutorials/01-first-verified-task.html" />
@@ -328,8 +454,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/tutorials/02-end-to-end-feature-walkthrough.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>從零走完一個完整功能：對齊背景、原型定型到合併 PR</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tutorials/02-end-to-end-feature-walkthrough.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/tutorials/02-end-to-end-feature-walkthrough.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tutorials/02-end-to-end-feature-walkthrough.html" />
@@ -341,8 +472,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/how-to/01-frame-prompts-and-steer.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/02-router-workshop.jpg</image:loc>
+      <image:title>啟動 /poteto-mode、打磨提示詞與中途糾偏</image:title>
+      <image:caption>/poteto-mode 調度大廳：說明目標與驗收標準後，請求被分流至對應的 Playbook 軌道並按需載入工具。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/01-frame-prompts-and-steer.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/01-frame-prompts-and-steer.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/01-frame-prompts-and-steer.html" />
@@ -354,8 +490,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/explanation/01-why-verification-precedes-scale.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>為什麼先建立驗證閉環，再放大平行規模</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/01-why-verification-precedes-scale.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/01-why-verification-precedes-scale.html" />
@@ -367,8 +508,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/how-to/02-understand-unfamiliar-code.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>接手陌生程式碼庫、查清歸屬與歷史取捨</image:title>
+      <image:caption>接手陌生程式碼庫時，先用 /how、/why、/teach 與 /recall 摸清執行路徑與歷史取捨，再動手改程式碼。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/02-understand-unfamiliar-code.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/02-understand-unfamiliar-code.html" />
@@ -380,8 +526,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/how-to/03-design-contracts-and-prototypes.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>在寫正式程式碼前鎖定契約、架構與原型</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/03-design-contracts-and-prototypes.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/03-design-contracts-and-prototypes.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/03-design-contracts-and-prototypes.html" />
@@ -393,8 +544,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/how-to/04-investigate-and-fix-bugs.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/04-bugfix-lab.jpg</image:loc>
+      <image:title>用 /poteto-mode 排查與修復 Bug</image:title>
+      <image:caption>排障實驗室：先在真實執行面重現問題（REPRO FIRST），再結合執行期證據定位並驗證修復。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/04-investigate-and-fix-bugs.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/04-investigate-and-fix-bugs.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/04-investigate-and-fix-bugs.html" />
@@ -406,8 +562,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/how-to/05-build-features-and-refactor.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>用 /poteto-mode 開發新功能與安全重構</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/05-build-features-and-refactor.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/05-build-features-and-refactor.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/05-build-features-and-refactor.html" />
@@ -419,8 +580,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>用 /poteto-mode 定位效能瓶頸與持續調優</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/06-profile-and-optimize-perf.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/06-profile-and-optimize-perf.html" />
@@ -432,8 +598,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/how-to/07-build-runtime-verification.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>為專案建立可重複執行的執行期驗證 Skill</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/07-build-runtime-verification.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/07-build-runtime-verification.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/07-build-runtime-verification.html" />
@@ -445,8 +616,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/how-to/08-formal-verification-and-statecharts.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/05-formal-statechart.jpg</image:loc>
+      <image:title>用形式化驗證與狀態圖兜底並發與狀態機</image:title>
+      <image:caption>透過 TLA+ 與 Lean 4 把併發狀態空間與證明樹轉為業務可讀圖表，提前揭露單測難以觸及的違例路徑。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/08-formal-verification-and-statecharts.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/08-formal-verification-and-statecharts.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/08-formal-verification-and-statecharts.html" />
@@ -458,8 +634,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/how-to/09-parallel-work-and-code-review.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/06-parallel-arena.jpg</image:loc>
+      <image:title>平行開發與多視角程式碼審查</image:title>
+      <image:caption>多工位隔離競優與懷疑式審查：讓 /architect、/arena 與 /interrogate 各司其職。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/09-parallel-work-and-code-review.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/09-parallel-work-and-code-review.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/09-parallel-work-and-code-review.html" />
@@ -471,8 +652,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/how-to/10-review-others-prs-and-threads.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>審閱同事的 PR 與回覆人工 Review 意見</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/10-review-others-prs-and-threads.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/10-review-others-prs-and-threads.html" />
@@ -484,8 +670,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/how-to/11-pr-shipping-and-babysit.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg</image:loc>
+      <image:title>提交 PR、看護流水線與安全合併</image:title>
+      <image:caption>棧式 PR 依序通過綠色驗證門禁並記錄可稽核日誌，確保合入主幹前證據完整。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/11-pr-shipping-and-babysit.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/11-pr-shipping-and-babysit.html" />
@@ -497,8 +688,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/how-to/12-overnight-and-handover.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg</image:loc>
+      <image:title>無人值守長程執行、暫停與跨工作階段交接</image:title>
+      <image:caption>借助 decisions.tsv 決策軌跡與安全門禁，讓通宵無人值守與跨對話接管有據可查。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/12-overnight-and-handover.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/12-overnight-and-handover.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/12-overnight-and-handover.html" />
@@ -510,8 +706,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/how-to/13-team-standards-and-custom-skills.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/08-team-forge.jpg</image:loc>
+      <image:title>團隊規範固化與自訂 Skill</image:title>
+      <image:caption>把高頻糾偏與實踐經驗鍛造成可複用的團隊 Skill 模組，持續反哺倉庫工作流。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/13-team-standards-and-custom-skills.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/13-team-standards-and-custom-skills.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/13-team-standards-and-custom-skills.html" />
@@ -523,8 +724,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/explanation/02-architecture-and-safe-automation.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>核心架構、跨平台適配與安全自動化</image:title>
+      <image:caption>把規則與校驗沉澱進倉庫書架（Lint、Types、Tests、Verify），讓每個新對話都能直接繼承記憶。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/02-architecture-and-safe-automation.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.html" />
@@ -536,8 +742,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/explanation/03-comparing-ai-engineering-workflows.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>pstack 與主流 AI 工程工作流對比</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/03-comparing-ai-engineering-workflows.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/03-comparing-ai-engineering-workflows.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/03-comparing-ai-engineering-workflows.html" />
@@ -549,8 +760,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/how-to/14-cost-boundaries-and-troubleshooting.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>成本邊界、升級與疑難排解 FAQ</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/14-cost-boundaries-and-troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/14-cost-boundaries-and-troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/14-cost-boundaries-and-troubleshooting.html" />
@@ -562,8 +778,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/reference/01-playbooks-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Playbooks 全量速查（22 個工作清單）</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/01-playbooks-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/01-playbooks-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/01-playbooks-reference.html" />
@@ -575,8 +796,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/reference/02-skills-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>36 個 Skill 與 2 個內建 Agent 全量速查表</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/02-skills-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/02-skills-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/02-skills-reference.html" />
@@ -588,8 +814,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/reference/03-principles-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>24 條工程原則速查表</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/03-principles-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/03-principles-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/03-principles-reference.html" />
@@ -601,8 +832,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/reference/04-specialized-reference-and-glossary.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>專項速查、跨宿主安裝與全書術語表</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/04-specialized-reference-and-glossary.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html" />
@@ -614,8 +850,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/zh-tw/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>pstack 工程實戰手冊</image:title>
+      <image:caption>pstack 工程工坊：先用實證守住品質基線，再在 4 個部分之間有序擴展開發規模。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/" />
@@ -627,8 +868,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/tutorials/01-first-verified-task.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Quickstart: install, configure, and run your first verified task</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tutorials/01-first-verified-task.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tutorials/01-first-verified-task.html" />
@@ -640,8 +886,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/tutorials/02-end-to-end-feature-walkthrough.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Walk through an end-to-end feature from context to merged PR</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tutorials/02-end-to-end-feature-walkthrough.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/tutorials/02-end-to-end-feature-walkthrough.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tutorials/02-end-to-end-feature-walkthrough.html" />
@@ -653,8 +904,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/how-to/01-frame-prompts-and-steer.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/02-router-workshop.jpg</image:loc>
+      <image:title>Start /poteto-mode, sharpen prompts, and steer mid-run</image:title>
+      <image:caption>The /poteto-mode dispatch hall: state the goal and check, and work routes onto the matching Playbook track.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/01-frame-prompts-and-steer.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/01-frame-prompts-and-steer.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/01-frame-prompts-and-steer.html" />
@@ -666,8 +922,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/explanation/01-why-verification-precedes-scale.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Why Verification Precedes Scale</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/01-why-verification-precedes-scale.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/01-why-verification-precedes-scale.html" />
@@ -679,8 +940,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/how-to/02-understand-unfamiliar-code.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>Understand an unfamiliar codebase, ownership, and design history</image:title>
+      <image:caption>When entering an unfamiliar codebase, map runtime flow and design history with /how, /why, /teach, and /recall first.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/02-understand-unfamiliar-code.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/02-understand-unfamiliar-code.html" />
@@ -692,8 +958,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/how-to/03-design-contracts-and-prototypes.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Lock down contracts, architecture, and prototypes before coding</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/03-design-contracts-and-prototypes.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/03-design-contracts-and-prototypes.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/03-design-contracts-and-prototypes.html" />
@@ -705,8 +976,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/how-to/04-investigate-and-fix-bugs.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/04-bugfix-lab.jpg</image:loc>
+      <image:title>Investigate and fix bugs with /poteto-mode</image:title>
+      <image:caption>Diagnostic studio: reproduce on the real surface first, then verify the fix with runtime evidence.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/04-investigate-and-fix-bugs.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/04-investigate-and-fix-bugs.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/04-investigate-and-fix-bugs.html" />
@@ -718,8 +994,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/how-to/05-build-features-and-refactor.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Build features and refactor safely with /poteto-mode</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/05-build-features-and-refactor.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/05-build-features-and-refactor.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/05-build-features-and-refactor.html" />
@@ -731,8 +1012,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/how-to/06-profile-and-optimize-perf.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Profile bottlenecks and optimize performance with /poteto-mode</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/06-profile-and-optimize-perf.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/06-profile-and-optimize-perf.html" />
@@ -744,8 +1030,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/how-to/07-build-runtime-verification.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Build repeatable runtime verification skills for your project</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/07-build-runtime-verification.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/07-build-runtime-verification.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/07-build-runtime-verification.html" />
@@ -757,8 +1048,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/how-to/08-formal-verification-and-statecharts.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/05-formal-statechart.jpg</image:loc>
+      <image:title>Catch concurrency and state machine bugs with formal verification and statecharts</image:title>
+      <image:caption>Visualize TLA+ state spaces and Lean 4 proof trees to catch concurrency races before shipping.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/08-formal-verification-and-statecharts.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/08-formal-verification-and-statecharts.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/08-formal-verification-and-statecharts.html" />
@@ -770,8 +1066,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/how-to/09-parallel-work-and-code-review.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/06-parallel-arena.jpg</image:loc>
+      <image:title>Parallel development and multi-angle code review</image:title>
+      <image:caption>Isolated parallel workstations and skeptical review: /architect, /arena, and /interrogate working in concert.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/09-parallel-work-and-code-review.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/09-parallel-work-and-code-review.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/09-parallel-work-and-code-review.html" />
@@ -783,8 +1084,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/how-to/10-review-others-prs-and-threads.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Review teammates' PRs and handle human review threads</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/10-review-others-prs-and-threads.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/10-review-others-prs-and-threads.html" />
@@ -796,8 +1102,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/how-to/11-pr-shipping-and-babysit.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg</image:loc>
+      <image:title>Ship PRs, babysit CI, and merge safely</image:title>
+      <image:caption>Stacked PRs pass through green verification gates with auditable logs before landing on main.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/11-pr-shipping-and-babysit.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/11-pr-shipping-and-babysit.html" />
@@ -809,8 +1120,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/how-to/12-overnight-and-handover.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg</image:loc>
+      <image:title>Overnight autonomous runs, pausing, and handover</image:title>
+      <image:caption>Auditable decisions.tsv logs and green gates make overnight runs and session handovers transparent.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/12-overnight-and-handover.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/12-overnight-and-handover.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/12-overnight-and-handover.html" />
@@ -822,8 +1138,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/how-to/13-team-standards-and-custom-skills.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/08-team-forge.jpg</image:loc>
+      <image:title>Team standards and custom skills</image:title>
+      <image:caption>Forge recurring lessons into reusable /correct, /reflect, and /verify-app skill modules for your team.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/13-team-standards-and-custom-skills.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/13-team-standards-and-custom-skills.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/13-team-standards-and-custom-skills.html" />
@@ -835,8 +1156,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>Architecture, adapters, and safe automation</image:title>
+      <image:caption>Store durable memory in the repository itself (lints, types, tests, verification) so every fresh agent stays aligned.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/02-architecture-and-safe-automation.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.html" />
@@ -848,8 +1174,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/explanation/03-comparing-ai-engineering-workflows.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Comparing pstack with mainstream AI engineering workflows</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/03-comparing-ai-engineering-workflows.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/03-comparing-ai-engineering-workflows.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/03-comparing-ai-engineering-workflows.html" />
@@ -861,8 +1192,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/how-to/14-cost-boundaries-and-troubleshooting.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Cost boundaries, upgrades, and troubleshooting FAQ</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/14-cost-boundaries-and-troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/14-cost-boundaries-and-troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/14-cost-boundaries-and-troubleshooting.html" />
@@ -874,8 +1210,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/reference/01-playbooks-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Playbooks quick reference for all 22 checklists</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/01-playbooks-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/01-playbooks-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/01-playbooks-reference.html" />
@@ -887,8 +1228,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/reference/02-skills-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Complete reference for 36 skills and 2 built-in agents</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/02-skills-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/02-skills-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/02-skills-reference.html" />
@@ -900,8 +1246,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/reference/03-principles-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>24 engineering principles reference</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/03-principles-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/03-principles-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/03-principles-reference.html" />
@@ -913,8 +1264,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Specialized reference, cross-host setup, and glossary</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/04-specialized-reference-and-glossary.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html" />
@@ -926,8 +1282,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/en/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>pstack Engineering Handbook</image:title>
+      <image:caption>The pstack workshop: anchor quality with real verification before scaling across four engineering stages.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/" />
@@ -939,8 +1300,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/tutorials/01-first-verified-task.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>クイックスタート：導入、設定、最初の検証済みタスクの実行</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tutorials/01-first-verified-task.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tutorials/01-first-verified-task.html" />
@@ -952,8 +1318,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/tutorials/02-end-to-end-feature-walkthrough.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>コンテキスト整理から PR マージまでの機能開発ウォークスルー</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tutorials/02-end-to-end-feature-walkthrough.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/tutorials/02-end-to-end-feature-walkthrough.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tutorials/02-end-to-end-feature-walkthrough.html" />
@@ -965,8 +1336,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/how-to/01-frame-prompts-and-steer.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/02-router-workshop.jpg</image:loc>
+      <image:title>/poteto-mode の起動、プロンプトの具体化、実行中の軌道修正</image:title>
+      <image:caption>/poteto-mode 振り分けホール：目標と合格条件を示すと、適切な Playbook トラックへルーティングされ必要なツールだけが読み込まれます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/01-frame-prompts-and-steer.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/01-frame-prompts-and-steer.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/01-frame-prompts-and-steer.html" />
@@ -978,8 +1354,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/explanation/01-why-verification-precedes-scale.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>なぜスケールより先に検証が必要なのか</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/01-why-verification-precedes-scale.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/01-why-verification-precedes-scale.html" />
@@ -991,8 +1372,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/how-to/02-understand-unfamiliar-code.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>見慣れないコードベース、責務の所在、設計経緯を理解する</image:title>
+      <image:caption>未知のコードベースに入ったら、まず /how・/why・/teach・/recall で実行経路と設計履歴を把握してから手を動かします。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/02-understand-unfamiliar-code.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/02-understand-unfamiliar-code.html" />
@@ -1004,8 +1390,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/how-to/03-design-contracts-and-prototypes.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>コーディング前にコントラクト、アーキテクチャ、プロトタイプを固める</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/03-design-contracts-and-prototypes.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/03-design-contracts-and-prototypes.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/03-design-contracts-and-prototypes.html" />
@@ -1017,8 +1408,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/how-to/04-investigate-and-fix-bugs.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/04-bugfix-lab.jpg</image:loc>
+      <image:title>/poteto-mode でバグを調査して修正する</image:title>
+      <image:caption>デバッグ実験室：まず実際の環境で不具合を再現し（REPRO FIRST）、実行時ログを根拠に原因特定と修正検証を行います。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/04-investigate-and-fix-bugs.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/04-investigate-and-fix-bugs.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/04-investigate-and-fix-bugs.html" />
@@ -1030,8 +1426,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/how-to/05-build-features-and-refactor.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>/poteto-mode で安全に機能開発とリファクタリングを行う</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/05-build-features-and-refactor.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/05-build-features-and-refactor.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/05-build-features-and-refactor.html" />
@@ -1043,8 +1444,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/how-to/06-profile-and-optimize-perf.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>/poteto-mode でボトルネックを計測しパフォーマンスを最適化する</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/06-profile-and-optimize-perf.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/06-profile-and-optimize-perf.html" />
@@ -1056,8 +1462,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/how-to/07-build-runtime-verification.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>再現可能なランタイム検証スキルをプロジェクト向けに構築する</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/07-build-runtime-verification.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/07-build-runtime-verification.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/07-build-runtime-verification.html" />
@@ -1069,8 +1480,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/how-to/08-formal-verification-and-statecharts.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/05-formal-statechart.jpg</image:loc>
+      <image:title>形式検証とステートチャートで並行処理と状態機械のバグを捉える</image:title>
+      <image:caption>TLA+ の状態空間と Lean 4 の証明木を業務視点の図へ変換し、単体テストでは届きにくい競合条件を事前に検出します。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/08-formal-verification-and-statecharts.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/08-formal-verification-and-statecharts.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/08-formal-verification-and-statecharts.html" />
@@ -1082,8 +1498,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/how-to/09-parallel-work-and-code-review.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/06-parallel-arena.jpg</image:loc>
+      <image:title>並列開発と多角的なコードレビュー</image:title>
+      <image:caption>隔離された並列ワークステーションと批判的レビュー：/architect、/arena、/interrogate が役割分担して連携します。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/09-parallel-work-and-code-review.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/09-parallel-work-and-code-review.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/09-parallel-work-and-code-review.html" />
@@ -1095,8 +1516,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/how-to/10-review-others-prs-and-threads.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>チームメイトの PR をレビューし、人間のレビュースレッドに対応する</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/10-review-others-prs-and-threads.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/10-review-others-prs-and-threads.html" />
@@ -1108,8 +1534,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/how-to/11-pr-shipping-and-babysit.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg</image:loc>
+      <image:title>PR を出し、CI を監視し、安全にマージする</image:title>
+      <image:caption>スタックされた PR が検証ゲートを順に通過し、監査可能なログを残した上で main へ安全にマージされます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/11-pr-shipping-and-babysit.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/11-pr-shipping-and-babysit.html" />
@@ -1121,8 +1552,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/how-to/12-overnight-and-handover.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg</image:loc>
+      <image:title>夜間の自律実行、一時停止、引き継ぎ</image:title>
+      <image:caption>decisions.tsv の記録と自動ゲートにより、夜間の無人実行や別セッションへの引き継ぎも透明に追跡できます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/12-overnight-and-handover.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/12-overnight-and-handover.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/12-overnight-and-handover.html" />
@@ -1134,8 +1570,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/how-to/13-team-standards-and-custom-skills.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/08-team-forge.jpg</image:loc>
+      <image:title>チーム標準とカスタムスキル</image:title>
+      <image:caption>繰り返しの指摘や知見を /correct・/reflect・/verify-app などの再利用可能なチーム Skill へ鍛え上げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/13-team-standards-and-custom-skills.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/13-team-standards-and-custom-skills.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/13-team-standards-and-custom-skills.html" />
@@ -1147,8 +1588,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/explanation/02-architecture-and-safe-automation.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>アーキテクチャ、アダプター、安全な自動化</image:title>
+      <image:caption>Lint・型・テスト・検証スクリプトをリポジトリの本棚に蓄え、新しいセッションでも同じ記憶を引き継げるようにします。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/02-architecture-and-safe-automation.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.html" />
@@ -1160,8 +1606,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/explanation/03-comparing-ai-engineering-workflows.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>pstack と主流 AI エンジニアリングワークフローの比較</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/03-comparing-ai-engineering-workflows.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/03-comparing-ai-engineering-workflows.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/03-comparing-ai-engineering-workflows.html" />
@@ -1173,8 +1624,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/how-to/14-cost-boundaries-and-troubleshooting.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>コスト境界、アップグレード、トラブルシューティングFAQ</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/14-cost-boundaries-and-troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/14-cost-boundaries-and-troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/14-cost-boundaries-and-troubleshooting.html" />
@@ -1186,8 +1642,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/reference/01-playbooks-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>全 22 チェックリストの Playbook クイックリファレンス</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/01-playbooks-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/01-playbooks-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/01-playbooks-reference.html" />
@@ -1199,8 +1660,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/reference/02-skills-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>全 36 スキルと 2 つの組み込みエージェント完全リファレンス</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/02-skills-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/02-skills-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/02-skills-reference.html" />
@@ -1212,8 +1678,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/reference/03-principles-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>24のエンジニアリング原則リファレンス</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/03-principles-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/03-principles-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/03-principles-reference.html" />
@@ -1225,8 +1696,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/reference/04-specialized-reference-and-glossary.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>専門リファレンス・クロスホスト設定・用語集</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/04-specialized-reference-and-glossary.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html" />
@@ -1238,8 +1714,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ja/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>pstack エンジニアリング実践ハンドブック</image:title>
+      <image:caption>pstack エンジニアリング工房：実証で品質ベースラインを固めた上で、4つの段階へと開発規模を広げます。</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/" />
@@ -1251,8 +1732,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/tutorials/01-first-verified-task.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>빠른 시작: 설치, 설정 및 첫 검증 작업 실행하기</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tutorials/01-first-verified-task.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tutorials/01-first-verified-task.html" />
@@ -1264,8 +1750,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/tutorials/02-end-to-end-feature-walkthrough.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>엔드투엔드 기능 구현 워크스루: 컨텍스트 정렬부터 PR 머지까지</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tutorials/02-end-to-end-feature-walkthrough.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/tutorials/02-end-to-end-feature-walkthrough.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tutorials/02-end-to-end-feature-walkthrough.html" />
@@ -1277,8 +1768,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/how-to/01-frame-prompts-and-steer.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/02-router-workshop.jpg</image:loc>
+      <image:title>/poteto-mode 시작, 프롬프트 구체화 및 실행 중 방향 수정하기</image:title>
+      <image:caption>/poteto-mode 분배 홀: 목표와 검증 기준을 적으면 알맞은 Playbook 트랙으로 연결되고 필요한 도구만 불러옵니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/01-frame-prompts-and-steer.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/01-frame-prompts-and-steer.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/01-frame-prompts-and-steer.html" />
@@ -1290,8 +1786,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/explanation/01-why-verification-precedes-scale.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>검증이 확장보다 먼저인 이유</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/01-why-verification-precedes-scale.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/01-why-verification-precedes-scale.html" />
@@ -1303,8 +1804,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/how-to/02-understand-unfamiliar-code.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>낯선 코드베이스, 오너십, 설계 이력 이해하기</image:title>
+      <image:caption>낯선 코드베이스에 들어가면 먼저 /how, /why, /teach, /recall 로 동작 흐름과 설계 이력을 파악한 뒤 수정합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/02-understand-unfamiliar-code.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/02-understand-unfamiliar-code.html" />
@@ -1316,8 +1822,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/how-to/03-design-contracts-and-prototypes.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>코딩 전 계약, 아키텍처, 프로토타입 확정하기</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/03-design-contracts-and-prototypes.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/03-design-contracts-and-prototypes.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/03-design-contracts-and-prototypes.html" />
@@ -1329,8 +1840,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/how-to/04-investigate-and-fix-bugs.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/04-bugfix-lab.jpg</image:loc>
+      <image:title>/poteto-mode로 버그 조사 및 수정하기</image:title>
+      <image:caption>디버깅 실험실: 먼저 실제 환경에서 버그를 재현(REPRO FIRST)한 뒤 런타임 증거로 원인을 찾아 수정 검증합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/04-investigate-and-fix-bugs.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/04-investigate-and-fix-bugs.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/04-investigate-and-fix-bugs.html" />
@@ -1342,8 +1858,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/how-to/05-build-features-and-refactor.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>/poteto-mode로 기능 구현 및 안전한 리팩토링하기</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/05-build-features-and-refactor.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/05-build-features-and-refactor.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/05-build-features-and-refactor.html" />
@@ -1355,8 +1876,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/how-to/06-profile-and-optimize-perf.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>/poteto-mode로 병목 프로파일링 및 성능 최적화하기</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/06-profile-and-optimize-perf.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/06-profile-and-optimize-perf.html" />
@@ -1368,8 +1894,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/how-to/07-build-runtime-verification.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>프로젝트용 반복 실행 가능한 런타임 검증 스킬 구축</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/07-build-runtime-verification.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/07-build-runtime-verification.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/07-build-runtime-verification.html" />
@@ -1381,8 +1912,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/how-to/08-formal-verification-and-statecharts.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/05-formal-statechart.jpg</image:loc>
+      <image:title>정형 검증과 상태 차트로 동시성 및 상태 머신 버그 포착</image:title>
+      <image:caption>TLA+ 상태 공간과 Lean 4 증명 트리를 읽기 쉬운 다이어그램으로 시각화해 동시성 경합을 미리 잡아냅니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/08-formal-verification-and-statecharts.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/08-formal-verification-and-statecharts.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/08-formal-verification-and-statecharts.html" />
@@ -1394,8 +1930,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/how-to/09-parallel-work-and-code-review.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/06-parallel-arena.jpg</image:loc>
+      <image:title>병렬 개발과 다각도 코드 리뷰</image:title>
+      <image:caption>격리된 병렬 작업대와 비판적 리뷰: /architect, /arena, /interrogate 가 각자의 역할을 수행합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/09-parallel-work-and-code-review.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/09-parallel-work-and-code-review.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/09-parallel-work-and-code-review.html" />
@@ -1407,8 +1948,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/how-to/10-review-others-prs-and-threads.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>동료의 PR 리뷰와 사람 리뷰 스레드 대응</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/10-review-others-prs-and-threads.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/10-review-others-prs-and-threads.html" />
@@ -1420,8 +1966,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/how-to/11-pr-shipping-and-babysit.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg</image:loc>
+      <image:title>PR 배포, CI 베이비시팅, 안전한 병합</image:title>
+      <image:caption>스택된 PR 이 녹색 검증 게이트와 감사 로그를 차례로 통과한 뒤 안전하게 main 에 머지됩니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/11-pr-shipping-and-babysit.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/11-pr-shipping-and-babysit.html" />
@@ -1433,8 +1984,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/how-to/12-overnight-and-handover.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg</image:loc>
+      <image:title>야간 자율 실행, 일시 중지 및 작업 인수인계</image:title>
+      <image:caption>decisions.tsv 기록과 검증 게이트 덕분에 야간 무인 실행과 세션 인수인계 과정이 투명하게 남습니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/12-overnight-and-handover.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/12-overnight-and-handover.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/12-overnight-and-handover.html" />
@@ -1446,8 +2002,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/how-to/13-team-standards-and-custom-skills.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/08-team-forge.jpg</image:loc>
+      <image:title>팀 표준과 맞춤 스킬</image:title>
+      <image:caption>반복되는 교정과 실전 경험을 /correct, /reflect, /verify-app 같은 재사용 가능한 팀 Skill 로 다듬습니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/13-team-standards-and-custom-skills.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/13-team-standards-and-custom-skills.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/13-team-standards-and-custom-skills.html" />
@@ -1459,8 +2020,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/explanation/02-architecture-and-safe-automation.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>아키텍처, 어댑터 및 안전한 자동화</image:title>
+      <image:caption>린트, 타입, 테스트, 검증 규칙을 저장소 서가에 쌓아 새 세션도 곧바로 맥락을 이어받게 합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/02-architecture-and-safe-automation.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.html" />
@@ -1472,8 +2038,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/explanation/03-comparing-ai-engineering-workflows.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>주류 AI 엔지니어링 워크플로와 pstack 비교</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/03-comparing-ai-engineering-workflows.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/03-comparing-ai-engineering-workflows.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/03-comparing-ai-engineering-workflows.html" />
@@ -1485,8 +2056,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/how-to/14-cost-boundaries-and-troubleshooting.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>비용 경계, 업그레이드 및 문제 해결 FAQ</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/14-cost-boundaries-and-troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/14-cost-boundaries-and-troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/14-cost-boundaries-and-troubleshooting.html" />
@@ -1498,8 +2074,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/reference/01-playbooks-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>전체 22개 체크리스트 Playbook 빠른 참조</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/01-playbooks-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/01-playbooks-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/01-playbooks-reference.html" />
@@ -1511,8 +2092,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/reference/02-skills-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>36개 Skill 및 2개 내장 Agent 전체 참조</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/02-skills-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/02-skills-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/02-skills-reference.html" />
@@ -1524,8 +2110,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/reference/03-principles-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>24개 엔지니어링 원칙 레퍼런스</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/03-principles-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/03-principles-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/03-principles-reference.html" />
@@ -1537,8 +2128,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/reference/04-specialized-reference-and-glossary.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>전문 레퍼런스, 크로스 호스트 설정 및 용어집</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/04-specialized-reference-and-glossary.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html" />
@@ -1550,8 +2146,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/ko/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>pstack 엔지니어링 실전 핸드북</image:title>
+      <image:caption>pstack 엔지니어링 공방: 실제 검증으로 품질 기준선을 지킨 뒤 4개 단계로 개발 규모를 확장합니다.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/" />
@@ -1563,8 +2164,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/tutorials/01-first-verified-task.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Schnellstart: Installieren, konfigurieren und die erste verifizierte Aufgabe ausführen</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tutorials/01-first-verified-task.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tutorials/01-first-verified-task.html" />
@@ -1576,8 +2182,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/tutorials/02-end-to-end-feature-walkthrough.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Ein End-to-End-Feature vom Kontext bis zum gemergten PR durchspielen</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tutorials/02-end-to-end-feature-walkthrough.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/tutorials/02-end-to-end-feature-walkthrough.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tutorials/02-end-to-end-feature-walkthrough.html" />
@@ -1589,8 +2200,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/how-to/01-frame-prompts-and-steer.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/02-router-workshop.jpg</image:loc>
+      <image:title>/poteto-mode starten, Prompts schärfen und im laufenden Betrieb steuern</image:title>
+      <image:caption>Die /poteto-mode-Verteilzentrale: Ziel und Prüfkriterium nennen, und die Aufgabe landet im passenden Playbook-Gleis.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/01-frame-prompts-and-steer.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/01-frame-prompts-and-steer.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/01-frame-prompts-and-steer.html" />
@@ -1602,8 +2218,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/explanation/01-why-verification-precedes-scale.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Warum Verifikation vor Skalierung kommt</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/01-why-verification-precedes-scale.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/01-why-verification-precedes-scale.html" />
@@ -1615,8 +2236,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/how-to/02-understand-unfamiliar-code.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>Unbekannte Codebasis, Zuständigkeiten und Designhistorie verstehen</image:title>
+      <image:caption>Bei fremden Codebases zuerst mit /how, /why, /teach und /recall Laufzeitfluss und Designhistorie klären.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/02-understand-unfamiliar-code.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/02-understand-unfamiliar-code.html" />
@@ -1628,8 +2254,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/how-to/03-design-contracts-and-prototypes.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Verträge, Architektur und Prototypen vor dem Programmieren festzurren</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/03-design-contracts-and-prototypes.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/03-design-contracts-and-prototypes.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/03-design-contracts-and-prototypes.html" />
@@ -1641,8 +2272,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/how-to/04-investigate-and-fix-bugs.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/04-bugfix-lab.jpg</image:loc>
+      <image:title>Bugs mit /poteto-mode untersuchen und beheben</image:title>
+      <image:caption>Diagnose-Labor: Zuerst auf der echten Laufzeitfläche reproduzieren (REPRO FIRST), dann mit Laufzeitbelegen verifizieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/04-investigate-and-fix-bugs.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/04-investigate-and-fix-bugs.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/04-investigate-and-fix-bugs.html" />
@@ -1654,8 +2290,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/how-to/05-build-features-and-refactor.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Features bauen und sicher mit /poteto-mode refaktorisieren</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/05-build-features-and-refactor.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/05-build-features-and-refactor.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/05-build-features-and-refactor.html" />
@@ -1667,8 +2308,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/how-to/06-profile-and-optimize-perf.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Engpässe profilieren und Performance mit /poteto-mode optimieren</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/06-profile-and-optimize-perf.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/06-profile-and-optimize-perf.html" />
@@ -1680,8 +2326,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/how-to/07-build-runtime-verification.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Wiederholbare Laufzeit-Verifikations-Skills für Ihr Projekt erstellen</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/07-build-runtime-verification.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/07-build-runtime-verification.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/07-build-runtime-verification.html" />
@@ -1693,8 +2344,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/how-to/08-formal-verification-and-statecharts.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/05-formal-statechart.jpg</image:loc>
+      <image:title>Nebenläufigkeits- und Zustandsautomaten-Bugs mit formaler Verifikation und Statecharts abfangen</image:title>
+      <image:caption>TLA+-Zustandsräume und Lean-4-Beweisbäume visualisieren, um Race Conditions vor dem Release aufzudecken.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/08-formal-verification-and-statecharts.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/08-formal-verification-and-statecharts.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/08-formal-verification-and-statecharts.html" />
@@ -1706,8 +2362,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/how-to/09-parallel-work-and-code-review.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/06-parallel-arena.jpg</image:loc>
+      <image:title>Parallele Entwicklung und mehrperspektivisches Code-Review</image:title>
+      <image:caption>Isolierte parallele Arbeitsplätze und skeptisches Review: /architect, /arena und /interrogate greifen ineinander.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/09-parallel-work-and-code-review.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/09-parallel-work-and-code-review.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/09-parallel-work-and-code-review.html" />
@@ -1719,8 +2380,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/how-to/10-review-others-prs-and-threads.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>PRs von Teammitgliedern reviewen und menschliche Review-Threads bearbeiten</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/10-review-others-prs-and-threads.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/10-review-others-prs-and-threads.html" />
@@ -1732,8 +2398,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/how-to/11-pr-shipping-and-babysit.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg</image:loc>
+      <image:title>PRs ausliefern, CI begleiten und sicher mergen</image:title>
+      <image:caption>Gestapelte PRs durchlaufen grüne Prüf-Gates mit nachvollziehbaren Logs, bevor sie auf main landen.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/11-pr-shipping-and-babysit.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/11-pr-shipping-and-babysit.html" />
@@ -1745,8 +2416,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/how-to/12-overnight-and-handover.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg</image:loc>
+      <image:title>Autonome Läufe über Nacht, Pausieren und Übergabe</image:title>
+      <image:caption>Nachvollziehbare decisions.tsv-Logs und grüne Gates machen Nachtläufe und Übergaben transparent.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/12-overnight-and-handover.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/12-overnight-and-handover.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/12-overnight-and-handover.html" />
@@ -1758,8 +2434,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/how-to/13-team-standards-and-custom-skills.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/08-team-forge.jpg</image:loc>
+      <image:title>Teamstandards und eigene Skills</image:title>
+      <image:caption>Wiederkehrende Korrekturen in wiederverwendbare Team-Skills wie /correct, /reflect und /verify-app gießen.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/13-team-standards-and-custom-skills.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/13-team-standards-and-custom-skills.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/13-team-standards-and-custom-skills.html" />
@@ -1771,8 +2452,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/explanation/02-architecture-and-safe-automation.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>Architektur, Adapter und sichere Automatisierung</image:title>
+      <image:caption>Dauerhaftes Wissen ins Repository legen (Lints, Typen, Tests, Verifikation), damit jede neue Sitzung direkt anknüpft.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/02-architecture-and-safe-automation.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.html" />
@@ -1784,8 +2470,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/explanation/03-comparing-ai-engineering-workflows.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>pstack im Vergleich zu etablierten KI-Engineering-Workflows</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/03-comparing-ai-engineering-workflows.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/03-comparing-ai-engineering-workflows.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/03-comparing-ai-engineering-workflows.html" />
@@ -1797,8 +2488,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/how-to/14-cost-boundaries-and-troubleshooting.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Kostengrenzen, Upgrades und FAQ zur Fehlerbehebung</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/14-cost-boundaries-and-troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/14-cost-boundaries-and-troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/14-cost-boundaries-and-troubleshooting.html" />
@@ -1810,8 +2506,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/reference/01-playbooks-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Kurzreferenz der Playbooks für alle 22 Checklisten</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/01-playbooks-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/01-playbooks-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/01-playbooks-reference.html" />
@@ -1823,8 +2524,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/reference/02-skills-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Vollständige Referenz für 36 Skills und 2 integrierte Agents</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/02-skills-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/02-skills-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/02-skills-reference.html" />
@@ -1836,8 +2542,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/reference/03-principles-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Referenz der 24 Engineering-Prinzipien</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/03-principles-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/03-principles-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/03-principles-reference.html" />
@@ -1849,8 +2560,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/reference/04-specialized-reference-and-glossary.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Spezialreferenz, plattformübergreifendes Setup und Glossar</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/04-specialized-reference-and-glossary.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html" />
@@ -1862,8 +2578,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/de/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>pstack Engineering-Handbuch</image:title>
+      <image:caption>Die pstack-Werkstatt: Qualität zuerst durch echte Verifikation absichern, dann geordnet über vier Phasen skalieren.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/" />
@@ -1875,8 +2596,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/tutorials/01-first-verified-task.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Démarrage rapide : installer, configurer et exécuter votre première tâche vérifiée</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tutorials/01-first-verified-task.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tutorials/01-first-verified-task.html" />
@@ -1888,8 +2614,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/tutorials/02-end-to-end-feature-walkthrough.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Parcours complet d'une fonctionnalité de bout en bout, du contexte à la PR fusionnée</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/tutorials/02-end-to-end-feature-walkthrough.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/tutorials/02-end-to-end-feature-walkthrough.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/tutorials/02-end-to-end-feature-walkthrough.html" />
@@ -1901,8 +2632,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/how-to/01-frame-prompts-and-steer.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/02-router-workshop.jpg</image:loc>
+      <image:title>Démarrer /poteto-mode, affiner les prompts et recadrer en cours d'exécution</image:title>
+      <image:caption>Le hall d’aiguillage /poteto-mode : indiquez l’objectif et le critère, la tâche suit le bon Playbook.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/01-frame-prompts-and-steer.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/01-frame-prompts-and-steer.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/01-frame-prompts-and-steer.html" />
@@ -1914,8 +2650,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/explanation/01-why-verification-precedes-scale.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Pourquoi la vérification précède la mise à l'échelle</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/01-why-verification-precedes-scale.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/01-why-verification-precedes-scale.html" />
@@ -1927,8 +2668,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/how-to/02-understand-unfamiliar-code.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>Comprendre une base de code inconnue, les responsabilités et l'historique de conception</image:title>
+      <image:caption>Face à un dépôt inconnu, cartographiez d’abord l’exécution et l’historique avec /how, /why, /teach et /recall.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/02-understand-unfamiliar-code.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/02-understand-unfamiliar-code.html" />
@@ -1940,8 +2686,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/how-to/03-design-contracts-and-prototypes.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Verrouiller les contrats, l'architecture et les prototypes avant de coder</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/03-design-contracts-and-prototypes.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/03-design-contracts-and-prototypes.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/03-design-contracts-and-prototypes.html" />
@@ -1953,8 +2704,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/how-to/04-investigate-and-fix-bugs.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/04-bugfix-lab.jpg</image:loc>
+      <image:title>Diagnostiquer et corriger les bugs avec /poteto-mode</image:title>
+      <image:caption>Atelier de diagnostic : reproduire d’abord sur l’environnement réel (REPRO FIRST), puis prouver le correctif.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/04-investigate-and-fix-bugs.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/04-investigate-and-fix-bugs.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/04-investigate-and-fix-bugs.html" />
@@ -1966,8 +2722,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/how-to/05-build-features-and-refactor.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Développer des fonctionnalités et refactoriser en toute sécurité avec /poteto-mode</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/05-build-features-and-refactor.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/05-build-features-and-refactor.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/05-build-features-and-refactor.html" />
@@ -1979,8 +2740,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/how-to/06-profile-and-optimize-perf.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Profiler les goulots d'étranglement et optimiser les performances avec /poteto-mode</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/06-profile-and-optimize-perf.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/06-profile-and-optimize-perf.html" />
@@ -1992,8 +2758,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/how-to/07-build-runtime-verification.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Créer des skills de vérification à l'exécution reproductibles pour votre projet</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/07-build-runtime-verification.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/07-build-runtime-verification.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/07-build-runtime-verification.html" />
@@ -2005,8 +2776,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/how-to/08-formal-verification-and-statecharts.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/05-formal-statechart.jpg</image:loc>
+      <image:title>Détecter les bugs de concurrence et de machines à états grâce à la vérification formelle et aux diagrammes d'états</image:title>
+      <image:caption>Visualiser les espaces d’états TLA+ et les arbres de preuve Lean 4 pour déceler les courses avant la mise en production.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/08-formal-verification-and-statecharts.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/08-formal-verification-and-statecharts.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/08-formal-verification-and-statecharts.html" />
@@ -2018,8 +2794,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/how-to/09-parallel-work-and-code-review.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/06-parallel-arena.jpg</image:loc>
+      <image:title>Développement parallèle et revue de code multi-angles</image:title>
+      <image:caption>Postes parallèles isolés et revue critique : /architect, /arena et /interrogate travaillent de concert.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/09-parallel-work-and-code-review.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/09-parallel-work-and-code-review.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/09-parallel-work-and-code-review.html" />
@@ -2031,8 +2812,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/how-to/10-review-others-prs-and-threads.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Relire les PR des coéquipiers et gérer les fils de revue humains</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/10-review-others-prs-and-threads.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/10-review-others-prs-and-threads.html" />
@@ -2044,8 +2830,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/how-to/11-pr-shipping-and-babysit.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg</image:loc>
+      <image:title>Livrer des PR, surveiller la CI et fusionner en toute sécurité</image:title>
+      <image:caption>Les PR empilées passent les portes de validation avec des journaux auditables avant d’atterrir sur main.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/11-pr-shipping-and-babysit.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/11-pr-shipping-and-babysit.html" />
@@ -2057,8 +2848,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/how-to/12-overnight-and-handover.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/07-shipping-dock.jpg</image:loc>
+      <image:title>Exécutions autonomes nocturnes, mise en pause et passation</image:title>
+      <image:caption>Les journaux decisions.tsv et les portes de validation rendent transparents les runs nocturnes et les relais.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/12-overnight-and-handover.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/12-overnight-and-handover.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/12-overnight-and-handover.html" />
@@ -2070,8 +2866,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/how-to/13-team-standards-and-custom-skills.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/08-team-forge.jpg</image:loc>
+      <image:title>Standards d'équipe et skills personnalisés</image:title>
+      <image:caption>Transformer les retours récurrents en modules Skill réutilisables (/correct, /reflect, /verify-app) pour l’équipe.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/13-team-standards-and-custom-skills.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/13-team-standards-and-custom-skills.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/13-team-standards-and-custom-skills.html" />
@@ -2083,8 +2884,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/explanation/02-architecture-and-safe-automation.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/03-codebase-library.jpg</image:loc>
+      <image:title>Architecture, adaptateurs et automatisation sûre</image:title>
+      <image:caption>Stocker la mémoire durable dans le dépôt (lints, types, tests, vérification) pour aligner chaque nouvelle session.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/02-architecture-and-safe-automation.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.html" />
@@ -2096,8 +2902,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/explanation/03-comparing-ai-engineering-workflows.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Comparer pstack aux principaux workflows d'ingénierie IA</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/explanation/03-comparing-ai-engineering-workflows.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/explanation/03-comparing-ai-engineering-workflows.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/explanation/03-comparing-ai-engineering-workflows.html" />
@@ -2109,8 +2920,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/how-to/14-cost-boundaries-and-troubleshooting.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Limites de coût, mises à niveau et FAQ de dépannage</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/how-to/14-cost-boundaries-and-troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/how-to/14-cost-boundaries-and-troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/how-to/14-cost-boundaries-and-troubleshooting.html" />
@@ -2122,8 +2938,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/reference/01-playbooks-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Aide-mémoire des playbooks pour les 22 listes de contrôle</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/01-playbooks-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/01-playbooks-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/01-playbooks-reference.html" />
@@ -2135,8 +2956,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/reference/02-skills-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Référence complète des 36 skills et 2 agents intégrés</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/02-skills-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/02-skills-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/02-skills-reference.html" />
@@ -2148,8 +2974,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/reference/03-principles-reference.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Référence des 24 principes d'ingénierie</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/03-principles-reference.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/03-principles-reference.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/03-principles-reference.html" />
@@ -2161,8 +2992,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/reference/04-specialized-reference-and-glossary.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Référence spécialisée, configuration multi-hôte et glossaire</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.html" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/reference/04-specialized-reference-and-glossary.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html" />
@@ -2174,8 +3010,13 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/fr/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/assets/illustrations/01-book-cover.jpg</image:loc>
+      <image:title>Manuel d’ingénierie pstack</image:title>
+      <image:caption>L’atelier pstack : ancrer la qualité par une vérification réelle avant de monter en charge sur quatre étapes.</image:caption>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pstack.qiwihui.com/" />
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pstack.qiwihui.com/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://pstack.qiwihui.com/en/" />
@@ -2187,27 +3028,52 @@
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/articles/01-architecture.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/covers/01-cover.jpg</image:loc>
+      <image:title>为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构</image:title>
+      <image:caption>单一入口 /poteto-mode 与 22 个 Playbook 路由、主从上下文隔离及分角色模型预算。</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/articles/02-dev-debug-loop.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/covers/02-cover.jpg</image:loc>
+      <image:title>从编译通过到证明能跑：pstack 的单任务开发与排障流程</image:title>
+      <image:caption>把写代码和验收代码拆开，用 /architect、CLI 与 Feature Map 实证交付。</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/articles/03-multi-agent.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/covers/03-cover.jpg</image:loc>
+      <image:title>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</image:title>
+      <image:caption>比方案、分片干活与找茬审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/articles/04-principles-correct.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/covers/04-cover.jpg</image:loc>
+      <image:title>24 条原则与 /correct：把一次纠偏变成永久防线</image:title>
+      <image:caption>用一句原则把跑偏代理拉回正轨，并用四级修复阶梯改仓库而非改提示词。</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://pstack.qiwihui.com/articles/05-shipping-autonomous.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://pstack.qiwihui.com/covers/05-cover.jpg</image:loc>
+      <image:title>无人值守、安全合入与跨平台适配：pstack 的工程化收官</image:title>
+      <image:caption>退出谓词与晨间审计、非作者 Verdict 与 git patch-id 防漂移，以及跨平台适配器。</image:caption>
+    </image:image>
   </url>
 </urlset>

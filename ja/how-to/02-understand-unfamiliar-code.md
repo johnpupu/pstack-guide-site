@@ -1,3 +1,16 @@
+---
+title: "見慣れないコードベース、責務の所在、設計経緯を理解する"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第2部 · 日常開発と検証ループ"
+chapter: "05"
+canonical_html: "https://pstack.qiwihui.com/ja/how-to/02-understand-unfamiliar-code.html"
+markdown_url: "https://pstack.qiwihui.com/ja/how-to/02-understand-unfamiliar-code.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # 見慣れないコードベース、責務の所在、設計経緯を理解する
 
 理解していないコードを編集することは、気づきにくいリグレッションを埋め込む最短経路であり、これは人間にもエージェントにも当てはまります。AI による編集が失敗する原因はたいてい 2 つのいずれかです。エージェントが目的を読み違えたか、十分なコンテキストがないまま動いたかです。前者の問題は [プロンプトの構造化と作業の舵取り](01-frame-prompts-and-steer.md) で扱います。このガイドでは、後者の問題を `pstack` の 5 つの読み取り専用理解スキルで解決する方法を解説します。

@@ -1,3 +1,16 @@
+---
+title: "快速上手：安装、配置与首个带验证的任务"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第一部分 · 起步与核心方法"
+chapter: "01"
+canonical_html: "https://pstack.qiwihui.com/tutorials/01-first-verified-task.html"
+markdown_url: "https://pstack.qiwihui.com/tutorials/01-first-verified-task.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 快速上手：安装、配置与首个带验证的任务
 
 初次让 AI 辅助写代码时，最常见的问题是它改完文件就宣布“完成”，或者只跑通了编译就交差，结果接口在真实请求里依然报错。`pstack` 把“先定数据结构、写最小改动、再在真实环境里跑通验证”固定成默认流程。这篇教程带你完成三件事：安装插件、用 `/setup-pstack` 配好模型预算，以及用 `/poteto-mode` 跑通第一个带实测验收的日常 API 任务。

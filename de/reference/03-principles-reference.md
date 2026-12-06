@@ -1,3 +1,16 @@
+---
+title: "Referenz der 24 Engineering-Prinzipien"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil IV · Vollständige Referenzen & Glossar"
+chapter: "22"
+canonical_html: "https://pstack.qiwihui.com/de/reference/03-principles-reference.html"
+markdown_url: "https://pstack.qiwihui.com/de/reference/03-principles-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Referenz der 24 Engineering-Prinzipien
 
 In `pstack` (`v0.15.51`) ist ein Engineering-Prinzip eine Entscheidungsregel, keine schrittweise Playbook-Checkliste und kein eigenständiges Skill-Werkzeug. `/poteto-mode` lädt jedes Prinzip bei Bedarf, sobald eine Aufgabe einen passenden Entscheidungspunkt erreicht. Vor dem Handeln liest der Agent die vollständige Datei `SKILL.md` dieses Prinzips, befolgt dessen Vorgaben und nennt in seiner Antwort, welches Prinzip welche Entscheidung geändert hat.

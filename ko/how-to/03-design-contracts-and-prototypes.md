@@ -1,3 +1,16 @@
+---
+title: "코딩 전 계약, 아키텍처, 프로토타입 확정하기"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "2부 · 일상 개발과 검증 루프"
+chapter: "06"
+canonical_html: "https://pstack.qiwihui.com/ko/how-to/03-design-contracts-and-prototypes.html"
+markdown_url: "https://pstack.qiwihui.com/ko/how-to/03-design-contracts-and-prototypes.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 코딩 전 계약, 아키텍처, 프로토타입 확정하기
 
 새 모듈이나 여러 경계를 가로지르는 변경을 설계할 때, 팀은 보통 두 가지 함정 중 하나에 빠집니다. 에이전트가 처음 떠올린 구조를 그대로 받아들이거나, 실행 가능한 코드로 한 번도 검증하지 않은 문서 제안서만 다듬는 것입니다.

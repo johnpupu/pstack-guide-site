@@ -1,3 +1,16 @@
+---
+title: "無人值守長程執行、暫停與跨工作階段交接"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第三部分 · 平行協作、交付與團隊落地"
+chapter: "15"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/how-to/12-overnight-and-handover.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/how-to/12-overnight-and-handover.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 無人值守長程執行、暫停與跨工作階段交接
 
 讓 AI 獨自執行幾小時時，最容易出現兩種問題：沒有客觀完成條件導致半路草率交差，或留下一堆未提交半成品導致新工作階段只能重做。

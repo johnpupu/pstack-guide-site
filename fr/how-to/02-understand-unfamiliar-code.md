@@ -1,3 +1,16 @@
+---
+title: "Comprendre une base de code inconnue, les responsabilités et l'historique de conception"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie II · Développement quotidien et vérification"
+chapter: "05"
+canonical_html: "https://pstack.qiwihui.com/fr/how-to/02-understand-unfamiliar-code.html"
+markdown_url: "https://pstack.qiwihui.com/fr/how-to/02-understand-unfamiliar-code.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Comprendre une base de code inconnue, les responsabilités et l'historique de conception
 
 Modifier du code que vous ne comprenez pas est le moyen le plus rapide d'introduire des régressions subtiles, et cela vaut autant pour les humains que pour les agents. Les modifications par IA échouent généralement pour l'une des deux raisons suivantes : soit l'agent a mal compris votre objectif, soit il a agi sans contexte suffisant. [Cadrer les prompts et orienter le travail](01-frame-prompts-and-steer.md) résout le premier problème. Ce guide traite le second grâce à cinq compétences de compréhension en lecture seule de `pstack`.

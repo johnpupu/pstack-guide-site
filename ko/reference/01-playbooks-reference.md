@@ -1,3 +1,16 @@
+---
+title: "전체 22개 체크리스트 Playbook 빠른 참조"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "4부 · 전체 레퍼런스 및 용어집"
+chapter: "20"
+canonical_html: "https://pstack.qiwihui.com/ko/reference/01-playbooks-reference.html"
+markdown_url: "https://pstack.qiwihui.com/ko/reference/01-playbooks-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 전체 22개 체크리스트 Playbook 빠른 참조
 
 `/poteto-mode`는 `pstack`의 기본 작업 진입점입니다. 요청을 보내면 에이전트가 내장된 22개 체크리스트(Playbook) 중 하나에 매칭하고, 단계를 할 일 목록에 불러온 뒤 순서대로 실행합니다. 이 참조 문서는 22개 Playbook을 5개 엔지니어링 단계로 묶어 트리거, 핵심 단계, 검증 게이트, 산출물 및 연결된 시나리오 가이드를 바로 확인할 수 있도록 정리했습니다.

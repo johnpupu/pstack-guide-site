@@ -1,3 +1,16 @@
+---
+title: "전문 레퍼런스, 크로스 호스트 설정 및 용어집"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "4부 · 전체 레퍼런스 및 용어집"
+chapter: "23"
+canonical_html: "https://pstack.qiwihui.com/ko/reference/04-specialized-reference-and-glossary.html"
+markdown_url: "https://pstack.qiwihui.com/ko/reference/04-specialized-reference-and-glossary.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 전문 레퍼런스, 크로스 호스트 설정 및 용어집
 
 이 문서는 자주 참고하는 다섯 가지 레퍼런스를 한곳에 모았습니다. `/typescript-best-practices`의 16가지 TypeScript 엔지니어링 규칙, `/statechart`의 TLA+, Pele, Lean 4 플래그와 종료 코드, `/make-bot-ui` 웹훅 및 Tailscale 연결 방식, 핸드북 용어집, 그리고 Cursor, Claude Code, Antigravity용 크로스 호스트 설치 및 업그레이드 표를 확인할 수 있습니다.

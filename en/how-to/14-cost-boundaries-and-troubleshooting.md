@@ -1,3 +1,16 @@
+---
+title: "Cost boundaries, upgrades, and troubleshooting FAQ"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part III · Parallel Collaboration, Shipping & Team Rollout"
+chapter: "19"
+canonical_html: "https://pstack.qiwihui.com/en/how-to/14-cost-boundaries-and-troubleshooting.html"
+markdown_url: "https://pstack.qiwihui.com/en/how-to/14-cost-boundaries-and-troubleshooting.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Cost boundaries, upgrades, and troubleshooting FAQ
 
 `pstack` trades extra tokens and wall-clock time for subagents, independent verification, and multi-model review panels. Running the full workflow on a one-line fix burns quota and slows you down for no gain.

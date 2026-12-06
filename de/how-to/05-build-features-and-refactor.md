@@ -1,3 +1,16 @@
+---
+title: "Features bauen und sicher mit /poteto-mode refaktorisieren"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil II · Entwicklungsalltag & Verifikation"
+chapter: "08"
+canonical_html: "https://pstack.qiwihui.com/de/how-to/05-build-features-and-refactor.html"
+markdown_url: "https://pstack.qiwihui.com/de/how-to/05-build-features-and-refactor.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Features bauen und sicher mit `/poteto-mode` refaktorisieren
 
 Wenn du eine KI direkt bittest, ein Feature hinzuzufügen oder alten Code aufzuräumen, schreibt sie oft Logik, bevor Datenstrukturen und Modulgrenzen feststehen. Neue Features werden dann durch Boolean-Flags zusammengehalten, und Refactorings verändern stillschweigend bestehendes Verhalten oder lassen Kompatibilitäts-Shims zurück.

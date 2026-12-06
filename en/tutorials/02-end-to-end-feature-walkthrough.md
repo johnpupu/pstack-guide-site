@@ -1,3 +1,16 @@
+---
+title: "Walk through an end-to-end feature from context to merged PR"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part I · Getting Started & Core Mental Model"
+chapter: "02"
+canonical_html: "https://pstack.qiwihui.com/en/tutorials/02-end-to-end-feature-walkthrough.html"
+markdown_url: "https://pstack.qiwihui.com/en/tutorials/02-end-to-end-feature-walkthrough.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Walk through an end-to-end feature from context to merged PR
 
 After completing your first single-endpoint task, the next step is applying `pstack` to a real cross-module feature. The most common mistake on larger work is asking the AI to write code right away. Without aligned context or tested interactions, all edits pile into one huge PR that is hard to review and easy to break.

@@ -1,3 +1,16 @@
+---
+title: "/poteto-mode starten, Prompts schärfen und im laufenden Betrieb steuern"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil I · Einstieg & Grundprinzipien"
+chapter: "03"
+canonical_html: "https://pstack.qiwihui.com/de/how-to/01-frame-prompts-and-steer.html"
+markdown_url: "https://pstack.qiwihui.com/de/how-to/01-frame-prompts-and-steer.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # `/poteto-mode` starten, Prompts schärfen und im laufenden Betrieb steuern
 
 Beim Prompten einer KI treten vor allem zwei Fehler auf: zu vage zu bleiben oder jeden Einzelschritt kleinteilig vorzuschreiben. Wer nur „optimiere das“ sagt, zwingt den Agenten zum Raten bei den Akzeptanzkriterien; wer hingegen Schritte und Skill-Reihenfolge hart vorgibt, umgeht die eingebauten Playbook-Gates. Diese Anleitung zeigt, wann du `/poteto-mode` einschaltest, wie du `/poteto-help` befragst, ohne Ausführungs-Tokens zu verbrauchen, wie du Prompts vor dem Programmieren schärfst und wie du mit einem einzigen Satz gegensteuerst.

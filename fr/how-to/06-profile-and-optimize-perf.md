@@ -1,3 +1,16 @@
+---
+title: "Profiler les goulots d'étranglement et optimiser les performances avec /poteto-mode"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie II · Développement quotidien et vérification"
+chapter: "09"
+canonical_html: "https://pstack.qiwihui.com/fr/how-to/06-profile-and-optimize-perf.html"
+markdown_url: "https://pstack.qiwihui.com/fr/how-to/06-profile-and-optimize-perf.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Profiler les goulots d'étranglement et optimiser les performances avec `/poteto-mode`
 
 Lorsque vous demandez directement à une IA d'optimiser du code lent, elle ajoute souvent une couche de cache rapide ou ajuste une boucle, et peut même annoncer un gain important sans avoir mesuré. Optimiser sans mesurer échoue souvent à améliorer la situation et peut introduire des bugs subtils.

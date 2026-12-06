@@ -1,3 +1,16 @@
+---
+title: "コーディング前にコントラクト、アーキテクチャ、プロトタイプを固める"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第2部 · 日常開発と検証ループ"
+chapter: "06"
+canonical_html: "https://pstack.qiwihui.com/ja/how-to/03-design-contracts-and-prototypes.html"
+markdown_url: "https://pstack.qiwihui.com/ja/how-to/03-design-contracts-and-prototypes.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # コーディング前にコントラクト、アーキテクチャ、プロトタイプを固める
 
 新しいモジュールやモジュール境界をまたぐ変更を設計するとき、チームはたいてい 2 つの罠のどちらかに陥ります。エージェントが最初に思いついた構造をそのまま受け入れてしまうか、実行可能なコードに触れないまま文章だけの設計書を磨き続けてしまうかです。

@@ -1,3 +1,16 @@
+---
+title: "Détecter les bugs de concurrence et de machines à états grâce à la vérification formelle et aux diagrammes d'états"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie II · Développement quotidien et vérification"
+chapter: "11"
+canonical_html: "https://pstack.qiwihui.com/fr/how-to/08-formal-verification-and-statecharts.html"
+markdown_url: "https://pstack.qiwihui.com/fr/how-to/08-formal-verification-and-statecharts.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Détecter les bugs de concurrence et de machines à états grâce à la vérification formelle et aux diagrammes d'états
 
 Les tests unitaires et la vérification à l'exécution couvrent les chemins que vous pilotez activement. Les bugs de concurrence, comme deux requêtes déduisant le stock d'un même article jusqu'à un solde négatif ou un bail de tâche expirant en plein milieu d'une écriture, se reproduisent rarement de manière fiable dans les tests habituels.

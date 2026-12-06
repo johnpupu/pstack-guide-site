@@ -1,3 +1,16 @@
+---
+title: "審閱同事的 PR 與回覆人工 Review 意見"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第三部分 · 平行協作、交付與團隊落地"
+chapter: "13"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/how-to/10-review-others-prs-and-threads.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/how-to/10-review-others-prs-and-threads.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 審閱同事的 PR 與回覆人工 Review 意見
 
 審閱別人的 PR 最容易踩兩個坑：要嘛只掃一遍 diff 覺得「看起來合理」就點了通過，結果把隱藏回歸放進主幹；要嘛在回覆審閱評論時被表面意見牽著走，沒核實程式碼就盲目加補丁。

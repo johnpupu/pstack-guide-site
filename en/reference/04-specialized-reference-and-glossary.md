@@ -1,3 +1,16 @@
+---
+title: "Specialized reference, cross-host setup, and glossary"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part IV · Reference Appendices & Glossary"
+chapter: "23"
+canonical_html: "https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html"
+markdown_url: "https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Specialized reference, cross-host setup, and glossary
 
 This page brings together five frequently consulted references: all 16 TypeScript engineering rules from `/typescript-best-practices`, the `/statechart` TLA+, Pele, and Lean 4 flags and exit codes, `/make-bot-ui` webhook and Tailscale wiring, the handbook glossary, and a cross-host install and upgrade table for Cursor, Claude Code, and Antigravity.

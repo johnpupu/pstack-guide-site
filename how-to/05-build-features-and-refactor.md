@@ -1,3 +1,16 @@
+---
+title: "用 /poteto-mode 开发新功能与安全重构"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第二部分 · 日常开发与验证闭环"
+chapter: "08"
+canonical_html: "https://pstack.qiwihui.com/how-to/05-build-features-and-refactor.html"
+markdown_url: "https://pstack.qiwihui.com/how-to/05-build-features-and-refactor.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 用 `/poteto-mode` 开发新功能与安全重构
 
 直接让 AI 加新功能或整理旧代码时，它常常在还没理清数据结构和模块边界前就动手写逻辑：新功能靠一堆布尔开关硬拼状态，重构则顺手改掉原有行为或留下一堆兼容垫片。

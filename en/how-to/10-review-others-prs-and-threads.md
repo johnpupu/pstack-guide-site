@@ -1,3 +1,16 @@
+---
+title: "Review teammates' PRs and handle human review threads"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part III · Parallel Collaboration, Shipping & Team Rollout"
+chapter: "13"
+canonical_html: "https://pstack.qiwihui.com/en/how-to/10-review-others-prs-and-threads.html"
+markdown_url: "https://pstack.qiwihui.com/en/how-to/10-review-others-prs-and-threads.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Review teammates' PRs and handle human review threads
 
 Reviewing someone else's PR usually fails in one of two ways. You skim the diff, approve it because it looks plausible, and let a subtle regression into trunk. Or you react to every review comment on your own PR without checking the code first, piling on defensive patches for false alarms.

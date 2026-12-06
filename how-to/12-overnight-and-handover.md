@@ -1,3 +1,16 @@
+---
+title: "无人值守长程运行、暂停与跨会话交接"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第三部分 · 并行协作、交付与团队落地"
+chapter: "15"
+canonical_html: "https://pstack.qiwihui.com/how-to/12-overnight-and-handover.html"
+markdown_url: "https://pstack.qiwihui.com/how-to/12-overnight-and-handover.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 无人值守长程运行、暂停与跨会话交接
 
 让 AI 独自运行几小时时，最容易出现两种问题：没有客观完成条件导致半路草率交差，或留下一堆未提交半成品导致新会话只能重做。

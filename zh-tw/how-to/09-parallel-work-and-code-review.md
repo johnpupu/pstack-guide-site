@@ -1,3 +1,16 @@
+---
+title: "平行開發與多視角程式碼審查"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第三部分 · 平行協作、交付與團隊落地"
+chapter: "12"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/how-to/09-parallel-work-and-code-review.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/how-to/09-parallel-work-and-code-review.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 平行開發與多視角程式碼審查
 
 只讓一個 AI 順著單條思路寫程式碼，容易在第一步選錯結構，或修完眼前報錯卻漏掉下游副作用。把任務拆給多個獨立代理平行執行，能更早揭露設計盲區。

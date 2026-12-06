@@ -1,3 +1,16 @@
+---
+title: "チーム標準とカスタムスキル"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第3部 · 並列協働・出荷とチーム定着"
+chapter: "16"
+canonical_html: "https://pstack.qiwihui.com/ja/how-to/13-team-standards-and-custom-skills.html"
+markdown_url: "https://pstack.qiwihui.com/ja/how-to/13-team-standards-and-custom-skills.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # チーム標準とカスタムスキル
 
 チャット内でAIを訂正しても保護されるのはその会話だけで、新しいセッションでは同じミスを繰り返します。新しいエージェントは開いたファイルを見て近くのパターンを模倣するため、長いプロンプトルールはすぐに効力を失います。

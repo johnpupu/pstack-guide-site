@@ -1,3 +1,16 @@
+---
+title: "クイックスタート：導入、設定、最初の検証済みタスクの実行"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第1部 · 導入と基本アプローチ"
+chapter: "01"
+canonical_html: "https://pstack.qiwihui.com/ja/tutorials/01-first-verified-task.html"
+markdown_url: "https://pstack.qiwihui.com/ja/tutorials/01-first-verified-task.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # クイックスタート：導入、設定、最初の検証済みタスクの実行
 
 AI に初めてコードを書かせると、ファイルを少し編集しただけで作業完了と宣言してしまうことがよくあります。コンパイルが通ったことだけを確認して、実際のエンドポイントがリクエストに失敗したままになっているケースも少なくありません。`pstack` は、まずデータ構造を定義し、変更を最小限に保ち、実環境で動作を検証するというデフォルトのワークフローを強制します。このチュートリアルでは、プラグインのインストール、`/setup-pstack` によるモデルバジェットの設定、そして `/poteto-mode` を使った最初の検証済み API タスクの実行という 3 つのステップを順に進めます。

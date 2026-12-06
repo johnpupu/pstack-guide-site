@@ -1,3 +1,16 @@
+---
+title: "审阅同事的 PR 与回复人工 Review 意见"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第三部分 · 并行协作、交付与团队落地"
+chapter: "13"
+canonical_html: "https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.html"
+markdown_url: "https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 审阅同事的 PR 与回复人工 Review 意见
 
 审阅别人的 PR 最容易踩两个坑：要么只扫一遍 diff 觉得“看起来合理”就点了通过，结果把隐藏回归放进主干；要么在回复审阅评论时被表面意见牵着走，没核实代码就盲目加补丁。

@@ -1,3 +1,16 @@
+---
+title: "专项速查、跨宿主安装与全书术语表"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第四部分 · 全量速查与技术参考"
+chapter: "23"
+canonical_html: "https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.html"
+markdown_url: "https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 专项速查、跨宿主安装与全书术语表
 
 本页汇总五个在实战中高频翻查的参考模块：`/typescript-best-practices` 的 16 条 TypeScript 工程规则对照、`/statechart` 的 TLA+ / Pele / Lean 4 参数与退出码速查、`/make-bot-ui` 的 Webhook 与 Tailscale 接线速查、全书核心术语表，以及 Cursor、Claude Code、Antigravity 三大宿主的安装与升级速查表。

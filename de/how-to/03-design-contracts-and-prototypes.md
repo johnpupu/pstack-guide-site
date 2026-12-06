@@ -1,3 +1,16 @@
+---
+title: "Verträge, Architektur und Prototypen vor dem Programmieren festzurren"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil II · Entwicklungsalltag & Verifikation"
+chapter: "06"
+canonical_html: "https://pstack.qiwihui.com/de/how-to/03-design-contracts-and-prototypes.html"
+markdown_url: "https://pstack.qiwihui.com/de/how-to/03-design-contracts-and-prototypes.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Verträge, Architektur und Prototypen vor dem Programmieren festzurren
 
 Beim Entwurf eines neuen Moduls oder einer modulübergreifenden Änderung tappen Teams meist in eine von zwei Fallen: Sie übernehmen die erste Struktur, die der Agent erfindet, oder sie feilen an einem reinen Textvorschlag ohne Berührung zu ausführbarem Code.

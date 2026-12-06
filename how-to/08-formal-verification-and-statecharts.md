@@ -1,3 +1,16 @@
+---
+title: "用形式化验证与状态图兜底并发与状态机"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第二部分 · 日常开发与验证闭环"
+chapter: "11"
+canonical_html: "https://pstack.qiwihui.com/how-to/08-formal-verification-and-statecharts.html"
+markdown_url: "https://pstack.qiwihui.com/how-to/08-formal-verification-and-statecharts.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 用形式化验证与状态图兜底并发与状态机
 
 单元测试和实机验证覆盖的是你主动跑过的路径。像“两个请求同时扣减同一件商品库存导致超卖”“租约在写入中途过期”这类并发死角，常规测试很难稳定复现。

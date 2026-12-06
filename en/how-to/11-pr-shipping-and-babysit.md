@@ -1,3 +1,16 @@
+---
+title: "Ship PRs, babysit CI, and merge safely"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part III · Parallel Collaboration, Shipping & Team Rollout"
+chapter: "14"
+canonical_html: "https://pstack.qiwihui.com/en/how-to/11-pr-shipping-and-babysit.html"
+markdown_url: "https://pstack.qiwihui.com/en/how-to/11-pr-shipping-and-babysit.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Ship PRs, babysit CI, and merge safely
 
 Passing tests locally is only half of shipping. When you let an AI open PRs, watch CI, and merge to trunk on its own, it often skips real verification or runs `force-push` and overwrites history when it hits a conflict.

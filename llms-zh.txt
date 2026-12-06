@@ -1,27 +1,45 @@
-# pstack 工程实战手册（v0.15.51）
+# pstack 工程实战手册 (pstack v0.15.51)
 
-> 基于 pstack v0.15.51 插件源码编写的 23 章工程实战手册（含 22 个 Playbook、36 个 Skill、2 个内置 Agent 与 24 条工程原则），涵盖验证闭环、TDD 边界、Lean 4 /statechart 状态图、多代理对抗审查、/no-prose 与 eval 盲测控制、PR 栈式合入与主流 AI 工作流对比。
+> 从零建立可验证、可并行、可沉淀的 AI 工程开发流. 本书以本地 pstack v0.15.51 源码为基准，面向一线工程团队与入门开发者，将全部 22 个 Playbook、36 个 Skill、2 个内置 Agent 与 24 条 Principle 编排为四部分共 23 章的系统化实战手册。
 
-- 全书单文件简体中文版：[llms-full-zh.txt](https://pstack.qiwihui.com/llms-full-zh.txt)
-- 英文索引与全文版：[llms.txt](https://pstack.qiwihui.com/llms.txt) | [llms-full.txt](https://pstack.qiwihui.com/llms-full.txt)
-- 作者与更多项目：[qiwihui.com](https://qiwihui.com) | [X (@qiwihuix)](https://x.com/qiwihuix) | [YouTube (@hackchris)](https://www.youtube.com/@hackchris)
+- Canonical HTML: https://pstack.qiwihui.com/
+- Full English Markdown: [llms-full.txt](https://pstack.qiwihui.com/llms-full.txt)
+- Full Simplified Chinese Markdown: [llms-full-zh.txt](https://pstack.qiwihui.com/llms-full-zh.txt)
+- Root English Index: [llms.txt](https://pstack.qiwihui.com/llms.txt) | Root ZH Index: [llms-zh.txt](https://pstack.qiwihui.com/llms-zh.txt)
+- Author & Support: [qiwihui.com](https://qiwihui.com) | [X (@qiwihuix)](https://x.com/qiwihuix) | [YouTube (@hackchris)](https://www.youtube.com/@hackchris) | [请作者喝杯咖啡](https://buymeacoffee.com/qiwihui)
 
-## 各语言版本入口
+## Core Facts (pstack v0.15.51)
 
-- [简体中文 (zh-Hans)](https://pstack.qiwihui.com/)
-- [繁體中文 (zh-Hant)](https://pstack.qiwihui.com/zh-tw/)
-- [English (en)](https://pstack.qiwihui.com/en/)
-- [日本語 (ja)](https://pstack.qiwihui.com/ja/)
-- [한국어 (ko)](https://pstack.qiwihui.com/ko/)
-- [Deutsch (de)](https://pstack.qiwihui.com/de/)
-- [Français (fr)](https://pstack.qiwihui.com/fr/)
+- **22 内置 Playbook**: 覆盖排障、重构、性能与 PR 交付的标准清单
+- **36 + 2 Skill 与 Agent**: /architect、/tdd、/arena、/interrogate 与 poteto-agent
+- **24 工程原则**: 按需加载的决策约束与可复制纠偏指令
+- **3 宿主平台**: 支持 Cursor、Claude Code 与 Antigravity
 
-## 简体中文全书章节（原始 Markdown 与 HTML）
+## Key Commands
+
+- `/poteto-mode`: Main task router that picks 1 of 22 Playbooks and enforces verification gates.
+- `/setup-pstack`: Configures role-based model tiers and reasoning budgets (`large` / `medium` / `small`).
+- `/poteto-help`: Zero-side-effect Q&A advisor that recommends Skills/Playbooks and sample prompts.
+- `/architect`: Designs data structures, types, and module boundaries before writing multi-file code.
+- `/tdd`: Writes a failing behavioral test first and proves the fix on the local test path.
+- `/arena`: Competes multiple isolated implementations on the same brief and grafts the winner.
+- `/swarm`: Fans out disjoint slices in parallel across worker subagents.
+- `/interrogate`: Multi-model adversarial diff review that keeps only defects with reproduction proof.
+- `/statechart`: Models concurrency and state machines with TLA+ and Lean 4 before coding.
+- `/correct` & `/no-prose`: Encodes recurring lessons into repo guardrails and tests prose/eval quality.
+- `/babysit` & `/ship`: Watches PR threads/CI and lands verified PR stacks with `git patch-id` checks.
+
+## Chapters (23 Chapters, Markdown & HTML)
+
+### 第一部分 · 起步与核心方法
 
 - [01. 快速上手：安装、配置与首个带验证的任务](https://pstack.qiwihui.com/tutorials/01-first-verified-task.md) ([HTML](https://pstack.qiwihui.com/tutorials/01-first-verified-task.html)): 初次让 AI 辅助写代码时，最常见的问题是它改完文件就宣布“完成”，或者只跑通了编译就交差，结果接口在真实请求里依然报错。pstack 把“先定数据结构、写最小改动、再在真实环境里跑通验证”固定成默认流程。这篇教程带你完成三件事：安装插件、用 /setup-pstack 配好模型预算，以及用…
 - [02. 从零走完一个完整功能：对齐背景、原型定型到合入 PR](https://pstack.qiwihui.com/tutorials/02-end-to-end-feature-walkthrough.md) ([HTML](https://pstack.qiwihui.com/tutorials/02-end-to-end-feature-walkthrough.html)): 跑通单个接口的小任务后，下一步是把 pstack 用到跨模块的真实功能上。这类需求最常见的失误是一上来就写代码：背景没对齐、交互没试过、大改动全塞进一个大 PR 里，审阅看不动，修补也容易带出回归。 本篇教程以一个具体需求为例（为工单系统新增“超时未响应自动升级转派”规则），带你按五个步骤从零走到 PR…
 - [03. 启动 /poteto-mode、打磨提示词与中途纠偏](https://pstack.qiwihui.com/how-to/01-frame-prompts-and-steer.md) ([HTML](https://pstack.qiwihui.com/how-to/01-frame-prompts-and-steer.html)): 向 AI 提需求时，最常见的两个误区是写得太虚或管得太细。只说“帮我优化一下”会让 Agent 猜验收标准；反过来把操作步骤和 Skill 顺序全写死，又会打乱内置工作清单（Playbook）的门禁。本文讲清何时启用 /poteto-mode、如何用 /poteto-help…
 - [04. 为什么先建立验证闭环，再放大并行规模](https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.md) ([HTML](https://pstack.qiwihui.com/explanation/01-why-verification-precedes-scale.html)): 刚接触 AI 编程工具时，很多人会有一个直觉：既然一个 Agent 写代码很快，那同时开五个、十个并行跑，交付速度就能翻倍。但在没有验证门槛的前提下直接堆并行数量，结果往往恰恰相反：改动量变大了，需要人工逐行核对、排查隐藏报错、收拾返工烂摊子的工作也成倍增加…
+
+### 第二部分 · 日常开发与验证闭环
+
 - [05. 接手陌生代码库、查清归属与历史取舍](https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.md) ([HTML](https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html)): 在不理解代码的情况下直接修改，最容易把隐蔽回归带进主干。这件事对人和 Agent 都一样。AI 写错代码通常只有两种原因：误解了你的意图，或者缺少上下文就贸然下笔。澄清意图的方法见写清任务提示与中途纠偏；本文解决第二个问题，教你用 pstack 的五个只读理解技能摸清陌生代码、代码归属与历史取舍…
 - [06. 在写正式代码前锁定契约、架构与原型](https://pstack.qiwihui.com/how-to/03-design-contracts-and-prototypes.md) ([HTML](https://pstack.qiwihui.com/how-to/03-design-contracts-and-prototypes.html)): 设计新模块或跨边界改动时，最常见的两个误区正好相反：一种是照单全收 Agent 想到的第一个结构，另一种是脱离可运行代码、只在纯文字方案里空谈风险。 pstack 的做法是用代码做设计决策，把顺序拉直：先站在调用方视角写 README 锁定目标契约，再用 /architect…
 - [07. 用 /poteto-mode 排查与修复 Bug](https://pstack.qiwihui.com/how-to/04-investigate-and-fix-bugs.md) ([HTML](https://pstack.qiwihui.com/how-to/04-investigate-and-fix-bugs.html)): 直接让 AI 修 Bug 时，它经常看几行代码就猜一个原因，顺手加几层判空补丁交差。补丁表面上止住了报错，实际上掩盖了真正的问题。 /poteto-mode 是 pstack 的任务总入口。它会根据你的描述自动选出对应的工作清单（Playbook），要求 Agent…
@@ -29,6 +47,9 @@
 - [09. 用 /poteto-mode 定位性能瓶颈与持续调优](https://pstack.qiwihui.com/how-to/06-profile-and-optimize-perf.md) ([HTML](https://pstack.qiwihui.com/how-to/06-profile-and-optimize-perf.html)): 让 AI 直接优化慢代码时，它常顺手加层缓存或改循环交差，甚至没实测就宣称“提速明显”。脱离测量的优化不仅可能无效，还会引入隐蔽缺陷。 在 pstack 中，性能优化遵循 explain-the-number…
 - [10. 为项目建立可重复执行的运行时验证 Skill](https://pstack.qiwihui.com/how-to/07-build-runtime-verification.md) ([HTML](https://pstack.qiwihui.com/how-to/07-build-runtime-verification.html)): 每次开启新的 AI 对话，Agent 都像第一次接手这个仓库：不知道怎么拉起本地服务、不知道测试账号从哪来、也不清楚怎样模拟真实用户点击或执行命令。结果它往往只跑单测就交差，或者在本地留下一堆占着端口的孤儿进程。 pstack 提供了两个配套技能：/create-verification-skill…
 - [11. 用形式化验证与状态图兜底并发与状态机](https://pstack.qiwihui.com/how-to/08-formal-verification-and-statecharts.md) ([HTML](https://pstack.qiwihui.com/how-to/08-formal-verification-and-statecharts.html)): 单元测试和实机验证覆盖的是你主动跑过的路径。像“两个请求同时扣减同一件商品库存导致超卖”“租约在写入中途过期”这类并发死角，常规测试很难稳定复现。 动手建锁或建模前，先问一个架构问题（separate-before-serializing-shared-state…
+
+### 第三部分 · 并行协作、交付与团队落地
+
 - [12. 并行开发与多视角代码审查](https://pstack.qiwihui.com/how-to/09-parallel-work-and-code-review.md) ([HTML](https://pstack.qiwihui.com/how-to/09-parallel-work-and-code-review.html)): 只让一个 AI 顺着单条思路写代码，容易在第一步选错结构，或修完眼前报错却漏掉下游副作用。把任务拆给多个独立代理并行执行，能更早暴露设计盲区。 本文聚焦自己分支上的并行设计与上线前自审，涵盖六个常用工具：用 /arena 让多个方案竞争并择优融合，用 /swarm 并行跑批检查，用 /interrogate…
 - [13. 审阅同事的 PR 与回复人工 Review 意见](https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.md) ([HTML](https://pstack.qiwihui.com/how-to/10-review-others-prs-and-threads.html)): 审阅别人的 PR 最容易踩两个坑：要么只扫一遍 diff 觉得“看起来合理”就点了通过，结果把隐藏回归放进主干；要么在回复审阅评论时被表面意见牵着走，没核实代码就盲目加补丁。 本文介绍五个直接可用的审阅与回复套路：用 /teach 拆解同事 PR 是否治本，用 /blast-radius 查验不放心的小…
 - [14. 提交 PR、看护流水线与安全合入](https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.md) ([HTML](https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html)): 本地跑通测试只是交付的一半。让 AI 直接开 PR、盯 CI 并合入主干时，它常会跳过真实验证，或在遇到冲突时擅自强推覆盖历史。 /poteto-mode 将交付拆成五份清单：提交 PR（opening-a-pr）、看护流水线（babysit）、栈式验真合入（shipping）、多阶段计划（multi-phase…
@@ -37,15 +58,37 @@
 - [17. 核心架构、跨平台适配与安全自动化](https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.md) ([HTML](https://pstack.qiwihui.com/explanation/02-architecture-and-safe-automation.html)): 理解 pstack 的底层设计，只需要抓住三条主线：路由器如何保护有限的上下文窗口、模型与宿主适配层如何在不同工具间保持一致行为，以及为什么工程经验必须放进代码库才能支撑安全的无人值守自动化。 /poteto-mode 轻量路由器与子代理隔离 本地 pstack v0.15.51 包含 60 个技能目录（36…
 - [18. pstack 与主流 AI 工程工作流对比](https://pstack.qiwihui.com/explanation/03-comparing-ai-engineering-workflows.md) ([HTML](https://pstack.qiwihui.com/explanation/03-comparing-ai-engineering-workflows.html)): 很多团队跨过“对话式写代码”的阶段后，都会开始寻找更稳定的工程流程。除了 pstack，社区目前使用较多的还有 Matt Pocock 的 mattpocock/skills（代表命令 /grill-me）、obra/superpowers、garrytan/gstack、EveryInc/compound-en…
 - [19. 成本边界、升级与故障排查 FAQ](https://pstack.qiwihui.com/how-to/14-cost-boundaries-and-troubleshooting.md) ([HTML](https://pstack.qiwihui.com/how-to/14-cost-boundaries-and-troubleshooting.html)): pstack 用子代理、独立验证和多模型面板换取确定性，代价是更高的 Token 消耗和等待时间。把每处单行修改都套进全套工作流，既浪费额度又拖慢节奏。 本文给出四项直接可落地的操作边界：何时不用 /poteto-mode 以及怎样退出、如何按预算和面板长度压低 Token 成本、如何用…
+
+### 第四部分 · 全量速查与技术参考
+
 - [20. Playbooks 全量速查（22 个工作清单）](https://pstack.qiwihui.com/reference/01-playbooks-reference.md) ([HTML](https://pstack.qiwihui.com/reference/01-playbooks-reference.html)): /poteto-mode 是 pstack 的任务总入口。收到需求后，Agent 不会凭感觉自由发挥，而是从内置的 22 份标准化工作清单（Playbook）中匹配最贴合的一份，把清单步骤放进待办列表并按顺序推进。本文档按 5 个工程阶段汇集全部 22 个…
 - [21. 36 个 Skill 与 2 个内置 Agent 全量速查表](https://pstack.qiwihui.com/reference/02-skills-reference.md) ([HTML](https://pstack.qiwihui.com/reference/02-skills-reference.html)): 本速查表基于本地 pstack 插件源码（v0.15.51）整理，涵盖全部 36 个非原则类 Skill（可按需调用的任务指令包）与 2 个内置 Agent（由主会话派发执行的子代理）。文中 24 条 principle-* 编码原则属于单条约束规则，由 /poteto-mode 在执行中按需引用，不计入这…
 - [22. 24 条工程原则速查表](https://pstack.qiwihui.com/reference/03-principles-reference.md) ([HTML](https://pstack.qiwihui.com/reference/03-principles-reference.html)): 在 pstack（v0.15.51）中，工程原则（Principle）不是从头走到尾的操作清单（那是 Playbook），也不是具体工具或脚本（那是 Skill），而是 /poteto-mode 在任务推进到特定拐点时按需加载（lazy loading）的决策准绳。触发对应条件时，Agent…
 - [23. 专项速查、跨宿主安装与全书术语表](https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.md) ([HTML](https://pstack.qiwihui.com/reference/04-specialized-reference-and-glossary.html)): 本页汇总五个在实战中高频翻查的参考模块：/typescript-best-practices 的 16 条 TypeScript 工程规则对照、/statechart 的 TLA+ / Pele / Lean 4 参数与退出码速查、/make-bot-ui 的 Webhook 与 Tailscale…
 
-## 深度系列文章
+## 常见问题（FAQ）
 
-- [为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构](https://pstack.qiwihui.com/articles/01-architecture.html): 单一入口 /poteto-mode 与 22 个 Playbook 路由、主从上下文隔离及分角色模型预算。
-- [从编译通过到证明能跑：pstack 的单任务开发与排障流程](https://pstack.qiwihui.com/articles/02-dev-debug-loop.html): 把写代码和验收代码拆开，用 /architect、CLI 与 Feature Map 实证交付。
-- [什么时候该上多代理：分清 /arena、/swarm 与 /interrogate](https://pstack.qiwihui.com/articles/03-multi-agent.html): 比方案、分片干活与找茬审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。
-- [24 条原则与 /correct：把一次纠偏变成永久防线](https://pstack.qiwihui.com/articles/04-principles-correct.html): 用一句原则把跑偏代理拉回正轨，并用四级修复阶梯改仓库而非改提示词。
-- [无人值守、安全合入与跨平台适配：pstack 的工程化收官](https://pstack.qiwihui.com/articles/05-shipping-autonomous.html): 退出谓词与晨间审计、非作者 Verdict 与 git patch-id 防漂移，以及跨平台适配器。
+- **pstack 是什么，主要解决什么问题？** pstack 是基于单一入口 /poteto-mode 的 AI 工程化插件（当前基于 v0.15.51），内置 22 个 Playbook、36 个 Skill、2 个 Agent 与 24 条原则，把即兴对话改造成先复现、再改码、最后真实验证交付的可重复流程。
+- **pstack 支持哪些 AI 编程工具？** 支持 Cursor（/add-plugin pstack，规则文件 ~/.cursor/rules/pstack-models.mdc）、Claude Code（/plugin install pstack@cursor-plugins，命令带 /pstack: 前缀，规则 ~/.claude/rules/pstack-models.md）以及 Antigravity（~/.gemini/config/plugins/pstack 与 ~/.gemini/config/rules/pstack-models.md）。
+- **/poteto-mode 如何调度而不会撑爆上下文窗口？** /poteto-mode 作为轻量路由器，每次只匹配 22 个 Playbook 中的 1 个，按步骤按需加载对应 Skill 与 24 条原则，并把源码扫描、长日志解析与编码委派给独立上下文的 poteto-agent 子代理。
+- **pstack 与 /grill-me、Superpowers、gstack 或 Spec Kit 有什么区别？** pstack 聚焦执行期的 Playbook 路由、同运行面实证验证、/arena /swarm /interrogate 多模型协作与仓库结构化护栏，可以与 /grill-me 或 Spec Kit 等前置规格工具配合使用。
+- **如何控制 pstack 的 Token 消耗与模型预算？** 运行 /setup-pstack 选择 large、medium 或 small 推理预算，将 swarm workers 分配给更快的模型，精简 arena/interrogate 评审席位，并在简单单行修改或纯问答时跳过 /poteto-mode。
+- **/arena、/swarm 和 /interrogate 分别什么时候用？** /arena 用于同题多方案并行实现与交叉裁判择优；/swarm 用于把互不重叠的切片分发给多个代理并行核查；/interrogate 用于多模型对抗攻击代码改动，只保留带真实报错输出的缺陷。
+
+## Editions
+
+- [简体中文 (zh-Hans)](https://pstack.qiwihui.com/) ([llms.txt](https://pstack.qiwihui.com/llms-zh.txt))
+- [繁體中文 (zh-Hant)](https://pstack.qiwihui.com/zh-tw/) ([llms.txt](https://pstack.qiwihui.com/zh-tw/llms.txt))
+- [English (en)](https://pstack.qiwihui.com/en/) ([llms.txt](https://pstack.qiwihui.com/en/llms.txt))
+- [日本語 (ja)](https://pstack.qiwihui.com/ja/) ([llms.txt](https://pstack.qiwihui.com/ja/llms.txt))
+- [한국어 (ko)](https://pstack.qiwihui.com/ko/) ([llms.txt](https://pstack.qiwihui.com/ko/llms.txt))
+- [Deutsch (de)](https://pstack.qiwihui.com/de/) ([llms.txt](https://pstack.qiwihui.com/de/llms.txt))
+- [Français (fr)](https://pstack.qiwihui.com/fr/) ([llms.txt](https://pstack.qiwihui.com/fr/llms.txt))
+
+## 深度系列文章（5 篇）
+
+- [为什么多开 AI 往往只产出更多垃圾：拆解 pstack 的底层架构](https://pstack.qiwihui.com/articles/01-architecture.html) ([Markdown](https://pstack.qiwihui.com/articles/01-architecture.md)): 单一入口 /poteto-mode 与 22 个 Playbook 路由、主从上下文隔离及分角色模型预算。
+- [从编译通过到证明能跑：pstack 的单任务开发与排障流程](https://pstack.qiwihui.com/articles/02-dev-debug-loop.html) ([Markdown](https://pstack.qiwihui.com/articles/02-dev-debug-loop.md)): 把写代码和验收代码拆开，用 /architect、CLI 与 Feature Map 实证交付。
+- [什么时候该上多代理：分清 /arena、/swarm 与 /interrogate](https://pstack.qiwihui.com/articles/03-multi-agent.html) ([Markdown](https://pstack.qiwihui.com/articles/03-multi-agent.md)): 比方案、分片干活与找茬审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。
+- [24 条原则与 /correct：把一次纠偏变成永久防线](https://pstack.qiwihui.com/articles/04-principles-correct.html) ([Markdown](https://pstack.qiwihui.com/articles/04-principles-correct.md)): 用一句原则把跑偏代理拉回正轨，并用四级修复阶梯改仓库而非改提示词。
+- [无人值守、安全合入与跨平台适配：pstack 的工程化收官](https://pstack.qiwihui.com/articles/05-shipping-autonomous.html) ([Markdown](https://pstack.qiwihui.com/articles/05-shipping-autonomous.md)): 退出谓词与晨间审计、非作者 Verdict 与 git patch-id 防漂移，以及跨平台适配器。

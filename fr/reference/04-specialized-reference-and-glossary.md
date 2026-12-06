@@ -1,3 +1,16 @@
+---
+title: "Référence spécialisée, configuration multi-hôte et glossaire"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie IV · Références complètes et glossaire"
+chapter: "23"
+canonical_html: "https://pstack.qiwihui.com/fr/reference/04-specialized-reference-and-glossary.html"
+markdown_url: "https://pstack.qiwihui.com/fr/reference/04-specialized-reference-and-glossary.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Référence spécialisée, configuration multi-hôte et glossaire
 
 Cette page rassemble cinq références fréquemment consultées : les 16 règles d'ingénierie TypeScript de `/typescript-best-practices`, les drapeaux et codes de sortie TLA+, Pele et Lean 4 de `/statechart`, le câblage des webhooks et de Tailscale pour `/make-bot-ui`, le glossaire du manuel et un tableau d'installation et de mise à niveau multi-hôte pour Cursor, Claude Code et Antigravity.

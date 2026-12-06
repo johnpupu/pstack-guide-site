@@ -1,3 +1,16 @@
+---
+title: "用 /poteto-mode 定位效能瓶頸與持續調優"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第二部分 · 日常開發與驗證閉環"
+chapter: "09"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/how-to/06-profile-and-optimize-perf.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 用 `/poteto-mode` 定位效能瓶頸與持續調優
 
 讓 AI 直接最佳化慢程式碼時，它常順手加層快取或改迴圈交差，甚至沒實測就宣稱「提速明顯」。脫離測量的最佳化不僅可能無效，還會引入隱蔽缺陷。

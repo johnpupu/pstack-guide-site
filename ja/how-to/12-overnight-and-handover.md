@@ -1,3 +1,16 @@
+---
+title: "夜間の自律実行、一時停止、引き継ぎ"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第3部 · 並列協働・出荷とチーム定着"
+chapter: "15"
+canonical_html: "https://pstack.qiwihui.com/ja/how-to/12-overnight-and-handover.html"
+markdown_url: "https://pstack.qiwihui.com/ja/how-to/12-overnight-and-handover.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # 夜間の自律実行、一時停止、引き継ぎ
 
 AIを数時間にわたり自律実行させると、2つの失敗パターンがすぐに現れます。客観的な完了条件がなければ、不十分な結果のまま途中で停止してしまいます。あるいは、未コミットの中途半端な編集を残し、次のセッションが最初からやり直す羽目になります。

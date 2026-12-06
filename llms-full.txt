@@ -2,6 +2,33 @@
 
 Canonical: https://pstack.qiwihui.com/en/
 Index: https://pstack.qiwihui.com/llms.txt
+Author: qiwihui (https://qiwihui.com) | Support: https://buymeacoffee.com/qiwihui
+
+## Table of Contents
+
+- 01. Quickstart: install, configure, and run your first verified task (Part I · Getting Started & Core Mental Model) — https://pstack.qiwihui.com/en/tutorials/01-first-verified-task.html
+- 02. Walk through an end-to-end feature from context to merged PR (Part I · Getting Started & Core Mental Model) — https://pstack.qiwihui.com/en/tutorials/02-end-to-end-feature-walkthrough.html
+- 03. Start /poteto-mode, sharpen prompts, and steer mid-run (Part I · Getting Started & Core Mental Model) — https://pstack.qiwihui.com/en/how-to/01-frame-prompts-and-steer.html
+- 04. Why Verification Precedes Scale (Part I · Getting Started & Core Mental Model) — https://pstack.qiwihui.com/en/explanation/01-why-verification-precedes-scale.html
+- 05. Understand an unfamiliar codebase, ownership, and design history (Part II · Daily Engineering & Verification Workflows) — https://pstack.qiwihui.com/en/how-to/02-understand-unfamiliar-code.html
+- 06. Lock down contracts, architecture, and prototypes before coding (Part II · Daily Engineering & Verification Workflows) — https://pstack.qiwihui.com/en/how-to/03-design-contracts-and-prototypes.html
+- 07. Investigate and fix bugs with /poteto-mode (Part II · Daily Engineering & Verification Workflows) — https://pstack.qiwihui.com/en/how-to/04-investigate-and-fix-bugs.html
+- 08. Build features and refactor safely with /poteto-mode (Part II · Daily Engineering & Verification Workflows) — https://pstack.qiwihui.com/en/how-to/05-build-features-and-refactor.html
+- 09. Profile bottlenecks and optimize performance with /poteto-mode (Part II · Daily Engineering & Verification Workflows) — https://pstack.qiwihui.com/en/how-to/06-profile-and-optimize-perf.html
+- 10. Build repeatable runtime verification skills for your project (Part II · Daily Engineering & Verification Workflows) — https://pstack.qiwihui.com/en/how-to/07-build-runtime-verification.html
+- 11. Catch concurrency and state machine bugs with formal verification and statecharts (Part II · Daily Engineering & Verification Workflows) — https://pstack.qiwihui.com/en/how-to/08-formal-verification-and-statecharts.html
+- 12. Parallel development and multi-angle code review (Part III · Parallel Collaboration, Shipping & Team Rollout) — https://pstack.qiwihui.com/en/how-to/09-parallel-work-and-code-review.html
+- 13. Review teammates' PRs and handle human review threads (Part III · Parallel Collaboration, Shipping & Team Rollout) — https://pstack.qiwihui.com/en/how-to/10-review-others-prs-and-threads.html
+- 14. Ship PRs, babysit CI, and merge safely (Part III · Parallel Collaboration, Shipping & Team Rollout) — https://pstack.qiwihui.com/en/how-to/11-pr-shipping-and-babysit.html
+- 15. Overnight autonomous runs, pausing, and handover (Part III · Parallel Collaboration, Shipping & Team Rollout) — https://pstack.qiwihui.com/en/how-to/12-overnight-and-handover.html
+- 16. Team standards and custom skills (Part III · Parallel Collaboration, Shipping & Team Rollout) — https://pstack.qiwihui.com/en/how-to/13-team-standards-and-custom-skills.html
+- 17. Architecture, adapters, and safe automation (Part III · Parallel Collaboration, Shipping & Team Rollout) — https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.html
+- 18. Comparing pstack with mainstream AI engineering workflows (Part III · Parallel Collaboration, Shipping & Team Rollout) — https://pstack.qiwihui.com/en/explanation/03-comparing-ai-engineering-workflows.html
+- 19. Cost boundaries, upgrades, and troubleshooting FAQ (Part III · Parallel Collaboration, Shipping & Team Rollout) — https://pstack.qiwihui.com/en/how-to/14-cost-boundaries-and-troubleshooting.html
+- 20. Playbooks quick reference for all 22 checklists (Part IV · Reference Appendices & Glossary) — https://pstack.qiwihui.com/en/reference/01-playbooks-reference.html
+- 21. Complete reference for 36 skills and 2 built-in agents (Part IV · Reference Appendices & Glossary) — https://pstack.qiwihui.com/en/reference/02-skills-reference.html
+- 22. 24 engineering principles reference (Part IV · Reference Appendices & Glossary) — https://pstack.qiwihui.com/en/reference/03-principles-reference.html
+- 23. Specialized reference, cross-host setup, and glossary (Part IV · Reference Appendices & Glossary) — https://pstack.qiwihui.com/en/reference/04-specialized-reference-and-glossary.html
 
 ---
 

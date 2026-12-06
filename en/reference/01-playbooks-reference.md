@@ -1,3 +1,16 @@
+---
+title: "Playbooks quick reference for all 22 checklists"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part IV · Reference Appendices & Glossary"
+chapter: "20"
+canonical_html: "https://pstack.qiwihui.com/en/reference/01-playbooks-reference.html"
+markdown_url: "https://pstack.qiwihui.com/en/reference/01-playbooks-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Playbooks quick reference for all 22 checklists
 
 `/poteto-mode` is the main task entry point in `pstack`. When you send a request, the agent matches it to one of 22 built-in checklists (playbooks), loads the steps into a to-do list, and runs them in order. This reference groups all 22 playbooks into 5 engineering stages so you can check triggers, core steps, verification gates, deliverables, and linked scenario guides.

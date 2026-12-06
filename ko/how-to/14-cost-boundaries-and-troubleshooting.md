@@ -1,3 +1,16 @@
+---
+title: "비용 경계, 업그레이드 및 문제 해결 FAQ"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "3부 · 병렬 협업, 배포와 팀 도입"
+chapter: "19"
+canonical_html: "https://pstack.qiwihui.com/ko/how-to/14-cost-boundaries-and-troubleshooting.html"
+markdown_url: "https://pstack.qiwihui.com/ko/how-to/14-cost-boundaries-and-troubleshooting.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 비용 경계, 업그레이드 및 문제 해결 FAQ
 
 `pstack`은 서브에이전트, 독립 검증, 다중 모델 리뷰 패널을 위해 추가 토큰과 실행 시간을 투자합니다. 한 줄짜리 수정에 전체 워크플로를 돌리면 얻는 이득 없이 할당량만 소모하고 속도만 느려집니다.

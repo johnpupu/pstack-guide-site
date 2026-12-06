@@ -1,3 +1,16 @@
+---
+title: "Démarrage rapide : installer, configurer et exécuter votre première tâche vérifiée"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie I · Prise en main et principes"
+chapter: "01"
+canonical_html: "https://pstack.qiwihui.com/fr/tutorials/01-first-verified-task.html"
+markdown_url: "https://pstack.qiwihui.com/fr/tutorials/01-first-verified-task.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Démarrage rapide : installer, configurer et exécuter votre première tâche vérifiée
 
 Lorsque l'on débute avec l'IA pour écrire du code, celle-ci modifie souvent un fichier et déclare le travail terminé. Parfois, elle vérifie uniquement que le code compile, alors que le point de terminaison échoue encore sur de vraies requêtes. `pstack` impose un flux de travail par défaut qui définit d'abord les structures de données, limite les modifications au strict nécessaire et vérifie le code dans un environnement réel. Ce tutoriel vous accompagne sur trois étapes : installer le plugin, configurer les budgets de modèles avec `/setup-pstack` et exécuter votre première tâche API vérifiée avec `/poteto-mode`.

@@ -1,3 +1,16 @@
+---
+title: "/poteto-mode で安全に機能開発とリファクタリングを行う"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第2部 · 日常開発と検証ループ"
+chapter: "08"
+canonical_html: "https://pstack.qiwihui.com/ja/how-to/05-build-features-and-refactor.html"
+markdown_url: "https://pstack.qiwihui.com/ja/how-to/05-build-features-and-refactor.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # `/poteto-mode` で安全に機能開発とリファクタリングを行う
 
 AI に直接、機能追加や古いコードの整理を頼むと、データ構造やモジュール境界を固める前にロジックを書き始めてしまうことがよくあります。その結果、新機能は真偽値フラグの継ぎ接ぎになり、リファクタリングは既存の振る舞いを静かに変えたり互換シムを残したりしてしまいます。

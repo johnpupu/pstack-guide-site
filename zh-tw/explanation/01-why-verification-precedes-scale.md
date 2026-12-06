@@ -1,3 +1,16 @@
+---
+title: "為什麼先建立驗證閉環，再放大平行規模"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第一部分 · 起步與核心方法"
+chapter: "04"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/explanation/01-why-verification-precedes-scale.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/explanation/01-why-verification-precedes-scale.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 為什麼先建立驗證閉環，再放大平行規模
 
 剛接觸 AI 程式設計工具時，很多人會有一個直覺：既然一個 Agent 寫程式碼很快，那同時開五個、十個平行跑，交付速度就能翻倍。但在沒有驗證門檻的前提下直接堆平行數量，結果往往恰恰相反：改動量變大了，需要人工逐行核對、排查隱藏報錯、收拾返工爛攤子的工作也成倍增加。

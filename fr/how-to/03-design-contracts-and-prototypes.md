@@ -1,3 +1,16 @@
+---
+title: "Verrouiller les contrats, l'architecture et les prototypes avant de coder"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie II · Développement quotidien et vérification"
+chapter: "06"
+canonical_html: "https://pstack.qiwihui.com/fr/how-to/03-design-contracts-and-prototypes.html"
+markdown_url: "https://pstack.qiwihui.com/fr/how-to/03-design-contracts-and-prototypes.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Verrouiller les contrats, l'architecture et les prototypes avant de coder
 
 Lorsqu'elles conçoivent un nouveau module ou une modification transversale, les équipes tombent généralement dans l'un des deux pièges suivants : accepter la première structure inventée par l'agent, ou peaufiner une proposition purement textuelle jamais confrontée à du code exécutable.

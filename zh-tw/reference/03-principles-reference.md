@@ -1,3 +1,16 @@
+---
+title: "24 條工程原則速查表"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第四部分 · 全量速查與技術參考"
+chapter: "22"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/reference/03-principles-reference.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/reference/03-principles-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 24 條工程原則速查表
 
 在 `pstack`（`v0.15.51`）中，工程原則（Principle）不是從頭走到尾的操作清單（那是 Playbook），也不是具體工具或腳本（那是 Skill），而是 `/poteto-mode` 在任務推進到特定轉折點時按需載入（lazy loading）的決策準繩。觸發對應條件時，Agent 必須先完整讀取該原則的 `SKILL.md` 檔案，再依約束做出工程取捨，並在回覆中點名哪條原則改變了哪項具體決策。

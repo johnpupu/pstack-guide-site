@@ -1,3 +1,16 @@
+---
+title: "Architecture, adaptateurs et automatisation sûre"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie III · Collaboration parallèle, livraison et équipe"
+chapter: "17"
+canonical_html: "https://pstack.qiwihui.com/fr/explanation/02-architecture-and-safe-automation.html"
+markdown_url: "https://pstack.qiwihui.com/fr/explanation/02-architecture-and-safe-automation.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Architecture, adaptateurs et automatisation sûre
 
 Comprendre le fonctionnement interne de `pstack` tient en trois idées : comment le routeur protège une fenêtre de contexte finie, comment le routage de modèles et les adaptateurs d'hôte gardent les workflows portables d'un outil à l'autre, et pourquoi la mémoire d'ingénierie doit résider dans le code avant que l'automatisation sans surveillance devienne sûre.

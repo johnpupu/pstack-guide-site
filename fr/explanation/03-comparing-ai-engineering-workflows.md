@@ -1,3 +1,16 @@
+---
+title: "Comparer pstack aux principaux workflows d'ingénierie IA"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie III · Collaboration parallèle, livraison et équipe"
+chapter: "18"
+canonical_html: "https://pstack.qiwihui.com/fr/explanation/03-comparing-ai-engineering-workflows.html"
+markdown_url: "https://pstack.qiwihui.com/fr/explanation/03-comparing-ai-engineering-workflows.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Comparer `pstack` aux principaux workflows d'ingénierie IA
 
 Une fois qu'une équipe dépasse le prompting ponctuel dans le chat, la question suivante est de savoir quel harnais d'ingénierie donne les résultats les plus fiables. Aux côtés de `pstack`, plusieurs workflows open source sont largement adoptés : `mattpocock/skills` de Matt Pocock (centré sur `/grill-me`), `obra/superpowers`, `garrytan/gstack`, `EveryInc/compound-engineering-plugin`, ainsi que des outils guidés par spécifications comme `github/spec-kit` et `BMAD-METHOD`.

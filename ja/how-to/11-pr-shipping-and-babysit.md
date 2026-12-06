@@ -1,3 +1,16 @@
+---
+title: "PR を出し、CI を監視し、安全にマージする"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第3部 · 並列協働・出荷とチーム定着"
+chapter: "14"
+canonical_html: "https://pstack.qiwihui.com/ja/how-to/11-pr-shipping-and-babysit.html"
+markdown_url: "https://pstack.qiwihui.com/ja/how-to/11-pr-shipping-and-babysit.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # PR を出し、CI を監視し、安全にマージする
 
 ローカルでテストが通ることは出荷の半分にすぎません。AI に単独で PR 作成、CI 監視、trunk へのマージまで任せると、実質的な検証を飛ばしたり、コンフリクトにぶつかった際に `force-push` を実行して履歴を上書きしたりすることがよくあります。

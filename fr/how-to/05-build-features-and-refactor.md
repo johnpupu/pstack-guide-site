@@ -1,3 +1,16 @@
+---
+title: "Développer des fonctionnalités et refactoriser en toute sécurité avec /poteto-mode"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie II · Développement quotidien et vérification"
+chapter: "08"
+canonical_html: "https://pstack.qiwihui.com/fr/how-to/05-build-features-and-refactor.html"
+markdown_url: "https://pstack.qiwihui.com/fr/how-to/05-build-features-and-refactor.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Développer des fonctionnalités et refactoriser en toute sécurité avec `/poteto-mode`
 
 Lorsque vous demandez directement à une IA d'ajouter une fonctionnalité ou de nettoyer du code ancien, elle écrit souvent de la logique avant d'avoir fixé les structures de données et les frontières des modules. Les nouvelles fonctionnalités finissent maintenues par des drapeaux booléens, et les refactorisations altèrent discrètement le comportement existant ou laissent des couches de compatibilité derrière elles.

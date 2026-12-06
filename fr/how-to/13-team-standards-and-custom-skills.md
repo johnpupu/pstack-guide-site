@@ -1,3 +1,16 @@
+---
+title: "Standards d'équipe et skills personnalisés"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie III · Collaboration parallèle, livraison et équipe"
+chapter: "16"
+canonical_html: "https://pstack.qiwihui.com/fr/how-to/13-team-standards-and-custom-skills.html"
+markdown_url: "https://pstack.qiwihui.com/fr/how-to/13-team-standards-and-custom-skills.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Standards d'équipe et skills personnalisés
 
 Corriger une IA dans le chat ne protège que la conversation en cours ; une nouvelle session reproduira exactement la même erreur. Un nouvel agent examine les fichiers qu'il ouvre et recopie les schémas voisins, si bien que les longues règles en prompt s'estompent rapidement.

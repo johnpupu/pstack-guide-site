@@ -94,8 +94,6 @@
     });
   });
 
-  var input = document.getElementById('search-input');
-  var resultsEl = document.getElementById('search-results');
   var indexData = null;
 
   function loadIndex() {
@@ -141,6 +139,21 @@
 
   bindSearch(input, resultsEl);
   bindSearch(mobInput, mobResults);
+
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var initQ = (params.get('q') || '').trim();
+    if (initQ) {
+      if (window.innerWidth <= 820 && mobBar && mobInput) {
+        mobBar.hidden = false;
+        mobInput.value = initQ;
+        mobInput.dispatchEvent(new Event('input'));
+      } else if (input) {
+        input.value = initQ;
+        input.dispatchEvent(new Event('input'));
+      }
+    }
+  } catch (e) {}
 
   if (mobToggle && mobBar && mobInput) {
     mobToggle.addEventListener('click', function () {

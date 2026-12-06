@@ -1,3 +1,16 @@
+---
+title: "프로젝트용 반복 실행 가능한 런타임 검증 스킬 구축"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "2부 · 일상 개발과 검증 루프"
+chapter: "10"
+canonical_html: "https://pstack.qiwihui.com/ko/how-to/07-build-runtime-verification.html"
+markdown_url: "https://pstack.qiwihui.com/ko/how-to/07-build-runtime-verification.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 프로젝트용 반복 실행 가능한 런타임 검증 스킬 구축
 
 새로운 AI 대화를 시작할 때마다 에이전트는 저장소를 처음 보는 것처럼 동작합니다. 로컬 서비스를 어떻게 띄우는지, 테스트 계정이 어디에 있는지, 실제 사용자 클릭이나 명령을 어떻게 시뮬레이션하는지 알지 못합니다. 그 결과 단위 테스트만 실행하고 멈추거나, 로컬 포트를 점유한 고아 프로세스를 남기는 경우가 잦습니다.

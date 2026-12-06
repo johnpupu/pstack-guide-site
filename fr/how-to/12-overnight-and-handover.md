@@ -1,3 +1,16 @@
+---
+title: "Exécutions autonomes nocturnes, mise en pause et passation"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie III · Collaboration parallèle, livraison et équipe"
+chapter: "15"
+canonical_html: "https://pstack.qiwihui.com/fr/how-to/12-overnight-and-handover.html"
+markdown_url: "https://pstack.qiwihui.com/fr/how-to/12-overnight-and-handover.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Exécutions autonomes nocturnes, mise en pause et passation
 
 Lorsque vous laissez une IA fonctionner seule pendant des heures, deux modes d'échec apparaissent rapidement. Sans condition de fin objective, elle s'arrête trop tôt avec un résultat insuffisant. Sinon, elle laisse des modifications partielles et non commitées qui obligent la session suivante à repartir de zéro.

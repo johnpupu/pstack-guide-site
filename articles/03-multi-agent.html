@@ -9,12 +9,20 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate - pstack 深度系列</title>
+  <title>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate - pstack 深度系列</title>
   <meta name="description" content="分清 /arena 竞优、/swarm 分片与 /interrogate 对抗审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="keywords" content="pstack, /poteto-mode, /setup-pstack, AI 编程工程化, AI coding agent, /arena, /swarm, /interrogate, /correct, Cursor, Claude Code, Antigravity" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="qiwihui" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="canonical" href="https://pstack.qiwihui.com/articles/03-multi-agent.html" />
-  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://pstack.qiwihui.com/llms.txt" />
+  <link rel="prev" href="https://pstack.qiwihui.com/articles/02-dev-debug-loop.html" />
+  <link rel="next" href="https://pstack.qiwihui.com/articles/04-principles-correct.html" />
+  <link rel="alternate" type="text/markdown" href="https://pstack.qiwihui.com/articles/03-multi-agent.md" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt (简体中文)" href="https://pstack.qiwihui.com/llms-zh.txt" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt (English)" href="https://pstack.qiwihui.com/llms.txt" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="pstack 工程实战手册" />
   <meta property="og:title" content="什么时候该上多代理：分清 /arena、/swarm 与 /interrogate - pstack 深度系列" />
@@ -22,12 +30,22 @@
   <meta property="og:url" content="https://pstack.qiwihui.com/articles/03-multi-agent.html" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:image" content="https://pstack.qiwihui.com/covers/03-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1376" />
+  <meta property="og:image:height" content="768" />
+  <meta property="og:image:alt" content="什么时候该上多代理：分清 /arena、/swarm 与 /interrogate" />
+  <meta property="article:published_time" content="2026-11-28" />
+  <meta property="article:modified_time" content="2026-12-06" />
+  <meta property="article:section" content="pstack 深度系列" />
+  <meta property="article:author" content="qiwihui" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@qiwihuix" />
   <meta name="twitter:creator" content="@qiwihuix" />
   <meta name="twitter:title" content="什么时候该上多代理：分清 /arena、/swarm 与 /interrogate - pstack 深度系列" />
   <meta name="twitter:description" content="分清 /arena 竞优、/swarm 分片与 /interrogate 对抗审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。" />
   <meta name="twitter:image" content="https://pstack.qiwihui.com/covers/03-cover.jpg" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "什么时候该上多代理：分清 /arena、/swarm 与 /interrogate", "description": "分清 /arena 竞优、/swarm 分片与 /interrogate 对抗审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。", "url": "https://pstack.qiwihui.com/articles/03-multi-agent.html", "inLanguage": "zh-Hans", "image": "https://pstack.qiwihui.com/covers/03-cover.jpg", "author": {"@type": "Person", "name": "qiwihui", "url": "https://qiwihui.com", "sameAs": ["https://qiwihui.com", "https://x.com/qiwihuix", "https://www.youtube.com/@hackchris"]}, "isPartOf": {"@type": "WebSite", "name": "pstack 工程实战手册", "url": "https://pstack.qiwihui.com/"}}</script>
+  <meta name="twitter:image:alt" content="什么时候该上多代理：分清 /arena、/swarm 与 /interrogate" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://pstack.qiwihui.com/#author","name":"qiwihui","alternateName":"Chris","url":"https://qiwihui.com","sameAs":["https://qiwihui.com","https://x.com/qiwihuix","https://www.youtube.com/@hackchris","https://buymeacoffee.com/qiwihui"]},{"@type":"SoftwareApplication","@id":"https://pstack.qiwihui.com/#pstack","name":"pstack","softwareVersion":"0.15.51","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows"},{"@type":"TechArticle","@id":"https://pstack.qiwihui.com/articles/03-multi-agent.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://pstack.qiwihui.com/articles/03-multi-agent.html"},"headline":"什么时候该上多代理：分清 /arena、/swarm 与 /interrogate","description":"分清 /arena 竞优、/swarm 分片与 /interrogate 对抗审查的边界，以及 Cloud Agents 与 worktree 的隔离取舍。","url":"https://pstack.qiwihui.com/articles/03-multi-agent.html","inLanguage":"zh-Hans","image":{"@type":"ImageObject","url":"https://pstack.qiwihui.com/covers/03-cover.jpg","width":1376,"height":768,"caption":"什么时候该上多代理：分清 /arena、/swarm 与 /interrogate"},"datePublished":"2026-11-28","dateModified":"2026-12-06","wordCount":2511,"timeRequired":"PT6M","keywords":"pstack, /poteto-mode, /setup-pstack, AI 编程工程化, AI coding agent, /arena, /swarm, /interrogate, /correct, Cursor, Claude Code, Antigravity","isAccessibleForFree":true,"author":{"@id":"https://pstack.qiwihui.com/#author"},"publisher":{"@id":"https://pstack.qiwihui.com/#author"},"about":{"@id":"https://pstack.qiwihui.com/#pstack"},"isPartOf":{"@type":"WebSite","name":"pstack 工程实战手册","url":"https://pstack.qiwihui.com/"},"encoding":{"@type":"MediaObject","contentUrl":"https://pstack.qiwihui.com/articles/03-multi-agent.md","encodingFormat":"text/markdown"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pstack 工程实战手册","item":"https://pstack.qiwihui.com/"},{"@type":"ListItem","position":2,"name":"深度系列文章","item":"https://pstack.qiwihui.com/#sec-articles"},{"@type":"ListItem","position":3,"name":"第 3 篇：什么时候该上多代理：分清 /arena、/swarm 与 /interrogate","item":"https://pstack.qiwihui.com/articles/03-multi-agent.html"}]}]}</script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -44,6 +62,13 @@
       --code-ink: #e2e8f0;
       --sidebar-w: 260px;
       --radius: 8px;
+      --coffee-bg: #ffdd00;
+      --coffee-bg-hover: #f5d000;
+      --coffee-ink: #1a1400;
+      --coffee-border: #d9b500;
+      --coffee-soft: #fff8db;
+      --coffee-soft-border: #e5c100;
+      --coffee-soft-ink: #6e4a00;
     }
     html[data-theme="dark"] {
       --bg: #0b1120;
@@ -58,6 +83,13 @@
       --ok: #4ade80;
       --code-bg: #020617;
       --code-ink: #e2e8f0;
+      --coffee-bg: #ffdd00;
+      --coffee-bg-hover: #ffe53b;
+      --coffee-ink: #1a1400;
+      --coffee-border: #e6c200;
+      --coffee-soft: rgba(255, 221, 0, 0.12);
+      --coffee-soft-border: rgba(255, 221, 0, 0.42);
+      --coffee-soft-ink: #ffe055;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -281,17 +313,87 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
-      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border: 1px solid var(--coffee-soft-border);
       border-radius: 999px;
-      background: var(--surface);
-      color: var(--sub);
-      font-size: 12.5px;
-      font-weight: 500;
+      background: var(--coffee-soft);
+      color: var(--coffee-soft-ink);
+      font-size: 13px;
+      font-weight: 600;
       line-height: 1.3;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
-    .support-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-    .support-btn svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.85; }
+    .support-btn:hover { border-color: var(--coffee-border); background: var(--coffee-bg); color: var(--coffee-ink); text-decoration: none; }
+    .support-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .coffee-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      background: var(--coffee-bg);
+      color: var(--coffee-ink);
+      border: 1px solid var(--coffee-border);
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .coffee-cta:hover { background: var(--coffee-bg-hover); color: var(--coffee-ink); text-decoration: none; }
+    .sidebar-coffee {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--coffee-bg);
+      color: var(--coffee-ink);
+      border: 1px solid var(--coffee-border);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .sidebar-coffee:hover { background: var(--coffee-bg-hover); color: var(--coffee-ink); text-decoration: none; }
+    .mobile-coffee {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--coffee-bg);
+      color: var(--coffee-ink);
+      border: 1px solid var(--coffee-border);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .mobile-coffee:hover { background: var(--coffee-bg-hover); color: var(--coffee-ink); text-decoration: none; }
+    .support-card {
+      margin: 32px 0 8px;
+      padding: 16px 18px;
+      border: 1px solid var(--coffee-soft-border);
+      border-radius: var(--radius);
+      background: var(--coffee-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .support-card-body { flex: 1 1 260px; min-width: 0; }
+    .support-card-title { font-size: 15.5px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .support-card-desc { margin: 0; font-size: 13.5px; color: var(--sub); line-height: 1.55; }
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--sub);
+    }
     @media (max-width: 960px) {
       .shell { display: block; }
       .mobile-bar { display: flex; }
@@ -311,6 +413,7 @@
     @media (max-width: 680px) {
       .article-nav { grid-template-columns: minmax(0, 1fr); }
       .site-footer { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .support-card { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -318,7 +421,10 @@
   <header class="mobile-bar">
     <button class="btn-ghost" id="drawer-open" type="button">目录</button>
     <strong>pstack 深度系列 · 第 3 篇</strong>
-    <button class="btn-ghost" id="theme-toggle-mobile" type="button">深浅色</button>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <a class="mobile-coffee" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer" aria-label="请作者喝杯咖啡" title="请作者喝杯咖啡"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>咖啡</span></a>
+      <button class="btn-ghost" id="theme-toggle-mobile" type="button">深浅色</button>
+    </div>
   </header>
   <div class="backdrop" id="backdrop"></div>
 
@@ -331,17 +437,18 @@
       <nav class="toc" id="toc">
         <a href="/">← 返回速查手册首页</a>
         <div class="toc-label">深度系列 (5 篇)</div>
-        <a href="/articles/01-architecture" class="">第 1 篇：为什么多开 AI 往往只产出更多垃圾</a>
-        <a href="/articles/02-dev-debug-loop" class="">第 2 篇：从编译通过到证明能跑</a>
-        <a href="/articles/03-multi-agent" class="active">第 3 篇：什么时候该上多代理</a>
-        <a href="/articles/04-principles-correct" class="">第 4 篇：24 条原则与 /correct</a>
-        <a href="/articles/05-shipping-autonomous" class="">第 5 篇：无人值守、安全合入与跨平台适配</a>
+        <a href="/articles/01-architecture.html" class="">第 1 篇：为什么多开 AI 往往只产出更多垃圾</a>
+        <a href="/articles/02-dev-debug-loop.html" class="">第 2 篇：从编译通过到证明能跑</a>
+        <a href="/articles/03-multi-agent.html" class="active">第 3 篇：什么时候该上多代理</a>
+        <a href="/articles/04-principles-correct.html" class="">第 4 篇：24 条原则与 /correct</a>
+        <a href="/articles/05-shipping-autonomous.html" class="">第 5 篇：无人值守、安全合入与跨平台适配</a>
         <div class="toc-label">本篇小节</div>
         <a href="#h2-1" class="sub-link">三种多代理模式对照</a>
         <a href="#h2-2" class="sub-link">`/arena`：同题竞标与精华融合</a>
         <a href="#h2-3" class="sub-link">`/swarm`：分片覆盖、竞速与严格汇总</a>
         <a href="#h2-4" class="sub-link">`/interrogate`：只保留“有运行证据的问题”</a>
       </nav>
+      <a class="sidebar-coffee" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>请作者喝杯咖啡</span></a>
       <div class="sidebar-foot">
         <span style="font-size:12px; color:var(--sub);">pstack 工程化系列</span>
         <button class="btn-ghost" id="theme-toggle-desktop" type="button">深浅色</button>
@@ -350,8 +457,16 @@
 
     <main class="main">
       <article class="content">
-        <a class="back-link" href="/#sec-articles">← 返回 pstack 原理与实践手册</a>
-        <img class="cover-img" src="/covers/03-cover.jpg" alt="什么时候该上多代理：分清 /arena、/swarm 与 /interrogate" />
+        <a class="back-link" href="/#sec-articles">← 返回 pstack 工程实战手册</a>
+        <img class="cover-img" src="/covers/03-cover.jpg" alt="什么时候该上多代理：分清 /arena、/swarm 与 /interrogate" width="1376" height="768" fetchpriority="high" decoding="async" />
+        <div class="article-meta">
+          <span class="badge">第 3 篇</span>
+          <span>约 6 分钟</span>
+          <span>·</span>
+          <time datetime="2026-12-06">更新于 2026-12-06</time>
+          <span>·</span>
+          <a data-md-mirror href="/articles/03-multi-agent.md">Markdown 原文</a>
+        </div>
         <h1>什么时候该上多代理：分清 /arena、/swarm 与 /interrogate</h1>
         <p>多代理协作翻车，往往不是模型不够聪明，而是把“比方案”“分片干活”和“找茬审查”三件完全不同的事混在了一起，或者让多个代理共用同一个分支互相覆盖文件。</p>
 <p><code>pstack</code> 将多代理模式严格拆成三个独立技能：<code>/arena</code>、<code>/swarm</code> 和 <code>/interrogate</code>。它们各自解决不同阶段的工程问题，且在隔离机制和输出处理上有明确边界。</p>
@@ -371,10 +486,19 @@
 <p>在 <code>/interrogate</code> 里，不同模型往往能抓到不同类型的边界 Bug，所以它跳过 <code>/arena</code> 的选基座和融合步骤，把所有被运行证据坐实的问题全部保留给开发者处理。</p>
 <p>下一篇，我们看 <code>pstack</code> 的 24 条工程原则如何作为纠偏词表使用，以及 <code>/correct</code> 如何把一次性纠偏固化成仓库的永久防线。</p>
 
+        <aside class="support-card" aria-label="请作者喝杯咖啡">
+          <div class="support-card-body">
+            <div class="support-card-title">觉得这篇拆解有帮助？</div>
+            <p class="support-card-desc">pstack 深度系列与 23 章实践手册均免费开放阅读。如果省下了你的排障或选型时间，欢迎请作者喝杯咖啡。</p>
+          </div>
+          <a class="coffee-cta" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>请作者喝杯咖啡</span></a>
+        </aside>
+
         <nav class="article-nav" aria-label="上下篇导航">
-          <a class="nav-card" href="/articles/02-dev-debug-loop"><span class="nav-dir">← 上一篇</span><span class="nav-title">从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a>
-          <a class="nav-card" href="/articles/04-principles-correct"><span class="nav-dir">下一篇 →</span><span class="nav-title">24 条原则与 /correct：把一次纠偏变成永久防线</span></a>
+          <a class="nav-card" href="/articles/02-dev-debug-loop.html"><span class="nav-dir">← 上一篇</span><span class="nav-title">从编译通过到证明能跑：pstack 的单任务开发与排障流程</span></a>
+          <a class="nav-card" href="/articles/04-principles-correct.html"><span class="nav-dir">下一篇 →</span><span class="nav-title">24 条原则与 /correct：把一次纠偏变成永久防线</span></a>
         </nav>
+
         <footer class="site-footer">
           <div class="site-footer-links">
             <span>作者与维护：</span>
@@ -384,7 +508,7 @@
             <span class="footer-sep" aria-hidden="true">·</span>
             <a href="https://www.youtube.com/@hackchris" target="_blank" rel="noopener noreferrer">YouTube (@hackchris)</a>
           </div>
-          <a class="support-btn" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>请作者喝杯咖啡</span></a>
+          <a class="support-btn" href="https://buymeacoffee.com/qiwihui" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h8.2v3.8a3.2 3.2 0 01-3.2 3.2H6.2A3.2 3.2 0 013 10.3V6.5z"/><path d="M11.2 7.5h1.5a1.5 1.5 0 010 3h-1.5"/><path d="M5.5 3.5c0-.8.7-1.1.7-1.8M8.3 3.5c0-.8.7-1.1.7-1.8"/></svg><span>请作者喝杯咖啡</span></a>
         </footer>
       </article>
     </main>

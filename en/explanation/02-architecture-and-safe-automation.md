@@ -1,3 +1,16 @@
+---
+title: "Architecture, adapters, and safe automation"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part III · Parallel Collaboration, Shipping & Team Rollout"
+chapter: "17"
+canonical_html: "https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.html"
+markdown_url: "https://pstack.qiwihui.com/en/explanation/02-architecture-and-safe-automation.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Architecture, adapters, and safe automation
 
 Understanding how `pstack` works under the hood comes down to three ideas: how the router protects a finite context window, how model routing and host adapters keep workflows portable across tools, and why engineering memory must live in the codebase before unattended automation becomes safe.

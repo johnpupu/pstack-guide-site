@@ -1,3 +1,16 @@
+---
+title: "검증이 확장보다 먼저인 이유"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "1부 · 시작하기와 핵심 원칙"
+chapter: "04"
+canonical_html: "https://pstack.qiwihui.com/ko/explanation/01-why-verification-precedes-scale.html"
+markdown_url: "https://pstack.qiwihui.com/ko/explanation/01-why-verification-precedes-scale.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 검증이 확장보다 먼저인 이유
 
 AI 코딩 도구를 처음 접할 때 많은 사람이 비슷한 직관을 떠올립니다. 에이전트 하나가 코드를 빠르게 작성한다면, 다섯 개나 열 개를 병렬로 돌리면 전달 속도가 몇 배로 빨라질 것이라는 생각입니다. 하지만 검증 게이트 없이 병렬 에이전트를 늘리면 정반대의 결과가 나옵니다. 변경된 줄 수만 늘어나서 모든 줄을 직접 리뷰하고, 숨겨진 버그를 추적하고, 실패한 재작성을 정리하는 수작업이 몇 배로 불어납니다.

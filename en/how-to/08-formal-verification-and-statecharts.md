@@ -1,3 +1,16 @@
+---
+title: "Catch concurrency and state machine bugs with formal verification and statecharts"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part II · Daily Engineering & Verification Workflows"
+chapter: "11"
+canonical_html: "https://pstack.qiwihui.com/en/how-to/08-formal-verification-and-statecharts.html"
+markdown_url: "https://pstack.qiwihui.com/en/how-to/08-formal-verification-and-statecharts.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Catch concurrency and state machine bugs with formal verification and statecharts
 
 Unit tests and live verification cover the paths you actively drive. Concurrency bugs such as two requests deducting the same item's inventory into negative stock, or a job lease expiring mid-write, rarely reproduce reliably in routine tests.

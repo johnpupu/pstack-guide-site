@@ -1,3 +1,16 @@
+---
+title: "Architektur, Adapter und sichere Automatisierung"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil III · Parallele Arbeit, Auslieferung & Team-Betrieb"
+chapter: "17"
+canonical_html: "https://pstack.qiwihui.com/de/explanation/02-architecture-and-safe-automation.html"
+markdown_url: "https://pstack.qiwihui.com/de/explanation/02-architecture-and-safe-automation.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Architektur, Adapter und sichere Automatisierung
 
 Zu verstehen, wie `pstack` unter der Haube arbeitet, läuft auf drei Grundgedanken hinaus: wie der Router ein begrenztes Kontextfenster schützt, wie Modell-Routing und Host-Adapter Workflows werkzeugübergreifend portabel halten und warum technisches Wissen zuerst in der Codebasis verankert sein muss, bevor unbeaufsichtigte Automatisierung sicher wird.

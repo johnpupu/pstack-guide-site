@@ -1,3 +1,16 @@
+---
+title: "専門リファレンス・クロスホスト設定・用語集"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第4部 · 全量リファレンスと用語集"
+chapter: "23"
+canonical_html: "https://pstack.qiwihui.com/ja/reference/04-specialized-reference-and-glossary.html"
+markdown_url: "https://pstack.qiwihui.com/ja/reference/04-specialized-reference-and-glossary.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # 専門リファレンス・クロスホスト設定・用語集
 
 このページでは、参照頻度の高い5つのリファレンスをまとめています。`/typescript-best-practices` の16の TypeScript エンジニアリングルール、`/statechart` の TLA+・Pele・Lean 4 のフラグと終了コード、`/make-bot-ui` の Webhook と Tailscale 配線、ハンドブック用語集、そして Cursor・Claude Code・Antigravity 向けのクロスホスト導入・アップグレード一覧表です。

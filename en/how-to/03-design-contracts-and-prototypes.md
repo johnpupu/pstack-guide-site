@@ -1,3 +1,16 @@
+---
+title: "Lock down contracts, architecture, and prototypes before coding"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part II · Daily Engineering & Verification Workflows"
+chapter: "06"
+canonical_html: "https://pstack.qiwihui.com/en/how-to/03-design-contracts-and-prototypes.html"
+markdown_url: "https://pstack.qiwihui.com/en/how-to/03-design-contracts-and-prototypes.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Lock down contracts, architecture, and prototypes before coding
 
 When designing a new module or cross-boundary change, teams usually fall into one of two traps: accepting the first structure the agent invents, or polishing a text-only proposal untouched by runnable code.

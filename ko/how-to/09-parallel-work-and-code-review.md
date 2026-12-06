@@ -1,3 +1,16 @@
+---
+title: "병렬 개발과 다각도 코드 리뷰"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "3부 · 병렬 협업, 배포와 팀 도입"
+chapter: "12"
+canonical_html: "https://pstack.qiwihui.com/ko/how-to/09-parallel-work-and-code-review.html"
+markdown_url: "https://pstack.qiwihui.com/ko/how-to/09-parallel-work-and-code-review.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 병렬 개발과 다각도 코드 리뷰
 
 단일 AI가 하나의 사고 흐름만 따라 코드를 작성하면 첫 단계에서 잘못된 구조를 고르거나, 당장 눈앞의 오류만 고치다가 하위 부작용을 놓치는 일이 잦습니다. 독립적으로 병렬 실행되는 여러 에이전트에 작업을 나누면 설계 사각지대를 훨씬 일찍 드러낼 수 있습니다.

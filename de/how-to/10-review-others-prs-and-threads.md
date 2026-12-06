@@ -1,3 +1,16 @@
+---
+title: "PRs von Teammitgliedern reviewen und menschliche Review-Threads bearbeiten"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil III · Parallele Arbeit, Auslieferung & Team-Betrieb"
+chapter: "13"
+canonical_html: "https://pstack.qiwihui.com/de/how-to/10-review-others-prs-and-threads.html"
+markdown_url: "https://pstack.qiwihui.com/de/how-to/10-review-others-prs-and-threads.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # PRs von Teammitgliedern reviewen und menschliche Review-Threads bearbeiten
 
 Das Review fremder PRs scheitert meistens auf eine von zwei Arten. Entweder überfliegen Sie den Diff, geben ihn frei, weil er plausibel aussieht, und lassen eine subtile Regression in den Trunk. Oder Sie reagieren auf jeden Review-Kommentar in Ihrem eigenen PR, ohne zuerst den Code zu prüfen, und häufen defensive Patches für Fehlalarme an.

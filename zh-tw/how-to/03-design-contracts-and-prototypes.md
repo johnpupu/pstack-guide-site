@@ -1,3 +1,16 @@
+---
+title: "在寫正式程式碼前鎖定契約、架構與原型"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第二部分 · 日常開發與驗證閉環"
+chapter: "06"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/how-to/03-design-contracts-and-prototypes.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/how-to/03-design-contracts-and-prototypes.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 在寫正式程式碼前鎖定契約、架構與原型
 
 設計新模組或跨邊界改動時，最常見的兩個誤區正好相反：一種是照單全收 Agent 想到的第一個結構，另一種是脫離可執行程式碼、只在純文字方案裡空談風險。

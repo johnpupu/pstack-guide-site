@@ -1,3 +1,16 @@
+---
+title: "24개 엔지니어링 원칙 레퍼런스"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "4부 · 전체 레퍼런스 및 용어집"
+chapter: "22"
+canonical_html: "https://pstack.qiwihui.com/ko/reference/03-principles-reference.html"
+markdown_url: "https://pstack.qiwihui.com/ko/reference/03-principles-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 24개 엔지니어링 원칙 레퍼런스
 
 `pstack`(`v0.15.51`)에서 엔지니어링 원칙은 단계별 Playbook 체크리스트나 독립 실행형 Skill 도구가 아니라 의사결정 규칙입니다. 작업이 해당하는 판단 지점에 도달하면 `/poteto-mode`가 각 원칙을 온디맨드로 로드합니다. 에이전트는 행동하기 전에 해당 원칙의 `SKILL.md` 전체를 읽고 제약을 따르며, 답변에서 어떤 원칙이 어떤 결정을 바꾸었는지 명시합니다.

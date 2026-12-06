@@ -1,3 +1,16 @@
+---
+title: "Why Verification Precedes Scale"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part I · Getting Started & Core Mental Model"
+chapter: "04"
+canonical_html: "https://pstack.qiwihui.com/en/explanation/01-why-verification-precedes-scale.html"
+markdown_url: "https://pstack.qiwihui.com/en/explanation/01-why-verification-precedes-scale.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Why Verification Precedes Scale
 
 When people first try AI coding tools, many share a common intuition: if one agent writes code fast, running five or ten in parallel should multiply delivery speed. Without a verification gate, adding more parallel agents produces the opposite result. You get more changed lines, which multiplies the manual work of reviewing every line, tracking down hidden bugs, and cleaning up failed rewrites.

@@ -1,3 +1,16 @@
+---
+title: "엔드투엔드 기능 구현 워크스루: 컨텍스트 정렬부터 PR 머지까지"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "1부 · 시작하기와 핵심 원칙"
+chapter: "02"
+canonical_html: "https://pstack.qiwihui.com/ko/tutorials/02-end-to-end-feature-walkthrough.html"
+markdown_url: "https://pstack.qiwihui.com/ko/tutorials/02-end-to-end-feature-walkthrough.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 엔드투엔드 기능 구현 워크스루: 컨텍스트 정렬부터 PR 머지까지
 
 단일 엔드포인트 작업을 마쳤다면, 다음 단계는 여러 모듈에 걸친 실제 기능에 `pstack`을 적용하는 것입니다. 규모가 큰 작업에서 가장 흔한 실수는 AI에게 곧바로 코드 작성을 요청하는 것입니다. 컨텍스트를 맞추지 않거나 상호작용을 검증하지 않은 채 진행하면, 모든 수정이 리뷰하기 어렵고 깨지기 쉬운 거대한 PR 하나로 몰리게 됩니다.

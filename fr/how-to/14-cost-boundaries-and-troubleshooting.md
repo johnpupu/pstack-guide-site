@@ -1,3 +1,16 @@
+---
+title: "Limites de coût, mises à niveau et FAQ de dépannage"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie III · Collaboration parallèle, livraison et équipe"
+chapter: "19"
+canonical_html: "https://pstack.qiwihui.com/fr/how-to/14-cost-boundaries-and-troubleshooting.html"
+markdown_url: "https://pstack.qiwihui.com/fr/how-to/14-cost-boundaries-and-troubleshooting.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Limites de coût, mises à niveau et FAQ de dépannage
 
 `pstack` échange davantage de jetons et de temps d'horloge contre des sous-agents, une vérification indépendante et des panels de revue multi-modèles. Lancer tout le workflow pour un correctif d'une ligne consomme du quota et vous ralentit sans bénéfice.

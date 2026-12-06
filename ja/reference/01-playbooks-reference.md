@@ -1,3 +1,16 @@
+---
+title: "全 22 チェックリストの Playbook クイックリファレンス"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第4部 · 全量リファレンスと用語集"
+chapter: "20"
+canonical_html: "https://pstack.qiwihui.com/ja/reference/01-playbooks-reference.html"
+markdown_url: "https://pstack.qiwihui.com/ja/reference/01-playbooks-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # 全 22 チェックリストの Playbook クイックリファレンス
 
 `/poteto-mode` は `pstack` における主要なタスクの起点です。リクエストを送信すると、エージェントは 22 種類の組み込みチェックリスト（Playbook）から該当するものを選択し、手順を To-Do リストに読み込んで順番に実行します。このリファレンスでは、全 22 個の Playbook を 5 つのエンジニアリング段階に整理し、トリガー条件、主要手順、検証ゲート、成果物、および関連するシナリオガイドを確認できるようにしています。

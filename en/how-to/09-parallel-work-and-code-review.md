@@ -1,3 +1,16 @@
+---
+title: "Parallel development and multi-angle code review"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part III · Parallel Collaboration, Shipping & Team Rollout"
+chapter: "12"
+canonical_html: "https://pstack.qiwihui.com/en/how-to/09-parallel-work-and-code-review.html"
+markdown_url: "https://pstack.qiwihui.com/en/how-to/09-parallel-work-and-code-review.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Parallel development and multi-angle code review
 
 When a single AI writes code along one line of thought, it often picks the wrong structure at the first step or fixes an immediate error while missing downstream side effects. Splitting work across independent agents running in parallel exposes design blind spots earlier.

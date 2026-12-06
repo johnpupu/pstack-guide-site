@@ -1,3 +1,16 @@
+---
+title: "Quickstart: install, configure, and run your first verified task"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part I · Getting Started & Core Mental Model"
+chapter: "01"
+canonical_html: "https://pstack.qiwihui.com/en/tutorials/01-first-verified-task.html"
+markdown_url: "https://pstack.qiwihui.com/en/tutorials/01-first-verified-task.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Quickstart: install, configure, and run your first verified task
 
 When you first use AI to write code, it often edits a file and declares the job done. Sometimes it only checks that the code compiles, and the endpoint still fails on real requests. `pstack` enforces a default workflow that defines data structures first, keeps changes minimal, and verifies the code in a live environment. This tutorial walks you through three tasks: installing the plugin, configuring model budgets with `/setup-pstack`, and running your first verified API task with `/poteto-mode`.

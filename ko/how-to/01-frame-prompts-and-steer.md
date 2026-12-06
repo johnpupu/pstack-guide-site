@@ -1,3 +1,16 @@
+---
+title: "/poteto-mode 시작, 프롬프트 구체화 및 실행 중 방향 수정하기"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "1부 · 시작하기와 핵심 원칙"
+chapter: "03"
+canonical_html: "https://pstack.qiwihui.com/ko/how-to/01-frame-prompts-and-steer.html"
+markdown_url: "https://pstack.qiwihui.com/ko/how-to/01-frame-prompts-and-steer.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # `/poteto-mode` 시작, 프롬프트 구체화 및 실행 중 방향 수정하기
 
 사람들이 AI에게 프롬프트를 줄 때 자주 저지르는 실수는 크게 두 가지입니다. 너무 모호하게 말하거나, 반대로 모든 단계를 지나치게 세세하게 지시하는 것입니다. "이것 좀 최적화해 줘"라고만 하면 에이전트가 인수 기준을 추측하게 되고, 단계와 스킬 순서를 하드코딩하면 내장된 playbook 게이트가 깨집니다. 이 가이드에서는 `/poteto-mode`를 켜야 할 때, 실행 토큰을 쓰지 않고 `/poteto-help`에 묻는 방법, 코딩 전에 프롬프트를 다듬는 방법, 그리고 한 문장으로 실행 방향을 교정하는 방법을 다룹니다.

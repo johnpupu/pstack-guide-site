@@ -1,3 +1,16 @@
+---
+title: "Créer des skills de vérification à l'exécution reproductibles pour votre projet"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie II · Développement quotidien et vérification"
+chapter: "10"
+canonical_html: "https://pstack.qiwihui.com/fr/how-to/07-build-runtime-verification.html"
+markdown_url: "https://pstack.qiwihui.com/fr/how-to/07-build-runtime-verification.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Créer des skills de vérification à l'exécution reproductibles pour votre projet
 
 À chaque nouvelle conversation avec une IA, l'agent agit comme s'il découvrait votre dépôt pour la première fois. Il ignore comment démarrer les services locaux, d'où viennent les comptes de test ou comment simuler des clics et des commandes utilisateur réels. En conséquence, il s'arrête souvent après avoir exécuté les tests unitaires ou laisse des processus orphelins bloquer des ports locaux.

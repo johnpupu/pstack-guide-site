@@ -1,3 +1,16 @@
+---
+title: "快速上手：安裝、設定與首個帶驗證的任務"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第一部分 · 起步與核心方法"
+chapter: "01"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/tutorials/01-first-verified-task.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 快速上手：安裝、設定與首個帶驗證的任務
 
 初次讓 AI 輔助寫程式碼時，最常見的問題是它改完檔案就宣布「完成」，或者只跑通了編譯就交差，結果介面在真實請求裡依然報錯。`pstack` 把「先定資料結構、寫最小改動、再在真實環境裡跑通驗證」固定成預設流程。這篇教學帶你完成三件事：安裝外掛、用 `/setup-pstack` 配好模型預算，以及用 `/poteto-mode` 跑通第一個帶實測驗收的日常 API 任務。

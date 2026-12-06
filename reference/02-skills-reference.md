@@ -1,3 +1,16 @@
+---
+title: "36 个 Skill 与 2 个内置 Agent 全量速查表"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第四部分 · 全量速查与技术参考"
+chapter: "21"
+canonical_html: "https://pstack.qiwihui.com/reference/02-skills-reference.html"
+markdown_url: "https://pstack.qiwihui.com/reference/02-skills-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 36 个 Skill 与 2 个内置 Agent 全量速查表
 
 本速查表基于本地 `pstack` 插件源码（`v0.15.51`）整理，涵盖全部 36 个非原则类 Skill（可按需调用的任务指令包）与 2 个内置 Agent（由主会话派发执行的子代理）。文中 24 条 `principle-*` 编码原则属于单条约束规则，由 `/poteto-mode` 在执行中按需引用，不计入这 36 个工具型 Skill。

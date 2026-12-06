@@ -1,3 +1,16 @@
+---
+title: "Autonome Läufe über Nacht, Pausieren und Übergabe"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil III · Parallele Arbeit, Auslieferung & Team-Betrieb"
+chapter: "15"
+canonical_html: "https://pstack.qiwihui.com/de/how-to/12-overnight-and-handover.html"
+markdown_url: "https://pstack.qiwihui.com/de/how-to/12-overnight-and-handover.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Autonome Läufe über Nacht, Pausieren und Übergabe
 
 Wenn du eine KI stundenlang eigenständig arbeiten lässt, zeigen sich zwei Fehlerbilder schnell. Ohne objektive Abschlussbedingung bricht sie früh mit einem schwachen Ergebnis ab. Oder sie hinterlässt halb fertige, nicht committete Änderungen, sodass die nächste Sitzung von vorn beginnen muss.

@@ -1,3 +1,16 @@
+---
+title: "주류 AI 엔지니어링 워크플로와 pstack 비교"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "3부 · 병렬 협업, 배포와 팀 도입"
+chapter: "18"
+canonical_html: "https://pstack.qiwihui.com/ko/explanation/03-comparing-ai-engineering-workflows.html"
+markdown_url: "https://pstack.qiwihui.com/ko/explanation/03-comparing-ai-engineering-workflows.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 주류 AI 엔지니어링 워크플로와 `pstack` 비교
 
 팀이 즉흥적인 채팅 프롬프팅 단계를 넘어서면 다음 질문은 어떤 엔지니어링 하네스가 가장 안정적인 결과를 내는가입니다. `pstack` 외에도 여러 오픈소스 워크플로가 널리 쓰이고 있습니다. Matt Pocock의 `mattpocock/skills` (`/grill-me` 중심), `obra/superpowers`, `garrytan/gstack`, `EveryInc/compound-engineering-plugin`, 그리고 `github/spec-kit`이나 `BMAD-METHOD` 같은 명세 기반 도구들입니다.

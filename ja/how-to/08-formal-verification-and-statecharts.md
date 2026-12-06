@@ -1,3 +1,16 @@
+---
+title: "形式検証とステートチャートで並行処理と状態機械のバグを捉える"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第2部 · 日常開発と検証ループ"
+chapter: "11"
+canonical_html: "https://pstack.qiwihui.com/ja/how-to/08-formal-verification-and-statecharts.html"
+markdown_url: "https://pstack.qiwihui.com/ja/how-to/08-formal-verification-and-statecharts.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # 形式検証とステートチャートで並行処理と状態機械のバグを捉える
 
 ユニットテストや実機検証でカバーできるのは、能動的に動かした実行パスだけです。2 つのリクエストが同じ商品の在庫を同時に引き落としてマイナス在庫になる問題や、書き込みの途中でジョブのリース期限が切れる問題のような並行処理バグは、通常のテストでは安定して再現しません。

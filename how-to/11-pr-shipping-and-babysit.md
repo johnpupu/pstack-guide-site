@@ -1,3 +1,16 @@
+---
+title: "提交 PR、看护流水线与安全合入"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第三部分 · 并行协作、交付与团队落地"
+chapter: "14"
+canonical_html: "https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.html"
+markdown_url: "https://pstack.qiwihui.com/how-to/11-pr-shipping-and-babysit.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 提交 PR、看护流水线与安全合入
 
 本地跑通测试只是交付的一半。让 AI 直接开 PR、盯 CI 并合入主干时，它常会跳过真实验证，或在遇到冲突时擅自强推覆盖历史。

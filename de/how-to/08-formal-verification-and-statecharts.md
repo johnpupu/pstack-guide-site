@@ -1,3 +1,16 @@
+---
+title: "Nebenläufigkeits- und Zustandsautomaten-Bugs mit formaler Verifikation und Statecharts abfangen"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil II · Entwicklungsalltag & Verifikation"
+chapter: "11"
+canonical_html: "https://pstack.qiwihui.com/de/how-to/08-formal-verification-and-statecharts.html"
+markdown_url: "https://pstack.qiwihui.com/de/how-to/08-formal-verification-and-statecharts.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Nebenläufigkeits- und Zustandsautomaten-Bugs mit formaler Verifikation und Statecharts abfangen
 
 Unit-Tests und Live-Verifikation decken die Pfade ab, die Sie aktiv ansteuern. Nebenläufigkeitsfehler, etwa zwei Anfragen, die denselben Lagerbestand in den negativen Bereich buchen, oder ein Job-Lease, das mitten im Schreibvorgang abläuft, lassen sich in Routinetests nur selten zuverlässig reproduzieren.

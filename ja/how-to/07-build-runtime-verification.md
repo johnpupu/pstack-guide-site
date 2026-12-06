@@ -1,3 +1,16 @@
+---
+title: "再現可能なランタイム検証スキルをプロジェクト向けに構築する"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第2部 · 日常開発と検証ループ"
+chapter: "10"
+canonical_html: "https://pstack.qiwihui.com/ja/how-to/07-build-runtime-verification.html"
+markdown_url: "https://pstack.qiwihui.com/ja/how-to/07-build-runtime-verification.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # 再現可能なランタイム検証スキルをプロジェクト向けに構築する
 
 新しい AI 会話を始めるたびに、エージェントはリポジトリを初めて見るかのように振る舞います。ローカルサービスの起動方法やテストアカウントの取得先、実際のユーザー操作やコマンドの実行手順を知りません。そのため、ユニットテストの実行だけで止まったり、ローカルポートを占有したままの孤立プロセスを残したりしがちです。

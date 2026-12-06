@@ -13,7 +13,16 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: Google-Extended
@@ -22,5 +31,23 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://pstack.qiwihui.com/sitemap.xml
 # LLMs-Txt: https://pstack.qiwihui.com/llms.txt
+# LLMs-Txt-ZH: https://pstack.qiwihui.com/llms-zh.txt
+# LLMs-Full: https://pstack.qiwihui.com/llms-full.txt
+# LLMs-Full-ZH: https://pstack.qiwihui.com/llms-full-zh.txt

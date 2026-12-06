@@ -1,3 +1,16 @@
+---
+title: "Build features and refactor safely with /poteto-mode"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part II · Daily Engineering & Verification Workflows"
+chapter: "08"
+canonical_html: "https://pstack.qiwihui.com/en/how-to/05-build-features-and-refactor.html"
+markdown_url: "https://pstack.qiwihui.com/en/how-to/05-build-features-and-refactor.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Build features and refactor safely with `/poteto-mode`
 
 When you ask an AI directly to add a feature or clean up old code, it often writes logic before settling data structures and module boundaries. New features end up held together by boolean flags, and refactors quietly alter existing behavior or leave compatibility shims behind.

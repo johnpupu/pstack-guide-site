@@ -1,3 +1,16 @@
+---
+title: "接手陌生代码库、查清归属与历史取舍"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第二部分 · 日常开发与验证闭环"
+chapter: "05"
+canonical_html: "https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.html"
+markdown_url: "https://pstack.qiwihui.com/how-to/02-understand-unfamiliar-code.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 接手陌生代码库、查清归属与历史取舍
 
 在不理解代码的情况下直接修改，最容易把隐蔽回归带进主干。这件事对人和 Agent 都一样。AI 写错代码通常只有两种原因：误解了你的意图，或者缺少上下文就贸然下笔。澄清意图的方法见[写清任务提示与中途纠偏](01-frame-prompts-and-steer.md)；本文解决第二个问题，教你用 `pstack` 的五个只读理解技能摸清陌生代码、代码归属与历史取舍。

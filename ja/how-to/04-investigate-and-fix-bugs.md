@@ -1,3 +1,16 @@
+---
+title: "/poteto-mode でバグを調査して修正する"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第2部 · 日常開発と検証ループ"
+chapter: "07"
+canonical_html: "https://pstack.qiwihui.com/ja/how-to/04-investigate-and-fix-bugs.html"
+markdown_url: "https://pstack.qiwihui.com/ja/how-to/04-investigate-and-fix-bugs.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # `/poteto-mode` でバグを調査して修正する
 
 AI に直接バグ修正を頼むと、数行のコードを読んだだけで原因を推測し、null チェックのパッチを当てて済ませることがよくあります。こうしたパッチは表面上のエラーを止めますが、本当の問題を隠してしまいます。

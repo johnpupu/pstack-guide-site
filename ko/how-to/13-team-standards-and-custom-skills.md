@@ -1,3 +1,16 @@
+---
+title: "팀 표준과 맞춤 스킬"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "3부 · 병렬 협업, 배포와 팀 도입"
+chapter: "16"
+canonical_html: "https://pstack.qiwihui.com/ko/how-to/13-team-standards-and-custom-skills.html"
+markdown_url: "https://pstack.qiwihui.com/ko/how-to/13-team-standards-and-custom-skills.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 팀 표준과 맞춤 스킬
 
 채팅에서 AI를 교정하는 것은 현재 대화만 보호할 뿐이며, 새 세션을 열면 똑같은 실수가 반복됩니다. 새 에이전트는 자신이 연 파일을 보고 주변 패턴을 모방하므로 긴 프롬프트 규칙은 빠르게 희석됩니다.

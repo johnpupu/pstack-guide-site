@@ -1,3 +1,16 @@
+---
+title: "Wiederholbare Laufzeit-Verifikations-Skills für Ihr Projekt erstellen"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil II · Entwicklungsalltag & Verifikation"
+chapter: "10"
+canonical_html: "https://pstack.qiwihui.com/de/how-to/07-build-runtime-verification.html"
+markdown_url: "https://pstack.qiwihui.com/de/how-to/07-build-runtime-verification.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Wiederholbare Laufzeit-Verifikations-Skills für Ihr Projekt erstellen
 
 Bei jeder neuen KI-Konversation verhält sich der Agent so, als sähe er Ihr Repository zum ersten Mal. Er weiß nicht, wie lokale Dienste gestartet werden, woher Testkonten stammen oder wie sich echte Benutzerklicks und Befehle simulieren lassen. Häufig bricht er deshalb nach den Unit-Tests ab oder hinterlässt verwaiste Prozesse, die lokale Ports blockieren.

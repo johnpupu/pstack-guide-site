@@ -1,3 +1,16 @@
+---
+title: "낯선 코드베이스, 오너십, 설계 이력 이해하기"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "2부 · 일상 개발과 검증 루프"
+chapter: "05"
+canonical_html: "https://pstack.qiwihui.com/ko/how-to/02-understand-unfamiliar-code.html"
+markdown_url: "https://pstack.qiwihui.com/ko/how-to/02-understand-unfamiliar-code.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 낯선 코드베이스, 오너십, 설계 이력 이해하기
 
 내용을 잘 모르는 코드를 수정하는 것은 미묘한 회귀 버그(regression)를 만드는 가장 빠른 지름길이며, 이는 사람과 에이전트 모두에게 해당합니다. AI의 코드 수정이 실패하는 이유는 보통 두 가지 중 하나입니다. 에이전트가 사용자의 목표를 잘못 해석했거나, 충분한 맥락 없이 행동에 옮겼기 때문입니다. [프롬프트 구조화 및 작업 방향 조율하기](01-frame-prompts-and-steer.md)에서 첫 번째 문제를 다룬다면, 이 가이드에서는 `pstack`의 다섯 가지 읽기 전용 이해 스킬을 통해 두 번째 문제를 해결합니다.

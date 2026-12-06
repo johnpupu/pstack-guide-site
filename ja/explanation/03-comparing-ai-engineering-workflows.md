@@ -1,3 +1,16 @@
+---
+title: "pstack と主流 AI エンジニアリングワークフローの比較"
+lang: "ja"
+version: "pstack v0.15.51"
+part: "第3部 · 並列協働・出荷とチーム定着"
+chapter: "18"
+canonical_html: "https://pstack.qiwihui.com/ja/explanation/03-comparing-ai-engineering-workflows.html"
+markdown_url: "https://pstack.qiwihui.com/ja/explanation/03-comparing-ai-engineering-workflows.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ja/llms.txt"
+---
+
 # `pstack` と主流 AI エンジニアリングワークフローの比較
 
 チームがその場しのぎのチャットプロンプティングから脱却した次に問われるのは、どのエンジニアリングハーネスが最も信頼できる結果をもたらすかです。`pstack` と並び、いくつかのオープンソースワークフローが広く採用されています。Matt Pocock 氏の `mattpocock/skills`（`/grill-me` を中心とする）、`obra/superpowers`、`garrytan/gstack`、`EveryInc/compound-engineering-plugin`、そして `github/spec-kit` や `BMAD-METHOD` のような仕様駆動ツールです。

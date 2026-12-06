@@ -1,3 +1,16 @@
+---
+title: "為專案建立可重複執行的執行期驗證 Skill"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第二部分 · 日常開發與驗證閉環"
+chapter: "10"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/how-to/07-build-runtime-verification.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/how-to/07-build-runtime-verification.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 為專案建立可重複執行的執行期驗證 Skill
 
 每次開啟新的 AI 對話，Agent 都像第一次接手這個儲存庫：不知道怎麼啟動本機服務、不知道測試帳號從哪來、也不清楚怎樣模擬真實使用者點擊或執行命令。結果它往往只跑單元測試就交差，或者在本機留下一堆佔著連接埠的孤兒行程。

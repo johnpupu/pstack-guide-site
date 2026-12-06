@@ -1,3 +1,16 @@
+---
+title: "Start /poteto-mode, sharpen prompts, and steer mid-run"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part I · Getting Started & Core Mental Model"
+chapter: "03"
+canonical_html: "https://pstack.qiwihui.com/en/how-to/01-frame-prompts-and-steer.html"
+markdown_url: "https://pstack.qiwihui.com/en/how-to/01-frame-prompts-and-steer.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Start `/poteto-mode`, sharpen prompts, and steer mid-run
 
 Two common mistakes show up when people prompt an AI: being too vague or micromanaging every step. Saying only "optimize this" forces the agent to guess acceptance criteria, while hardcoding steps and skill order breaks built-in playbook gates. This guide covers when to turn on `/poteto-mode`, how to ask `/poteto-help` without spending execution tokens, how to sharpen prompts before coding, and how to course-correct in one sentence.

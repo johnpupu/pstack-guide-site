@@ -1,3 +1,16 @@
+---
+title: "PRs ausliefern, CI begleiten und sicher mergen"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil III · Parallele Arbeit, Auslieferung & Team-Betrieb"
+chapter: "14"
+canonical_html: "https://pstack.qiwihui.com/de/how-to/11-pr-shipping-and-babysit.html"
+markdown_url: "https://pstack.qiwihui.com/de/how-to/11-pr-shipping-and-babysit.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # PRs ausliefern, CI begleiten und sicher mergen
 
 Grüne lokale Tests sind nur die halbe Auslieferung. Wenn Sie eine KI eigenständig PRs eröffnen, die CI beobachten und in den Trunk mergen lassen, überspringt sie oft echte Verifikation oder führt bei einem Konflikt `force-push` aus und überschreibt Historie.

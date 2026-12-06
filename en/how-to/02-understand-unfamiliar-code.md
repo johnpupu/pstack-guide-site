@@ -1,3 +1,16 @@
+---
+title: "Understand an unfamiliar codebase, ownership, and design history"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part II · Daily Engineering & Verification Workflows"
+chapter: "05"
+canonical_html: "https://pstack.qiwihui.com/en/how-to/02-understand-unfamiliar-code.html"
+markdown_url: "https://pstack.qiwihui.com/en/how-to/02-understand-unfamiliar-code.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Understand an unfamiliar codebase, ownership, and design history
 
 Editing code you do not understand is the fastest way to ship subtle regressions, and that holds for both humans and agents. AI edits usually fail for one of two reasons: the agent misread your goal, or it acted without enough context. [Frame prompts and steer work](01-frame-prompts-and-steer.md) handles the first problem. This guide handles the second with five read-only understanding skills in `pstack`.

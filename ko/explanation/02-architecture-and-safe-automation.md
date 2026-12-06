@@ -1,3 +1,16 @@
+---
+title: "아키텍처, 어댑터 및 안전한 자동화"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "3부 · 병렬 협업, 배포와 팀 도입"
+chapter: "17"
+canonical_html: "https://pstack.qiwihui.com/ko/explanation/02-architecture-and-safe-automation.html"
+markdown_url: "https://pstack.qiwihui.com/ko/explanation/02-architecture-and-safe-automation.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 아키텍처, 어댑터 및 안전한 자동화
 
 `pstack`의 내부 동작 원리는 세 가지 핵심 개념으로 요약됩니다. 라우터가 유한한 컨텍스트 윈도우를 보호하는 방식, 모델 라우팅과 호스트 어댑터가 도구 간 워크플로 이식성을 유지하는 방식, 그리고 무인 자동화가 안전해지려면 왜 엔지니어링 기억이 코드베이스 안에 자리 잡아야 하는지입니다.

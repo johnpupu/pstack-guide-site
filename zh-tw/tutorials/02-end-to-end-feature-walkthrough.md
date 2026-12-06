@@ -1,3 +1,16 @@
+---
+title: "從零走完一個完整功能：對齊背景、原型定型到合併 PR"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第一部分 · 起步與核心方法"
+chapter: "02"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/tutorials/02-end-to-end-feature-walkthrough.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/tutorials/02-end-to-end-feature-walkthrough.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 從零走完一個完整功能：對齊背景、原型定型到合併 PR
 
 跑通單個介面的小任務後，下一步是把 `pstack` 用到跨模組的真實功能上。這類需求最常見的失誤是一上來就寫程式碼：背景沒對齊、互動沒試過、大改動全塞進一個大 PR 裡，審查看不下去，修補也容易帶出回歸問題。

@@ -1,3 +1,16 @@
+---
+title: "Parcours complet d'une fonctionnalité de bout en bout, du contexte à la PR fusionnée"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie I · Prise en main et principes"
+chapter: "02"
+canonical_html: "https://pstack.qiwihui.com/fr/tutorials/02-end-to-end-feature-walkthrough.html"
+markdown_url: "https://pstack.qiwihui.com/fr/tutorials/02-end-to-end-feature-walkthrough.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Parcours complet d'une fonctionnalité de bout en bout, du contexte à la PR fusionnée
 
 Après avoir réussi votre première tâche sur un point de terminaison unique, l'étape suivante consiste à appliquer `pstack` à une véritable fonctionnalité multi-modules. L'erreur la plus courante sur les chantiers plus vastes est de demander à l'IA d'écrire du code tout de suite. Sans contexte aligné ni interactions testées, toutes les modifications s'accumulent dans une seule immense PR difficile à relire et facile à casser.

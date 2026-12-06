@@ -1,3 +1,16 @@
+---
+title: "接手陌生程式碼庫、查清歸屬與歷史取捨"
+lang: "zh-Hant"
+version: "pstack v0.15.51"
+part: "第二部分 · 日常開發與驗證閉環"
+chapter: "05"
+canonical_html: "https://pstack.qiwihui.com/zh-tw/how-to/02-understand-unfamiliar-code.html"
+markdown_url: "https://pstack.qiwihui.com/zh-tw/how-to/02-understand-unfamiliar-code.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/zh-tw/llms.txt"
+---
+
 # 接手陌生程式碼庫、查清歸屬與歷史取捨
 
 在不理解程式碼的情況下直接修改，最容易把隱蔽回歸帶進主幹。這件事對人和 Agent 都一樣。AI 寫錯程式碼通常只有兩種原因：誤解了你的意圖，或者缺少上下文脈絡就貿然下筆。釐清意圖的方法見[寫清任務提示與中途糾偏](01-frame-prompts-and-steer.md)；本文解決第二個問題，教你用 `pstack` 的五個唯讀理解技能摸清陌生程式碼、程式碼歸屬與歷史取捨。

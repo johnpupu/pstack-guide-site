@@ -1,3 +1,16 @@
+---
+title: "Diagnostiquer et corriger les bugs avec /poteto-mode"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie II · Développement quotidien et vérification"
+chapter: "07"
+canonical_html: "https://pstack.qiwihui.com/fr/how-to/04-investigate-and-fix-bugs.html"
+markdown_url: "https://pstack.qiwihui.com/fr/how-to/04-investigate-and-fix-bugs.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Diagnostiquer et corriger les bugs avec `/poteto-mode`
 
 Lorsque vous demandez directement à une IA de corriger un bug, elle lit souvent quelques lignes de code, devine une cause et ajoute des vérifications de valeur nulle. Ces rustines masquent l'erreur en surface, mais elles dissimulent le vrai problème.

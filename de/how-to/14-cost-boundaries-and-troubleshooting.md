@@ -1,3 +1,16 @@
+---
+title: "Kostengrenzen, Upgrades und FAQ zur Fehlerbehebung"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil III · Parallele Arbeit, Auslieferung & Team-Betrieb"
+chapter: "19"
+canonical_html: "https://pstack.qiwihui.com/de/how-to/14-cost-boundaries-and-troubleshooting.html"
+markdown_url: "https://pstack.qiwihui.com/de/how-to/14-cost-boundaries-and-troubleshooting.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Kostengrenzen, Upgrades und FAQ zur Fehlerbehebung
 
 `pstack` tauscht zusätzliche Tokens und Laufzeit gegen Subagenten, unabhängige Verifikation und Multi-Modell-Review-Panels. Den vollen Workflow auf eine Einzeilen-Korrektur anzuwenden verbrennt Kontingent und bremst dich ohne Gegenwert aus.

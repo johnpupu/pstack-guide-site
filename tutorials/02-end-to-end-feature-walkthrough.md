@@ -1,3 +1,16 @@
+---
+title: "从零走完一个完整功能：对齐背景、原型定型到合入 PR"
+lang: "zh-Hans"
+version: "pstack v0.15.51"
+part: "第一部分 · 起步与核心方法"
+chapter: "02"
+canonical_html: "https://pstack.qiwihui.com/tutorials/02-end-to-end-feature-walkthrough.html"
+markdown_url: "https://pstack.qiwihui.com/tutorials/02-end-to-end-feature-walkthrough.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/llms-zh.txt"
+---
+
 # 从零走完一个完整功能：对齐背景、原型定型到合入 PR
 
 跑通单个接口的小任务后，下一步是把 `pstack` 用到跨模块的真实功能上。这类需求最常见的失误是一上来就写代码：背景没对齐、交互没试过、大改动全塞进一个大 PR 里，审阅看不动，修补也容易带出回归。

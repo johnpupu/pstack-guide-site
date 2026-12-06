@@ -1,3 +1,16 @@
+---
+title: "Aide-mémoire des playbooks pour les 22 listes de contrôle"
+lang: "fr"
+version: "pstack v0.15.51"
+part: "Partie IV · Références complètes et glossaire"
+chapter: "20"
+canonical_html: "https://pstack.qiwihui.com/fr/reference/01-playbooks-reference.html"
+markdown_url: "https://pstack.qiwihui.com/fr/reference/01-playbooks-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/fr/llms.txt"
+---
+
 # Aide-mémoire des playbooks pour les 22 listes de contrôle
 
 `/poteto-mode` est le point d'entrée principal des tâches dans `pstack`. Lorsque vous envoyez une demande, l'agent l'associe à l'une des 22 listes de contrôle intégrées (playbooks), charge les étapes dans une liste de tâches et les exécute dans l'ordre. Cette référence regroupe les 22 playbooks en 5 phases d'ingénierie afin que vous puissiez consulter les déclencheurs, les étapes clés, les critères de vérification, les livrables et les guides de scénarios associés.

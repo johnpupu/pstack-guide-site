@@ -1,3 +1,16 @@
+---
+title: "Kurzreferenz der Playbooks für alle 22 Checklisten"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil IV · Vollständige Referenzen & Glossar"
+chapter: "20"
+canonical_html: "https://pstack.qiwihui.com/de/reference/01-playbooks-reference.html"
+markdown_url: "https://pstack.qiwihui.com/de/reference/01-playbooks-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Kurzreferenz der Playbooks für alle 22 Checklisten
 
 `/poteto-mode` ist der zentrale Einstiegspunkt für Aufgaben in `pstack`. Wenn Sie eine Anfrage senden, ordnet der Agent sie einer der 22 integrierten Checklisten (Playbooks) zu, lädt die Schritte in eine Aufgabenliste und führt sie der Reihe nach aus. Diese Referenz ordnet alle 22 Playbooks fünf Engineering-Phasen zu, damit Sie Auslöser, Kernschritte, Verifikations-Gates, Ergebnisse und verknüpfte Praxisleitfäden schnell nachschlagen können.

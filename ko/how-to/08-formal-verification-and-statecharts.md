@@ -1,3 +1,16 @@
+---
+title: "정형 검증과 상태 차트로 동시성 및 상태 머신 버그 포착"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "2부 · 일상 개발과 검증 루프"
+chapter: "11"
+canonical_html: "https://pstack.qiwihui.com/ko/how-to/08-formal-verification-and-statecharts.html"
+markdown_url: "https://pstack.qiwihui.com/ko/how-to/08-formal-verification-and-statecharts.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # 정형 검증과 상태 차트로 동시성 및 상태 머신 버그 포착
 
 단위 테스트와 라이브 검증은 직접 구동해 본 경로를 다룹니다. 하지만 두 요청이 같은 상품의 재고를 동시에 차감해 음수 재고가 되거나, 쓰기 작업 도중 작업 리스(lease)가 만료되는 동시성 버그는 일상적인 테스트에서 안정적으로 재현되지 않습니다.

@@ -1,3 +1,16 @@
+---
+title: "Overnight autonomous runs, pausing, and handover"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part III · Parallel Collaboration, Shipping & Team Rollout"
+chapter: "15"
+canonical_html: "https://pstack.qiwihui.com/en/how-to/12-overnight-and-handover.html"
+markdown_url: "https://pstack.qiwihui.com/en/how-to/12-overnight-and-handover.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Overnight autonomous runs, pausing, and handover
 
 When you let an AI run on its own for hours, two failure modes show up fast. Without an objective finish condition, it stops early with a weak result. Or it leaves half-finished, uncommitted edits that force the next session to start over.

@@ -1,3 +1,16 @@
+---
+title: "Vollständige Referenz für 36 Skills und 2 integrierte Agents"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil IV · Vollständige Referenzen & Glossar"
+chapter: "21"
+canonical_html: "https://pstack.qiwihui.com/de/reference/02-skills-reference.html"
+markdown_url: "https://pstack.qiwihui.com/de/reference/02-skills-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Vollständige Referenz für 36 Skills und 2 integrierte Agents
 
 Diese Referenz basiert auf dem lokalen Quellcode des `pstack`-Plugins (`v0.15.51`). Sie deckt alle 36 funktionalen Skills (Anweisungspakete bei Bedarf) und 2 integrierte Agents (von der Hauptsitzung gestartete Subagents) ab. Die 24 `principle-*`-Programmierprinzipien sind einzelne Regelvorgaben, die `/poteto-mode` während der Ausführung bei Bedarf lädt, und gehören daher nicht zu diesen 36 funktionalen Skills.

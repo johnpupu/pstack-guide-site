@@ -1,3 +1,16 @@
+---
+title: "/poteto-mode로 기능 구현 및 안전한 리팩토링하기"
+lang: "ko"
+version: "pstack v0.15.51"
+part: "2부 · 일상 개발과 검증 루프"
+chapter: "08"
+canonical_html: "https://pstack.qiwihui.com/ko/how-to/05-build-features-and-refactor.html"
+markdown_url: "https://pstack.qiwihui.com/ko/how-to/05-build-features-and-refactor.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/ko/llms.txt"
+---
+
 # `/poteto-mode`로 기능 구현 및 안전한 리팩토링하기
 
 AI에게 새 기능을 추가하거나 오래된 코드를 정리해 달라고 바로 요청하면, 데이터 구조와 모듈 경계를 정하기도 전에 로직부터 작성하는 경우가 많습니다. 그 결과 새 기능은 온갖 불리언 플래그로 얽히고, 리팩토링은 슬그머니 기존 동작을 바꾸거나 호환성 심(shim)을 뒤에 남겨 두게 됩니다.

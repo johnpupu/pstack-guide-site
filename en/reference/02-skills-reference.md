@@ -1,3 +1,16 @@
+---
+title: "Complete reference for 36 skills and 2 built-in agents"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part IV · Reference Appendices & Glossary"
+chapter: "21"
+canonical_html: "https://pstack.qiwihui.com/en/reference/02-skills-reference.html"
+markdown_url: "https://pstack.qiwihui.com/en/reference/02-skills-reference.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Complete reference for 36 skills and 2 built-in agents
 
 This reference is based on the local `pstack` plugin source code (`v0.15.51`). It covers all 36 functional Skills (on-demand task instruction packages) and 2 built-in Agents (subagents dispatched by the main session). The 24 `principle-*` coding principles are individual rule constraints that `/poteto-mode` loads on demand during execution, so they are excluded from these 36 functional Skills.

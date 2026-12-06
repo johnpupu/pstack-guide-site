@@ -1,3 +1,16 @@
+---
+title: "Engpässe profilieren und Performance mit /poteto-mode optimieren"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil II · Entwicklungsalltag & Verifikation"
+chapter: "09"
+canonical_html: "https://pstack.qiwihui.com/de/how-to/06-profile-and-optimize-perf.html"
+markdown_url: "https://pstack.qiwihui.com/de/how-to/06-profile-and-optimize-perf.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # Engpässe profilieren und Performance mit `/poteto-mode` optimieren
 
 Wenn du eine KI direkt bittest, langsamen Code zu optimieren, fügt sie oft schnell eine Cache-Schicht hinzu oder schraubt an einer Schleife, und manchmal behauptet sie sogar einen großen Speedup ohne Messung. Optimierung ohne Messung hilft oft nicht und kann subtile Bugs einschleusen.

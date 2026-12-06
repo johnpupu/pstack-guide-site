@@ -1,3 +1,16 @@
+---
+title: "Comparing pstack with mainstream AI engineering workflows"
+lang: "en"
+version: "pstack v0.15.51"
+part: "Part III · Parallel Collaboration, Shipping & Team Rollout"
+chapter: "18"
+canonical_html: "https://pstack.qiwihui.com/en/explanation/03-comparing-ai-engineering-workflows.html"
+markdown_url: "https://pstack.qiwihui.com/en/explanation/03-comparing-ai-engineering-workflows.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/en/llms.txt"
+---
+
 # Comparing `pstack` with mainstream AI engineering workflows
 
 Once a team moves past ad-hoc chat prompting, the next question is which engineering harness gives the most reliable results. Alongside `pstack`, several open-source workflows see broad adoption: Matt Pocock's `mattpocock/skills` (centered on `/grill-me`), `obra/superpowers`, `garrytan/gstack`, `EveryInc/compound-engineering-plugin`, and spec-driven tools such as `github/spec-kit` and `BMAD-METHOD`.

@@ -1,3 +1,16 @@
+---
+title: "pstack im Vergleich zu etablierten KI-Engineering-Workflows"
+lang: "de"
+version: "pstack v0.15.51"
+part: "Teil III · Parallele Arbeit, Auslieferung & Team-Betrieb"
+chapter: "18"
+canonical_html: "https://pstack.qiwihui.com/de/explanation/03-comparing-ai-engineering-workflows.html"
+markdown_url: "https://pstack.qiwihui.com/de/explanation/03-comparing-ai-engineering-workflows.md"
+updated: "2026-12-06"
+author: "qiwihui (https://qiwihui.com)"
+handbook_index: "https://pstack.qiwihui.com/de/llms.txt"
+---
+
 # `pstack` im Vergleich zu etablierten KI-Engineering-Workflows
 
 Sobald ein Team über spontanes Chat-Prompting hinauswächst, stellt sich als Nächstes die Frage, welcher Engineering-Harness die verlässlichsten Ergebnisse liefert. Neben `pstack` sind mehrere Open-Source-Workflows weit verbreitet: Matt Pococks `mattpocock/skills` (zentriert auf `/grill-me`), `obra/superpowers`, `garrytan/gstack`, `EveryInc/compound-engineering-plugin` sowie spezifikationsgetriebene Werkzeuge wie `github/spec-kit` und `BMAD-METHOD`.
